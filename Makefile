@@ -6,6 +6,7 @@ PROXY_URL ?= https://gh-proxy.org/
 PROXY_USE ?= false
 TOOL ?= curl
 BZIP2_TOOL ?= bzip2
+KEEP_ARCHIVES ?= false
 
 # Pin the Release assets for this 9T source tree.
 RELEASE_TAG ?= v2-2026.10.28
@@ -70,7 +71,9 @@ unzip: verify
 		rm -rf "$$target"; \
 		mv "$$stage/$$target" "$$target"; \
 	done
+ifneq ($(KEEP_ARCHIVES),true)
 	@$(MAKE) --no-print-directory clean-bz2
+endif
 	@echo "[unzip] complete: $(RELEASE_TAG)"
 
 # PDF manuals are optional and are not dependencies of download or unzip.
