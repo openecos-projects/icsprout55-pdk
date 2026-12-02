@@ -9,29 +9,21 @@
 
 ## Usage
 
-Download the repository and obtain large files by executing make script (please install `bzip2` tool first).
+Install `bzip2`, then clone the repository with its PLL and DDR PHY submodules and download the pinned v2 assets.
 
 ```bash
-git clone https://github.com/openecos-projects/icsprout55-pdk
+git clone --recursive https://github.com/openecos-projects/icsprout55-pdk
 cd icsprout55-pdk
-make unzip # downloads the pinned v2 asset set
+make unzip
 ```
 
-If you cannot download large files, try the following command (make script use `curl` as the default tool).
+Add these options to `make unzip` as needed.
 
-```bash
-make unzip TOOL=wget
-```
+- `TOOL=wget` uses `wget` in place of the default `curl`.
+- `PROXY_USE=true` routes GitHub downloads through the configured proxy.
+- `KEEP_ARCHIVES=true` retains the downloaded `.tar.bz2` files for reuse.
 
-If your download process is very slow, try the following command to speed up.
-
-```bash
-make unzip PROXY_USE=true
-```
-
-```bash
-make unzip PROXY_USE=true TOOL=wget
-```
+Run `make docs` to download optional standard-cell and IO PDF manuals.
 
 The default `main` branch contains ICS55 v2 (9T). For ICS55 v1 (7T),
 clone the `ics55-v1` branch or check out a v1 release tag. The root `VERSION` file contains `ics55-v2`. Software can read this line to identify the PDK data version.
@@ -68,59 +60,79 @@ ICS55 is currently still in the development verification and iterative optimizat
 
 ## Contents
 
-The ICsprout55 Open Source PDK contents:
+The ICsprout55 v2 (9T) layout is shown below. `make docs` installs optional PDF manuals in the IO and standard-cell `doc/` directories.
 
 ```
-├── docs
-│   ├── quick-start_on_ICsprout_calibrelvs.pdf # Calibre LVS quick start
-│   └── ZJCX 55nm Design Rule Manual_V1.1.9.pdf
-├── IP
-│   ├── DDR_PHY
-│   │   └── 55nm-ddr3-ddr2-phy               # DDR3/DDR2 PHY submodule
-│   ├── IO
-│   │   └── ICsprout_55LLULP1233_IO_251013   # Specific IO library
-│   │       ├── cdl
-│   │       ├── cell_list
-|   |       |── doc
-|   |       |── gds
-│   │       ├── lef
-│   │       ├── liberty
-│   │       └── verilog
-│   ├── PLL
-│   │   └── ics55_ecos_pll                   # PLL submodule
-│   └── STD_cell                             # Standard cell library
-│       └── ics55_LLSC_H7C_V1p10C100         # 55nm LLSC H7C standard cell library version 1.10
-│           ├── ics55_LLSC_H7CH              # HVT standard cells
-│           │   ├── cdl
-│           │   ├── cell_list
-│           │   ├── doc
-│           │   ├── gds
-│           │   ├── lef
-│           │   ├── liberty
-│           │   └── verilog
-│           ├── ics55_LLSC_H7CL              # LVT standard cells
-│           │   ├── cdl
-│           │   ├── cell_list
-│           │   ├── doc
-│           │   ├── gds
-│           │   ├── lef
-│           │   ├── liberty
-│           │   └── verilog
-│           └── ics55_LLSC_H7CR              # RVT standard cells
-│               ├── cdl
-│               ├── cell_list
-│               ├── doc
-│               ├── gds
-│               ├── lef
-│               ├── liberty
-│               └── verilog
-├── prtech                                   # Place & Route technology files
-│   └── techLEF
-└── pv                                       # Physical-verification collateral
-    ├── DRC
-    │   ├── ICsprout_CalDRC_55LLULP1233_REV1_0_OS.ant
-    │   └── ICsprout_CalDRC_55LLULP1233_REV1_0_OS.drc
-    └── LVS
+├── VERSION                                  # ics55-v2
+├── Makefile
+├── release-assets.sha256
+├── release-files.sha256
+├── release-docs.sha256
+├── release-doc-files.sha256
+├── docs/
+│   ├── ip-manuals.md
+│   ├── liberty-timing-sense-audit-2026-10-14.md
+│   ├── quick-start_on_ICsprout_calibrelvs.pdf # Calibre LVS quick start
+│   └── ZJCX 55nm Design Rule Manual_V1.1.9.pdf
+├── IP/
+│   ├── DDR_PHY/
+│   │   └── 55nm-ddr3-ddr2-phy/               # DDR3/DDR2 PHY submodule
+│   ├── PLL/
+│   │   └── ics55_ecos_pll/                   # PLL submodule
+│   ├── IO/
+│   │   ├── cdl/
+│   │   ├── cell_list/
+│   │   ├── doc/
+│   │   ├── gds/                             # Populated by make unzip
+│   │   ├── lef/
+│   │   ├── liberty/
+│   │   └── verilog/
+│   └── STD_cell/
+│       ├── ICsprout55_SC9T_BASIC_HVT/
+│       │   ├── cdl/
+│       │   ├── cell_list/
+│       │   ├── doc/
+│       │   ├── gds/                         # Populated by make unzip
+│       │   ├── lef/
+│       │   ├── liberty/                     # Populated by make unzip
+│       │   └── verilog/
+│       ├── ICsprout55_SC9T_BASIC_LVT/
+│       │   ├── cdl/
+│       │   ├── cell_list/
+│       │   ├── doc/
+│       │   ├── gds/                         # Populated by make unzip
+│       │   ├── lef/
+│       │   ├── liberty/                     # Populated by make unzip
+│       │   └── verilog/
+│       └── ICsprout55_SC9T_BASIC_SVT/
+│           ├── cdl/
+│           ├── cell_list/
+│           ├── doc/
+│           ├── gds/                         # Populated by make unzip
+│           ├── lef/
+│           ├── liberty/                     # Populated by make unzip
+│           └── verilog/
+├── prtech/
+│   └── techLEF/
+│       ├── N551P6M.lef
+│       └── N551P6M_ecos.lef
+├── techfile/
+│   ├── icsprout55.layermap
+│   ├── ICsprout55_Cbest.captab
+│   ├── ICsprout55_Cbest.tech
+│   ├── ICsprout55_Cworst.captab
+│   ├── ICsprout55_Cworst.tech
+│   ├── ICsprout55_RCbest.captab
+│   ├── ICsprout55_RCbest.tech
+│   ├── ICsprout55_RCworst.captab
+│   ├── ICsprout55_RCworst.tech
+│   ├── ICsprout55_TYP.captab
+│   └── ICsprout55_TYP.tech
+└── pv/
+    ├── DRC/
+    │   ├── ICsprout_CalDRC_55LLULP1233_REV1_0_OS.ant
+    │   └── ICsprout_CalDRC_55LLULP1233_REV1_0_OS.drc
+    └── LVS/
         ├── ICsprout_CalLVS_55LLULP1233_REV1_0_OS.lvs
         └── subckt.sp
 ```
