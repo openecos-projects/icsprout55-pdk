@@ -36,6 +36,8 @@ else
 end
 
 $sv_flat = ($flat.to_s == "1" || $flat.to_s.downcase == "true")
+# deep mode: join the collinear pieces of an edge marker (split at cell boundaries); -rd edge_merge=0 off
+$sv_deep_edge_merge = ($edge_merge.to_s != "0")
 if $sv_flat
   flat
 else
@@ -319,7 +321,7 @@ end
 # layer flags all of the first) and not for CONNECTED checks.
 def sv_check_lz(kind, a, b, cons, opts = {}, bfirst = false)
   return sv_check(kind, a.value, nil, cons, opts) if b.nil?
-  cuts = %w[ext int enc].include?(kind) && !opts[:outside_also] && opts[:connected].nil?
+  cuts = %w[ext int enc].include?(kind) && !opts[:outside_also] && opts[:connected].nil? && !opts[:negout]
   if cuts
     first, other = sv_lz_bfirst(a, b, bfirst) ? [b, a] : [a, b]
     if sv_is_empty(first.value)
@@ -363,8 +365,9 @@ def sv_rule(name, desc, deps = nil, &blk)
   $sv_rules << [name, desc, blk, deps]
 end
 
-def sv_connect(layers, via)
-  $sv_connects << [layers, via]
+# soft: SCONNECT (LVS only; the DRC / antenna decks have none)
+def sv_connect(layers, via, soft = false)
+  $sv_connects << [layers, via, soft]
 end
 
 # ---------------------------------------------------------------------------
@@ -562,6 +565,11 @@ def sv_bool(op, a, b)
   when "NOT" then a - b
   when "XOR" then a ^ b
   else raise "SVRF: unknown bool #{op}"
+  end
+  # KLayout returns the other operand unchanged (unmerged) when one operand is empty;
+  # Calibre's result is merged (PODUM_W_1: overlapping dummy polys reported one by one)
+  if op != "AND" && (a.data.is_empty? || b.data.is_empty?) && !r.data.is_merged?
+    r = sv_w(r.data.merged(true, 0))
   end
   sv_mc(r)
 end
@@ -774,34 +782,157 @@ end
 # SIZE
 # ---------------------------------------------------------------------------
 
+# SIZE, settled with Calibre (hacking/svrf2klayout/tests/size):
+# - corners: obtuse ones mitred, 90 degree ones square, acute ones mitred up to 2.613 d
+#   (1 / sin 22.5 deg) from the corner and cut there: perpendicular to the edge when one of the two
+#   edges is axis parallel, else perpendicular to the bisector. KLayout mode 3 gives the same on
+#   45 degree geometry (mode 2, the default, cuts 45 degree corners off).
+# - BEVEL n: convex corners of exactly 90 degrees become n chords on the circle of radius d
+#   (vertices at k * 90 / n degrees); all other corners as without BEVEL.
+# - INSIDE OF / OUTSIDE OF ... STEP s: floor(d / s) steps of s, then one step of the rest; every
+#   step sizes (with the BEVEL) and clips to the constraint layer.
+SV_SIZE_MODE = 3
+SV_ACUTE_LIMIT = 1.0 / Math.sin(Math::PI / 8)
+
+# One Calibre sizing step of a flat region by s > 0 dbu, n = BEVEL or nil: raw offset loops (every
+# offset vertex rounded once, as Calibre does) merged with a positive wrap count, Calibre's corners.
+# Used for BEVEL only: without it KLayout mode 3 gives the same on 45 degree geometry and is faster.
+# a deep region as a plain flat region (all polygons in top cell coordinates)
+def sv_plain(r)
+  return r unless r.is_deep?
+  r = r.dup
+  r.flatten
+  f = RBA::Region::new
+  r.each { |p| f.insert(p) }
+  f
+end
+
+def sv_calibre_sized(r, s, n = nil)
+  bevel = !n.nil? && n > 0
+  r = sv_plain(r).merged
+  edges = []
+  pv = lambda { |x, y| RBA::Point::new(x.round, y.round) }
+  r.each do |poly|
+    ls = [[poly.each_point_hull.to_a, -1]] + (0...poly.holes).map { |h| [poly.each_point_hole(h).to_a, 1] }
+    ls.each do |pts0, want|
+      pts = []
+      pts0.each { |p| pts << p if pts.empty? || pts[-1] != p }
+      pts.pop while pts.size > 1 && pts[-1] == pts[0]
+      m = pts.size
+      next if m < 3
+      a2 = 0
+      m.times { |i| a = pts[i]; b = pts[(i + 1) % m]; a2 += a.x * b.y - b.x * a.y }
+      pts.reverse! if (a2 <=> 0) != want     # hull clockwise, holes counter-clockwise
+      m.times { |i| edges << RBA::Edge::new(pts[i], pts[(i + 1) % m]) }
+      tn = (0...m).map do |i|
+        a = pts[i]; b = pts[(i + 1) % m]
+        ex = (b.x - a.x).to_f; ey = (b.y - a.y).to_f; l = Math.sqrt(ex * ex + ey * ey)
+        [ex / l, ey / l, -ey / l, ex / l]
+      end
+      loop = []
+      m.times do |i|
+        a = pts[i - 1]; v = pts[i]; b = pts[(i + 1) % m]
+        t1x, t1y, n1x, n1y = tn[i - 1]
+        t2x, t2y, n2x, n2y = tn[i]
+        e1x = v.x - a.x; e1y = v.y - a.y; e2x = b.x - v.x; e2y = b.y - v.y
+        cr = e1x * e2y - e1y * e2x
+        dot = e1x * e2x + e1y * e2y
+        if cr > 0 || (cr == 0 && dot < 0)
+          # concave (or a reversal): through the corner, the inverted loop is merged away
+          loop << pv.call(v.x + s * n1x, v.y + s * n1y) << v << pv.call(v.x + s * n2x, v.y + s * n2y)
+          next
+        end
+        if cr == 0
+          loop << pv.call(v.x + s * n1x, v.y + s * n1y)
+          next
+        end
+        if dot == 0 && bevel
+          (0..n).each do |j|
+            w = Math::PI / 2 * j / n
+            loop << pv.call(v.x + s * (Math.cos(w) * n1x + Math.sin(w) * n2x), v.y + s * (Math.cos(w) * n1y + Math.sin(w) * n2y))
+          end
+          next
+        end
+        bx = n1x + n2x; by = n1y + n2y
+        k = s / (1.0 + n1x * n2x + n1y * n2y)
+        mx = v.x + bx * k; my = v.y + by * k
+        if dot < 0
+          lim = SV_ACUTE_LIMIT * s
+          ax1 = (e1x == 0 || e1y == 0); ax2 = (e2x == 0 || e2y == 0)
+          if ax1 != ax2
+            ux, uy = ax1 ? [t1x, t1y] : [-t2x, -t2y]
+          else
+            ul = Math.sqrt(bx * bx + by * by); ux = bx / ul; uy = by / ul
+          end
+          if (mx - v.x) * ux + (my - v.y) * uy > lim + 0.5
+            [[n1x, n1y, t1x, t1y], [n2x, n2y, t2x, t2y]].each do |nx, ny, tx, ty|
+              tt = (lim - s * (nx * ux + ny * uy)) / (tx * ux + ty * uy)
+              loop << pv.call(v.x + s * nx + tt * tx, v.y + s * ny + tt * ty)
+            end
+            next
+          end
+        end
+        loop << pv.call(mx, my)
+      end
+      q = loop.size
+      q.times { |i| edges << RBA::Edge::new(loop[i], loop[(i + 1) % q]) if loop[i] != loop[(i + 1) % q] }
+    end
+  end
+  out = RBA::Region::new
+  RBA::EdgeProcessor::new.simple_merge_e2p(edges, false, true, 1).each { |p| out.insert(p) }
+  out
+end
+
 def sv_size(a, d, opts = {})
   a = sv_p(a)
   mode = opts[:mode]
+  bev = opts[:bevel] ? opts[:bevel].to_i : nil
   if opts[:inside_of] || opts[:outside_of]
-    # Calibre: R(k+1) = size(R(k), step) clipped to the constraint layer,
-    # seeded with a itself (a may be outside, e.g. touching)
-    st = opts[:step] || d.abs
-    steps = [(d.abs / st).ceil, 1].max
+    # Calibre: R(k+1) = size(R(k), step) clipped to the constraint layer, seeded with a itself
+    # (a may be outside, e.g. touching); floor(d / step) steps of step, then the rest
     di = sv_dbu_i(d)
-    sti = (di.to_f / steps).round
+    st = opts[:step] ? sv_dbu_i(opts[:step]) : di
+    st = di if st <= 0 || st > di
+    steps = [st] * (di / st)
+    steps << di - st * (di / st) if di % st != 0
     c = sv_p(opts[:inside_of] || opts[:outside_of]).data
     inside = !opts[:inside_of].nil?
-    r1 = a.data.sized(sti)
-    r1 = inside ? (r1 & c) : (r1 - c)
-    if steps > 1
-      rest = di - sti
-      r = inside ? r1.sized_inside(c, rest, steps - 1) : r1.sized_outside(c, rest, steps - 1)
+    r = a.data
+    if bev
+      # computed on plain flat regions (see sv_calibre_sized)
+      r = sv_plain(r)
+      c = sv_plain(c).merged
+      steps.each do |s|
+        r = sv_calibre_sized(r, s, bev)
+        r = inside ? (r & c) : (r - c)
+      end
     else
-      r = r1
+      # the equal steps natively, then the rest
+      k = di / st
+      r = r.sized(st, st, SV_SIZE_MODE)
+      r = inside ? (r & c) : (r - c)
+      if k > 1
+        r = inside ? r.sized_inside(c, st * (k - 1), k - 1, SV_SIZE_MODE) : r.sized_outside(c, st * (k - 1), k - 1, SV_SIZE_MODE)
+      end
+      if steps.size > k
+        r = r.sized(steps[-1], steps[-1], SV_SIZE_MODE)
+        r = inside ? (r & c) : (r - c)
+      end
     end
     return sv_w(r)
   end
+  di = sv_dbu_i(d)
   if mode == "overunder"
-    return a.sized(d).sized(-d)
+    return sv_w(a.data.sized(di, di, SV_SIZE_MODE).sized(-di, -di, SV_SIZE_MODE))
   elsif mode == "underover"
-    return a.sized(-d).sized(d)
+    return sv_w(a.data.sized(-di, -di, SV_SIZE_MODE).sized(di, di, SV_SIZE_MODE))
   end
-  a.sized(d)
+  if bev && di > 0
+    r = a.data
+    r = r.dup.tap { |x| x.flatten } if r.is_deep?
+    return sv_w(sv_calibre_sized(r, di, bev))
+  end
+  sv_w(a.data.sized(di, di, SV_SIZE_MODE))
 end
 
 # ---------------------------------------------------------------------------
@@ -1160,6 +1291,14 @@ def sv_angled(ep, cons)
 end
 
 def sv_check(kind, a, b, cons, opts = {})
+  if opts[:negout]
+    # negative edge-directed output, "( layer )": the edges of that layer that are not part of a
+    # violating pair (Calibre, tests/micro/negedge.*)
+    o = opts.dup
+    o.delete(:negout)
+    src = sv_e(opts[:out] == 2 ? b : a)
+    return src - sv_e(sv_check(kind, a, b, cons, o))
+  end
   # distance limits
   lo = nil
   hi = nil
@@ -1197,6 +1336,7 @@ def sv_check(kind, a, b, cons, opts = {})
       b = b.edges
       kb = :edge
     elsif ka == :poly && kb == :edge
+      apoly = a
       a = a.edges
       ka = :edge
     end
@@ -1252,6 +1392,15 @@ def sv_check(kind, a, b, cons, opts = {})
     when "int"
       if b.nil?
         ep = a.width(*args)
+      elsif edge_mode && apoly && conn.nil?
+        # polygons against edges (PP_O_1: SDP and the AA edges not touching it): only the
+        # edges inside the polygons are measured, as below
+        ep = a.overlap(sv_ein(b, apoly), *eargs)
+      elsif !edge_mode && conn.nil?
+        # Calibre measures only the edges of each layer that lie inside the other one
+        # (tests/micro/int_inside.*): KLayout's overlap check also took an edge of b outside a
+        # when a shares an edge with b (DG_O_2, NP_O_1 false markers)
+        ep = sv_ein(a.edges, b).overlap(sv_ein(b.edges, a), *eargs)
       else
         ep = a.overlap(b, *args)
       end
@@ -1266,6 +1415,11 @@ def sv_check(kind, a, b, cons, opts = {})
         ain = sv_ein(ae, b) + ((ae & be) & (a & b).edges)
         ep = be.enclosing(ain, *eargs)
         ep = sv_enc_drop_across(ep, b, hi, opts[:metric]) unless ep.is_empty?
+      elsif edge_mode && bpoly && conn.nil?
+        # edges against polygons (NP_EN_1: X = AA NOT COIN EDGE ... ENC X SDN): as above, only
+        # the edge parts inside layer2 or on its boundary; an edge outside that ends on the
+        # boundary of layer2 is no enclosure (tests/micro/enc_edges.*)
+        ep = b.enclosing(sv_ein(a, bpoly) + (a & b), *args)
       else
         ep = b.enclosing(a, *args)
       end
@@ -1444,6 +1598,48 @@ def sv_check(kind, a, b, cons, opts = {})
     end
   end
 
+  # EXT a b ... INSIDE ALSO (TG_S_6): Calibre also reports where a and b overlap, every edge of
+  # (a AND b) as a zero distance pair; REGION output draws them as 4 dbu strips inside the overlap
+  # (tests/micro/inside_also.*).
+  ins = nil
+  if opts[:inside_also] && kind == "ext" && b && !edge_mode && sv_kind(b) == :poly
+    ov = (a.data & b.data).merged
+    unless ov.is_empty?
+      ov = ov.dup.tap { |x| x.flatten } if ov.is_deep?
+      ins = [ov, ov.edges]
+    end
+  end
+
+  # INT a b ... ABUT<90 (an abut range that includes 0): Calibre reports polygons of a and b that
+  # abut from outside (coincident edges, interiors on opposite sides) as an overlap of 0; REGION
+  # output: 4 dbu strips centred on the shared edge (tests/micro/int_abut.*). KLayout's overlap
+  # check does not see them. ABUT>0<90 (NP_O_1) excludes them.
+  abz = nil
+  if kind == "int" && b && abut && conn.nil? && (lo.nil? || lo <= 0.0) &&
+     abut.none? { |op, v| (op == ">" && v >= 0) || (op == ">=" && v > 0) || (op == "==" && v > 0) }
+    if !edge_mode
+      ce = (a.data.edges & b.data.edges) - (a.data & b.data).edges
+    elsif apoly
+      ce = b.data & apoly.data.edges
+      unless ce.is_empty?
+        # keep the edges whose own polygon lies on the other side (1 dbu strip on the inside of
+        # the edge, which is on its right, does not overlap a)
+        ce = ce.dup.tap { |x| x.flatten } if ce.is_deep?
+        ap = apoly.data.is_deep? ? apoly.data.dup.tap { |x| x.flatten } : apoly.data
+        keep = RBA::Edges::new
+        ce.each do |e|
+          st = RBA::Edges::new(e).extended(0, 0, 0, 1, false)
+          keep.insert(e) if st.overlapping(ap).is_empty?
+        end
+        ce = keep
+      end
+    end
+    if ce && !ce.is_empty?
+      ce = ce.dup.tap { |x| x.flatten } if ce.is_deep?
+      abz = ce
+    end
+  end
+
   ray = nil
   if kind == "enc" && b && !edge_mode && lo.nil? && conn.nil? && opts[:metric].to_s.start_with?("opposite")
     ep, ray = sv_enc_ray(ep, a, b, hi)
@@ -1463,11 +1659,15 @@ def sv_check(kind, a, b, cons, opts = {})
     if ray && out == 1
       r = r + ray[0]
     end
+    r = r + sv_w(ins[1]) if ins
+    r = r + sv_w(abz) if abz
     return r
   end
   if opts[:region]
     r = sv_ep_region(ep, swap)
     r = r + ray[1] if ray
+    r = r + sv_w(abz.extended(0, 0, 2, 2, false)) if abz
+    r = r | sv_w(ins[0].edges.extended_in(4)) if ins
     if conn != nil && extra.nil?
       # regions of different nets stay separate polygons in Calibre
       return sv_conn_region(ep, a, b)
@@ -1479,6 +1679,11 @@ def sv_check(kind, a, b, cons, opts = {})
   end
   if extra
     return sv_ep_region(ep, swap) | extra
+  end
+  [ins && ins[1], abz].compact.each do |ze|
+    zp = RBA::EdgePairs::new
+    ze.each { |e| zp.insert(RBA::EdgePair::new(e, e)) }
+    ep = ep + sv_w(zp)
   end
   ep
 end
@@ -2556,6 +2761,10 @@ def sv_run_rules
           d = o.data.dup
           d.flatten
           o = sv_w(d)
+        elsif $sv_deep_edge_merge && o.data.is_a?(RBA::Edges)
+          # deep mode: an edge output is split where it crosses a cell boundary (each piece
+          # in its own cell); merged, collinear pieces are joined like Calibre's markers
+          o = sv_w(o.data.merged)
         end
         o.output(name, desc)
       end
@@ -6420,7 +6629,7 @@ sv_rule("HRP_O_1", "PP overlap with SAB = 0.30um", ["HPR", "HRP", "PO", "SAB", "
   s.define("RES_HRP") { sv_bool_lz("AND", sv_lz { sv_bool_lz("AND", sv_lz { sv_bool_lz("AND", sv_lzn(s, "HPR"), sv_lzn(s, "HRP")) }, sv_lzn(s, "PO")) }, sv_lzn(s, "SAB")) }
   outs << proc { sv_sel_any("inside", sv_sel_any("inside", sv_check_lz("int", sv_lz { sv_sel_any("interact", s["SAB"], s["RES_HRP"], [], false, {}) }, sv_lzn(s, "SDP"), [["<", 0.3]], {:abut => [["<", 90.0]], :singular => true, :region => true}, true), s["SRINGBLK"], [], true, {}), s["SRAMALL"], [], true, {}) }
   s.define("SDP_CK") { sv_esel_lz("inside_edge", sv_lzn(s, "SDP"), sv_lz { sv_sel_any("interact", s["PO"], s["RES_HRP"], [], false, {}) }, [], false, false) }
-  outs << proc { sv_esel_lz("inside_edge", sv_lz { sv_esel_lz("inside_edge", sv_lz { sv_check_lz("int", sv_lzn(s, "SDP_CK"), sv_lz { sv_sel_any("interact", s["SAB"], s["RES_HRP"], [], false, {}) }, [["<=", 0.3]], {:abut => [["<", 90.0]]}, false) }, sv_lzn(s, "SRINGBLK"), [], true, true) }, sv_lzn(s, "SRAMALL"), [], true, true) }
+  outs << proc { sv_esel_lz("inside_edge", sv_lz { sv_esel_lz("inside_edge", sv_lz { sv_check_lz("int", sv_lzn(s, "SDP_CK"), sv_lz { sv_sel_any("interact", s["SAB"], s["RES_HRP"], [], false, {}) }, [["<=", 0.3]], {:abut => [["<", 90.0]], :out => 1.0, :negout => true}, false) }, sv_lzn(s, "SRINGBLK"), [], true, true) }, sv_lzn(s, "SRAMALL"), [], true, true) }
 end
 sv_rule("HRP_R_1", "It is not allowed (NP,PP) overlap HPR region (when checking the rule, size down the HPR by 0.3um along the current direction)", ["HPR", "HRP", "NODRC", "PO", "SDN", "SDP"]) do |outs|
   s = SvScope.new(self, $sv_G, "HRP_R_1")

@@ -33,7 +33,7 @@ proc ics55_each {devices body} {
 }
 
 # MOS (d g s b): source / drain swap, parallel devices merge by width
-ics55_each {nm1p2_hvt_lp nm1p2_lvt_lp nm1p2_svt_lp nm3p3_lp nnat1p2_lp nnat3p3_lp pm1p2_hvt_lp pm1p2_lvt_lp pm1p2_svt_lp pm3p3_lp} {
+ics55_each {nm1p2_hvt_lp nm1p2_lvt_lp nm1p2_svt_lp nm2p5_lp nm3p3_lp nmod3p3_lp nnat1p2_lp nnat2p5_lp nnat3p3_lp nnatod3p3_lp pm1p2_hvt_lp pm1p2_lvt_lp pm1p2_svt_lp pm2p5_lp pm3p3_lp pmod3p3_lp} {
     permute $circ 1 3
     property $circ parallel enable
     property $circ parallel {l critical}
@@ -43,7 +43,7 @@ ics55_each {nm1p2_hvt_lp nm1p2_lvt_lp nm1p2_svt_lp nm3p3_lp nnat1p2_lp nnat3p3_l
 }
 
 # junction diodes (.MODEL d): parallel devices merge by area / perimeter
-ics55_each {dio_1p2_np_pw_hvt_lp dio_1p2_np_pw_lp dio_1p2_np_pw_lvt_lp dio_1p2_pp_nw_hvt_lp dio_1p2_pp_nw_lp dio_1p2_pp_nw_lvt_lp dio_3p3_np_pw_lp dio_3p3_pp_nw_lp} {
+ics55_each {dio_1p2_np_pw_hvt_lp dio_1p2_np_pw_lp dio_1p2_np_pw_lvt_lp dio_1p2_pp_nw_hvt_lp dio_1p2_pp_nw_lp dio_1p2_pp_nw_lvt_lp dio_2p5_np_pw_lp dio_2p5_pp_nw_lp dio_3p3_np_pw_lp dio_3p3_pp_nw_lp} {
     property $circ parallel enable
     property $circ parallel {area add}
     property $circ parallel {pj add}
@@ -51,8 +51,8 @@ ics55_each {dio_1p2_np_pw_hvt_lp dio_1p2_np_pw_lp dio_1p2_np_pw_lvt_lp dio_1p2_p
     property $circ delete perim w l mult
 }
 
-# poly resistors (n2 n1)
-ics55_each {re_hrpo_2t re_npo_2t re_npo_sab_2t re_ppo_2t re_ppo_sab_2t} {
+# poly and metal resistors (n2 n1)
+ics55_each {re_hrpo_2t re_m1_2t re_m2_2t re_m3_2t re_m4_2t re_m5_2t re_npo_2t re_npo_sab_2t re_ppo_2t re_ppo_sab_2t re_tm2_2t} {
     permute $circ 1 2
     property $circ series enable
     property $circ series {w critical}
@@ -76,4 +76,11 @@ foreach cell $cells2 {
     if {[regexp {^FILLTAPH7[RHL]$} $cell]} {ignore class "-circuit2 $cell"}
     if {[regexp {^FILL[0-9]+_9T[SHL]VT$} $cell]} {ignore class "-circuit2 $cell"}
     if {[regexp {^TAPX1_9T[SHL]VT$} $cell]} {ignore class "-circuit2 $cell"}
+}
+
+# connection-only cells of the reference (no devices, netgen keeps them as placeholders): ignored
+foreach c {1 2} {
+    foreach cell [set cells$c] {
+        if {[regexp {^C4MIO_GuardRing_\w+$} $cell]} {ignore class "-circuit$c $cell"}
+    }
 }

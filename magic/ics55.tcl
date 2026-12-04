@@ -1,6 +1,1097 @@
-#-----------------------------------------------------------------
-# Magic Tcl setup for icsprout55, sourced by ics55.magicrc and used
-# as LibreLane MAGIC_PDK_SETUP. There are no device generators yet.
-#-----------------------------------------------------------------
+#-----------------------------------------------------------------------------
+# Magic Tcl device toolkit for icsprout55 (ICsprout 55LLULP 1P6M)
+#
+# Sourced by ics55.magicrc (and used as LibreLane MAGIC_PDK_SETUP). Provides
+# parameterized device generators ("gencells", Magic's toolkit framework, in the
+# style of the sky130A / ihp-sg13g2 toolkits) for the ICS55 devices that the
+# Magic technology (ics55.tech) extracts:
+#
+#   MOSFET  nm1p2_{svt,lvt,hvt}_lp  pm1p2_{svt,lvt,hvt}_lp  nnat1p2_lp
+#           nm2p5_lp  pm2p5_lp  nnat2p5_lp            (TGOX, 2.5 V)
+#           nmod3p3_lp  pmod3p3_lp  nnatod3p3_lp      (TGOX + OD, 2.5 V overdriven)
+#   diode   dio_1p2_np_pw{,_lvt,_hvt}_lp  dio_1p2_pp_nw{,_lvt,_hvt}_lp
+#           dio_2p5_np_pw_lp  dio_2p5_pp_nw_lp
+#   poly R  re_npo_2t  re_ppo_2t  re_npo_sab_2t  re_ppo_sab_2t  re_hrpo_2t
+#   taps    ptap  ntap  (one tap contact patch)  pguard  nguard  (rings)
+#
+# Batch use (any Magic, also -dnull):
+#   magic::gencell ics55::nm1p2_svt_lp M1 w 1.0 l 0.06 nf 2
+# creates the cell nm1p2_svt_lp_<hash> and places it as instance M1 in the edit cell.
+# With a GUI the "Devices" menu opens the parameter dialog. In magic -dnull batch runs
+# magic::gencell cannot place the cell (its pushstack / popstack leaves the box in the
+# device cell); use the equivalent
+#   ics55::gencell nm1p2_svt_lp M1 w 1.0 l 0.06 nf 2
+# or draw a device straight into the edit cell (no subcell):
+#   ics55::draw nm1p2_svt_lp w 1.0 l 0.06 nf 2 doports 1
+#
+# Parameter names follow the device models (libs.tech/ngspice, hspice) and the vendor
+# CDF: lengths in um, w = TOTAL gate width (as the model's w, divided into nf fingers),
+# l, nf, m (m copies are drawn as extra fingers on the same diffusion). The full
+# parameter list, terminal order and the rule each dimension comes from are in
+# hacking/magic/devices.md. Every dimension below is a rule of the Calibre DRC deck
+# (icsprout55-pdk/pv/DRC, the rule names are given); nothing is relaxed. The drawing
+# is cut exact: contacts and vias are painted as single 0.09 um cuts, as ics55.tech
+# reads them from GDS, so the Magic layout streams out exactly as drawn.
+#-----------------------------------------------------------------------------
 
-namespace eval ics55 {}
+namespace eval ics55 {
+    namespace path {::tcl::mathop ::tcl::mathfunc}
+
+    # Design rules (um). Name -> value; the deck rule is in the comment.
+    variable R
+    array set R {
+        grid        0.005
+        ct          0.09
+        ct_s        0.11
+        ct_s_arr    0.14
+        ct_aa_enc   0.015
+        ct_aa_enc2  0.03
+        ct_po_enc   0.01
+        ct_po_enc2  0.04
+        ct_po_aa_s  0.065
+        ct_gate_s   0.055
+        ct_gate_s_mv 0.09
+        ct_m1_enc2  0.04
+        ct_m1_enc   0.03
+        m1_w        0.09
+        m1_s        0.09
+        m1_eol_s    0.12
+        m1_a        0.042
+        m2_w        0.10
+        m2_a        0.052
+        v_w         0.09
+        v_m1_enc2   0.04
+        v_m2_enc    0.005
+        v_m2_enc2   0.02
+        po_w        0.06
+        po_s        0.12
+        po_ext      0.14
+        po_ext_nat  0.32
+        po_aa_s     0.05
+        po_head_gap 0.10
+        aa_s        0.11
+        aa_s_tg     0.16
+        imp_aa_enc  0.12
+        imp_gate_sd 0.30
+        imp_gate_po 0.16
+        imp_po_enc  0.15
+        imp_tap_enc 0.02
+        imp_tap_s   0.02
+        nw_aa_enc   0.15
+        nw_aa_enc_tg 0.31
+        nw_w        0.47
+        tg_aa_enc   0.25
+        tg_gate_sd  0.32
+        psub_aa_enc 0.285
+        psub_ring_s 0.10
+        tap_w       0.15
+        tg_psub_ext 0.47
+        m1_s_wide   0.50
+        ring_m1_s   0.15
+        dio_mk_enc  0.10
+        sab_ct_s    0.21
+        sab_po_ext  0.21
+        pores_ext   0.20
+        res_imp_enc 0.18
+        hrp_enc     0.20
+        hrp_sab_ext 0.22
+        hrp_pp_ovl  0.30
+    }
+    # grid        manufacturing grid of the vendor layouts
+    # ct          CT_W_1      fixed contact size
+    # ct_s        CT_S_1      contact space (one row / column)
+    # ct_s_arr    CT_S_1a     contact space in arrays (CT with 3 neighbours closer than 0.15)
+    # ct_aa_enc   CT_EN_2a    contact in AA, all sides
+    # ct_aa_enc2  CT_EN_2b    contact in AA, two opposite sides
+    # ct_po_enc   CT_EN_3a/b  contact in poly 0.01 with 0.04 on the two other sides
+    # ct_po_aa_s  CT_S_3      contact on poly to AA
+    # ct_gate_s   CT_S_4      contact on AA to gate poly, 1.2 V (vendor sdsGateCT 55n)
+    # ct_gate_s_mv CT_S_5     contact on AA to gate, 2.5 V / OD (vendor 90n)
+    # ct_m1_enc2  CT_EN_4b    M1 over contact on two opposite sides (0 on the others)
+    # ct_m1_enc   CT_EN_4c    M1 over contact on all sides is 0.025; 0.03 used
+    # m1_w / m1_s MET1_W_1 / MET1_S_1, m1_eol_s: MET1_S_5 dense line end space 0.11 (+5 nm)
+    # m1_a        MET1_A_1    M1 area;  m2_w M2_W_1a, m2_a M2_A_1
+    # v_*         V1_W_1, V1_EN_2b (M1 0.04 on two sides), V1_EN_5a/5b (M2 0.005 / 0.02)
+    # po_w PO_W_1, po_s PO_S_1, po_ext PO_EX_2 (gate poly past AA), po_ext_nat PSUB_EX_1
+    # po_aa_s     PO_S_11     field poly to AA
+    # po_head_gap PO_S_14/15  L-shape poly (contact head) to AA in the same MOS 0.10
+    # aa_s ACT_S_1, aa_s_tg ACT_S_1a
+    # imp_aa_enc  NP_EN_2 / PP_EN_2   N+AA in PW by NP, P+AA in NW by PP
+    # imp_gate_sd NP_EX_1     implant past the gate along source / drain (SNP_68 0.3)
+    # imp_gate_po NP_EX_1a    implant past AA at the gate ends (SNP_68 0.16)
+    # imp_po_enc  NP_EN_3 / PP_EN_3   implant over field poly
+    # imp_tap_enc NP_EN_1 / PP_EN_1   pickup AA by its implant
+    # imp_tap_s   NP_S_3      NP to P+ pickup (PP to N+ pickup alike)
+    # nw_aa_enc   ACT_EN_1 / ACT_EN_2, nw_aa_enc_tg ACT_EN_2a (NW interacting TG), nw_w NW1_W_1
+    # tg_aa_enc   TG_EN_1 / TG_EN_2,   tg_gate_sd TG_EN_3
+    # psub_aa_enc PSUB_EN_1   native MOS AA by PSUB, exactly 0.285
+    # psub_ring_s PSUB_R_2 / PSUB_R_3  (PP of the ring and other AA kept outside PSUB)
+    # tg_psub_ext TG_EX_3     TG past PSUB (or coincident)
+    # m1_s_wide   MET1_S_3    M1 space when width and run >= 1.5
+    # tap_w       pickup AA width: contact + 2 x CT_EN_2b
+    # dio_mk_enc  DIODE marker past the diode AA (no rule, stays inside the pickup ring)
+    # sab_ct_s    POLYres_S_2 / HRP_S_3   SAB to CT, exactly 0.21
+    # sab_po_ext  SAB_EX_3 (0.21, POLYres_EX_2 0.2)  SAB past the resistor poly
+    # pores_ext   POLYres_EX_1     POLYres marker past the resistor poly
+    # res_imp_enc POLYres_EN_1     NP / PP over the resistor
+    # hrp_enc HRP_EN_1, hrp_sab_ext HRP_EX_1, hrp_pp_ovl HRP_O_1 (PP into SAB, exactly 0.3)
+
+    # MOS devices: polarity, gate type, oxide (core / mv), native, OD, min l / w
+    # (max of the DRC minimum and the model's lmin / wmin over the 0.9 shrink).
+    variable mosdev
+    array set mosdev {
+        nm1p2_svt_lp {pol n gate nfet      vt {}   ox core nat 0 od 0 lmin 0.06 wmin 0.12}
+        nm1p2_lvt_lp {pol n gate nfetlvt   vt nvt1 ox core nat 0 od 0 lmin 0.06 wmin 0.12}
+        nm1p2_hvt_lp {pol n gate nfethvt   vt nvt3 ox core nat 0 od 0 lmin 0.06 wmin 0.12}
+        pm1p2_svt_lp {pol p gate pfet      vt {}   ox core nat 0 od 0 lmin 0.06 wmin 0.12}
+        pm1p2_lvt_lp {pol p gate pfetlvt   vt pvt1 ox core nat 0 od 0 lmin 0.06 wmin 0.12}
+        pm1p2_hvt_lp {pol p gate pfethvt   vt pvt3 ox core nat 0 od 0 lmin 0.06 wmin 0.12}
+        nnat1p2_lp   {pol n gate nfetnat   vt {}   ox core nat 1 od 0 lmin 0.70 wmin 0.50}
+        nm2p5_lp     {pol n gate mvnfet    vt {}   ox mv nat 0 od 0 lmin 0.28 wmin 0.21}
+        pm2p5_lp     {pol p gate mvpfet    vt {}   ox mv nat 0 od 0 lmin 0.28 wmin 0.21}
+        nnat2p5_lp   {pol n gate mvnfetnat vt {}   ox mv nat 1 od 0 lmin 2.00 wmin 0.50}
+        nmod3p3_lp   {pol n gate mvnfetod  vt {}   ox mv nat 0 od 1 lmin 0.50 wmin 0.21}
+        pmod3p3_lp   {pol p gate mvpfetod  vt {}   ox mv nat 0 od 1 lmin 0.40 wmin 0.21}
+        nnatod3p3_lp {pol n gate mvnfetodnat vt {} ox mv nat 1 od 1 lmin 2.00 wmin 0.50}
+    }
+
+    # junction diodes: polarity, Vt marker, oxide
+    variable diodev
+    array set diodev {
+        dio_1p2_np_pw_lp     {pol n type ndiode    vt {}   ox core}
+        dio_1p2_np_pw_lvt_lp {pol n type ndiodelvt vt nvt1 ox core}
+        dio_1p2_np_pw_hvt_lp {pol n type ndiodehvt vt nvt3 ox core}
+        dio_1p2_pp_nw_lp     {pol p type pdiode    vt {}   ox core}
+        dio_1p2_pp_nw_lvt_lp {pol p type pdiodelvt vt pvt1 ox core}
+        dio_1p2_pp_nw_hvt_lp {pol p type pdiodehvt vt pvt3 ox core}
+        dio_2p5_np_pw_lp     {pol n type mvndiode  vt {}   ox mv}
+        dio_2p5_pp_nw_lp     {pol p type mvpdiode  vt {}   ox mv}
+    }
+
+    # poly resistors: body type, implant, salicide block, high-R; min w / l
+    variable resdev
+    array set resdev {
+        re_npo_2t     {type rnpo    imp nimp sab 0 hrp 0 wmin 0.40 lmin 0.40}
+        re_ppo_2t     {type rppo    imp pimp sab 0 hrp 0 wmin 0.40 lmin 0.40}
+        re_npo_sab_2t {type rnposab imp nimp sab 1 hrp 0 wmin 0.40 lmin 0.42}
+        re_ppo_sab_2t {type rpposab imp pimp sab 1 hrp 0 wmin 0.40 lmin 0.42}
+        re_hrpo_2t    {type rhrpo   imp pimp sab 1 hrp 1 wmin 2.00 lmin 1.40}
+    }
+
+    # metal resistors (MET AND METres): body type, metal, min width (Mn_W_1), min area (Mn_A_1)
+    variable mresdev
+    array set mresdev {
+        re_m1_2t  {type rm1 met m1 wmin 0.09 amin 0.042}
+        re_m2_2t  {type rm2 met m2 wmin 0.10 amin 0.052}
+        re_m3_2t  {type rm3 met m3 wmin 0.10 amin 0.052}
+        re_m4_2t  {type rm4 met m4 wmin 0.10 amin 0.052}
+        re_m5_2t  {type rm5 met m5 wmin 0.10 amin 0.052}
+        re_tm2_2t {type rm6 met m6 wmin 0.40 amin 0.40}
+    }
+}
+
+#-----------------------------------------------------------------------------
+# Menu (GUI only)
+#-----------------------------------------------------------------------------
+
+if [catch {set Opts(callback)}] {set Opts(callback) ""}
+set Opts(callback) [subst {ics55::addtechmenu \$framename; $Opts(callback)}]
+
+proc ics55::addtechmenu {framename} {
+    if {[catch {${framename}.titlebar cget -height}]} {
+        set layoutframe ${framename}.pane.top
+    } else {
+        set layoutframe ${framename}
+    }
+    if {[catch {magic::add_toolkit_menu $layoutframe "Devices" pdk}]} {return}
+    foreach {lbl dev} {
+        "nmos 1.2V svt" nm1p2_svt_lp  "nmos 1.2V lvt" nm1p2_lvt_lp  "nmos 1.2V hvt" nm1p2_hvt_lp
+        "pmos 1.2V svt" pm1p2_svt_lp  "pmos 1.2V lvt" pm1p2_lvt_lp  "pmos 1.2V hvt" pm1p2_hvt_lp
+        "native nmos 1.2V" nnat1p2_lp} {
+        magic::add_toolkit_command $layoutframe $lbl "magic::gencell ics55::$dev" pdk
+    }
+    magic::add_toolkit_separator $layoutframe pdk
+    foreach {lbl dev} {
+        "nmos 2.5V" nm2p5_lp  "pmos 2.5V" pm2p5_lp  "native nmos 2.5V" nnat2p5_lp
+        "nmos 2.5V OD 3.3V" nmod3p3_lp  "pmos 2.5V OD 3.3V" pmod3p3_lp
+        "native nmos OD 3.3V" nnatod3p3_lp} {
+        magic::add_toolkit_command $layoutframe $lbl "magic::gencell ics55::$dev" pdk
+    }
+    magic::add_toolkit_separator $layoutframe pdk
+    foreach dev {dio_1p2_np_pw_lp dio_1p2_np_pw_lvt_lp dio_1p2_np_pw_hvt_lp
+                 dio_1p2_pp_nw_lp dio_1p2_pp_nw_lvt_lp dio_1p2_pp_nw_hvt_lp
+                 dio_2p5_np_pw_lp dio_2p5_pp_nw_lp} {
+        magic::add_toolkit_command $layoutframe "diode $dev" "magic::gencell ics55::$dev" pdk
+    }
+    magic::add_toolkit_separator $layoutframe pdk
+    foreach dev {re_npo_2t re_ppo_2t re_npo_sab_2t re_ppo_sab_2t re_hrpo_2t} {
+        magic::add_toolkit_command $layoutframe "poly resistor $dev" "magic::gencell ics55::$dev" pdk
+    }
+    magic::add_toolkit_separator $layoutframe pdk
+    foreach {lbl dev} {"P+ substrate tap" ptap "N+ well tap" ntap
+                       "P+ guard ring" pguard "N+ guard ring (in NW)" nguard} {
+        magic::add_toolkit_command $layoutframe $lbl "magic::gencell ics55::$dev" pdk
+    }
+}
+
+#-----------------------------------------------------------------------------
+# Geometry helpers. Coordinates in um; everything is snapped to the 5 nm grid.
+#-----------------------------------------------------------------------------
+
+proc ics55::sn {x} {
+    # nearest grid point
+    return [format %.3f [expr {round($x / 0.005) * 0.005}]]
+}
+proc ics55::up {x} {
+    return [format %.3f [expr {ceil($x / 0.005 - 1e-6) * 0.005}]]
+}
+proc ics55::dn {x} {
+    return [format %.3f [expr {floor($x / 0.005 + 1e-6) * 0.005}]]
+}
+
+# paint a rectangle (um) and grow the running bounding box of its class
+# SPICE number (1u, 60n, 0.5e-6, 2) -> float; spice2um: a length in um. A plain number
+# below 1e-3 is taken as metres (SPICE), otherwise as um (gencell parameter).
+proc ics55::spice2float {v} {
+    set v [string tolower [string trim $v]]
+    if {[regexp {^([-+0-9.eE]+)(meg|[afpnumkg])?} $v -> n s]} {
+        array set mul {a 1e-18 f 1e-15 p 1e-12 n 1e-9 u 1e-6 m 1e-3 k 1e3 meg 1e6 g 1e9}
+        if {$s == {}} {return [expr {double($n)}]}
+        return [expr {$n * $mul($s)}]
+    }
+    error "ics55: not a number: $v"
+}
+proc ics55::spice2um {v} {
+    set x [spice2float $v]
+    if {![regexp {[a-zA-Z]$} [string trim $v]] && $x >= 1e-3} {return [sn $x]}
+    return [sn [expr {$x * 1e6}]]
+}
+
+proc ics55::rect {type x1 y1 x2 y2 {cls {}}} {
+    variable bbox
+    set x1 [sn $x1]; set y1 [sn $y1]; set x2 [sn $x2]; set y2 [sn $y2]
+    if {$x2 <= $x1 || $y2 <= $y1} {return}
+    box values ${x1}um ${y1}um ${x2}um ${y2}um
+    paint $type
+    if {$cls != {}} {bb_add $cls $x1 $y1 $x2 $y2}
+}
+
+proc ics55::bb_add {cls x1 y1 x2 y2} {
+    variable bbox
+    if {![info exists bbox($cls)]} {
+        set bbox($cls) [list $x1 $y1 $x2 $y2]
+    } else {
+        lassign $bbox($cls) a b c d
+        set bbox($cls) [list [min $a $x1] [min $b $y1] [max $c $x2] [max $d $y2]]
+    }
+}
+proc ics55::bb_get {cls} {
+    variable bbox
+    if {[info exists bbox($cls)]} {return $bbox($cls)}
+    return {}
+}
+proc ics55::bb_union {args} {
+    set r {}
+    foreach b $args {
+        if {$b == {}} continue
+        if {$r == {}} {set r $b; continue}
+        lassign $r a c e f
+        lassign $b g h i j
+        set r [list [min $a $g] [min $c $h] [max $e $i] [max $f $j]]
+    }
+    return $r
+}
+proc ics55::grow {b d {dy {}}} {
+    if {$b == {}} {return {}}
+    if {$dy == {}} {set dy $d}
+    lassign $b x1 y1 x2 y2
+    return [list [expr {$x1 - $d}] [expr {$y1 - $dy}] [expr {$x2 + $d}] [expr {$y2 + $dy}]]
+}
+proc ics55::rectb {type b {cls {}}} {
+    lassign $b x1 y1 x2 y2
+    rect $type $x1 $y1 $x2 $y2 $cls
+}
+
+# number of cuts of size c and space s that fit in length len
+proc ics55::ncuts {len c s} {
+    set n [expr {int(floor(($len + $s + 1e-6) / ($c + $s)))}]
+    return [max $n 0]
+}
+
+# Contact cuts of type ctype in the region (x1,y1)-(x2,y2) (cut centres region already
+# reduced by the enclosure). One row / column at the plain space; 2D arrays with
+# three or more cuts in both directions at the array space (CT_S_1a). Cuts are
+# centred; returns the bounding box of the cuts or {} if none fits.
+proc ics55::cuts {ctype x1 y1 x2 y2 {c 0.09} {s 0.11} {sarr 0.14}} {
+    set w [expr {$x2 - $x1}]
+    set h [expr {$y2 - $y1}]
+    set nx [ncuts $w $c $s]
+    set ny [ncuts $h $c $s]
+    if {$nx < 1 || $ny < 1} {return {}}
+    if {$nx >= 2 && $ny >= 2 && ($nx >= 3 || $ny >= 3)} {
+        set s $sarr
+        set nx [ncuts $w $c $s]
+        set ny [ncuts $h $c $s]
+        if {$nx >= 2 && $ny >= 2 && $nx < 3 && $ny < 3} {
+            # 2 x 2 does not need the array space
+            set s 0.11
+        }
+    }
+    set sx [expr {$nx * $c + ($nx - 1) * $s}]
+    set sy [expr {$ny * $c + ($ny - 1) * $s}]
+    set ox [dn [expr {$x1 + ($w - $sx) / 2.0}]]
+    set oy [dn [expr {$y1 + ($h - $sy) / 2.0}]]
+    for {set i 0} {$i < $nx} {incr i} {
+        for {set j 0} {$j < $ny} {incr j} {
+            set cx [expr {$ox + $i * ($c + $s)}]
+            set cy [expr {$oy + $j * ($c + $s)}]
+            rect $ctype $cx $cy [expr {$cx + $c}] [expr {$cy + $c}]
+        }
+    }
+    return [list $ox $oy [expr {$ox + $sx}] [expr {$oy + $sy}]]
+}
+
+# grow a metal rectangle in its long direction (or x if square) until area >= a
+proc ics55::minarea {b a {dir {}}} {
+    lassign $b x1 y1 x2 y2
+    set w [expr {$x2 - $x1}]
+    set h [expr {$y2 - $y1}]
+    if {$w * $h >= $a - 1e-9} {return $b}
+    if {$dir == {}} {set dir [expr {$w >= $h ? "x" : "y"}]}
+    if {$dir == "x"} {
+        set need [up [expr {$a / $h}]]
+        set d [up [expr {($need - $w) / 2.0}]]
+        return [list [expr {$x1 - $d}] $y1 [expr {$x2 + $d}] $y2]
+    } elseif {$dir == "up"} {
+        return [list $x1 $y1 $x2 [expr {$y1 + [up [expr {$a / $w}]]}]]
+    } elseif {$dir == "down"} {
+        return [list $x1 [expr {$y2 - [up [expr {$a / $w}]]}] $x2 $y2]
+    } else {
+        set need [up [expr {$a / $w}]]
+        set d [up [expr {($need - $h) / 2.0}]]
+        return [list $x1 [expr {$y1 - $d}] $x2 [expr {$y2 + $d}]]
+    }
+}
+
+# port label on a shape (only with the parameter doports 1)
+proc ics55::pin {name type b} {
+    variable portnum
+    lassign $b x1 y1 x2 y2
+    box values [sn $x1]um [sn $y1]um [sn $x2]um [sn $y2]um
+    label $name c $type
+    incr portnum
+    port make $portnum
+}
+
+proc ics55::reset {} {
+    variable bbox
+    variable portnum
+    array unset bbox
+    set portnum 0
+}
+
+#-----------------------------------------------------------------------------
+# Pickup (tap) ring around the box b (the inner edge of the ring AA is b).
+#   pol  p: P+ pickup in PW (psd), n: N+ pickup (nsd, needs NW drawn by the caller)
+#   mv   1: inside TGOX (mvpsd / mvnsd)
+# Returns the outer box of the ring AA. Draws AA, implant, contacts, M1.
+#-----------------------------------------------------------------------------
+proc ics55::ring {b pol mv {term {}} {doports 0}} {
+    variable R
+    set tw $R(tap_w)
+    if {$pol == "p"} {
+        set dt [expr {$mv ? "mvpsd" : "psd"}]; set ct [expr {$mv ? "mvpsc" : "psc"}]; set imp pimp
+    } else {
+        set dt [expr {$mv ? "mvnsd" : "nsd"}]; set ct [expr {$mv ? "mvnsc" : "nsc"}]; set imp nimp
+    }
+    lassign $b x1 y1 x2 y2
+    set x1 [dn $x1]; set y1 [dn $y1]; set x2 [up $x2]; set y2 [up $y2]
+    set X1 [expr {$x1 - $tw}]; set Y1 [expr {$y1 - $tw}]
+    set X2 [expr {$x2 + $tw}]; set Y2 [expr {$y2 + $tw}]
+    set sides [list \
+        [list $X1 $Y1 $X2 $y1] [list $X1 $y2 $X2 $Y2] \
+        [list $X1 $y1 $x1 $y2] [list $x2 $y1 $X2 $y2]]
+    foreach s $sides {
+        rectb $dt $s ring
+        rectb m1 $s ringm1
+    }
+    # implant: the pickup AA enclosed by imp_tap_enc on both sides
+    set e $R(imp_tap_enc)
+    rect $imp [expr {$X1 - $e}] [expr {$Y1 - $e}] [expr {$X2 + $e}] [expr {$y1 + $e}]
+    rect $imp [expr {$X1 - $e}] [expr {$y2 - $e}] [expr {$X2 + $e}] [expr {$Y2 + $e}]
+    rect $imp [expr {$X1 - $e}] [expr {$y1 - $e}] [expr {$x1 + $e}] [expr {$y2 + $e}]
+    rect $imp [expr {$x2 - $e}] [expr {$y1 - $e}] [expr {$X2 + $e}] [expr {$y2 + $e}]
+    # contacts: rows over the full width at top and bottom, columns between them
+    set c $R(ct); set en $R(ct_aa_enc2)
+    cuts $ct [expr {$X1 + $en}] [expr {$Y1 + $en}] [expr {$X2 - $en}] [expr {$y1 - $en}]
+    cuts $ct [expr {$X1 + $en}] [expr {$y2 + $en}] [expr {$X2 - $en}] [expr {$Y2 - $en}]
+    set cy1 [expr {$y1 - $en + $R(ct_s)}]
+    set cy2 [expr {$y2 + $en - $R(ct_s)}]
+    cuts $ct [expr {$X1 + $en}] $cy1 [expr {$x1 - $en}] $cy2
+    cuts $ct [expr {$x2 + $en}] $cy1 [expr {$X2 - $en}] $cy2
+    if {$doports && $term != {}} {
+        pin $term m1 [lindex $sides 1]
+    }
+    return [list $X1 $Y1 $X2 $Y2]
+}
+
+#-----------------------------------------------------------------------------
+# MOSFET
+#   Vertical gate fingers, current along x. Each source / drain column has one column
+#   of contacts covered by a 0.09 um M1 strip (CT_EN_4b). Gate contacts on poly heads
+#   above (gc top) or below (gc bottom) the diffusion, joined by an M1 bar. sdconn 1
+#   joins the sources with an M1 bar on the other side and the drains with an M2 bar
+#   over via1 on every drain strip. guard 1 draws a pickup ring (bulk B).
+#-----------------------------------------------------------------------------
+
+proc ics55::mos_defaults {dev} {
+    variable mosdev
+    array set d $mosdev($dev)
+    return [list w $d(wmin) l $d(lmin) nf 1 m 1 gc top sdconn 1 guard 1 doports 0 \
+                lmin $d(lmin) wmin $d(wmin) class mosfet]
+}
+
+proc ics55::mos_convert {parameters} {
+    # SPICE (xschem, magic::netlist_to_layout) -> gencell parameters
+    set p [dict create]
+    dict for {k v} $parameters {
+        switch -nocase $k {
+            w - l {dict set p [string tolower $k] [ics55::spice2um $v]}
+            nf - m {dict set p [string tolower $k] [expr {int($v)}]}
+            mr {dict set p m [expr {int($v)}]}
+            default {dict set p $k $v}
+        }
+    }
+    return $p
+}
+
+proc ics55::mos_dialog {dev parameters} {
+    magic::add_entry w "Total width W (um)" $parameters
+    magic::add_entry l "Length L (um)" $parameters
+    magic::add_entry nf "Fingers nf" $parameters
+    magic::add_entry m "Multiplier m (extra fingers)" $parameters
+    magic::add_selectlist gc "Gate contacts" {top bottom} $parameters top
+    magic::add_checkbox sdconn "Connect sources (M1) and drains (M2)" $parameters
+    magic::add_checkbox guard "Add pickup ring (bulk)" $parameters
+    magic::add_checkbox doports "Add ports (D G S B)" $parameters
+}
+
+proc ics55::mos_check {dev parameters} {
+    variable mosdev
+    array set d $mosdev($dev)
+    set l [dict get $parameters l]
+    set w [dict get $parameters w]
+    set nf [expr {max(1, int([dict get $parameters nf]))}]
+    set m [expr {max(1, int([dict get $parameters m]))}]
+    if {$l < $d(lmin)} {puts stderr "$dev: l $l < $d(lmin), set to $d(lmin)"; set l $d(lmin)}
+    if {$l > 100.0} {puts stderr "$dev: l $l > 100, set to 100"; set l 100.0}
+    set l [up $l]
+    set fw [dn [expr {double($w) / $nf}]]
+    if {$fw < $d(wmin)} {
+        puts stderr "$dev: finger width $fw < $d(wmin), set to $d(wmin)"
+        set fw $d(wmin)
+    }
+    if {$d(nat) && $fw > 100.0} {set fw 100.0}
+    set w [format %.3f [expr {$fw * $nf}]]
+    dict set parameters l $l
+    dict set parameters w $w
+    dict set parameters nf $nf
+    dict set parameters m $m
+    if {[lsearch {top bottom} [dict get $parameters gc]] < 0} {dict set parameters gc top}
+    return $parameters
+}
+
+proc ics55::mos_draw {dev parameters} {
+    variable R
+    variable mosdev
+    array set d $mosdev($dev)
+    reset
+    set l [dict get $parameters l]
+    set nf [dict get $parameters nf]
+    set m [dict get $parameters m]
+    set fw [dn [expr {[dict get $parameters w] / double($nf)}]]
+    set gc [dict get $parameters gc]
+    set sdconn [dict get $parameters sdconn]
+    set guard [dict get $parameters guard]
+    set doports [dict get $parameters doports]
+    set mv [expr {$d(ox) == "mv"}]
+    set nfing [expr {$nf * $m}]
+
+    if {$d(pol) == "n"} {
+        set diff [expr {$mv ? "mvndiff" : "ndiff"}]
+        set dct  [expr {$mv ? "mvndc" : "ndc"}]
+        set imp nimp
+    } else {
+        set diff [expr {$mv ? "mvpdiff" : "pdiff"}]
+        set dct  [expr {$mv ? "mvpdc" : "pdc"}]
+        set imp pimp
+    }
+    set c $R(ct)
+    set ctg [expr {$mv ? $R(ct_gate_s_mv) : $R(ct_gate_s)}]
+    set sdin [expr {2 * $ctg + $c}]
+    set sdend [expr {$R(ct_aa_enc2) + $c + $ctg}]
+    set pitch [expr {$l + $sdin}]
+    set aax2 [expr {2 * $sdend + $nfing * $l + ($nfing - 1) * $sdin}]
+    set gext [expr {$d(nat) ? $R(po_ext_nat) : $R(po_ext)}]
+    set hh [expr {$c + 2 * $R(ct_po_enc2)}]
+    set hgap $R(po_head_gap)
+    if {$d(nat)} {set hgap [max $hgap [expr {$R(po_ext_nat) - $hh + 0.01}]]}
+    set hw [max $l [expr {$c + 2 * $R(ct_po_enc)}]]
+
+    # mirror y for bottom gate contacts: draw with gate heads on top in a local frame
+    # (y' = fw - y) by swapping the coordinates through ys
+    set flip [expr {$gc == "bottom"}]
+    proc ::ics55::Y {y} [list expr "\$y"]
+    if {$flip} {proc ::ics55::Y {y} [list expr "$fw - \$y"]}
+    proc ::ics55::R4 {type x1 y1 x2 y2 {cls {}}} {
+        set a [Y $y1]; set b [Y $y2]
+        rect $type $x1 [min $a $b] $x2 [max $a $b] $cls
+    }
+    proc ::ics55::B4 {x1 y1 x2 y2} {
+        set a [Y $y1]; set b [Y $y2]
+        return [list $x1 [min $a $b] $x2 [max $a $b]]
+    }
+
+    # diffusion
+    R4 $diff 0 0 $aax2 $fw aa
+    # gate fingers, heads, poly contacts
+    set gcuts {}
+    for {set i 0} {$i < $nfing} {incr i} {
+        set gx1 [expr {$sdend + $i * $pitch}]
+        set gx2 [expr {$gx1 + $l}]
+        R4 poly $gx1 [expr {-$gext}] $gx2 [expr {$fw + $hgap}] poly
+        R4 $d(gate) $gx1 0 $gx2 $fw
+        set gm [expr {($gx1 + $gx2) / 2.0}]
+        set hx1 [dn [expr {$gm - $hw / 2.0}]]
+        set hx2 [expr {$hx1 + $hw}]
+        set hy1 [expr {$fw + $hgap}]
+        R4 poly $hx1 $hy1 $hx2 [expr {$hy1 + $hh}] poly
+        set cx1 [dn [expr {$gm - $c / 2.0}]]
+        set cy1 [expr {$hy1 + $R(ct_po_enc2)}]
+        lappend gcuts [list $cx1 $cy1 [expr {$cx1 + $c}] [expr {$cy1 + $c}]]
+    }
+    # gate M1 bar over the poly contacts (0.04 past the end cuts, CT_EN_4b)
+    lassign [lindex $gcuts 0] gx1 gy1
+    lassign [lindex $gcuts end] - - gx2 gy2
+    set gbar [list [expr {$gx1 - $R(ct_m1_enc2)}] $gy1 [expr {$gx2 + $R(ct_m1_enc2)}] $gy2]
+    set gbar [minarea $gbar $R(m1_a) x]
+    R4 m1 {*}$gbar m1
+    foreach g $gcuts {R4 pc {*}$g}
+
+    # source / drain contact columns
+    set ny [ncuts [expr {$fw - 2 * $R(ct_aa_enc)}] $c $R(ct_s)]
+    set span [expr {$ny * $c + ($ny - 1) * $R(ct_s)}]
+    set cy0 [dn [expr {($fw - $span) / 2.0}]]
+    set strips {}
+    set dcuts {}
+    for {set k 0} {$k <= $nfing} {incr k} {
+        if {$k == 0} {
+            set cx [expr {$R(ct_aa_enc2)}]
+        } else {
+            set cx [expr {$sdend + ($k - 1) * $pitch + $l + $ctg}]
+        }
+        set sy1 [expr {$cy0 - $R(ct_m1_enc2)}]
+        set sy2 [expr {$cy0 + $span + $R(ct_m1_enc2)}]
+        lappend strips [list $cx $sy1 [expr {$cx + $c}] $sy2]
+        for {set j 0} {$j < $ny} {incr j} {
+            set y [expr {$cy0 + $j * ($c + $R(ct_s))}]
+            lappend dcuts [list $cx $y [expr {$cx + $c}] [expr {$y + $c}]]
+        }
+    }
+    set eol $R(m1_eol_s)
+    # MET1_A_1: strips grow away from the gate bar
+    set st {}
+    foreach s $strips {lappend st [minarea $s $R(m1_a) down]}
+    set strips $st
+    if {$sdconn} {
+        # source bar below the diffusion (away from the gate bar), drains on M2
+        set dbot [lindex [lindex $strips 0] 1]
+        foreach s $strips {set dbot [min $dbot [lindex $s 1]]}
+        set by2 [expr {$dbot - $eol}]
+        set by1 [expr {$by2 - 0.12}]
+        lassign [lindex $strips 0] sx1
+        lassign [lindex $strips [expr {2 * ($nfing / 2)}]] - - sx2
+        set sbar [minarea [list $sx1 $by1 $sx2 $by2] $R(m1_a) x]
+        R4 m1 {*}$sbar m1
+        for {set k 0} {$k <= $nfing} {incr k} {
+            lassign [lindex $strips $k] x1 y1 x2 y2
+            if {$k % 2 == 0} {
+                R4 m1 $x1 $by1 $x2 $y2 m1
+            } else {
+                R4 m1 $x1 $y1 $x2 $y2 m1
+            }
+        }
+        # drains: via1 at the bottom contact of every odd strip, one M2 bar
+        set vy1 $cy0
+        set vy2 [expr {$cy0 + $R(v_w)}]
+        set dx1 {}; set dx2 {}
+        for {set k 1} {$k <= $nfing} {incr k 2} {
+            lassign [lindex $strips $k] x1
+            R4 via1 $x1 $vy1 [expr {$x1 + $R(v_w)}] $vy2
+            if {$dx1 == {}} {set dx1 $x1}
+            set dx2 [expr {$x1 + $R(v_w)}]
+        }
+        set dbar [list [expr {$dx1 - $R(v_m2_enc2)}] [expr {$vy1 - $R(v_m2_enc)}] \
+                       [expr {$dx2 + $R(v_m2_enc2)}] [expr {$vy2 + $R(v_m2_enc)}]]
+        set dbar [minarea $dbar $R(m2_a) x]
+        R4 m2 {*}$dbar m2
+    } else {
+        foreach s $strips {R4 m1 {*}$s m1}
+    }
+    foreach dc $dcuts {R4 $dct {*}$dc}
+
+    # implant: AA past the outer gates by imp_gate_sd, past AA by imp_gate_po, field poly
+    set aab [B4 0 0 $aax2 $fw]
+    set exs [max $R(imp_aa_enc) [expr {$R(imp_gate_sd) - $sdend}]]
+    set impb [bb_union [grow $aab $exs $R(imp_gate_po)] [grow [bb_get poly] $R(imp_po_enc)]]
+    set impb [list [dn [lindex $impb 0]] [dn [lindex $impb 1]] [up [lindex $impb 2]] [up [lindex $impb 3]]]
+    rectb $imp $impb imp
+    foreach vt $d(vt) {rectb $vt $impb}
+    set inner [bb_union $impb [grow [bb_get m1] $R(ring_m1_s)] [grow [bb_get m2] 0]]
+    if {$mv} {set inner [bb_union $inner [grow $aab [expr {$R(aa_s_tg) - $R(imp_tap_s)}]]]}
+    if {$d(nat)} {
+        set psb [grow $aab $R(psub_aa_enc)]
+        rectb psubmk $psb
+        set inner [bb_union $inner [grow $psb $R(psub_ring_s)]]
+    }
+    set inner [grow $inner $R(imp_tap_s)]
+
+    set outer [grow $impb 0]
+    if {$guard} {
+        set rp [expr {$d(pol) == "n" ? "p" : "n"}]
+        set outer [ring $inner $rp $mv B $doports]
+    }
+    # well / thick oxide
+    set wellb {}
+    if {$d(pol) == "p"} {
+        set e [expr {$mv ? $R(nw_aa_enc_tg) : $R(nw_aa_enc)}]
+        set wellb [bb_union [grow $aab $e] [grow $outer $R(nw_aa_enc)]]
+    }
+    if {$mv} {
+        set tgb [bb_union [grow $aab $R(tg_aa_enc)] $impb [grow $outer $R(nw_aa_enc)]]
+        if {$d(nat)} {set tgb [bb_union $tgb [grow $psb $R(tg_psub_ext)]]}
+        if {$wellb != {}} {set tgb [bb_union $tgb $wellb]; set wellb $tgb}
+        set tgb [list [dn [lindex $tgb 0]] [dn [lindex $tgb 1]] [up [lindex $tgb 2]] [up [lindex $tgb 3]]]
+        rectb tgox $tgb
+        if {$d(od)} {rectb odmk $tgb}
+    }
+    if {$wellb != {}} {
+        set wellb [list [dn [lindex $wellb 0]] [dn [lindex $wellb 1]] [up [lindex $wellb 2]] [up [lindex $wellb 3]]]
+        rectb nwell $wellb
+    }
+    if {$doports} {
+        pin G m1 [B4 {*}$gbar]
+        if {$sdconn} {
+            pin S m1 [B4 {*}$sbar]
+            pin D m2 [B4 {*}$dbar]
+        } else {
+            pin S m1 [B4 {*}[lindex $strips 0]]
+            pin D m1 [B4 {*}[lindex $strips 1]]
+        }
+    }
+    return
+}
+
+#-----------------------------------------------------------------------------
+# Junction diode: w x l diffusion with a contact array, DIODE marker, pickup ring of
+# the other polarity (the well / substrate terminal).
+#   n-diode (N+ in PW): PLUS = PW (ring), MINUS = N+
+#   p-diode (P+ in NW): PLUS = P+, MINUS = NW (ring)
+#-----------------------------------------------------------------------------
+
+proc ics55::dio_defaults {dev} {
+    return {w 0.5 l 0.5 guard 1 doports 0 wmin 0.12 lmin 0.32 class diode}
+}
+proc ics55::dio_convert {parameters} {
+    set p [dict create]
+    dict for {k v} $parameters {
+        switch -nocase $k {
+            w - l {dict set p [string tolower $k] [ics55::spice2um $v]}
+            area {
+                set a [expr {[ics55::spice2float $v] * 1e12}]
+                set s [ics55::up [expr {sqrt($a)}]]
+                dict set p w $s; dict set p l $s
+            }
+            default {dict set p $k $v}
+        }
+    }
+    return $p
+}
+proc ics55::dio_dialog {dev parameters} {
+    magic::add_entry w "Width (um)" $parameters
+    magic::add_entry l "Length (um)" $parameters
+    magic::add_checkbox guard "Add pickup ring" $parameters
+    magic::add_checkbox doports "Add ports (PLUS MINUS)" $parameters
+}
+proc ics55::dio_check {dev parameters} {
+    set w [max [dict get $parameters w] 0.12]
+    set l [max [dict get $parameters l] 0.12]
+    # ACT_A_1: AA area >= 0.0384
+    if {$w * $l < 0.0384} {set l [up [expr {0.0384 / $w}]]}
+    dict set parameters w [up $w]
+    dict set parameters l [up $l]
+    return $parameters
+}
+proc ics55::dio_draw {dev parameters} {
+    variable R
+    variable diodev
+    array set d $diodev($dev)
+    reset
+    set w [dict get $parameters w]
+    set l [dict get $parameters l]
+    set guard [dict get $parameters guard]
+    set doports [dict get $parameters doports]
+    set mv [expr {$d(ox) == "mv"}]
+    set dct [string map {diode dic} $d(type)]
+    set imp [expr {$d(pol) == "n" ? "nimp" : "pimp"}]
+    set aab [list 0 0 $w $l]
+    rectb $d(type) $aab aa
+    # contacts: 0.03 (CT_EN_2b) where there is room, 0.015 (CT_EN_2a) on a narrow side
+    set ex [expr {$w >= 0.15 ? $R(ct_aa_enc2) : $R(ct_aa_enc)}]
+    set ey [expr {$l >= 0.15 ? $R(ct_aa_enc2) : $R(ct_aa_enc)}]
+    set cb [cuts $dct $ex $ey [expr {$w - $ex}] [expr {$l - $ey}]]
+    # CT_EN_4d: 0.04 all round once the M1 is wider than 1 um
+    set mb [minarea [grow $cb $R(ct_m1_enc2)] $R(m1_a)]
+    rectb m1 $mb m1
+    foreach {x1 y1 x2 y2} $cb break
+    # repaint the cuts over the metal
+    cuts $dct $ex $ey [expr {$w - $ex}] [expr {$l - $ey}]
+    set impb [grow $aab $R(imp_aa_enc)]
+    rectb $imp $impb
+    foreach vt $d(vt) {rectb $vt $impb}
+    rectb diodemk [grow $aab $R(dio_mk_enc)]
+    lassign $mb mx1 my1 mx2 my2
+    set ms [expr {min($mx2 - $mx1, $my2 - $my1) >= 1.5 ? $R(m1_s_wide) : $R(ring_m1_s)}]
+    set inner [bb_union [grow $impb $R(imp_tap_s)] [grow $mb $ms]]
+    if {$mv} {set inner [bb_union $inner [grow $aab $R(aa_s_tg)]]}
+    set outer $impb
+    set rp [expr {$d(pol) == "n" ? "p" : "n"}]
+    set rterm [expr {$d(pol) == "n" ? "PLUS" : "MINUS"}]
+    set dterm [expr {$d(pol) == "n" ? "MINUS" : "PLUS"}]
+    if {$guard} {set outer [ring $inner $rp $mv $rterm $doports]}
+    set wellb {}
+    if {$d(pol) == "p"} {
+        set e [expr {$mv ? $R(nw_aa_enc_tg) : $R(nw_aa_enc)}]
+        set wellb [bb_union [grow $aab $e] [grow $outer $R(nw_aa_enc)]]
+    }
+    if {$mv} {
+        set tgb [bb_union [grow $aab $R(tg_aa_enc)] [grow $outer $R(nw_aa_enc)]]
+        if {$wellb != {}} {set wellb $tgb}
+        rectb tgox $tgb
+    }
+    if {$wellb != {}} {rectb nwell $wellb}
+    if {$doports} {pin $dterm m1 $mb}
+    return
+}
+
+#-----------------------------------------------------------------------------
+# Poly resistor: vertical body w x l (l = length of the resistor region: between the
+# contact rows for the salicided re_npo_2t / re_ppo_2t, the SAB length for the others),
+# contact heads at both ends, optional substrate pickup ring.
+#-----------------------------------------------------------------------------
+
+proc ics55::res_defaults {dev} {
+    variable resdev
+    array set d $resdev($dev)
+    set w [expr {$d(hrp) ? 2.0 : 1.0}]
+    return [list w $w l [expr {$d(hrp) ? 10.0 : 5.0}] guard 0 doports 0 \
+                wmin $d(wmin) lmin $d(lmin) class resistor]
+}
+proc ics55::res_convert {parameters} {
+    set p [dict create]
+    dict for {k v} $parameters {
+        switch -nocase $k {
+            w - l {dict set p [string tolower $k] [ics55::spice2um $v]}
+            default {dict set p $k $v}
+        }
+    }
+    return $p
+}
+proc ics55::res_dialog {dev parameters} {
+    magic::add_entry w "Width (um)" $parameters
+    magic::add_entry l "Length (um)" $parameters
+    magic::add_checkbox guard "Add substrate pickup ring" $parameters
+    magic::add_checkbox doports "Add ports (PLUS MINUS)" $parameters
+}
+proc ics55::res_check {dev parameters} {
+    variable resdev
+    array set d $resdev($dev)
+    set w [up [max [dict get $parameters w] $d(wmin)]]
+    set l [up [max [dict get $parameters l] $d(lmin)]]
+    if {$d(sab)} {
+        # SAB_A_1: SAB area >= 0.8 (SAB is (w + 2 x 0.21) x l)
+        set sw [expr {$w + 2 * 0.21}]
+        if {$sw * $l < 0.8} {set l [up [expr {0.8 / $sw}]]}
+    }
+    dict set parameters w $w
+    dict set parameters l $l
+    return $parameters
+}
+proc ics55::res_draw {dev parameters} {
+    variable R
+    variable resdev
+    array set d $resdev($dev)
+    reset
+    set w [dict get $parameters w]
+    set l [dict get $parameters l]
+    set guard [dict get $parameters guard]
+    set doports [dict get $parameters doports]
+    set c $R(ct)
+    set e2 $R(ct_po_enc2)
+    # the head beyond the resistor region: contact row (+ SAB to CT space)
+    set gap [expr {$d(sab) ? $R(sab_ct_s) : 0.0}]
+    set head [expr {$gap + $c + $e2}]
+    set py1 [expr {-$head}]
+    set py2 [expr {$l + $head}]
+    rect poly 0 $py1 $w $py2 poly
+    # body
+    rect $d(type) 0 0 $w $l
+    # contact rows
+    set ex $e2
+    set b1 [cuts pc $ex [expr {-$gap - $c}] [expr {$w - $ex}] [expr {-$gap}]]
+    set b2 [cuts pc $ex [expr {$l + $gap}] [expr {$w - $ex}] [expr {$l + $gap + $c}]]
+    set m1a [grow $b1 $R(ct_m1_enc2)]
+    set m1b [grow $b2 $R(ct_m1_enc2)]
+    set m1a [minarea $m1a $R(m1_a) down]
+    set m1b [minarea $m1b $R(m1_a) up]
+    rectb m1 $m1a m1
+    rectb m1 $m1b m1
+    cuts pc $ex [expr {-$gap - $c}] [expr {$w - $ex}] [expr {-$gap}]
+    cuts pc $ex [expr {$l + $gap}] [expr {$w - $ex}] [expr {$l + $gap + $c}]
+    set pb [list 0 $py1 $w $py2]
+    if {$d(sab)} {
+        set sb [list [expr {-$R(sab_po_ext)}] 0 [expr {$w + $R(sab_po_ext)}] $l]
+        if {$d(hrp)} {set sb [list [expr {-$R(hrp_sab_ext)}] 0 [expr {$w + $R(hrp_sab_ext)}] $l]}
+        rectb sab $sb
+        # POLYres on the SAB resistors; the high-R poly is marked by HRPBLK (POLYres there
+        # would need NP / PP over the body: POLYres_EN_1 / _R_1 against HRP_R_1)
+        if {!$d(hrp)} {rectb polyres $sb}
+    } else {
+        rect polyres [expr {-$R(pores_ext)}] 0 [expr {$w + $R(pores_ext)}] $l
+    }
+    if {$d(hrp)} {
+        rect hrpblk 0 0 $w $l
+        set hb [grow $pb $R(hrp_enc)]
+        rectb hrp $hb
+        # P+ over the heads, 0.3 into the SAB
+        set pe $R(imp_po_enc)
+        rect pimp [expr {-$pe}] [expr {$py1 - $pe}] [expr {$w + $pe}] $R(hrp_pp_ovl)
+        rect pimp [expr {-$pe}] [expr {$l - $R(hrp_pp_ovl)}] [expr {$w + $pe}] [expr {$py2 + $pe}]
+        set impb [bb_union $hb [grow $pb $pe]]
+    } else {
+        set impb [bb_union [grow $pb $R(imp_po_enc)] [list [expr {-$R(res_imp_enc)}] 0 [expr {$w + $R(res_imp_enc)}] $l]]
+        rectb $d(imp) $impb
+    }
+    if {$guard} {
+        set inner [bb_union [grow $impb $R(imp_tap_s)] [grow [bb_get m1] $R(ring_m1_s)] \
+                           [grow $pb $R(po_aa_s)]]
+        if {$d(sab)} {set inner [bb_union $inner [grow $sb $R(sab_ct_s)]]}
+        ring $inner p 0 SUB $doports
+    }
+    if {$doports} {
+        pin PLUS m1 $m1b
+        pin MINUS m1 $m1a
+    }
+    return
+}
+
+#-----------------------------------------------------------------------------
+# Metal resistor: body w x l (marker METres over the metal) between two metal heads
+# w x max(w, 0.5 um) with the ports; the heads are where wires connect.
+#-----------------------------------------------------------------------------
+
+proc ics55::mres_defaults {dev} {
+    variable mresdev
+    array set d $mresdev($dev)
+    return [list w [max 1.0 $d(wmin)] l 10.0 doports 0 wmin $d(wmin) class resistor]
+}
+proc ics55::mres_dialog {dev parameters} {
+    magic::add_entry w "Width (um)" $parameters
+    magic::add_entry l "Length (um)" $parameters
+    magic::add_checkbox doports "Add ports (PLUS MINUS)" $parameters
+}
+proc ics55::mres_check {dev parameters} {
+    variable mresdev
+    array set d $mresdev($dev)
+    dict set parameters w [up [max [dict get $parameters w] $d(wmin)]]
+    dict set parameters l [up [max [dict get $parameters l] $d(wmin)]]
+    return $parameters
+}
+proc ics55::mres_draw {dev parameters} {
+    variable mresdev
+    array set d $mresdev($dev)
+    reset
+    set w [dict get $parameters w]
+    set l [dict get $parameters l]
+    set h [up [max $w 0.5 [expr {$d(amin) / $w}]]]
+    rect $d(met) 0 [expr {-$h}] $w 0
+    rect $d(type) 0 0 $w $l
+    rect $d(met) 0 $l $w [expr {$l + $h}]
+    if {[dict get $parameters doports]} {
+        pin PLUS $d(met) [list 0 $l $w [expr {$l + $h}]]
+        pin MINUS $d(met) [list 0 [expr {-$h}] $w 0]
+    }
+    return
+}
+
+#-----------------------------------------------------------------------------
+# Taps and guard rings
+#   ptap / ntap: one pickup patch w x l with a contact array (ntap draws its NW).
+#   pguard / nguard: pickup ring around an inner opening w x l (nguard in NW).
+#   mv 1: inside TGOX (pickups of 2.5 V devices).
+#-----------------------------------------------------------------------------
+
+proc ics55::tap_defaults {dev} {
+    return {w 0.5 l 0.5 mv 0 doports 0 class tap}
+}
+proc ics55::tap_convert {parameters} {return $parameters}
+proc ics55::tap_dialog {dev parameters} {
+    if {[string match *guard $dev]} {
+        magic::add_entry w "Inner width (um)" $parameters
+        magic::add_entry l "Inner length (um)" $parameters
+    } else {
+        magic::add_entry w "Width (um)" $parameters
+        magic::add_entry l "Length (um)" $parameters
+    }
+    magic::add_checkbox mv "2.5 V (inside TGOX)" $parameters
+    magic::add_checkbox doports "Add port" $parameters
+}
+proc ics55::tap_check {dev parameters} {
+    set min [expr {[string match *guard $dev] ? 0.5 : 0.15}]
+    set w [up [max [dict get $parameters w] $min]]
+    set l [up [max [dict get $parameters l] $min]]
+    # ACT_A_1 for the patch
+    if {![string match *guard $dev] && $w * $l < 0.0384} {set l [up [expr {0.0384 / $w}]]}
+    dict set parameters w $w
+    dict set parameters l $l
+    return $parameters
+}
+proc ics55::tap_draw {dev parameters} {
+    variable R
+    reset
+    set w [dict get $parameters w]
+    set l [dict get $parameters l]
+    set mv [dict get $parameters mv]
+    set doports [dict get $parameters doports]
+    set pol [expr {[string index $dev 0] == "p" ? "p" : "n"}]
+    set term [expr {$pol == "p" ? "SUB" : "WELL"}]
+    if {[string match *guard $dev]} {
+        set outer [ring [list 0 0 $w $l] $pol $mv $term $doports]
+    } else {
+        if {$pol == "p"} {
+            set dt [expr {$mv ? "mvpsd" : "psd"}]; set ct [expr {$mv ? "mvpsc" : "psc"}]; set imp pimp
+        } else {
+            set dt [expr {$mv ? "mvnsd" : "nsd"}]; set ct [expr {$mv ? "mvnsc" : "nsc"}]; set imp nimp
+        }
+        set aab [list 0 0 $w $l]
+        rectb $dt $aab
+        set en $R(ct_aa_enc2)
+        set cb [cuts $ct $en $en [expr {$w - $en}] [expr {$l - $en}]]
+        set mb [minarea [grow $cb $R(ct_m1_enc)] $R(m1_a)]
+        rectb m1 $mb
+        cuts $ct $en $en [expr {$w - $en}] [expr {$l - $en}]
+        rectb $imp [grow $aab $R(imp_tap_enc)]
+        set outer $aab
+        if {$doports} {pin $term m1 $mb}
+    }
+    if {$pol == "n"} {
+        set wb [grow $outer $R(nw_aa_enc)]
+        # NW1_W_1
+        lassign $wb x1 y1 x2 y2
+        if {$x2 - $x1 < $R(nw_w)} {set d [expr {($R(nw_w) - ($x2 - $x1)) / 2.0}]; set wb [grow $wb $d 0]}
+        lassign $wb x1 y1 x2 y2
+        if {$y2 - $y1 < $R(nw_w)} {set d [expr {($R(nw_w) - ($y2 - $y1)) / 2.0}]; set wb [grow $wb 0 $d]}
+        set wb [list [dn [lindex $wb 0]] [dn [lindex $wb 1]] [up [lindex $wb 2]] [up [lindex $wb 3]]]
+        rectb nwell $wb
+        if {$mv} {rectb tgox $wb}
+    } elseif {$mv} {
+        rectb tgox [grow $outer $R(nw_aa_enc)]
+    }
+    return
+}
+
+#-----------------------------------------------------------------------------
+# Batch helpers
+#-----------------------------------------------------------------------------
+
+# parameters of a device: defaults, overridden by args, checked
+proc ics55::params {dev args} {
+    set p [dict merge [ics55::${dev}_defaults] $args]
+    return [ics55::${dev}_check $p]
+}
+
+# draw the device into the edit cell
+proc ics55::draw {dev args} {
+    ics55::${dev}_draw [ics55::params $dev {*}$args]
+}
+
+# magic::gencell for batch use: device cell <dev>_<hash> (same properties as a gencell, so
+# the GUI can edit it later) placed at the origin of the edit cell as instance inst.
+proc ics55::gencell {dev {inst {}} args} {
+    set p [ics55::params $dev {*}$args]
+    set parent [cellname list self]
+    set gname ${dev}_[magic::get_gencell_hash $p]
+    if {[cellname list exists $gname] == 0} {
+        suspendall
+        load $gname
+        ics55::${dev}_draw $p
+        property library ics55
+        property gencell $dev
+        property parameters $p
+        load $parent
+        resumeall
+    }
+    box values 0 0 0 0
+    set i [getcell $gname]
+    if {$inst != {}} {
+        select cell $i
+        identify $inst
+        set i $inst
+    }
+    return $i
+}
+
+#-----------------------------------------------------------------------------
+# gencell entry points ics55::<device>_{defaults,convert,dialog,check,draw}
+#-----------------------------------------------------------------------------
+
+foreach dev [array names ics55::mosdev] {
+    foreach {f a} {defaults {} convert parameters dialog parameters check parameters draw parameters} {
+        if {$f == "defaults"} {
+            proc ics55::${dev}_defaults {} "return \[ics55::mos_defaults $dev\]"
+        } elseif {$f == "convert"} {
+            proc ics55::${dev}_convert {parameters} "return \[ics55::mos_convert \$parameters\]"
+        } else {
+            proc ics55::${dev}_$f {parameters} "return \[ics55::mos_$f $dev \$parameters\]"
+        }
+    }
+}
+foreach dev [array names ics55::diodev] {
+    proc ics55::${dev}_defaults {} "return \[ics55::dio_defaults $dev\]"
+    proc ics55::${dev}_convert {parameters} "return \[ics55::dio_convert \$parameters\]"
+    foreach f {dialog check draw} {
+        proc ics55::${dev}_$f {parameters} "return \[ics55::dio_$f $dev \$parameters\]"
+    }
+}
+foreach dev [array names ics55::resdev] {
+    proc ics55::${dev}_defaults {} "return \[ics55::res_defaults $dev\]"
+    proc ics55::${dev}_convert {parameters} "return \[ics55::res_convert \$parameters\]"
+    foreach f {dialog check draw} {
+        proc ics55::${dev}_$f {parameters} "return \[ics55::res_$f $dev \$parameters\]"
+    }
+}
+foreach dev [array names ics55::mresdev] {
+    proc ics55::${dev}_defaults {} "return \[ics55::mres_defaults $dev\]"
+    proc ics55::${dev}_convert {parameters} "return \[ics55::res_convert \$parameters\]"
+    foreach f {dialog check draw} {
+        proc ics55::${dev}_$f {parameters} "return \[ics55::mres_$f $dev \$parameters\]"
+    }
+}
+foreach dev {ptap ntap pguard nguard} {
+    proc ics55::${dev}_defaults {} "return \[ics55::tap_defaults $dev\]"
+    proc ics55::${dev}_convert {parameters} "return \[ics55::tap_convert \$parameters\]"
+    foreach f {dialog check draw} {
+        proc ics55::${dev}_$f {parameters} "return \[ics55::tap_$f $dev \$parameters\]"
+    }
+}
+unset -nocomplain dev f a
