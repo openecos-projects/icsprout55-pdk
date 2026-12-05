@@ -149,6 +149,12 @@ stdcell_gen/
   XOR3D2, OA31D1, AOI21D2 (ics55t7), reachable in the scan but the router leaves a short / spacing violation at them in
   a 3400-cell test design.
 
+Re-scan 2026-12-05 (`hacking/pin_access_scan.tcl`, tech LEF `N551P6M_ecos.lef`, OpenROAD of the tools container, every
+cell in rows N and FS): the cells without an access point are exactly the ones above, all already in
+`synth_exclude.cells`: ics55t9 `LHSNQD2` (pin `sdn`; a latch, excluded anyway); ics55t7 AO221D4 AO222D4 DFCSNQD1
+IIND4D2 IND4D4 MAOI222D4 and the latches `LNSND4` / `LNSNQD4` (pin `sdn`). The README count of 6 for ics55t7 did not
+list the two latches. No change to the exclusions of these two libraries.
+
 Fixed since the previous build (c446888), from the `demo_counter` findings:
 - `PP_S_1` between the `TAPCELL`s of two rows on top of each other: TAPCELL fills its implants;
 - `V1_W_1` (a router VIA1 on a VIA1 inside the cell): the cuts are OBS in the LEF;

@@ -2,7 +2,7 @@
 """Make a netgen-ready reference netlist from an icsprout55 SPICE view.
 
 Usage:
-  lvs_netlist.py <in.spice> <out.spice> [--no-reduce]
+  lvs_netlist.py <in.spice> <out.spice> [--no-reduce] [--tie-pins VNW=VDD,VPW=VSS]
 
 The libs.ref/<lib>/spice views (hacking/cdl_to_spice.py) keep the CDL hierarchy, where the
 vendor cells call parametrised helper subcircuits (".SUBCKT INV ... nw=200n pw=200n", called
@@ -12,7 +12,12 @@ subcircuit, so every such device would be compared with the default width. This 
   * inlines every call of a subcircuit that declares parameters, substituting the
     parameter values (devices and internal nets get the instance name as prefix);
   * applies the split gate reduction (reduce_split_gates.py) unless --no-reduce;
-  * drops the parametrised helper definitions that are no longer called.
+  * drops the parametrised helper definitions that are no longer called;
+  * with --tie-pins PIN=NET,..: removes these cell ports and connects their nodes to NET inside
+    every cell. For the 9-track libraries, whose well bias pins VNW / VPW are only on implant
+    layers: the abstract views Magic extracts do not have them, so netgen would see two open
+    pins per instance. netgen then does not check the well connections; KLayout LVS, which
+    extracts the full layout with the wells and taps, does.
 """
 
 import argparse
@@ -129,15 +134,17 @@ def inline(body, subs, prefix='', netmap=None, values=None, depth=0):
 
 
 def device_stubs(subs):
-    """Empty subcircuits that other subcircuits call: device model stubs of the CDL
-    (".SUBCKT re_ppo_sab_2t POS NEG / .ENDS"). Empty cells nobody calls (fillers) stay."""
+    """Empty subcircuits that other subcircuits call with device parameters: device model
+    stubs of the CDL (".SUBCKT re_ppo_sab_2t POS NEG / .ENDS", called with w= l=). Empty
+    cells nobody calls (fillers) and empty cells called without parameters (the ics55io tie
+    cell C4MIO_sc_tie, its guard rings: physical cells, not devices) stay."""
     called = set()
     for sd in subs.values():
         for line in sd['body']:
             t = line.split()
             if t and t[0][0] in 'Xx':
                 c = split_call(t, subs)
-                if c:
+                if c and c[3]:
                     called.add(c[2])
     stubs = set()
     for k, sd in subs.items():
@@ -148,8 +155,28 @@ def device_stubs(subs):
     return stubs
 
 
-def make(lines, reduce=True):
+def tie_pins(lines, ties):
+    """Removes the ports of ties from every .SUBCKT and renames their nodes in its body."""
+    out, inside = [], False
+    names = {k.upper(): v for k, v in ties.items()}
+    for line in lines:
+        t = line.split()
+        if t and t[0].lower() == '.subckt':
+            inside = True
+            if any(p.upper() in names for p in t[2:]):
+                line = ' '.join(t[:2] + [p for p in t[2:] if p.upper() not in names]) + '\n'
+        elif t and t[0].lower() == '.ends':
+            inside = False
+        elif inside and t and t[0][0] not in '*.' and any(x.upper() in names for x in t[1:]):
+            line = ' '.join(t[:1] + [names.get(x.upper(), x) for x in t[1:]]) + '\n'
+        out.append(line)
+    return out
+
+
+def make(lines, reduce=True, ties=None):
     lines = logical(lines)
+    if ties:
+        lines = tie_pins(lines, ties)
     order, subs = parse(lines)
     used_param_subs = set(k for k, v in subs.items() if v['params'])
     # Device stubs are dropped: netgen then treats the calls as black-box devices with the
@@ -178,9 +205,11 @@ def main():
     ap.add_argument('inp')
     ap.add_argument('out')
     ap.add_argument('--no-reduce', action='store_true')
+    ap.add_argument('--tie-pins', default='', help='PIN=NET,..: remove these ports, tie their nodes to NET')
     a = ap.parse_args()
     lines = open(a.inp, encoding='latin-1').readlines()
-    out, n, k = make(lines, not a.no_reduce)
+    ties = dict(x.split('=', 1) for x in a.tie_pins.split(',') if x)
+    out, n, k = make(lines, not a.no_reduce, ties)
     with open(a.out, 'w') as f:
         f.write('* LVS reference netlist made by hacking/magic/lvs_netlist.py from %s\n'
                 % os.path.basename(a.inp))

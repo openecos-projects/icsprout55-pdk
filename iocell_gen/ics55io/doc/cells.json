@@ -1,0 +1,1579 @@
+{
+ "C4MIO_IOPadIOVss": {
+  "size": [
+   80.0,
+   180.0
+  ],
+  "class": "PAD POWER",
+  "pins": {
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET2",
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_IOPadIOVdd": {
+  "size": [
+   80.0,
+   180.0
+  ],
+  "class": "PAD POWER",
+  "pins": {
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET2",
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_IOPadVss": {
+  "size": [
+   80.0,
+   180.0
+  ],
+  "class": "PAD POWER",
+  "pins": {
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET2",
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_IOPadVdd": {
+  "size": [
+   80.0,
+   180.0
+  ],
+  "class": "PAD POWER",
+  "pins": {
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET2",
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_IOPadAnalog": {
+  "size": [
+   80.0,
+   180.0
+  ],
+  "class": "PAD INOUT",
+  "pins": {
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "pad": {
+    "direction": "INOUT",
+    "use": "ANALOG",
+    "layers": [
+     "MET2",
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0.0,
+    "antenna_diff_um2": 336.70320000000004
+   },
+   "padres": {
+    "direction": "INOUT",
+    "use": "ANALOG",
+    "layers": [
+     "MET2",
+     "MET3"
+    ],
+    "antenna_gate_um2": 0.0,
+    "antenna_diff_um2": 3.1464000000000003
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_IOPadIn": {
+  "size": [
+   80.0,
+   180.0
+  ],
+  "class": "PAD INPUT",
+  "pins": {
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "p2c": {
+    "direction": "OUTPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3"
+    ],
+    "antenna_gate_um2": 0.0,
+    "antenna_diff_um2": 1.5084000000000002
+   },
+   "pad": {
+    "direction": "INPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0.0,
+    "antenna_diff_um2": 140.0112
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_IOPadOut4mA": {
+  "size": [
+   80.0,
+   180.0
+  ],
+  "class": "PAD OUTPUT",
+  "pins": {
+   "c2p": {
+    "direction": "INPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3"
+    ],
+    "antenna_gate_um2": 3.2356,
+    "antenna_diff_um2": 2.5140000000000002
+   },
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "pad": {
+    "direction": "OUTPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0.0,
+    "antenna_diff_um2": 159.6804
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_IOPadOut16mA": {
+  "size": [
+   80.0,
+   180.0
+  ],
+  "class": "PAD OUTPUT",
+  "pins": {
+   "c2p": {
+    "direction": "INPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3"
+    ],
+    "antenna_gate_um2": 3.2356,
+    "antenna_diff_um2": 2.5140000000000002
+   },
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "pad": {
+    "direction": "OUTPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0.0,
+    "antenna_diff_um2": 218.68800000000002
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_IOPadOut30mA": {
+  "size": [
+   80.0,
+   180.0
+  ],
+  "class": "PAD OUTPUT",
+  "pins": {
+   "c2p": {
+    "direction": "INPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3"
+    ],
+    "antenna_gate_um2": 3.2356,
+    "antenna_diff_um2": 2.5140000000000002
+   },
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "pad": {
+    "direction": "OUTPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0.0,
+    "antenna_diff_um2": 288.85920000000004
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_IOPadTriOut4mA": {
+  "size": [
+   80.0,
+   180.0
+  ],
+  "class": "PAD INOUT",
+  "pins": {
+   "c2p": {
+    "direction": "INPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3"
+    ],
+    "antenna_gate_um2": 1.164,
+    "antenna_diff_um2": 0.0
+   },
+   "c2p_en": {
+    "direction": "INPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3"
+    ],
+    "antenna_gate_um2": 1.164,
+    "antenna_diff_um2": 0.0
+   },
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "pad": {
+    "direction": "OUTPUT TRISTATE",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0.0,
+    "antenna_diff_um2": 159.6804
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_IOPadTriOut16mA": {
+  "size": [
+   80.0,
+   180.0
+  ],
+  "class": "PAD INOUT",
+  "pins": {
+   "c2p": {
+    "direction": "INPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3"
+    ],
+    "antenna_gate_um2": 1.164,
+    "antenna_diff_um2": 0.0
+   },
+   "c2p_en": {
+    "direction": "INPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3"
+    ],
+    "antenna_gate_um2": 1.164,
+    "antenna_diff_um2": 0.0
+   },
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "pad": {
+    "direction": "OUTPUT TRISTATE",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0.0,
+    "antenna_diff_um2": 218.68800000000002
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_IOPadTriOut30mA": {
+  "size": [
+   80.0,
+   180.0
+  ],
+  "class": "PAD INOUT",
+  "pins": {
+   "c2p": {
+    "direction": "INPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3"
+    ],
+    "antenna_gate_um2": 1.164,
+    "antenna_diff_um2": 0.0
+   },
+   "c2p_en": {
+    "direction": "INPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3"
+    ],
+    "antenna_gate_um2": 1.164,
+    "antenna_diff_um2": 0.0
+   },
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "pad": {
+    "direction": "OUTPUT TRISTATE",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0.0,
+    "antenna_diff_um2": 288.85920000000004
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_IOPadInOut4mA": {
+  "size": [
+   80.0,
+   180.0
+  ],
+  "class": "PAD INOUT",
+  "pins": {
+   "c2p": {
+    "direction": "INPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3"
+    ],
+    "antenna_gate_um2": 1.164,
+    "antenna_diff_um2": 0.0
+   },
+   "c2p_en": {
+    "direction": "INPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3"
+    ],
+    "antenna_gate_um2": 1.164,
+    "antenna_diff_um2": 0.0
+   },
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "p2c": {
+    "direction": "OUTPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3"
+    ],
+    "antenna_gate_um2": 0.0,
+    "antenna_diff_um2": 1.5084000000000002
+   },
+   "pad": {
+    "direction": "INOUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0.0,
+    "antenna_diff_um2": 159.6804
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_IOPadInOut16mA": {
+  "size": [
+   80.0,
+   180.0
+  ],
+  "class": "PAD INOUT",
+  "pins": {
+   "c2p": {
+    "direction": "INPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3"
+    ],
+    "antenna_gate_um2": 1.164,
+    "antenna_diff_um2": 0.0
+   },
+   "c2p_en": {
+    "direction": "INPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3"
+    ],
+    "antenna_gate_um2": 1.164,
+    "antenna_diff_um2": 0.0
+   },
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "p2c": {
+    "direction": "OUTPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3"
+    ],
+    "antenna_gate_um2": 0.0,
+    "antenna_diff_um2": 1.5084000000000002
+   },
+   "pad": {
+    "direction": "INOUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0.0,
+    "antenna_diff_um2": 218.68800000000002
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_IOPadInOut30mA": {
+  "size": [
+   80.0,
+   180.0
+  ],
+  "class": "PAD INOUT",
+  "pins": {
+   "c2p": {
+    "direction": "INPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3"
+    ],
+    "antenna_gate_um2": 1.164,
+    "antenna_diff_um2": 0.0
+   },
+   "c2p_en": {
+    "direction": "INPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3"
+    ],
+    "antenna_gate_um2": 1.164,
+    "antenna_diff_um2": 0.0
+   },
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "p2c": {
+    "direction": "OUTPUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3"
+    ],
+    "antenna_gate_um2": 0.0,
+    "antenna_diff_um2": 1.5084000000000002
+   },
+   "pad": {
+    "direction": "INOUT",
+    "use": "SIGNAL",
+    "layers": [
+     "MET2",
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0.0,
+    "antenna_diff_um2": 288.85920000000004
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_Corner": {
+  "size": [
+   180.0,
+   180.0
+  ],
+  "class": "ENDCAP BOTTOMLEFT",
+  "pins": {
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_Filler200": {
+  "size": [
+   1.0,
+   180.0
+  ],
+  "class": "PAD SPACER",
+  "pins": {
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_Filler400": {
+  "size": [
+   2.0,
+   180.0
+  ],
+  "class": "PAD SPACER",
+  "pins": {
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_Filler1000": {
+  "size": [
+   5.0,
+   180.0
+  ],
+  "class": "PAD SPACER",
+  "pins": {
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_Filler2000": {
+  "size": [
+   10.0,
+   180.0
+  ],
+  "class": "PAD SPACER",
+  "pins": {
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_Filler4000": {
+  "size": [
+   20.0,
+   180.0
+  ],
+  "class": "PAD SPACER",
+  "pins": {
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_Filler10000": {
+  "size": [
+   50.0,
+   180.0
+  ],
+  "class": "PAD SPACER",
+  "pins": {
+   "iovdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "iovss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5",
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vdd": {
+    "direction": "INOUT",
+    "use": "POWER",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   },
+   "vss": {
+    "direction": "INOUT",
+    "use": "GROUND",
+    "layers": [
+     "MET3",
+     "MET4",
+     "MET5"
+    ],
+    "antenna_gate_um2": 0,
+    "antenna_diff_um2": 0
+   }
+  }
+ },
+ "C4MIO_Bondpad": {
+  "size": [
+   63.0,
+   63.0
+  ],
+  "class": "COVER",
+  "pins": {
+   "pad": {
+    "direction": "INOUT",
+    "use": "SIGNAL",
+    "layers": [
+     "T4M2"
+    ],
+    "antenna_gate_um2": 0.0,
+    "antenna_diff_um2": 0.0
+   }
+  }
+ }
+}

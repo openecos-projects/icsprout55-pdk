@@ -1,5 +1,6 @@
 /**/STD_cell/**/liberty/
 /**/gds/
+/IP/**/doc/*.pdf
 *.tar.bz2
 *.mk
 ics55/*
@@ -9,4 +10,6 @@ icsprout55/*
 !/stdcell_fixed/*/gds/
 # generated standard cells (stdcell-gen, gzipped GDS)
 !/stdcell_gen/*/gds/
+# generated IO cells (gzipped GDS)
+!/iocell_gen/*/gds/
 __pycache__/

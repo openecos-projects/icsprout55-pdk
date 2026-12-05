@@ -1,279 +1,203 @@
-# =============================================================================
-# Extract blocks
-# =============================================================================
+# Large IP views are distributed as Release archives.
 ORGS_NAME := openecos-projects
 REPO_NAME := icsprout55-pdk
 
-# Name of the installed PDK directory; also the value of $PDK for the open
-# tools (librelane --pdk ics55, PDK_ROOT=<this repo>).
-PDK_NAME ?= ics55
-OPENPDKS_INSTALL_DIR ?= $(abspath .)/$(PDK_NAME)
-
-# =============================================================================
-# Private standard cells (ICsprout_55LLULP1225_STD_0818, "ICsprout55 SC9T")
-# =============================================================================
-# Not part of the release, so they are only installed when the vendor directory
-# is found next to this repository. Override with PRIVATE_STD_ROOT=<dir>.
-PRIVATE_STD_ROOT ?= $(firstword $(wildcard $(abspath ..)/pdk/ICsprout_55LLULP1225_STD_0818 \
-                                           $(abspath ..)/ICsprout_55LLULP1225_STD_0818))
-
-# Liberty corners to install. The vendor lib/ directory is ~15 GB per library
-# (CCS .lib plus .db for all 16 corners), so only the NLDM files of the corners
-# in librelane/config.tcl (STA_CORNERS) are copied.
-# PRIVATE_STD_LIBERTY=all installs every NLDM corner instead (~1.8 GB per library).
-PRIVATE_STD_LIBERTY ?= used
-PRIVATE_STD_CORNERS := tt_v1p2_25c ss_v1p08_125c ff_v1p32_-40c
-# <vendor directory>:<installed library name> (= the view file basename)
-PRIVATE_STD_ENTRIES := ICsprout55_SC9T_BASIC_SVT:ICsprout55_9TSVT_basic \
-                       ICsprout55_SC9T_BASIC_HVT:ICsprout55_9THVT_basic \
-                       ICsprout55_SC9T_BASIC_LVT:ICsprout55_9TLVT_basic
-
 PROXY_URL ?= https://gh-proxy.org/
 PROXY_USE ?= false
+TOOL ?= curl
+BZIP2_TOOL ?= bzip2
 
-RELEASE_TAG ?= latest
-RELEASE_FILE_LIB := ics55_LLSC_H7CH_liberty.tar.bz2 \
-                    ics55_LLSC_H7CL_liberty.tar.bz2 \
-                    ics55_LLSC_H7CR_liberty.tar.bz2
+# Pin the Release assets for this 9T source tree.
+RELEASE_TAG ?= v2-2026.10.28
+ifeq ($(RELEASE_TAG),latest)
+RELEASE_BASE_URL ?= https://github.com/$(ORGS_NAME)/$(REPO_NAME)/releases/latest/download
+else
+RELEASE_BASE_URL ?= https://github.com/$(ORGS_NAME)/$(REPO_NAME)/releases/download/$(RELEASE_TAG)
+endif
 
-RELEASE_FILE_GDS_STD := ics55_LLSC_H7CH_gds.tar.bz2 \
-                        ics55_LLSC_H7CL_gds.tar.bz2 \
-                        ics55_LLSC_H7CR_gds.tar.bz2
-RELEASE_FILE_GDS_IO := ICsprout_55LLULP1233_IO_251013_gds.tar.bz2
-RELEASE_FILE_GDS    := $(RELEASE_FILE_GDS_STD) $(RELEASE_FILE_GDS_IO)
-RELEASE_FILE        := $(RELEASE_FILE_LIB) $(RELEASE_FILE_GDS)
+STD_VARIANTS := HVT LVT SVT
+LIB_PARTS := nldm ccs_ff ccs_ss ccs_tt
+STD_LIBRARIES := $(addprefix ICsprout55_SC9T_BASIC_,$(STD_VARIANTS))
+RELEASE_FILE_LIB := $(foreach lib,$(STD_LIBRARIES),$(foreach part,$(LIB_PARTS),$(lib)_liberty_$(part).tar.bz2))
+RELEASE_FILE_GDS_STD := $(addsuffix _gds.tar.bz2,$(STD_LIBRARIES))
+RELEASE_FILE_GDS_IO := ICsprout_55LLULP1225_IO_0901_gds.tar.bz2
+RELEASE_FILE := $(RELEASE_FILE_LIB) $(RELEASE_FILE_GDS_STD) $(RELEASE_FILE_GDS_IO)
+DOC_ARCHIVE := v2-docs.tar.bz2
+MANAGED_DIRS := $(foreach lib,$(STD_LIBRARIES),IP/STD_cell/$(lib)/liberty IP/STD_cell/$(lib)/gds) IP/IO/gds
 
-DECOMP_DIR_LIB_P := IP/STD_cell/ics55_LLSC_H7C_V1p10C100
-DECOMP_DIR_LIB   := $(patsubst %_liberty.tar.bz2, $(DECOMP_DIR_LIB_P)/%/liberty, $(RELEASE_FILE_LIB))
+.DEFAULT_GOAL := unzip
+.PHONY: download verify unzip download-docs verify-docs docs clean-bz2 clean-dir openpdk clean-openpdk
 
-DECOMP_DIR_GDS_STD_P := IP/STD_cell/ics55_LLSC_H7C_V1p10C100
-DECOMP_DIR_GDS_IO_P  := IP/IO
-DECOMP_DIR_GDS       := $(patsubst %_gds.tar.bz2, $(DECOMP_DIR_GDS_STD_P)/%/gds, $(RELEASE_FILE_GDS_STD)) \
-                        $(patsubst %_gds.tar.bz2, $(DECOMP_DIR_GDS_IO_P)/%/gds, $(RELEASE_FILE_GDS_IO))
-
-DECOMP_DIR := $(DECOMP_DIR_LIB) $(DECOMP_DIR_GDS)
-
-.PHONY: start download unzip clean-bz2 clean-dir openpdk clean-openpdk private-std generated-std
-
-$(RELEASE_FILE):
-	@echo "\n[download] getting release info for $(RELEASE_TAG)"
-	@if [ "$(RELEASE_TAG)" = "latest" ]; then \
-		API_PATH="releases/latest"; \
-	else \
-		API_PATH="releases/tags/$(RELEASE_TAG)"; \
-	fi; \
-	RELEASE_URL=$$(curl -s "https://api.github.com/repos/$(ORGS_NAME)/$(REPO_NAME)/$$API_PATH" | \
-		grep -E "browser_download_url.*$(@)" | \
-		cut -d '"' -f 4); \
-	if [ -z "$$RELEASE_URL" ]; then \
-		echo "[download] file not found $(@)"; \
-		echo "[download] please check whether the Release contains the following files: "; \
-		echo "$(RELEASE_FILE)"; \
-		exit 1; \
-	fi; \
-	echo "[download] getting $(@)..."; \
-	if [ "$(PROXY_USE)" = "true" ]; then \
-		RELEASE_URL="$(PROXY_URL)$$RELEASE_URL"; \
-	fi; \
+$(RELEASE_FILE) $(DOC_ARCHIVE):
+	@echo "[download] $(RELEASE_TAG): $@"
+	@set -eu; \
+	url="$(RELEASE_BASE_URL)/$@"; \
+	if [ "$(PROXY_USE)" = "true" ]; then url="$(PROXY_URL)$$url"; fi; \
 	if [ "$(TOOL)" = "wget" ]; then \
-		wget -O "$(@).part" "$$RELEASE_URL"; \
+		wget --no-verbose --tries=3 --timeout=30 -O "$@.part" "$$url"; \
 	else \
-		curl -fL -o "$(@).part" "$$RELEASE_URL"; \
-	fi || { rm -f "$(@).part"; exit 1; }; \
-	mv "$(@).part" "$(@)"; \
-	echo "[download] done!"
-
-$(DECOMP_DIR_LIB_P)/%/liberty: %_liberty.tar.bz2
-	@echo "\n[unzip] decompressing: $< -> $(DECOMP_DIR_LIB_P)/$*/"
-	@mkdir -p $@
-	@tar -xjvf $< -C $(DECOMP_DIR_LIB_P)/$*/
-	@touch $@
-
-$(DECOMP_DIR_GDS_STD_P)/%/gds: %_gds.tar.bz2
-	@echo "\n[unzip] decompressing: $< -> $(DECOMP_DIR_GDS_STD_P)/$*/"
-	@mkdir -p $@
-	@tar -xjvf $< -C $(DECOMP_DIR_GDS_STD_P)/$*/
-	@touch $@
-
-$(DECOMP_DIR_GDS_IO_P)/%/gds: %_gds.tar.bz2
-	@echo "\n[unzip] decompressing: $< -> $(DECOMP_DIR_GDS_IO_P)/$*/"
-	@mkdir -p $@
-	@tar -xjvf $< -C $(DECOMP_DIR_GDS_IO_P)/$*/
-	@touch $@
-
-unzip: start clean-dir $(DECOMP_DIR) clean-bz2
-	@echo "\n[unzip] done!"
-
-start:
-	@echo "[unzip] start..."
+		curl --fail --location --silent --show-error --retry 3 --connect-timeout 30 -o "$@.part" "$$url"; \
+	fi || { rm -f "$@.part"; exit 1; }; \
+	mv "$@.part" "$@"
 
 download: $(RELEASE_FILE)
 
+verify: download
+	@sha256sum --check release-assets.sha256
+
+# Extract and verify every archive before replacing the installed views.
+unzip: verify
+	@set -eu; \
+	stage=$$(mktemp -d .release-unzip.XXXXXX); \
+	trap 'rm -rf "$$stage"' 0; \
+	trap 'exit 1' 1 2 15; \
+	for vt in $(STD_VARIANTS); do \
+		base="ICsprout55_SC9T_BASIC_$$vt"; \
+		target="$$stage/IP/STD_cell/$$base"; \
+		mkdir -p "$$target"; \
+		for part in $(LIB_PARTS); do \
+			archive=$$(printf '%s_liberty_%s.tar.bz2' "$$base" "$$part"); \
+			echo "[unzip] $$archive"; \
+			tar --use-compress-program="$(BZIP2_TOOL)" -xf "$$archive" -C "$$target"; \
+		done; \
+		tar --use-compress-program="$(BZIP2_TOOL)" -xf "$$base"_gds.tar.bz2 -C "$$target"; \
+	done; \
+	mkdir -p "$$stage/IP/IO"; \
+	tar --use-compress-program="$(BZIP2_TOOL)" -xf "$(RELEASE_FILE_GDS_IO)" -C "$$stage/IP/IO"; \
+	(cd "$$stage" && sha256sum --check "$(CURDIR)/release-files.sha256"); \
+	for target in $(MANAGED_DIRS); do \
+		mkdir -p "$$(dirname "$$target")"; \
+		rm -rf "$$target"; \
+		mv "$$stage/$$target" "$$target"; \
+	done
+	@$(MAKE) --no-print-directory clean-bz2
+	@echo "[unzip] complete: $(RELEASE_TAG)"
+
+# PDF manuals are optional and are not dependencies of download or unzip.
+download-docs: $(DOC_ARCHIVE)
+
+verify-docs: download-docs
+	@sha256sum --check release-docs.sha256
+
+docs: verify-docs
+	@set -eu; \
+	stage=$$(mktemp -d .release-docs.XXXXXX); \
+	trap 'rm -rf "$$stage"' 0; \
+	trap 'exit 1' 1 2 15; \
+	tar --use-compress-program="$(BZIP2_TOOL)" -xf "$(DOC_ARCHIVE)" -C "$$stage"; \
+	(cd "$$stage" && sha256sum --check "$(CURDIR)/release-doc-files.sha256"); \
+	while read -r checksum path; do \
+		mkdir -p "$$(dirname "$$path")"; \
+		mv -- "$$stage/$$path" "$$path"; \
+	done < release-doc-files.sha256
+	@rm -f -- "$(DOC_ARCHIVE)" "$(DOC_ARCHIVE).part"
+	@echo "[docs] complete: $(RELEASE_TAG)"
+
 clean-bz2:
-	@echo "\n[clean] delete compressed files"
-	@find ./ -name "*.tar.bz2" -exec rm -fv {} \; || true
+	@rm -f -- $(RELEASE_FILE) $(addsuffix .part,$(RELEASE_FILE))
 
 clean-dir:
-	@echo "\n[clean] delete decompressed dirs"
-	@find IP/STD_cell -depth -type d -name "liberty" -exec rm -rfv {} \; || true
-	@find IP -depth -type d -name "gds" -exec rm -rfv {} \; || true
+	@rm -rf -- $(MANAGED_DIRS)
 
-# Keep a list of the expected files that are expected from the download step
-LIBS_ICS55_LLSC_H7CH := $(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CH/liberty/ics55_LLSC_H7CH_ff_cbest_1p32_125_nldm.lib \
-$(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CH/liberty/ics55_LLSC_H7CH_ff_rcbest_1p08_125_nldm.lib \
-$(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CH/liberty/ics55_LLSC_H7CH_ff_rcbest_1p32_m40_nldm.lib \
-$(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CH/liberty/ics55_LLSC_H7CH_ss_cworst_1p08_m40_nldm.lib \
-$(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CH/liberty/ics55_LLSC_H7CH_ss_rcworst_1p2_m40_nldm.lib \
-$(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CH/liberty/ics55_LLSC_H7CH_ss_rcworst_1p08_125_nldm.lib \
-$(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CH/liberty/ics55_LLSC_H7CH_typ_tt_1p2_25_nldm.lib
+# =============================================================================
+# Open tool flow (LibreLane, KLayout, Magic, netgen, ngspice): make openpdk
+# =============================================================================
+# Builds an OpenPDK-style tree in $(OPENPDKS_INSTALL_DIR) (default ./ics55; PDK=$(PDK_NAME), PDK_ROOT=<this
+# repository>) from the v2 vendor views (make unzip runs first), the generated libraries (stdcell_gen/,
+# iocell_gen/) and the open tool views of this repository. Same steps as install.sh of icsprout55-openpdk.
+# Everything is installed; the flow picks per design: --scl ICsprout55_9TSVT_basic (default) | ics55t9 | ics55t7,
+# --pad ics55io (default, generated) | IC055L_GPIO3P3V_CDG (vendor).
+PDK_NAME ?= ics55
+OPENPDKS_INSTALL_DIR ?= $(abspath .)/$(PDK_NAME)
 
-LIBS_ICS55_LLSC_H7CL := $(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CL/liberty/ics55_LLSC_H7CL_ff_cbest_1p32_125_nldm.lib \
-$(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CL/liberty/ics55_LLSC_H7CL_ff_rcbest_1p08_125_nldm.lib \
-$(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CL/liberty/ics55_LLSC_H7CL_ff_rcbest_1p32_m40_nldm.lib \
-$(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CL/liberty/ics55_LLSC_H7CL_ss_cworst_1p08_m40_nldm.lib \
-$(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CL/liberty/ics55_LLSC_H7CL_ss_rcworst_1p2_m40_nldm.lib \
-$(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CL/liberty/ics55_LLSC_H7CL_ss_rcworst_1p08_125_nldm.lib \
-$(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CL/liberty/ics55_LLSC_H7CL_typ_tt_1p2_25_nldm.lib
+# Liberty corners of the 9-track libraries to install (librelane/config.tcl STA_CORNERS). The release has
+# 16 corners per library; STD_LIBERTY=all installs every NLDM corner instead.
+STD_LIBERTY ?= used
+LIBERTY_CORNERS := tt_v1p2_25c ss_v1p08_125c ss_v1p08_-40c ff_v1p32_-40c ff_v1p32_125c
 
-LIBS_ICS55_LLSC_H7CR := $(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CR/liberty/ics55_LLSC_H7CR_ff_cbest_1p32_125_nldm.lib \
-$(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CR/liberty/ics55_LLSC_H7CR_ff_rcbest_1p08_125_nldm.lib \
-$(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CR/liberty/ics55_LLSC_H7CR_ff_rcbest_1p32_m40_nldm.lib \
-$(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CR/liberty/ics55_LLSC_H7CR_ss_cworst_1p08_m40_nldm.lib \
-$(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CR/liberty/ics55_LLSC_H7CR_ss_rcworst_1p2_m40_nldm.lib \
-$(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CR/liberty/ics55_LLSC_H7CR_ss_rcworst_1p08_125_nldm.lib \
-$(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CR/liberty/ics55_LLSC_H7CR_typ_tt_1p2_25_nldm.lib
+IO_LIB := IC055L_GPIO3P3V_CDG
 
-GDSS_ICS55_LLSC_H7CH := $(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CH/gds/ics55_LLSC_H7CH.gds \
-$(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CH/gds/ics55_LLSC_H7CH_M2.gds
+# The install needs the NLDM liberty and the GDS archives only (`make unzip` also fetches the CCS liberty, which is
+# far bigger); they are checked against release-assets.sha256 and extracted into the same IP/ directories.
+OPEN_ARCHIVES := $(foreach lib,$(STD_LIBRARIES),$(lib)_liberty_nldm.tar.bz2 $(lib)_gds.tar.bz2) $(RELEASE_FILE_GDS_IO)
+UNZIPPED := IP/IO/gds $(foreach lib,$(STD_LIBRARIES),IP/STD_cell/$(lib)/gds IP/STD_cell/$(lib)/liberty/.nldm)
 
-GDSS_ICS55_LLSC_H7CL := $(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CL/gds/ics55_LLSC_H7CL_M2.gds \
-$(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CL/gds/ics55_LLSC_H7CL.gds
+open-unzip: $(OPEN_ARCHIVES)
+	@set -eu; \
+	for a in $(OPEN_ARCHIVES); do awk -v n="$$a" '$$2 == n' release-assets.sha256 | sha256sum --check --quiet; done; \
+	for lib in $(STD_LIBRARIES); do \
+		t=IP/STD_cell/$$lib; mkdir -p $$t; \
+		tar --use-compress-program="$(BZIP2_TOOL)" -xf $${lib}_liberty_nldm.tar.bz2 -C $$t; \
+		tar --use-compress-program="$(BZIP2_TOOL)" -xf $${lib}_gds.tar.bz2 -C $$t; \
+		mkdir -p $$t/liberty; touch $$t/liberty/.nldm; \
+	done; \
+	tar --use-compress-program="$(BZIP2_TOOL)" -xf $(RELEASE_FILE_GDS_IO) -C IP/IO
+	@rm -f -- $(OPEN_ARCHIVES)
 
-GDSS_ICS55_LLSC_H7CR := $(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CR/gds/ics55_LLSC_H7CR.gds \
-$(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CR/gds/ics55_LLSC_H7CR_M2.gds
+$(UNZIPPED):
+	$(MAKE) open-unzip
 
-GDSS_IO := $(DECOMP_DIR_GDS_IO_P)/ICsprout_55LLULP1233_IO_251013/gds/ICSIOA_N55_3P3_1P6M1TM.gds
-
-LIBS_ALL = $(LIBS_ICS55_LLSC_H7CH) $(LIBS_ICS55_LLSC_H7CL) $(LIBS_ICS55_LLSC_H7CR)
-GDS_ALL = $(GDSS_ICS55_LLSC_H7CH) $(GDSS_ICS55_LLSC_H7CL) $(GDSS_ICS55_LLSC_H7CR) $(GDSS_IO)
-
-# The rule for auto-getting everything
-$(LIBS_ALL) $(GDS_ALL):
-	make unzip
-
-# The actual installation rule for openpdk format
-$(OPENPDKS_INSTALL_DIR)/checkpoint: $(LIBS_ALL) $(GDS_ALL)
-	mkdir -p $(OPENPDKS_INSTALL_DIR)/libs.tech
-	mkdir -p $(OPENPDKS_INSTALL_DIR)/libs.ref
-	cp -r $(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CH $(OPENPDKS_INSTALL_DIR)/libs.ref/
-	cp -r $(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CL $(OPENPDKS_INSTALL_DIR)/libs.ref/
-	cp -r $(DECOMP_DIR_LIB_P)/ics55_LLSC_H7CR $(OPENPDKS_INSTALL_DIR)/libs.ref/
-	cp -r $(DECOMP_DIR_GDS_IO_P)/ICsprout_55LLULP1233_IO_251013 $(OPENPDKS_INSTALL_DIR)/libs.ref/
-	# Same cleanup as the standard cells, plus prefixed helper subcircuits (inv2, nand2, ... clash with
-	# other libraries) and empty subcircuits for the corner / spacer cells (OpenROAD write_cdl)
-	python3 scripts/cdl_convert.py $(DECOMP_DIR_GDS_IO_P)/ICsprout_55LLULP1233_IO_251013/cdl/ICSIOA_N55_3P3.cdl $(OPENPDKS_INSTALL_DIR)/libs.ref/ICsprout_55LLULP1233_IO_251013/cdl/ICSIOA_N55_3P3.cdl \
-		--lef $(DECOMP_DIR_GDS_IO_P)/ICsprout_55LLULP1233_IO_251013/lef/ICSIOA_N55_3P3_1P6M1TM_openpdk.lef
-	# ngspice view and netgen reference netlist (helper subcircuits inlined, split gates reduced)
-	mkdir -p $(OPENPDKS_INSTALL_DIR)/libs.ref/ICsprout_55LLULP1233_IO_251013/spice
-	python3 scripts/cdl_to_spice.py $(DECOMP_DIR_GDS_IO_P)/ICsprout_55LLULP1233_IO_251013/cdl/ICSIOA_N55_3P3.cdl $(OPENPDKS_INSTALL_DIR)/libs.ref/ICsprout_55LLULP1233_IO_251013/spice/ICSIOA_N55_3P3.spice
-	python3 scripts/lvs_netlist.py $(OPENPDKS_INSTALL_DIR)/libs.ref/ICsprout_55LLULP1233_IO_251013/spice/ICSIOA_N55_3P3.spice $(OPENPDKS_INSTALL_DIR)/libs.ref/ICsprout_55LLULP1233_IO_251013/spice/ICSIOA_N55_3P3_lvs.spice
-ifneq ($(DECOMP_DIR_LIB_P),$(DECOMP_DIR_GDS_STD_P))
-	cp -r $(DECOMP_DIR_GDS_STD_P)/ics55_LLSC_H7CH $(OPENPDKS_INSTALL_DIR)/libs.ref/
-	cp -r $(DECOMP_DIR_GDS_STD_P)/ics55_LLSC_H7CL $(OPENPDKS_INSTALL_DIR)/libs.ref/
-	cp -r $(DECOMP_DIR_GDS_STD_P)/ics55_LLSC_H7CR $(OPENPDKS_INSTALL_DIR)/libs.ref/
-endif
-	# 7-track cells with the DRC violations fixed (GDS and cell LEFs; liberty, CDL and the cells listed
-	# in stdcell_fixed/<lib>/unusable.cells are the vendor ones, librelane/<lib>/*_exclude.cells excludes those)
-	for lib in ics55_LLSC_H7CH ics55_LLSC_H7CL ics55_LLSC_H7CR; do \
-		for f in stdcell_fixed/$$lib/gds/*.gz stdcell_fixed/$$lib/lef/*.gz; do \
-			gunzip -c $$f > $(OPENPDKS_INSTALL_DIR)/libs.ref/$$lib/$$(basename $$(dirname $$f))/$$(basename $$f .gz); \
-		done; \
-	done
-	# density filler cells FILLDENS* (own GDS / LEF / CDL per library)
-	for lib in ics55_LLSC_H7CH ics55_LLSC_H7CL ics55_LLSC_H7CR; do \
-		mkdir -p $(OPENPDKS_INSTALL_DIR)/libs.ref/$$lib/spice; \
-		cp stdcell_fixed/$$lib/filldens/$${lib}_filldens.gds $(OPENPDKS_INSTALL_DIR)/libs.ref/$$lib/gds/; \
-		cp stdcell_fixed/$$lib/filldens/$${lib}_filldens.lef $(OPENPDKS_INSTALL_DIR)/libs.ref/$$lib/lef/; \
-		cp stdcell_fixed/$$lib/filldens/$${lib}_filldens.cdl $(OPENPDKS_INSTALL_DIR)/libs.ref/$$lib/cdl/; \
-		cp stdcell_fixed/$$lib/filldens/$${lib}_filldens.cdl $(OPENPDKS_INSTALL_DIR)/libs.ref/$$lib/spice/$${lib}_filldens.spice; \
-	done
-	mkdir -p $(OPENPDKS_INSTALL_DIR)/libs.ref/ics55_LLSC_H7CH/spice
-	mkdir -p $(OPENPDKS_INSTALL_DIR)/libs.ref/ics55_LLSC_H7CL/spice
-	mkdir -p $(OPENPDKS_INSTALL_DIR)/libs.ref/ics55_LLSC_H7CR/spice
-	python3 scripts/cdl_convert.py $(DECOMP_DIR_GDS_STD_P)/ics55_LLSC_H7CH/cdl/ics55_LLSC_H7CH.cdl $(OPENPDKS_INSTALL_DIR)/libs.ref/ics55_LLSC_H7CH/cdl/ics55_LLSC_H7CH.cdl
-	python3 scripts/cdl_convert.py $(DECOMP_DIR_GDS_STD_P)/ics55_LLSC_H7CL/cdl/ics55_LLSC_H7CL.cdl $(OPENPDKS_INSTALL_DIR)/libs.ref/ics55_LLSC_H7CL/cdl/ics55_LLSC_H7CL.cdl
-	python3 scripts/cdl_convert.py $(DECOMP_DIR_GDS_STD_P)/ics55_LLSC_H7CR/cdl/ics55_LLSC_H7CR.cdl $(OPENPDKS_INSTALL_DIR)/libs.ref/ics55_LLSC_H7CR/cdl/ics55_LLSC_H7CR.cdl
-	python3 scripts/cdl_to_spice.py $(DECOMP_DIR_GDS_STD_P)/ics55_LLSC_H7CH/cdl/ics55_LLSC_H7CH.cdl $(OPENPDKS_INSTALL_DIR)/libs.ref/ics55_LLSC_H7CH/spice/ics55_LLSC_H7CH.spice
-	python3 scripts/cdl_to_spice.py $(DECOMP_DIR_GDS_STD_P)/ics55_LLSC_H7CL/cdl/ics55_LLSC_H7CL.cdl $(OPENPDKS_INSTALL_DIR)/libs.ref/ics55_LLSC_H7CL/spice/ics55_LLSC_H7CL.spice
-	python3 scripts/cdl_to_spice.py $(DECOMP_DIR_GDS_STD_P)/ics55_LLSC_H7CR/cdl/ics55_LLSC_H7CR.cdl $(OPENPDKS_INSTALL_DIR)/libs.ref/ics55_LLSC_H7CR/spice/ics55_LLSC_H7CR.spice
-	# netgen reference netlists (scripts/lvs_netlist.py)
-	for lib in ics55_LLSC_H7CH ics55_LLSC_H7CL ics55_LLSC_H7CR; do \
-		python3 scripts/lvs_netlist.py $(OPENPDKS_INSTALL_DIR)/libs.ref/$$lib/spice/$$lib.spice $(OPENPDKS_INSTALL_DIR)/libs.ref/$$lib/spice/$${lib}_lvs.spice; \
-		python3 scripts/lef_antenna.py merge $(OPENPDKS_INSTALL_DIR)/libs.ref/$$lib/lef/$${lib}_ecos.lef \
-			librelane/$$lib/antenna.pins $(OPENPDKS_INSTALL_DIR)/libs.ref/$$lib/lef/$${lib}_ecos_openpdk.lef; \
-		python3 scripts/antenna_liberty.py $(OPENPDKS_INSTALL_DIR)/libs.ref/$$lib/cdl/$$lib.cdl \
-			$(OPENPDKS_INSTALL_DIR)/libs.ref/$$lib/lef/$${lib}_ecos.lef ngspice/dio/dio_core.mdl $$lib \
-			$(OPENPDKS_INSTALL_DIR)/libs.ref/$$lib/liberty/$${lib}_antenna.lib; \
-	done
+$(OPENPDKS_INSTALL_DIR)/checkpoint: $(UNZIPPED)
+	rm -rf $(OPENPDKS_INSTALL_DIR)
+	mkdir -p $(OPENPDKS_INSTALL_DIR)/libs.tech $(OPENPDKS_INSTALL_DIR)/libs.ref
 	cp -r prtech $(OPENPDKS_INSTALL_DIR)/libs.ref/
-	cp -r klayout $(OPENPDKS_INSTALL_DIR)/libs.tech/
-	cp -r librelane $(OPENPDKS_INSTALL_DIR)/libs.tech/
-	cp -r magic $(OPENPDKS_INSTALL_DIR)/libs.tech/
-	cp -r netgen $(OPENPDKS_INSTALL_DIR)/libs.tech/
-	cp -r ngspice $(OPENPDKS_INSTALL_DIR)/libs.tech/
-	cp -r hspice $(OPENPDKS_INSTALL_DIR)/libs.tech/
-	$(MAKE) private-std
-	$(MAKE) generated-std
-	find $(OPENPDKS_INSTALL_DIR) -name .DS_Store -delete || true
+	$(MAKE) install-std install-io install-generated
+	for t in klayout librelane magic netgen ngspice hspice kpex xschem; do \
+		if [ -d $$t ]; then cp -r $$t $(OPENPDKS_INSTALL_DIR)/libs.tech/; fi; \
+	done
+	find $(OPENPDKS_INSTALL_DIR) -name __pycache__ -prune -exec rm -rf {} + || true
 	touch $@
 
-# The private standard cells, installed only when PRIVATE_STD_ROOT exists.
-# Same views and the same CDL/SPICE conversion as the public libraries.
-private-std:
-	@if [ -z "$(OPENPDKS_INSTALL_DIR)" ]; then \
-		echo "[private-std] OPENPDKS_INSTALL_DIR is empty"; \
-		exit 1; \
-	fi; \
-	if [ -z "$(PRIVATE_STD_ROOT)" ] || [ ! -d "$(PRIVATE_STD_ROOT)" ]; then \
-		echo "[private-std] not found, skipping (set PRIVATE_STD_ROOT to install the 9-track libraries)"; \
-		exit 0; \
-	fi; \
-	echo "[private-std] installing from $(PRIVATE_STD_ROOT)"; \
-	for entry in $(PRIVATE_STD_ENTRIES); do \
-		src="$(PRIVATE_STD_ROOT)/$${entry%%:*}/0.1"; \
-		lib="$${entry##*:}"; \
+# Public 9-track libraries ICsprout55_9T{S,H,L}VT_basic (every cell has the well bias pins VNW / VPW)
+install-std:
+	@set -eu; \
+	for vt in SVT HVT LVT; do \
+		src="IP/STD_cell/ICsprout55_SC9T_BASIC_$$vt"; \
+		lib="ICsprout55_9T$${vt}_basic"; \
 		lib_base="$${lib%_basic}"; \
 		dst="$(OPENPDKS_INSTALL_DIR)/libs.ref/$$lib"; \
-		if [ ! -d "$$src" ]; then echo "[private-std]   skipping $$lib: $$src not found"; continue; fi; \
-		echo "[private-std]   $$lib"; \
-		rm -rf "$$dst"; \
-		mkdir -p "$$dst/cdl" "$$dst/spice" "$$dst/liberty"; \
-		for view in gds lef verilog cell_list; do \
-			[ -d "$$src/$$view" ] && cp -r "$$src/$$view" "$$dst/$$view"; \
-		done; \
-		if [ "$(PRIVATE_STD_LIBERTY)" = "all" ]; then \
-			cp "$$src"/lib/*_nldm.lib "$$dst/liberty/"; \
+		echo "[install-std] $$lib"; \
+		mkdir -p "$$dst/cdl" "$$dst/spice" "$$dst/liberty" "$$dst/gds"; \
+		for view in lef verilog cell_list; do mkdir -p "$$dst/$$view"; cp "$$src/$$view"/* "$$dst/$$view/"; done; \
+		cp "$$src/gds"/* "$$dst/gds/"; \
+		python3 scripts/lef_implants.py "$$dst/lef/$$lib.lef" "$$dst/lef/$$lib.lef"; \
+		if [ "$(STD_LIBERTY)" = all ]; then \
+			cp "$$src"/liberty/*_nldm.lib "$$dst/liberty/"; \
 		else \
-			for corner in $(PRIVATE_STD_CORNERS); do \
-				cp "$$src/lib/$${lib_base}_$${corner}_basic_nldm.lib" "$$dst/liberty/"; \
+			for corner in $(LIBERTY_CORNERS); do \
+				cp "$$src/liberty/$${lib_base}_$${corner}_basic_nldm.lib" "$$dst/liberty/"; \
 			done; \
 		fi; \
 		python3 scripts/cdl_convert.py "$$src/cdl/$$lib.cdl" "$$dst/cdl/$$lib.cdl"; \
 		python3 scripts/cdl_to_spice.py "$$src/cdl/$$lib.cdl" "$$dst/spice/$$lib.spice"; \
-		python3 scripts/lvs_netlist.py "$$dst/spice/$$lib.spice" "$$dst/spice/$${lib}_lvs.spice"; \
+		python3 scripts/lvs_netlist.py "$$dst/spice/$$lib.spice" "$$dst/spice/$${lib}_lvs.spice" --tie-pins VNW=VDD,VPW=VSS; \
 	done
 
-# The generated standard cells (stdcell-gen, stdcell_gen/README.md), used as delivered: the
-# cell LEF has the per pin antenna areas and units 1000, the liberty the max capacitance
-# limits and the ANTENNA diode. GDS and liberty are committed gzipped. Added: the netgen spice.
-generated-std:
-	@for lib in ics55t9 ics55t7; do \
-		dst="$(OPENPDKS_INSTALL_DIR)/libs.ref/$$lib"; \
-		echo "[generated-std]   $$lib"; \
+# Vendor IO library IC055L_GPIO3P3V_CDG and its bond pads (its GDS has no active / poly layers: no LVS pass,
+# see CLAUDE.md of icsprout55-openpdk; the default IO is the generated ics55io)
+install-io:
+	@set -eu; \
+	src=IP/IO; dst=$(OPENPDKS_INSTALL_DIR)/libs.ref/$(IO_LIB); \
+	echo "[install-io] $(IO_LIB)"; \
+	mkdir -p $$dst/gds $$dst/spice; \
+	for view in cdl cell_list lef liberty verilog; do mkdir -p $$dst/$$view; cp $$src/$$view/* $$dst/$$view/; done; \
+	cp $$src/gds/* $$dst/gds/; \
+	for f in $$dst/gds/*.gds; do python3 scripts/gds_order.py "$$f" "$$f"; done; \
+	python3 scripts/cdl_convert.py $$src/cdl/$(IO_LIB).cdl $$dst/cdl/$(IO_LIB).cdl \
+		--lef $$dst/lef/IC055L_GPIO3P3V_CDG_6M.lef --lef $$dst/lef/IC055L_PAD_1P6M_5IM_T4M2.lef; \
+	python3 scripts/io_verilog.py $$dst/lef/IC055L_GPIO3P3V_CDG_6M.lef $$dst/verilog/$(IO_LIB)_openpdk.v; \
+	python3 scripts/cdl_to_spice.py $$dst/cdl/$(IO_LIB).cdl $$dst/spice/$(IO_LIB).spice; \
+	python3 scripts/lvs_netlist.py $$dst/spice/$(IO_LIB).spice $$dst/spice/$(IO_LIB)_lvs.spice
+
+# Generated libraries: standard cells ics55t9 / ics55t7 (stdcell_gen/) and the IO cells ics55io (iocell_gen/).
+# Used as delivered (GDS and liberty are committed gzipped); added: the netgen reference netlist.
+install-generated:
+	@set -eu; \
+	for entry in stdcell_gen/ics55t9 stdcell_gen/ics55t7 iocell_gen/ics55io; do \
+		lib=$$(basename $$entry); dst="$(OPENPDKS_INSTALL_DIR)/libs.ref/$$lib"; \
+		echo "[install-generated] $$lib"; \
 		mkdir -p "$$dst"; \
-		for view in gds lef liberty verilog cdl spice doc cell_list README.md; do \
-			cp -r "stdcell_gen/$$lib/$$view" "$$dst/"; \
-		done; \
+		for view in gds lef liberty verilog cdl spice doc cell_list README.md; do cp -r "$$entry/$$view" "$$dst/"; done; \
 		find "$$dst/gds" "$$dst/liberty" -name '*.gz' -exec gunzip -f {} +; \
 		python3 scripts/lvs_netlist.py "$$dst/spice/$$lib.spice" "$$dst/spice/$${lib}_lvs.spice"; \
 	done
@@ -281,5 +205,6 @@ generated-std:
 openpdk: $(OPENPDKS_INSTALL_DIR)/checkpoint
 
 clean-openpdk:
-	@echo "\n[clean] delete decompressed dirs"
 	rm -rf $(OPENPDKS_INSTALL_DIR)
+
+.PHONY: open-unzip install-std install-io install-generated

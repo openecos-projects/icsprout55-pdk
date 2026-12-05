@@ -586,6 +586,8 @@ r1    n2 n1 'r0*tcoef*(0.5+1/(2+rvc*v(n2,n1)*v(n2,n1)))'
 +rsh     = '725.7+drsh_re_ppo_sab_2t+rshmis'
 +rtc1    = -3.6E-4       rtc2    = 1.623E-6        
 +dl      = -1.83E-8        ra      = 0.779           scale_r = 0.9            
+* dw: missing in the vendor model (undefined parameter), value of re_ppo_sab_2t
++dw      = '1.51E-8+ddw_re_ppo_sab_2t'
 +weff    = 'w*ra*scale_r-2*dw'
 +leff    = 'l*ra*scale_r-2*dl'
 +rvc0    = 8E-14         rvc1    = 1.743E-8          rvc2    = 1E-18          

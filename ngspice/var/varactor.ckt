@@ -96,7 +96,7 @@ Djnw  0   2
 +AREA  = Djnw_Area_rf
 +PJ    = Djnw_PJ_rf   
 +m=mr      
-Cgg   1  2  C='max((Cgg_A2+(Cgg_A1-Cgg_A2)/(1+EXP((V(1,2)-Cgg_x0)/(Cgg_dx*(0.00143*(temper-25)+1)))))*(1+DCGG_var1p2_npd_nw_lp+dcgg_var1p2_npd_nw_lpmis)*1e-15, 1e-15)' m=mr
+Cgg   1  2  C='max((Cgg_A2+(Cgg_A1-Cgg_A2)/(1+EXP((V(1,2)-Cgg_x0)/(Cgg_dx*(0.00143*(temper-25)+1)))))*(1+DCGG_var1p2_npd_nw_lp+dcgg_var1p2_npd_nw_lpmis)*1e-15, 1e-15)*mr'
 .model nwdio_rf d
 +LEVEL    = 3                   JS       = 3.4E-06             
 +JSW      = 2.8E-12                                             
