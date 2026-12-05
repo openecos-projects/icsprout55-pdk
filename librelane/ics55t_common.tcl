@@ -52,12 +52,17 @@ set ::env(SYNTH_TIELO_CELL) "TIEL/zn"
 
 # --- Fill / decap / diode -----------------------------------------------------------
 set ::env(FILL_CELLS) [list "FILL1" "FILL2" "FILL4" "FILL8" "FILL16" "FILL32" "FILL64"]
-# No decaps: OpenROAD inserts DECAP_CELLS after detailed routing without looking at the routing,
-# and the DCAP* cells of ics55t7 have MET1 inside the cell, so they short to the router's MET1 in
-# the gaps they fill (a 3500-cell test design, 2026-11-27: 177 MET1_S_1 / MET1_A_2 / MET1_W_1 / MET1_S_5 markers,
-# all in DCAP / DCAP4 / DCAP64, and 31 Netgen LVS errors). Same reason as for the vendor 9-track
-# libraries.
+# Decaps only through the routing aware step ICS55.FillInsertion (librelane_plugin_ics55,
+# substitute OpenROAD.FillInsertion). OpenROAD.FillInsertion inserts DECAP_CELLS after detailed
+# routing without looking at the routing, and the DCAP* cells of ics55t7 have MET1 inside the
+# cell, so they short to the router's MET1 in the gaps they fill (a 3500-cell test design,
+# 2026-11-27: 144 MET1_S_1 / MET1_A_2 / MET1_W_1 markers, all in DCAP*, 31 Netgen LVS errors);
+# DECAP_CELLS therefore stays empty. With ICS55.FillInsertion the same design gets 3221 DCAP*
+# (82 % of the filled area), KLayout / Calibre DRC and LVS clean. ics55t9 has no decap cells.
 set ::env(DECAP_CELLS) [list]
+if { $tracks == 7 } {
+    set ::env(ICS55_DECAP_CELLS) [list "DCAP64" "DCAP16" "DCAP8" "DCAP4" "DCAP"]
+}
 # Antenna diode: its liberty cell (junction capacitance) is in the delivered liberty and the
 # per pin antenna areas in the delivered cell LEF (stdcell-gen lef_antenna.py, the same
 # areas as Magic's LEF writer)

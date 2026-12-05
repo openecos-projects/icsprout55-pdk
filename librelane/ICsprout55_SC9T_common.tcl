@@ -1,12 +1,12 @@
-# Shared configuration of the private 9-track standard cell libraries
-# (ICsprout55_9T{S,H,L}VT_basic, installed from ICsprout_55LLULP1225_STD_0818).
+# Shared configuration of the vendor 9-track standard cell libraries
+# (ICsprout55_9T{S,H,L}VT_basic, ICS55 v2, the default).
 #
 # The three Vt flavours have exactly the same 719 cells and differ only in the
 # cell name suffix (_9TSVT / _9THVT / _9TLVT), so each library's config.tcl
 # only sources this file and everything below is derived from
 # STD_CELL_LIBRARY. The view selection (cell LEF / GDS / liberty) is in the PDK
-# config.tcl; the technology LEF is the same N551P6M_ecos.lef as for the public
-# 7-track libraries.
+# config.tcl; the technology LEF is the same N551P6M_ecos.lef as for the 7-track
+# libraries.
 
 if { ![regexp {^ICsprout55(_9T[A-Z]+)_basic$} $::env(STD_CELL_LIBRARY) -> sfx] } {
     error "ICsprout55_SC9T_common.tcl sourced for '$::env(STD_CELL_LIBRARY)', which is not an ICsprout55 SC9T library"
@@ -50,6 +50,13 @@ set ::env(FP_TAPCELL_DIST) 15
 # intentionally unset.
 # see: https://github.com/openecos-projects/ecos-studio/issues/47
 
+# --- Excluded cells ----------------------------------------------------------------
+# Logic synthesis only (delay, clock and scan cells). The liberty itself marks the gate
+# array (G*), filler, tie, tap and bus holder cells dont_use.
+set ::env(SYNTH_EXCLUDED_CELL_FILE) "$scl_tech_dir/synth_exclude.cells"
+# Place and route: only the cells the detailed router cannot reach (XNOR4X2, DRT-0073)
+set ::env(PNR_EXCLUDED_CELL_FILE) "$scl_tech_dir/pnr_exclude.cells"
+
 # --- Synthesis cells -------------------------------------------------------------
 set ::env(SYNTH_DRIVING_CELL) "INVX8${sfx}/Y"
 set ::env(OUTPUT_CAP_LOAD) 33.5
@@ -58,14 +65,21 @@ set ::env(SYNTH_TIEHI_CELL) "TIEHIX1${sfx}/Y"
 set ::env(SYNTH_TIELO_CELL) "TIELOX1${sfx}/Y"
 
 # --- Fill / decap / tap cells ----------------------------------------------------
-# NOTE: no decap cells. OpenROAD fill insertion runs after detailed routing and
-# is not routing aware, and the FILLCAP* / GFILL* cells of these libraries have
-# their internal nodes on MET1 (see the MET1 OBS of the FILLCAP32 cells). Inserting
-# them shorts those nodes to whatever MET1 the router already put in the gap --
-# found with the demo_counter LVS, where three FILLCAP32 decaps landed on the
-# MET1 jogs to the output buffers. The plain FILL* cells have no devices and no
-# MET1 outside the rails, so they are safe.
+# Decaps only through the routing aware step ICS55.FillInsertion (librelane_plugin_ics55,
+# substitute OpenROAD.FillInsertion). OpenROAD fill insertion runs after detailed
+# routing and is not routing aware, and the FILLCAP* / GFILL* cells of these libraries
+# have their internal nodes on MET1 (see the MET1 OBS of the FILLCAP32 cells). Inserting
+# them with DECAP_CELLS shorts those nodes to whatever MET1 the router already put in
+# the gap -- found with the demo_counter LVS, where three FILLCAP32 decaps landed on the
+# MET1 jogs to the output buffers -- so DECAP_CELLS stays empty. The plain FILL* cells
+# have no devices and no MET1 outside the rails, so they are safe.
 set ::env(DECAP_CELLS) [list]
+set ::env(ICS55_DECAP_CELLS) [list \
+    "FILLCAP32${sfx}" \
+    "FILLCAP16${sfx}" \
+    "FILLCAP8${sfx}" \
+    "FILLCAP4${sfx}" \
+]
 # Listed explicitly instead of as "FILL*": that wildcard would also match the
 # FILLCAP decaps and the GFILL* variants, which carry a well tie on MET1.
 set ::env(FILL_CELLS) [list \
@@ -97,6 +111,11 @@ set ::env(CELL_PAD_EXCLUDE) [list \
 # --- PDN -------------------------------------------------------------------------
 # The VDD / VSS MET1 pins are 0.3 um tall, centred on the row boundary.
 set ::env(PDN_RAIL_WIDTH) 0.3
+
+# Transistor level Magic extraction (ICS55.SpiceExtraction with MAGIC_EXT_USE_GDS): the cells'
+# well bias pins are tied to the rails, as in the netgen reference views (install.sh,
+# lvs_netlist.py --tie-pins); netgen does not check the wells, KLayout LVS does
+set ::env(ICS55_EXT_TIE_PINS) [list VNW=VDD VPW=VSS]
 
 # --- Clock tree synthesis --------------------------------------------------------
 # These libraries have dedicated balanced clock buffers (CLKBUF*).

@@ -57,9 +57,30 @@ set ::env(SYNTH_TIELO_CELL) "TIELO${sfx}/Z"
 
 # --- Fill / decap / tap cells (tech.yml: fills) ---------------------------------
 # tech.yml gives regular expressions; LibreLane wants shell wildcards.
+# Decaps only through the routing aware step ICS55.FillInsertion (librelane_plugin_ics55,
+# substitute OpenROAD.FillInsertion): OpenROAD.FillInsertion places DECAP_CELLS after
+# detailed routing without looking at the routing, and the MET1 inside FILLCAP4 shorts to
+# the routed MET1 in the gaps. DECAP_CELLS stays empty so the upstream step inserts none.
 # FILLCAP8/16/32 still fail DRC after the layout fix (stdcell_fixed/<lib>/unusable.cells),
 # only FILLCAP4 is clean.
-set ::env(DECAP_CELLS) [list "FILLCAP4${sfx}"]
+set ::env(DECAP_CELLS) [list]
+set ::env(ICS55_DECAP_CELLS) [list "FILLCAP4${sfx}"]
+# FILLCAP4 is only clean left / right of other cells. Its wide gate poly ends 0.06 um from
+# the top and bottom cell edge (PO_S_2: 0.18 to the poly of the row across, run length >
+# 0.18; 178 cells have poly runs that long within 0.12 of their edge, and FILLCAP4 itself),
+# and its 0.555 um wide VSS stub on the rail makes the rail wide metal (MET1_S_2: 0.15 to the
+# MET1 of the cell below). Across those edges the neighbouring row must hold fillers only:
+# top x 0.223-0.603 (poly) and bottom x 0.64-1.195 (poly, stub), each widened by 0.18. Its
+# 0.3 um high top AA starts 0.063 um from the left edge (ACT_S_2: 0.125 to AA of the left
+# neighbour, seen next to a mirrored INVX5): left of it only fillers or another decap.
+set ::env(ICS55_DECAP_EDGE_KEEPOUT) [list \
+    "FILLCAP4${sfx}:top:0.043:0.783" \
+    "FILLCAP4${sfx}:bottom:0.46:1.375" \
+    "FILLCAP4${sfx}:left:0.1"]
+# FILLCAP4 has less AA / PO (22.7 % / 22.9 %) than the FILLDENS cells it replaces (25.7 % /
+# 26.9 %): the decaps are only placed while every 100 um window of the row area keeps
+# ACT_D_1 / PO_D_2 (>= 20 %, + ICS55_DECAP_DENSITY_MARGIN) with the free sites counted as FILLDENS.
+set ::env(ICS55_DECAP_DENSITY_LAYERS) [list "2/1:0.20" "41/1:0.20"]
 # The density filler cells FILLDENS{4..64} carry AA / PO (ACT_D_1 / PO_D_2 >= 20 % per 100 um
 # window, dummy fill cannot enter the rows); FILLER1 / FILLER2 close the gaps below 4 sites. The
 # larger plain fillers are left out: OpenROAD fills largest first and would take them instead.
