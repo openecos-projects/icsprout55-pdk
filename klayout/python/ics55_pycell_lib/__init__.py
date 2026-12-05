@@ -18,7 +18,7 @@ except ImportError:
     import klayout.db as pya
 
 from .pcells import all_devices, make_pcell, spice  # noqa: F401
-from . import draw, extra, netlist, tech  # noqa: F401
+from . import draw, extra, extra2, netlist, tech  # noqa: F401
 
 LIBNAME = 'ICS55'
 TECHNOLOGY = 'ics55'

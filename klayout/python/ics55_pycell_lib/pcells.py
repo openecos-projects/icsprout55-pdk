@@ -7,6 +7,7 @@ except ImportError:
 
 from . import draw as D
 from . import extra as E
+from . import extra2 as E2
 from . import layout as L
 from . import netlist as N
 
@@ -27,6 +28,7 @@ SPECS = {
             ('mv', 'bool', '2.5 V (inside TGOX)'), ('doports', 'bool', 'Add pin label')],
 }
 SPECS.update(E.SPECS)
+SPECS.update(E2.SPECS)
 
 _TYPES = {'double': pya.PCellParameterDeclaration.TypeDouble,
           'int': pya.PCellParameterDeclaration.TypeInt,
@@ -49,6 +51,7 @@ def all_devices():
     """{device: (kind, defaults, check, draw)} of every PCell"""
     devs = dict(D.DEVICES)
     devs.update(E.DEVICES)
+    devs.update(E2.DEVICES)
     return devs
 
 

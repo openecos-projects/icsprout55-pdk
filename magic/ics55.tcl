@@ -1011,6 +1011,354 @@ proc ics55::tap_draw {dev parameters} {
 }
 
 #-----------------------------------------------------------------------------
+# Second set of devices (the KLayout PCells of extra2.py, polygon identical):
+#   dio_1p2_np_psub_nt_lp / dio_2p5_np_psub_nt_lp   native N+ / P-sub (PSUB marker)
+#   dio_1p2_nw_psub_lp                             N-well / P-sub
+#   dio_1p2_dnw_psub_lp / dio_1p2_pw_dnw_lp / dio_1p2_np_pw_dnw_lp   deep N-well diodes
+#   vnpn / vpnp 1p2 / 2p5, emitter 2 / 5 / 10 um   vertical BJTs (BJT marker)
+#   var1p2_npd_nw_lp / var2p5_npd_nw_lp            N-poly varactors (VARAM marker)
+# Layout only: the Magic tech has no extraction for them (no BJT / varactor / deep N-well
+# device recognition; netgen compares nothing), see hacking/magic/devices.md. Rules:
+# DNW_W_1 3.0, DNW_EN_1 1.0, DNW_O_1 0.4, DNW_S_3 0.8, DNW_R_3 (P+ tap in the isolated PW).
+#-----------------------------------------------------------------------------
+namespace eval ics55 {
+    variable Y
+    array set Y {nwr_gap 0.25 nwr_enc 0.20 pnp_col_s 0.20}
+    variable dio2dev
+    array set dio2dev {
+        dio_1p2_np_psub_nt_lp npsub dio_2p5_np_psub_nt_lp npsub dio_1p2_nw_psub_lp nwsub
+        dio_1p2_dnw_psub_lp dnwsub dio_1p2_pw_dnw_lp pwdnw dio_1p2_np_pw_dnw_lp nppwdnw
+    }
+    variable bjtdev
+    array set bjtdev {}
+    foreach t {vnpn vpnp} {
+        foreach v {1p2 2p5} {
+            foreach e {2 5 10} {
+                set bjtdev(${t}${v}_${e}x_lp) [list pol [expr {$t == "vnpn" ? "n" : "p"}] mv [expr {$v == "2p5"}] e $e]
+            }
+        }
+    }
+    variable vardev
+    array set vardev {var1p2_npd_nw_lp {mv 0 lmin 0.15} var2p5_npd_nw_lp {mv 1 lmin 0.5}}
+}
+
+# the junction diode of dio_draw (marker, optional PSUB); returns {aab mb outer wellb}
+proc ics55::dcore {pol mv w l guard rterm dterm doports marker psub} {
+    variable R
+    set dct [expr {$mv ? "mv" : ""}]${pol}dic
+    set dty [expr {$mv ? "mv" : ""}]${pol}diode
+    set imp [expr {$pol == "n" ? "nimp" : "pimp"}]
+    set aab [list 0 0 $w $l]
+    rectb $dty $aab aa
+    set ex [expr {$w >= 0.15 ? $R(ct_aa_enc2) : $R(ct_aa_enc)}]
+    set ey [expr {$l >= 0.15 ? $R(ct_aa_enc2) : $R(ct_aa_enc)}]
+    set cb [cuts $dct $ex $ey [expr {$w - $ex}] [expr {$l - $ey}]]
+    set mb [minarea [grow $cb $R(ct_m1_enc2)] $R(m1_a)]
+    rectb m1 $mb m1
+    set impb [grow $aab $R(imp_aa_enc)]
+    rectb $imp $impb
+    rectb $marker [grow $aab $R(dio_mk_enc)]
+    lassign $mb mx1 my1 mx2 my2
+    set ms [expr {min($mx2 - $mx1, $my2 - $my1) >= 1.5 ? $R(m1_s_wide) : $R(ring_m1_s)}]
+    set inner [bb_union [grow $impb $R(imp_tap_s)] [grow $mb $ms]]
+    if {$mv} {set inner [bb_union $inner [grow $aab $R(aa_s_tg)]]}
+    set pb {}
+    if {$psub} {
+        set pb [grow $aab $R(psub_aa_enc)]
+        rectb psubmk $pb
+        set inner [bb_union $inner [grow $pb $R(psub_ring_s)]]
+    }
+    set outer $impb
+    set rp [expr {$pol == "n" ? "p" : "n"}]
+    if {$guard} {set outer [ring $inner $rp $mv $rterm $doports]}
+    set wellb {}
+    if {$pol == "p"} {
+        set e [expr {$mv ? $R(nw_aa_enc_tg) : $R(nw_aa_enc)}]
+        set wellb [bb_union [grow $aab $e] [grow $outer $R(nw_aa_enc)]]
+    }
+    if {$mv} {
+        set tgb [bb_union [grow $aab $R(tg_aa_enc)] [grow $outer $R(nw_aa_enc)]]
+        if {$wellb != {}} {set wellb $tgb}
+        if {$pb != {}} {set tgb [bb_union $tgb [grow $pb $R(tg_psub_ext)]]}
+        rectb tgox $tgb
+    }
+    if {$wellb != {}} {rectb nwell $wellb}
+    if {$doports && $dterm != {}} {pin $dterm m1 $mb}
+    return [list $aab $mb $outer $wellb]
+}
+
+# N-well ring around b (the isolated P-well) with an N+ tap ring and the deep N-well; returns the outer NW box
+proc ics55::nwring {b term doports {mv 0}} {
+    variable Y
+    set e $Y(nwr_enc)
+    set bb [grow $b $e]
+    set out [ring $bb n 0 $term $doports]
+    set dnw [grow $out 0.4]
+    set o [grow $dnw 1.0]
+    lassign $b b0 b1 b2 b3
+    lassign $o o0 o1 o2 o3
+    rectb nwell [list $o0 $o1 $o2 $b1]
+    rectb nwell [list $o0 $b3 $o2 $o3]
+    rectb nwell [list $o0 $b1 $b0 $b3]
+    rectb nwell [list $b2 $b1 $o2 $b3]
+    rectb dnwell $dnw
+    if {$mv} {rectb tgox [grow $o 0.47]}
+    return $o
+}
+
+# small P+ tap in the isolated P-well (DNW_R_3)
+proc ics55::ptap2 {b term doports} {
+    variable R
+    lassign $b b0 b1 b2 b3
+    set a [list [expr {$b0 + 0.3}] [expr {$b1 + 0.3}] [expr {$b0 + 0.7}] [expr {$b1 + 0.7}]]
+    rectb psd $a
+    lassign $a a0 a1 a2 a3
+    set e $R(ct_aa_enc2)
+    set cb [cuts psc [expr {$a0 + $e}] [expr {$a1 + $e}] [expr {$a2 - $e}] [expr {$a3 - $e}]]
+    set mb [minarea [grow $cb $R(ct_m1_enc2)] $R(m1_a)]
+    rectb m1 $mb
+    rectb pimp [grow $a $R(imp_aa_enc)]
+    if {$doports && $term != {}} {pin $term m1 $mb}
+    return $mb
+}
+
+proc ics55::dio2_defaults {dev} {
+    return {w 0.5 l 0.5 guard 1 doports 0 wmin 0.12 lmin 0.32 class diode}
+}
+proc ics55::dio2_check {dev parameters} {
+    variable dio2dev
+    set k $dio2dev($dev)
+    set mn 0.12
+    switch $k {nwsub {set mn 1.0} dnwsub {set mn 3.0} pwdnw {set mn 1.5}}
+    set w [max [dict get $parameters w] $mn]
+    set l [max [dict get $parameters l] $mn]
+    if {$w * $l < 0.0384} {set l [up [expr {0.0384 / $w}]]}
+    dict set parameters w [up $w]
+    dict set parameters l [up $l]
+    return $parameters
+}
+proc ics55::dio2_draw {dev parameters} {
+    variable R
+    variable Y
+    variable dio2dev
+    set k $dio2dev($dev)
+    set mv [string match *2p5* $dev]
+    reset
+    set w [dict get $parameters w]
+    set l [dict get $parameters l]
+    set guard [dict get $parameters guard]
+    set doports [dict get $parameters doports]
+    if {$k == "npsub"} {
+        dcore n $mv $w $l $guard PLUS MINUS $doports diodemk 1
+    } elseif {$k == "nppwdnw"} {
+        lassign [dcore n 0 $w $l 1 PLUS MINUS $doports diodemk 0] aab mb outer wb
+        nwring [grow $outer $Y(nwr_gap)] {} 0
+    } elseif {$k == "nwsub"} {
+        set e [expr {$Y(nwr_enc) + $R(nw_aa_enc)}]
+        set nwb [list 0 0 $w $l]
+        set aab [grow $nwb [expr {-$e}]]
+        rectb nsd $aab aa
+        lassign $aab a0 a1 a2 a3
+        set en $R(ct_aa_enc2)
+        set cb [cuts nsc [expr {$a0 + $en}] [expr {$a1 + $en}] [expr {$a2 - $en}] [expr {$a3 - $en}]]
+        set mb [minarea [grow $cb $R(ct_m1_enc2)] $R(m1_a)]
+        rectb m1 $mb m1
+        rectb nimp [grow $aab $R(imp_aa_enc)]
+        rectb nwell $nwb
+        set dm [grow $nwb $R(dio_mk_enc)]
+        rectb diodemk $dm
+        if {$guard} {ring [grow $dm $Y(pnp_col_s)] p 0 PLUS $doports}
+        if {$doports} {pin MINUS m1 $mb}
+    } else {
+        if {$k == "pwdnw"} {
+            set hole [list 0 0 $w $l]
+            set aab [grow $hole -0.3]
+            rectb psd $aab aa
+            lassign $aab a0 a1 a2 a3
+            set ex $R(ct_aa_enc2)
+            set cb [cuts psc [expr {$a0 + $ex}] [expr {$a1 + $ex}] [expr {$a2 - $ex}] [expr {$a3 - $ex}]]
+            set mb [minarea [grow $cb $R(ct_m1_enc2)] $R(m1_a)]
+            rectb m1 $mb m1
+            rectb pimp [grow $aab $R(imp_aa_enc)]
+            if {$doports} {pin PLUS m1 $mb}
+        } else {
+            set d0 [expr {$Y(nwr_enc) + $R(tap_w) + 0.4}]
+            set hole [list $d0 $d0 [expr {$w - $d0}] [expr {$l - $d0}]]
+            ptap2 $hole {} 0
+        }
+        set o [nwring $hole MINUS $doports]
+        # the DNW box: the ring's outer NW box less 1.0
+        set dnwb [grow $o -1.0]
+        if {$k == "dnwsub"} {
+            rectb diodemk [grow $dnwb $R(dio_mk_enc)]
+            if {$guard} {ring [grow $o $Y(pnp_col_s)] p 0 PLUS $doports}
+        } else {
+            rectb diodemk [grow $hole -0.1]
+        }
+    }
+    return
+}
+
+proc ics55::bjt_defaults {dev} {
+    return {guard 1 doports 0 class bjt}
+}
+proc ics55::bjt_check {dev parameters} {
+    return $parameters
+}
+proc ics55::bjt_draw {dev parameters} {
+    variable R
+    variable Y
+    variable bjtdev
+    array set d $bjtdev($dev)
+    reset
+    set e $d(e)
+    set mv $d(mv)
+    set doports [dict get $parameters doports]
+    if {$d(pol) == "p"} {
+        lassign [dcore p $mv $e $e 1 B E $doports bjtmk 0] aab mb outer wellb
+        ring [grow $wellb $Y(pnp_col_s)] p $mv C $doports
+    } else {
+        lassign [dcore n $mv $e $e 1 B E $doports bjtmk 0] aab mb outer wellb
+        nwring [grow $outer $Y(nwr_gap)] C $doports $mv
+    }
+    return
+}
+
+proc ics55::var_defaults {dev} {
+    return {wr 2.0 lr 0.5 nf 1 guard 0 doports 0 class varactor}
+}
+proc ics55::var_convert {parameters} {
+    set p [dict create]
+    dict for {k v} $parameters {
+        switch -nocase $k {
+            wr - lr {dict set p [string tolower $k] [ics55::spice2um $v]}
+            nf {dict set p nf [expr {int($v)}]}
+            mr {}
+            default {dict set p $k $v}
+        }
+    }
+    return $p
+}
+proc ics55::var_dialog {dev parameters} {
+    magic::add_entry wr "Gate width WR (um)" $parameters
+    magic::add_entry lr "Gate length LR (um)" $parameters
+    magic::add_entry nf "Fingers NF" $parameters
+    magic::add_checkbox guard "Add pickup ring" $parameters
+    magic::add_checkbox doports "Add ports (PLUS MINUS)" $parameters
+}
+proc ics55::var_check {dev parameters} {
+    variable vardev
+    array set d $vardev($dev)
+    dict set parameters wr [up [max [dict get $parameters wr] 0.3]]
+    dict set parameters lr [up [max [dict get $parameters lr] $d(lmin)]]
+    dict set parameters nf [max [expr {int([dict get $parameters nf])}] 1]
+    return $parameters
+}
+proc ics55::var_draw {dev parameters} {
+    variable R
+    variable Y
+    variable vardev
+    array set d $vardev($dev)
+    reset
+    set mv $d(mv)
+    set wr [dict get $parameters wr]
+    set lr [dict get $parameters lr]
+    set nf [dict get $parameters nf]
+    set guard [dict get $parameters guard]
+    set doports [dict get $parameters doports]
+    set gs [expr {$mv ? $R(ct_gate_s_mv) : $R(ct_gate_s)}]
+    set sdo [expr {$gs + 0.09 + 0.03}]
+    set sdi [expr {2 * $gs + 0.09}]
+    set xs {}
+    set x $sdo
+    for {set i 0} {$i < $nf} {incr i} {
+        lappend xs [list $x [expr {$x + $lr}]]
+        set x [expr {$x + $lr + ($i < $nf - 1 ? $sdi : $sdo)}]
+    }
+    set X $x
+    rectb nsd [list 0 0 $X $wr] aa
+    set ext $R(po_ext)
+    set ph 0.17
+    set by1 [expr {$wr + $ext}]
+    foreach ab $xs {
+        lassign $ab a b
+        rect poly $a [expr {-$ext}] $b [expr {$by1 + $ph}]
+        # poly over nsd erases the active in Magic: put the channel back as a fet type (layout only)
+        rect [expr {$mv ? "mvnfet" : "nfet"}] $a 0 $b $wr
+    }
+    set x0 [lindex $xs 0 0]
+    set xl [lindex $xs end 1]
+    set bar [list $x0 $by1 $xl [expr {$by1 + $ph}]]
+    rectb poly $bar
+    set en $R(ct_aa_enc2)
+    set sd [list [list 0 $x0]]
+    for {set i 0} {$i < $nf - 1} {incr i} {
+        lappend sd [list [lindex $xs $i 1] [lindex $xs [expr {$i + 1}] 0]]
+    }
+    lappend sd [list $xl $X]
+    set busy [expr {-$ext - 0.2}]
+    set stripes {}
+    foreach ab $sd {
+        lassign $ab a b
+        set cx1 [expr {$a == 0 ? $en : $a + $gs}]
+        set cx2 [expr {$b == $X ? $X - $en : $b - $gs}]
+        set cb [cuts nsc $cx1 $en $cx2 [expr {$wr - $en}]]
+        if {$cb == {}} continue
+        set mb [grow $cb $R(ct_m1_enc2)]
+        rectb m1 [list [lindex $mb 0] $busy [lindex $mb 2] [lindex $mb 3]] m1
+        lappend stripes $mb
+    }
+    set s0 [lindex $stripes 0 0]
+    set s1 [lindex $stripes end 2]
+    rectb m1 [list $s0 $busy $s1 [expr {$busy + 0.17}]] m1
+    lassign $bar bx1 by1_ bx2 by2
+    set pe [expr {$bx2 - $bx1 > 0.3 ? $R(ct_po_enc2) : $R(ct_po_enc)}]
+    set cp [cuts pc [expr {$bx1 + $pe}] [expr {$by1_ + $R(ct_po_enc2)}] [expr {$bx2 - $pe}] [expr {$by2 - $R(ct_po_enc2)}]]
+    set mp {}
+    if {$cp != {}} {
+        set mp [minarea [grow $cp $R(ct_m1_enc2)] $R(m1_a)]
+        rectb m1 $mp m1
+    }
+    set impb [grow [list 0 [expr {-$ext}] $X $by2] 0.16]
+    rectb nimp $impb
+    rect varammk [expr {$x0 - 0.1}] -0.05 [expr {$xl + 0.1}] [expr {$wr + 0.05}]
+    set nwb [grow [bb_union $impb [list 0 $busy $X [expr {$busy + 0.17}]]] [expr {$mv ? $R(nw_aa_enc_tg) : 0.2}]]
+    rectb nwell $nwb
+    if {$mv} {rectb tgox $nwb}
+    if {$guard} {ring [grow $nwb $Y(pnp_col_s)] p $mv SUB $doports}
+    if {$doports} {
+        pin PLUS m1 $mp
+        pin MINUS m1 [list $s0 $busy $s1 [expr {$busy + 0.17}]]
+    }
+    return
+}
+
+foreach dev [array names ics55::dio2dev] {
+    proc ics55::${dev}_defaults {} "return \[ics55::dio2_defaults $dev\]"
+    proc ics55::${dev}_convert {parameters} "return \[ics55::dio_convert \$parameters\]"
+    foreach f {check draw} {
+        proc ics55::${dev}_$f {parameters} "return \[ics55::dio2_$f $dev \$parameters\]"
+    }
+    proc ics55::${dev}_dialog {parameters} "return \[ics55::dio_dialog $dev \$parameters\]"
+}
+foreach dev [array names ics55::bjtdev] {
+    proc ics55::${dev}_defaults {} "return \[ics55::bjt_defaults $dev\]"
+    proc ics55::${dev}_convert {parameters} "return \$parameters"
+    foreach f {check draw} {
+        proc ics55::${dev}_$f {parameters} "return \[ics55::bjt_$f $dev \$parameters\]"
+    }
+    proc ics55::${dev}_dialog {parameters} {}
+}
+foreach dev [array names ics55::vardev] {
+    proc ics55::${dev}_defaults {} "return \[ics55::var_defaults $dev\]"
+    proc ics55::${dev}_convert {parameters} "return \[ics55::var_convert \$parameters\]"
+    foreach f {dialog check draw} {
+        proc ics55::${dev}_$f {parameters} "return \[ics55::var_$f $dev \$parameters\]"
+    }
+}
+unset -nocomplain dev f
+
+#-----------------------------------------------------------------------------
 # Batch helpers
 #-----------------------------------------------------------------------------
 

@@ -1,0 +1,1378 @@
+{
+  "device_models": {
+    "device_model_mappings": [
+      {
+        "lvs_device_class_name": "nm1p2_svt_lp",
+        "model_name": "nm1p2_svt_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "pm1p2_svt_lp",
+        "model_name": "pm1p2_svt_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "nm1p2_hvt_lp",
+        "model_name": "nm1p2_hvt_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "pm1p2_hvt_lp",
+        "model_name": "pm1p2_hvt_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "nm1p2_lvt_lp",
+        "model_name": "nm1p2_lvt_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "pm1p2_lvt_lp",
+        "model_name": "pm1p2_lvt_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "nnat1p2_lp",
+        "model_name": "nnat1p2_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "nm2p5_lp",
+        "model_name": "nm2p5_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "pm2p5_lp",
+        "model_name": "pm2p5_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "nnat2p5_lp",
+        "model_name": "nnat2p5_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "nm3p3_lp",
+        "model_name": "nm3p3_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "pm3p3_lp",
+        "model_name": "pm3p3_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "nnat3p3_lp",
+        "model_name": "nnat3p3_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "nmod3p3_lp",
+        "model_name": "nmod3p3_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "pmod3p3_lp",
+        "model_name": "pmod3p3_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "nnatod3p3_lp",
+        "model_name": "nnatod3p3_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      }
+    ]
+  },
+  "layers": [
+    {
+      "description": "DNW deep n-well",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 7
+      },
+      "name": "dnw",
+      "purpose": "PURPOSE_DNWELL"
+    },
+    {
+      "description": "NW n-well",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 9
+      },
+      "name": "nwell",
+      "purpose": "PURPOSE_NWELL"
+    },
+    {
+      "description": "p-well / substrate (no drawn layer: bulk outside NW, LVS pWell)",
+      "drw_gds_pair": {
+        "datatype": 100,
+        "layer": 9
+      },
+      "name": "pwell",
+      "purpose": "PURPOSE_PWELL"
+    },
+    {
+      "description": "ACT active area",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 2
+      },
+      "name": "active",
+      "purpose": "PURPOSE_DIFF"
+    },
+    {
+      "description": "NP n+ implant",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 52
+      },
+      "name": "nplus",
+      "purpose": "PURPOSE_N_IMPLANT"
+    },
+    {
+      "description": "PP p+ implant",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 53
+      },
+      "name": "pplus",
+      "purpose": "PURPOSE_P_IMPLANT"
+    },
+    {
+      "description": "POLY",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 41
+      },
+      "label_gds_pair": {
+        "datatype": 6,
+        "layer": 41
+      },
+      "name": "poly",
+      "purpose": "PURPOSE_METAL"
+    },
+    {
+      "description": "CT contact",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 72
+      },
+      "name": "contact",
+      "purpose": "PURPOSE_CONTACT"
+    },
+    {
+      "description": "MET1",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 81
+      },
+      "label_gds_pair": {
+        "datatype": 6,
+        "layer": 81
+      },
+      "name": "met1",
+      "purpose": "PURPOSE_METAL"
+    },
+    {
+      "description": "VIA1",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 91
+      },
+      "name": "via1",
+      "purpose": "PURPOSE_VIA"
+    },
+    {
+      "description": "MET2",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 82
+      },
+      "label_gds_pair": {
+        "datatype": 6,
+        "layer": 82
+      },
+      "name": "met2",
+      "purpose": "PURPOSE_METAL"
+    },
+    {
+      "description": "VIA2",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 92
+      },
+      "name": "via2",
+      "purpose": "PURPOSE_VIA"
+    },
+    {
+      "description": "MET3",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 83
+      },
+      "label_gds_pair": {
+        "datatype": 6,
+        "layer": 83
+      },
+      "name": "met3",
+      "purpose": "PURPOSE_METAL"
+    },
+    {
+      "description": "VIA3",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 93
+      },
+      "name": "via3",
+      "purpose": "PURPOSE_VIA"
+    },
+    {
+      "description": "MET4",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 84
+      },
+      "label_gds_pair": {
+        "datatype": 6,
+        "layer": 84
+      },
+      "name": "met4",
+      "purpose": "PURPOSE_METAL"
+    },
+    {
+      "description": "VIA4",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 94
+      },
+      "name": "via4",
+      "purpose": "PURPOSE_VIA"
+    },
+    {
+      "description": "MET5",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 85
+      },
+      "label_gds_pair": {
+        "datatype": 6,
+        "layer": 85
+      },
+      "name": "met5",
+      "purpose": "PURPOSE_METAL"
+    },
+    {
+      "description": "T4V2 top via (ITF TV)",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 113
+      },
+      "name": "t4v2",
+      "purpose": "PURPOSE_VIA"
+    },
+    {
+      "description": "T4M2 top metal (ITF TM)",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 103
+      },
+      "label_gds_pair": {
+        "datatype": 6,
+        "layer": 103
+      },
+      "name": "t4m2",
+      "purpose": "PURPOSE_METAL"
+    },
+    {
+      "description": "RV redistribution via (ITF RV)",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 120
+      },
+      "name": "rv",
+      "purpose": "PURPOSE_VIA"
+    },
+    {
+      "description": "RDL redistribution layer / ALPAD",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 123
+      },
+      "label_gds_pair": {
+        "datatype": 6,
+        "layer": 123
+      },
+      "name": "rdl",
+      "purpose": "PURPOSE_METAL"
+    }
+  ],
+  "lvs_computed_layers": [
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "deep n-well (dnw)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 7
+        },
+        "name": "DNW",
+        "purpose": "PURPOSE_DNWELL"
+      },
+      "original_layer_name": "dnw"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "n-well (nWell)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 9
+        },
+        "name": "NWELL",
+        "purpose": "PURPOSE_NWELL"
+      },
+      "original_layer_name": "nwell"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "p-well / substrate (pWell)",
+        "drw_gds_pair": {
+          "datatype": 100,
+          "layer": 9
+        },
+        "name": "PWELL",
+        "purpose": "PURPOSE_PWELL"
+      },
+      "original_layer_name": "pwell"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "p-well in DNW (bpWell)",
+        "drw_gds_pair": {
+          "datatype": 100,
+          "layer": 9
+        },
+        "name": "BPWELL",
+        "purpose": "PURPOSE_PWELL"
+      },
+      "original_layer_name": "pwell"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "NSD diffusion (xRC NDIFF)",
+        "drw_gds_pair": {
+          "datatype": 101,
+          "layer": 2
+        },
+        "name": "NSD",
+        "purpose": "PURPOSE_N_IMPLANT"
+      },
+      "original_layer_name": "active",
+      "process_layer_name": "NSD"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "PSD diffusion (xRC PDIFF)",
+        "drw_gds_pair": {
+          "datatype": 102,
+          "layer": 2
+        },
+        "name": "PSD",
+        "purpose": "PURPOSE_P_IMPLANT"
+      },
+      "original_layer_name": "active",
+      "process_layer_name": "PSD"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "NTAP diffusion (xRC NDIFF)",
+        "drw_gds_pair": {
+          "datatype": 103,
+          "layer": 2
+        },
+        "name": "NTAP",
+        "purpose": "PURPOSE_NTAP"
+      },
+      "original_layer_name": "active",
+      "process_layer_name": "NTAP"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "PTAP diffusion (xRC PDIFF)",
+        "drw_gds_pair": {
+          "datatype": 104,
+          "layer": 2
+        },
+        "name": "PTAP",
+        "purpose": "PURPOSE_PTAP"
+      },
+      "original_layer_name": "active",
+      "process_layer_name": "PTAP"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "NPOLY (xRC NPOLY)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 41
+        },
+        "name": "NPOLY",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly",
+      "process_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "PPOLY (xRC NPOLY)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 41
+        },
+        "name": "PPOLY",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly",
+      "process_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "NGPOLY (xRC NPOLY)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 41
+        },
+        "name": "NGPOLY",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly",
+      "process_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "PGPOLY (xRC NPOLY)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 41
+        },
+        "name": "PGPOLY",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly",
+      "process_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "NPOCT (xRC CT_NP)",
+        "drw_gds_pair": {
+          "datatype": 102,
+          "layer": 72
+        },
+        "name": "NPOCT",
+        "purpose": "PURPOSE_CONTACT"
+      },
+      "original_layer_name": "contact",
+      "process_layer_name": "NPOCT"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "PPOCT (xRC CT_NP)",
+        "drw_gds_pair": {
+          "datatype": 102,
+          "layer": 72
+        },
+        "name": "PPOCT",
+        "purpose": "PURPOSE_CONTACT"
+      },
+      "original_layer_name": "contact",
+      "process_layer_name": "NPOCT"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "M1S (xRC M1)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 81
+        },
+        "name": "M1S",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "met1",
+      "process_layer_name": "met1"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "VA1 (xRC V1)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 91
+        },
+        "name": "VA1",
+        "purpose": "PURPOSE_VIA"
+      },
+      "original_layer_name": "via1",
+      "process_layer_name": "VA1"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "M2S (xRC M2)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 82
+        },
+        "name": "M2S",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "met2",
+      "process_layer_name": "met2"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "VA2 (xRC V2)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 92
+        },
+        "name": "VA2",
+        "purpose": "PURPOSE_VIA"
+      },
+      "original_layer_name": "via2",
+      "process_layer_name": "VA2"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "M3S (xRC M3)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 83
+        },
+        "name": "M3S",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "met3",
+      "process_layer_name": "met3"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "VA3 (xRC V3)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 93
+        },
+        "name": "VA3",
+        "purpose": "PURPOSE_VIA"
+      },
+      "original_layer_name": "via3",
+      "process_layer_name": "VA3"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "M4S (xRC M4)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 84
+        },
+        "name": "M4S",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "met4",
+      "process_layer_name": "met4"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "VA4 (xRC V4)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 94
+        },
+        "name": "VA4",
+        "purpose": "PURPOSE_VIA"
+      },
+      "original_layer_name": "via4",
+      "process_layer_name": "VA4"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "M5S (xRC M5)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 85
+        },
+        "name": "M5S",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "met5",
+      "process_layer_name": "met5"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "VA5 (xRC TV)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 113
+        },
+        "name": "VA5",
+        "purpose": "PURPOSE_VIA"
+      },
+      "original_layer_name": "t4v2",
+      "process_layer_name": "VA5"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "M6S (xRC TM)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 103
+        },
+        "name": "M6S",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "t4m2",
+      "process_layer_name": "t4m2"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "PAS (xRC RV)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 120
+        },
+        "name": "PAS",
+        "purpose": "PURPOSE_VIA"
+      },
+      "original_layer_name": "rv",
+      "process_layer_name": "PAS"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "APS (xRC RDL)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 123
+        },
+        "name": "APS",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "rdl",
+      "process_layer_name": "rdl"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "NDFCT contact on NSD / taps (xRC CT_ND)",
+        "drw_gds_pair": {
+          "datatype": 103,
+          "layer": 72
+        },
+        "name": "NDFCT",
+        "purpose": "PURPOSE_CONTACT"
+      },
+      "original_layer_name": "contact",
+      "process_layer_name": "NDFCT"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "PDFCT contact on PSD / taps (xRC CT_PD)",
+        "drw_gds_pair": {
+          "datatype": 104,
+          "layer": 72
+        },
+        "name": "PDFCT",
+        "purpose": "PURPOSE_CONTACT"
+      },
+      "original_layer_name": "contact",
+      "process_layer_name": "PDFCT"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NCORE_SVT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NCORE_HVT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NCORE_LVT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NCORE_NT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "PCORE_SVT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "PCORE_HVT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "PCORE_LVT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NPD_HDSRAM_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NPG_HDSRAM_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "PCORE_HDSRAM_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NPD_DPHDSRAM_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NPG_DPHDSRAM_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "PCORE_DPHDSRAM_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NIO1_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NIO1_NT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NIO1_OD_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NIO1_OD_NT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "PIO1_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "PIO1_OD_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NIO2_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NIO2_NT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NIO2_OD_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NIO2_OD_NT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "PIO2_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "PIO2_OD_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NWVARCORE_VAR",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NWVARIO1_VAR",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NWVARIO2_VAR",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    }
+  ],
+  "name": "ics55",
+  "substrate": {
+    "lvs_layer_names": [
+      "PWELL",
+      "PTAP"
+    ],
+    "net_names": [
+      "VSUBS"
+    ],
+    "well_lvs_layer_names": [
+      "NWELL"
+    ]
+  }
+}

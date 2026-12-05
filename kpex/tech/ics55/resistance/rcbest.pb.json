@@ -1,0 +1,133 @@
+{
+  "description": "ICS55 resistance, ITF RCbest",
+  "id": "rcbest",
+  "provenance": {
+    "assumptions": [
+      {
+        "description": "Drawn layout shrunk by 0.9 (ITF HALF_NODE_SCALE_FACTOR, xRC PEX MAGNIFY): stack z / thicknesses / films x 1/0.9 and permittivities x 0.9; 2.5D coefficients per drawn um",
+        "id": "half-node",
+        "reason": "kpex has no magnification option",
+        "source_ids": [
+          "itf"
+        ]
+      },
+      {
+        "description": "2.5D coefficients fitted to FasterCap 2D solutions of the planar ITF cross-section (poly coatings not in the fit)",
+        "id": "planar-coefficients",
+        "reason": "no vendor coefficient tables for the analytical model",
+        "source_ids": [
+          "itf"
+        ]
+      }
+    ],
+    "data_revision": "ics55-kpex-1",
+    "history": [
+      {
+        "date": "2026-12-05",
+        "reason": "first ICS55 kpex technology",
+        "revision": "ics55-kpex-1",
+        "source_ids": [
+          "itf",
+          "xrc-map"
+        ],
+        "summary": "RCbest corner, R at -40 C"
+      }
+    ],
+    "sources": [
+      {
+        "description": "StarRC ITF RCbest (vendor StarRC/ITF/ICsprout_55LLULP_StarRC_1P6M_5Ic_V1p1_RCbest.itf)",
+        "id": "itf",
+        "sha256": "e06c0d6021c281f9c9807ab817f2c3c1bbd375554d4a05daeb6a02b8b772d5ec",
+        "uri": "file:///home/ckdur/Documents/SymbioticEDA/ics55/icsprout55-openpdk/hacking/decrypted_output/kItfRcbest.txt"
+      },
+      {
+        "description": "Calibre xRC PEX MAP (XRC/rulefile/TYP/rules.S)",
+        "id": "xrc-map",
+        "sha256": "23bbcc627345dedf4afb0092ed86ffb938eff445649fbf3a054acfdc550e5768",
+        "uri": "file:///home/ckdur/Documents/SymbioticEDA/ics55/pdk/ICsprout_55LLULP1225_1P6M_5Ic_1T4Mc_RDL1_v1p11/XRC/rulefile/TYP/rules.S"
+      }
+    ]
+  },
+  "resistance": {
+    "contacts": [
+      {
+        "contact_name": "NPOCT",
+        "device_layer_name": "poly",
+        "layer_above": "met1",
+        "resistance": 27000.0
+      },
+      {
+        "contact_name": "NDFCT",
+        "device_layer_name": "active",
+        "layer_above": "met1",
+        "resistance": 33300.0
+      },
+      {
+        "contact_name": "PDFCT",
+        "device_layer_name": "active",
+        "layer_above": "met1",
+        "resistance": 32400.0
+      }
+    ],
+    "layers": [
+      {
+        "layer_name": "poly",
+        "resistance": 6282.579
+      },
+      {
+        "layer_name": "met1",
+        "resistance": 67.645
+      },
+      {
+        "layer_name": "met2",
+        "resistance": 52.68
+      },
+      {
+        "layer_name": "met3",
+        "resistance": 52.68
+      },
+      {
+        "layer_name": "met4",
+        "resistance": 52.68
+      },
+      {
+        "layer_name": "met5",
+        "resistance": 52.68
+      },
+      {
+        "layer_name": "t4m2",
+        "resistance": 13.07
+      },
+      {
+        "layer_name": "rdl",
+        "resistance": 9.013
+      }
+    ],
+    "vias": [
+      {
+        "resistance": 1800.0,
+        "via_name": "via1"
+      },
+      {
+        "resistance": 1800.0,
+        "via_name": "via2"
+      },
+      {
+        "resistance": 1800.0,
+        "via_name": "via3"
+      },
+      {
+        "resistance": 1800.0,
+        "via_name": "via4"
+      },
+      {
+        "resistance": 225.0,
+        "via_name": "t4v2"
+      },
+      {
+        "resistance": 72.0,
+        "via_name": "rv"
+      }
+    ]
+  }
+}

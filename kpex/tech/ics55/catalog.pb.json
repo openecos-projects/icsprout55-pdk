@@ -1,0 +1,221 @@
+{
+  "datasets": [
+    {
+      "file": {
+        "path": "resistance/typ.pb.json",
+        "sha256": "aa12339bcb2f692ac7be05bfd55a788d0bdedf331524d03e2068acd031369e50"
+      },
+      "id": "typ",
+      "kind": "RESISTANCE"
+    },
+    {
+      "file": {
+        "path": "capacitance/typ.pb.json",
+        "sha256": "bd2568d65806dc89df2e7f0711ae29c19901fb300a1fd2ffeb7dc97d495e7287"
+      },
+      "id": "typ",
+      "kind": "CAPACITANCE"
+    },
+    {
+      "file": {
+        "path": "process_stack/typ.pb.json",
+        "sha256": "c73cf8a5776b44675bd413b2daef0b862488b68e666b22e77f716f4a47711733"
+      },
+      "id": "typ",
+      "kind": "PROCESS_STACK"
+    },
+    {
+      "file": {
+        "path": "resistance/rcworst.pb.json",
+        "sha256": "8c540644339cbdce5a560d54870ba4f0aeaae815f415c73ab1504ae7910bf384"
+      },
+      "id": "rcworst",
+      "kind": "RESISTANCE"
+    },
+    {
+      "file": {
+        "path": "capacitance/rcworst.pb.json",
+        "sha256": "ac0e9e4780322e77e65bf3e182c3116655a72f40327fb3c3da0315495a0d0406"
+      },
+      "id": "rcworst",
+      "kind": "CAPACITANCE"
+    },
+    {
+      "file": {
+        "path": "process_stack/rcworst.pb.json",
+        "sha256": "f548c768bed2edbc6e27470c5f57decbb84cb20077a32269d4b6a6b4ea358ebb"
+      },
+      "id": "rcworst",
+      "kind": "PROCESS_STACK"
+    },
+    {
+      "file": {
+        "path": "resistance/rcbest.pb.json",
+        "sha256": "350c714e9e4d489e4e6b9e3d6b56dffbf121025aa6cd410ce3efdd631a842723"
+      },
+      "id": "rcbest",
+      "kind": "RESISTANCE"
+    },
+    {
+      "file": {
+        "path": "capacitance/rcbest.pb.json",
+        "sha256": "6fe48d44475bedcd53ea6c6ebb9d5639006abe855acb38031cf525610ef539c8"
+      },
+      "id": "rcbest",
+      "kind": "CAPACITANCE"
+    },
+    {
+      "file": {
+        "path": "process_stack/rcbest.pb.json",
+        "sha256": "c2e02b14dd3faaf67df1e6629aa79933ba4b1c3ef29d7feac5509d64270f52d3"
+      },
+      "id": "rcbest",
+      "kind": "PROCESS_STACK"
+    },
+    {
+      "file": {
+        "path": "resistance/cworst.pb.json",
+        "sha256": "d2510416eca377f804f16d092a076707b20824b4ceff9780d5e38d5d68dd15d3"
+      },
+      "id": "cworst",
+      "kind": "RESISTANCE"
+    },
+    {
+      "file": {
+        "path": "capacitance/cworst.pb.json",
+        "sha256": "e92994949f440feb3a6cdb783fef49deb30c858187de661a3ad7d75f2c9d4681"
+      },
+      "id": "cworst",
+      "kind": "CAPACITANCE"
+    },
+    {
+      "file": {
+        "path": "process_stack/cworst.pb.json",
+        "sha256": "e7516ecb003eb12195e1e807ec068424babb182c63e70ac3e15ac7759286a50f"
+      },
+      "id": "cworst",
+      "kind": "PROCESS_STACK"
+    },
+    {
+      "file": {
+        "path": "resistance/cbest.pb.json",
+        "sha256": "dfca40a7f8541ec67ee1f36fb6641f56913fa56bb086917c6628378c80189839"
+      },
+      "id": "cbest",
+      "kind": "RESISTANCE"
+    },
+    {
+      "file": {
+        "path": "capacitance/cbest.pb.json",
+        "sha256": "dcdf89a7866c01c8c14313cb1ed6cfd91e779bb0d1d216a5071edadea861dfbf"
+      },
+      "id": "cbest",
+      "kind": "CAPACITANCE"
+    },
+    {
+      "file": {
+        "path": "process_stack/cbest.pb.json",
+        "sha256": "92efc44476a3d72197076c9ff060386d0e0e2970cc6008d42b955975b9fa7281"
+      },
+      "id": "cbest",
+      "kind": "PROCESS_STACK"
+    }
+  ],
+  "default_scenario": "typ",
+  "description": "ICsprout 55LLULP 1P6M (ICS55), from the StarRC ITF and the Calibre xRC layer map",
+  "provenance": {
+    "assumptions": [
+      {
+        "description": "Drawn layout shrunk by 0.9 (ITF HALF_NODE_SCALE_FACTOR, xRC PEX MAGNIFY): stack z / thicknesses / films x 1/0.9 and permittivities x 0.9; 2.5D coefficients per drawn um",
+        "id": "half-node",
+        "reason": "kpex has no magnification option",
+        "source_ids": [
+          "itf"
+        ]
+      },
+      {
+        "description": "2.5D coefficients fitted to FasterCap 2D solutions of the planar ITF cross-section (poly coatings not in the fit)",
+        "id": "planar-coefficients",
+        "reason": "no vendor coefficient tables for the analytical model",
+        "source_ids": [
+          "itf"
+        ]
+      }
+    ],
+    "data_revision": "ics55-kpex-1",
+    "history": [
+      {
+        "date": "2026-12-05",
+        "reason": "first ICS55 kpex technology",
+        "revision": "ics55-kpex-1",
+        "source_ids": [
+          "itf",
+          "lvs"
+        ],
+        "summary": "ICS55 corners typ, rcworst, rcbest, cworst, cbest"
+      }
+    ],
+    "sources": [
+      {
+        "description": "StarRC ITF of the ICsprout 55LLULP 1P6M kit (hacking/decrypted_output)",
+        "id": "itf",
+        "revision": "V1p1",
+        "uri": "file:///home/ckdur/Documents/SymbioticEDA/ics55/icsprout55-openpdk/hacking/decrypted_output"
+      },
+      {
+        "description": "generated KLayout LVS deck (layer names)",
+        "id": "lvs",
+        "sha256": "2793027003742563d3be4b526d883018213c12e3cc11bf83da92f39cc7ffed1b",
+        "uri": "file:///home/ckdur/Documents/SymbioticEDA/ics55/icsprout55-openpdk/icsprout55/libs.tech/klayout/tech/ics55.lvs"
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "capacitance": "typ",
+      "description": "ITF TYP, resistance at 25 C",
+      "id": "typ",
+      "physical_stack_matches": true,
+      "process_stack": "typ",
+      "resistance": "typ"
+    },
+    {
+      "capacitance": "rcworst",
+      "description": "ITF RCworst, resistance at 125 C",
+      "id": "rcworst",
+      "physical_stack_matches": true,
+      "process_stack": "rcworst",
+      "resistance": "rcworst"
+    },
+    {
+      "capacitance": "rcbest",
+      "description": "ITF RCbest, resistance at -40 C",
+      "id": "rcbest",
+      "physical_stack_matches": true,
+      "process_stack": "rcbest",
+      "resistance": "rcbest"
+    },
+    {
+      "capacitance": "cworst",
+      "description": "ITF Cworst, resistance at 25 C",
+      "id": "cworst",
+      "physical_stack_matches": true,
+      "process_stack": "cworst",
+      "resistance": "cworst"
+    },
+    {
+      "capacitance": "cbest",
+      "description": "ITF Cbest, resistance at 25 C",
+      "id": "cbest",
+      "physical_stack_matches": true,
+      "process_stack": "cbest",
+      "resistance": "cbest"
+    }
+  ],
+  "schema_version": 1,
+  "shared": {
+    "path": "shared.pb.json",
+    "sha256": "6fe55ed27dffaa8407700d9e0c4583399e52ab946d826f8404d92dcc7c0af1d5"
+  },
+  "technology_id": "ics55"
+}

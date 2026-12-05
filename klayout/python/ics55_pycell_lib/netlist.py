@@ -19,6 +19,9 @@ def _u(x):
 
 def pins(dev, p=None):
     """terminal names in symbol / subcircuit order"""
+    from . import extra2
+    if dev in extra2.DEVICES:
+        return extra2.pins(dev, p)
     if dev in MOSDEV:
         return ['D', 'G', 'S', 'B']
     if dev in ('ptap', 'pguard'):
@@ -33,8 +36,10 @@ def pins(dev, p=None):
 
 def instance(dev, p, name='0', nets=None, fmt='spice'):
     """one instance line (fmt 'spice' for ngspice, 'cdl' for LVS); None for taps"""
-    from . import extra
+    from . import extra, extra2
     nets = nets or pins(dev, p)
+    if dev in extra2.DEVICES:
+        return extra2.instance(dev, p, name, nets, fmt)
     if dev in MOSDEV:
         w = float(p['w'])
         if fmt == 'cdl':

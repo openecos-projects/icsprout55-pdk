@@ -1,0 +1,2705 @@
+{
+  "device_models": {
+    "device_model_mappings": [
+      {
+        "lvs_device_class_name": "nm1p2_svt_lp",
+        "model_name": "nm1p2_svt_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "pm1p2_svt_lp",
+        "model_name": "pm1p2_svt_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "nm1p2_hvt_lp",
+        "model_name": "nm1p2_hvt_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "pm1p2_hvt_lp",
+        "model_name": "pm1p2_hvt_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "nm1p2_lvt_lp",
+        "model_name": "nm1p2_lvt_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "pm1p2_lvt_lp",
+        "model_name": "pm1p2_lvt_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "nnat1p2_lp",
+        "model_name": "nnat1p2_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "nm2p5_lp",
+        "model_name": "nm2p5_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "pm2p5_lp",
+        "model_name": "pm2p5_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "nnat2p5_lp",
+        "model_name": "nnat2p5_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "nm3p3_lp",
+        "model_name": "nm3p3_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "pm3p3_lp",
+        "model_name": "pm3p3_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "nnat3p3_lp",
+        "model_name": "nnat3p3_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "nmod3p3_lp",
+        "model_name": "nmod3p3_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "pmod3p3_lp",
+        "model_name": "pmod3p3_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      },
+      {
+        "lvs_device_class_name": "nnatod3p3_lp",
+        "model_name": "nnatod3p3_lp",
+        "parameters": [
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "W",
+            "name": "w"
+          },
+          {
+            "lvs_parameter_factor": 1e-06,
+            "lvs_parameter_name": "L",
+            "name": "l"
+          }
+        ],
+        "spice_prefix": "X",
+        "terminal_names": [
+          "D",
+          "G",
+          "S",
+          "B"
+        ]
+      }
+    ]
+  },
+  "layers": [
+    {
+      "description": "DNW deep n-well",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 7
+      },
+      "name": "dnw",
+      "purpose": "PURPOSE_DNWELL"
+    },
+    {
+      "description": "NW n-well",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 9
+      },
+      "name": "nwell",
+      "purpose": "PURPOSE_NWELL"
+    },
+    {
+      "description": "p-well / substrate (no drawn layer: bulk outside NW, LVS pWell)",
+      "drw_gds_pair": {
+        "datatype": 100,
+        "layer": 9
+      },
+      "name": "pwell",
+      "purpose": "PURPOSE_PWELL"
+    },
+    {
+      "description": "ACT active area",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 2
+      },
+      "name": "active",
+      "purpose": "PURPOSE_DIFF"
+    },
+    {
+      "description": "NP n+ implant",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 52
+      },
+      "name": "nplus",
+      "purpose": "PURPOSE_N_IMPLANT"
+    },
+    {
+      "description": "PP p+ implant",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 53
+      },
+      "name": "pplus",
+      "purpose": "PURPOSE_P_IMPLANT"
+    },
+    {
+      "description": "POLY",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 41
+      },
+      "label_gds_pair": {
+        "datatype": 6,
+        "layer": 41
+      },
+      "name": "poly",
+      "purpose": "PURPOSE_METAL"
+    },
+    {
+      "description": "CT contact",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 72
+      },
+      "name": "contact",
+      "purpose": "PURPOSE_CONTACT"
+    },
+    {
+      "description": "MET1",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 81
+      },
+      "label_gds_pair": {
+        "datatype": 6,
+        "layer": 81
+      },
+      "name": "met1",
+      "purpose": "PURPOSE_METAL"
+    },
+    {
+      "description": "VIA1",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 91
+      },
+      "name": "via1",
+      "purpose": "PURPOSE_VIA"
+    },
+    {
+      "description": "MET2",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 82
+      },
+      "label_gds_pair": {
+        "datatype": 6,
+        "layer": 82
+      },
+      "name": "met2",
+      "purpose": "PURPOSE_METAL"
+    },
+    {
+      "description": "VIA2",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 92
+      },
+      "name": "via2",
+      "purpose": "PURPOSE_VIA"
+    },
+    {
+      "description": "MET3",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 83
+      },
+      "label_gds_pair": {
+        "datatype": 6,
+        "layer": 83
+      },
+      "name": "met3",
+      "purpose": "PURPOSE_METAL"
+    },
+    {
+      "description": "VIA3",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 93
+      },
+      "name": "via3",
+      "purpose": "PURPOSE_VIA"
+    },
+    {
+      "description": "MET4",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 84
+      },
+      "label_gds_pair": {
+        "datatype": 6,
+        "layer": 84
+      },
+      "name": "met4",
+      "purpose": "PURPOSE_METAL"
+    },
+    {
+      "description": "VIA4",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 94
+      },
+      "name": "via4",
+      "purpose": "PURPOSE_VIA"
+    },
+    {
+      "description": "MET5",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 85
+      },
+      "label_gds_pair": {
+        "datatype": 6,
+        "layer": 85
+      },
+      "name": "met5",
+      "purpose": "PURPOSE_METAL"
+    },
+    {
+      "description": "T4V2 top via (ITF TV)",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 113
+      },
+      "name": "t4v2",
+      "purpose": "PURPOSE_VIA"
+    },
+    {
+      "description": "T4M2 top metal (ITF TM)",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 103
+      },
+      "label_gds_pair": {
+        "datatype": 6,
+        "layer": 103
+      },
+      "name": "t4m2",
+      "purpose": "PURPOSE_METAL"
+    },
+    {
+      "description": "RV redistribution via (ITF RV)",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 120
+      },
+      "name": "rv",
+      "purpose": "PURPOSE_VIA"
+    },
+    {
+      "description": "RDL redistribution layer / ALPAD",
+      "drw_gds_pair": {
+        "datatype": 1,
+        "layer": 123
+      },
+      "label_gds_pair": {
+        "datatype": 6,
+        "layer": 123
+      },
+      "name": "rdl",
+      "purpose": "PURPOSE_METAL"
+    }
+  ],
+  "lvs_computed_layers": [
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "deep n-well (dnw)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 7
+        },
+        "name": "DNW",
+        "purpose": "PURPOSE_DNWELL"
+      },
+      "original_layer_name": "dnw"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "n-well (nWell)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 9
+        },
+        "name": "NWELL",
+        "purpose": "PURPOSE_NWELL"
+      },
+      "original_layer_name": "nwell"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "p-well / substrate (pWell)",
+        "drw_gds_pair": {
+          "datatype": 100,
+          "layer": 9
+        },
+        "name": "PWELL",
+        "purpose": "PURPOSE_PWELL"
+      },
+      "original_layer_name": "pwell"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "p-well in DNW (bpWell)",
+        "drw_gds_pair": {
+          "datatype": 100,
+          "layer": 9
+        },
+        "name": "BPWELL",
+        "purpose": "PURPOSE_PWELL"
+      },
+      "original_layer_name": "pwell"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "NSD diffusion (xRC NDIFF)",
+        "drw_gds_pair": {
+          "datatype": 101,
+          "layer": 2
+        },
+        "name": "NSD",
+        "purpose": "PURPOSE_N_IMPLANT"
+      },
+      "original_layer_name": "active",
+      "process_layer_name": "NSD"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "PSD diffusion (xRC PDIFF)",
+        "drw_gds_pair": {
+          "datatype": 102,
+          "layer": 2
+        },
+        "name": "PSD",
+        "purpose": "PURPOSE_P_IMPLANT"
+      },
+      "original_layer_name": "active",
+      "process_layer_name": "PSD"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "NTAP diffusion (xRC NDIFF)",
+        "drw_gds_pair": {
+          "datatype": 103,
+          "layer": 2
+        },
+        "name": "NTAP",
+        "purpose": "PURPOSE_NTAP"
+      },
+      "original_layer_name": "active",
+      "process_layer_name": "NTAP"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "PTAP diffusion (xRC PDIFF)",
+        "drw_gds_pair": {
+          "datatype": 104,
+          "layer": 2
+        },
+        "name": "PTAP",
+        "purpose": "PURPOSE_PTAP"
+      },
+      "original_layer_name": "active",
+      "process_layer_name": "PTAP"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "NPOLY (xRC NPOLY)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 41
+        },
+        "name": "NPOLY",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly",
+      "process_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "PPOLY (xRC NPOLY)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 41
+        },
+        "name": "PPOLY",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly",
+      "process_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "NGPOLY (xRC NPOLY)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 41
+        },
+        "name": "NGPOLY",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly",
+      "process_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "PGPOLY (xRC NPOLY)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 41
+        },
+        "name": "PGPOLY",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly",
+      "process_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "NPOCT (xRC CT_NP)",
+        "drw_gds_pair": {
+          "datatype": 102,
+          "layer": 72
+        },
+        "name": "NPOCT",
+        "purpose": "PURPOSE_CONTACT"
+      },
+      "original_layer_name": "contact",
+      "process_layer_name": "NPOCT"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "PPOCT (xRC CT_NP)",
+        "drw_gds_pair": {
+          "datatype": 102,
+          "layer": 72
+        },
+        "name": "PPOCT",
+        "purpose": "PURPOSE_CONTACT"
+      },
+      "original_layer_name": "contact",
+      "process_layer_name": "NPOCT"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "M1S (xRC M1)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 81
+        },
+        "name": "M1S",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "met1",
+      "process_layer_name": "met1"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "VA1 (xRC V1)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 91
+        },
+        "name": "VA1",
+        "purpose": "PURPOSE_VIA"
+      },
+      "original_layer_name": "via1",
+      "process_layer_name": "VA1"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "M2S (xRC M2)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 82
+        },
+        "name": "M2S",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "met2",
+      "process_layer_name": "met2"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "VA2 (xRC V2)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 92
+        },
+        "name": "VA2",
+        "purpose": "PURPOSE_VIA"
+      },
+      "original_layer_name": "via2",
+      "process_layer_name": "VA2"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "M3S (xRC M3)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 83
+        },
+        "name": "M3S",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "met3",
+      "process_layer_name": "met3"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "VA3 (xRC V3)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 93
+        },
+        "name": "VA3",
+        "purpose": "PURPOSE_VIA"
+      },
+      "original_layer_name": "via3",
+      "process_layer_name": "VA3"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "M4S (xRC M4)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 84
+        },
+        "name": "M4S",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "met4",
+      "process_layer_name": "met4"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "VA4 (xRC V4)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 94
+        },
+        "name": "VA4",
+        "purpose": "PURPOSE_VIA"
+      },
+      "original_layer_name": "via4",
+      "process_layer_name": "VA4"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "M5S (xRC M5)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 85
+        },
+        "name": "M5S",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "met5",
+      "process_layer_name": "met5"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "VA5 (xRC TV)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 113
+        },
+        "name": "VA5",
+        "purpose": "PURPOSE_VIA"
+      },
+      "original_layer_name": "t4v2",
+      "process_layer_name": "VA5"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "M6S (xRC TM)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 103
+        },
+        "name": "M6S",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "t4m2",
+      "process_layer_name": "t4m2"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "PAS (xRC RV)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 120
+        },
+        "name": "PAS",
+        "purpose": "PURPOSE_VIA"
+      },
+      "original_layer_name": "rv",
+      "process_layer_name": "PAS"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "APS (xRC RDL)",
+        "drw_gds_pair": {
+          "datatype": 1,
+          "layer": 123
+        },
+        "name": "APS",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "rdl",
+      "process_layer_name": "rdl"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "NDFCT contact on NSD / taps (xRC CT_ND)",
+        "drw_gds_pair": {
+          "datatype": 103,
+          "layer": 72
+        },
+        "name": "NDFCT",
+        "purpose": "PURPOSE_CONTACT"
+      },
+      "original_layer_name": "contact",
+      "process_layer_name": "NDFCT"
+    },
+    {
+      "kind": "KIND_REGULAR",
+      "layer_info": {
+        "description": "PDFCT contact on PSD / taps (xRC CT_PD)",
+        "drw_gds_pair": {
+          "datatype": 104,
+          "layer": 72
+        },
+        "name": "PDFCT",
+        "purpose": "PURPOSE_CONTACT"
+      },
+      "original_layer_name": "contact",
+      "process_layer_name": "PDFCT"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NCORE_SVT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NCORE_HVT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NCORE_LVT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NCORE_NT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "PCORE_SVT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "PCORE_HVT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "PCORE_LVT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NPD_HDSRAM_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NPG_HDSRAM_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "PCORE_HDSRAM_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NPD_DPHDSRAM_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NPG_DPHDSRAM_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "PCORE_DPHDSRAM_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NIO1_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NIO1_NT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NIO1_OD_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NIO1_OD_NT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "PIO1_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "PIO1_OD_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NIO2_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NIO2_NT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NIO2_OD_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NIO2_OD_NT_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "PIO2_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "PIO2_OD_GATE",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NWVARCORE_VAR",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NWVARIO1_VAR",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    },
+    {
+      "kind": "KIND_DEVICE_INTERNAL",
+      "layer_info": {
+        "description": "gate (cut out of the poly): the capacitances of the device model",
+        "drw_gds_pair": {
+          "datatype": 201,
+          "layer": 41
+        },
+        "name": "NWVARIO2_VAR",
+        "purpose": "PURPOSE_METAL"
+      },
+      "original_layer_name": "poly"
+    }
+  ],
+  "name": "ics55",
+  "process_parasitics": {
+    "capacitance": {
+      "overlaps": [
+        {
+          "bottom_layer_name": "nwell",
+          "capacitance": 115.3275,
+          "top_layer_name": "poly"
+        },
+        {
+          "bottom_layer_name": "pwell",
+          "capacitance": 115.3275,
+          "top_layer_name": "poly"
+        },
+        {
+          "bottom_layer_name": "nwell",
+          "capacitance": 62.1694,
+          "top_layer_name": "met1"
+        },
+        {
+          "bottom_layer_name": "pwell",
+          "capacitance": 62.1694,
+          "top_layer_name": "met1"
+        },
+        {
+          "bottom_layer_name": "nwell",
+          "capacitance": 42.7244,
+          "top_layer_name": "met2"
+        },
+        {
+          "bottom_layer_name": "pwell",
+          "capacitance": 42.7244,
+          "top_layer_name": "met2"
+        },
+        {
+          "bottom_layer_name": "nwell",
+          "capacitance": 33.1119,
+          "top_layer_name": "met3"
+        },
+        {
+          "bottom_layer_name": "pwell",
+          "capacitance": 33.1119,
+          "top_layer_name": "met3"
+        },
+        {
+          "bottom_layer_name": "nwell",
+          "capacitance": 27.9911,
+          "top_layer_name": "met4"
+        },
+        {
+          "bottom_layer_name": "pwell",
+          "capacitance": 27.9911,
+          "top_layer_name": "met4"
+        },
+        {
+          "bottom_layer_name": "nwell",
+          "capacitance": 24.191,
+          "top_layer_name": "met5"
+        },
+        {
+          "bottom_layer_name": "pwell",
+          "capacitance": 24.191,
+          "top_layer_name": "met5"
+        },
+        {
+          "bottom_layer_name": "nwell",
+          "capacitance": 11.1495,
+          "top_layer_name": "t4m2"
+        },
+        {
+          "bottom_layer_name": "pwell",
+          "capacitance": 11.1495,
+          "top_layer_name": "t4m2"
+        },
+        {
+          "bottom_layer_name": "nwell",
+          "capacitance": 6.3701,
+          "top_layer_name": "rdl"
+        },
+        {
+          "bottom_layer_name": "pwell",
+          "capacitance": 6.3701,
+          "top_layer_name": "rdl"
+        },
+        {
+          "bottom_layer_name": "active",
+          "capacitance": 113.7829,
+          "top_layer_name": "met1"
+        },
+        {
+          "bottom_layer_name": "poly",
+          "capacitance": 154.3156,
+          "top_layer_name": "met1"
+        },
+        {
+          "bottom_layer_name": "active",
+          "capacitance": 58.0433,
+          "top_layer_name": "met2"
+        },
+        {
+          "bottom_layer_name": "poly",
+          "capacitance": 65.0516,
+          "top_layer_name": "met2"
+        },
+        {
+          "bottom_layer_name": "met1",
+          "capacitance": 231.929,
+          "top_layer_name": "met2"
+        },
+        {
+          "bottom_layer_name": "active",
+          "capacitance": 40.0003,
+          "top_layer_name": "met3"
+        },
+        {
+          "bottom_layer_name": "poly",
+          "capacitance": 42.6293,
+          "top_layer_name": "met3"
+        },
+        {
+          "bottom_layer_name": "met1",
+          "capacitance": 67.2611,
+          "top_layer_name": "met3"
+        },
+        {
+          "bottom_layer_name": "met2",
+          "capacitance": 232.789,
+          "top_layer_name": "met3"
+        },
+        {
+          "bottom_layer_name": "active",
+          "capacitance": 32.0547,
+          "top_layer_name": "met4"
+        },
+        {
+          "bottom_layer_name": "poly",
+          "capacitance": 33.4596,
+          "top_layer_name": "met4"
+        },
+        {
+          "bottom_layer_name": "met1",
+          "capacitance": 43.8396,
+          "top_layer_name": "met4"
+        },
+        {
+          "bottom_layer_name": "met2",
+          "capacitance": 68.0984,
+          "top_layer_name": "met4"
+        },
+        {
+          "bottom_layer_name": "met3",
+          "capacitance": 233.674,
+          "top_layer_name": "met4"
+        },
+        {
+          "bottom_layer_name": "active",
+          "capacitance": 26.916,
+          "top_layer_name": "met5"
+        },
+        {
+          "bottom_layer_name": "poly",
+          "capacitance": 27.867,
+          "top_layer_name": "met5"
+        },
+        {
+          "bottom_layer_name": "met1",
+          "capacitance": 33.8029,
+          "top_layer_name": "met5"
+        },
+        {
+          "bottom_layer_name": "met2",
+          "capacitance": 43.992,
+          "top_layer_name": "met5"
+        },
+        {
+          "bottom_layer_name": "met3",
+          "capacitance": 68.2264,
+          "top_layer_name": "met5"
+        },
+        {
+          "bottom_layer_name": "met4",
+          "capacitance": 233.716,
+          "top_layer_name": "met5"
+        },
+        {
+          "bottom_layer_name": "active",
+          "capacitance": 12.2207,
+          "top_layer_name": "t4m2"
+        },
+        {
+          "bottom_layer_name": "poly",
+          "capacitance": 12.5376,
+          "top_layer_name": "t4m2"
+        },
+        {
+          "bottom_layer_name": "met1",
+          "capacitance": 14.5165,
+          "top_layer_name": "t4m2"
+        },
+        {
+          "bottom_layer_name": "met2",
+          "capacitance": 17.1665,
+          "top_layer_name": "t4m2"
+        },
+        {
+          "bottom_layer_name": "met3",
+          "capacitance": 21.1551,
+          "top_layer_name": "t4m2"
+        },
+        {
+          "bottom_layer_name": "met4",
+          "capacitance": 27.883,
+          "top_layer_name": "t4m2"
+        },
+        {
+          "bottom_layer_name": "met5",
+          "capacitance": 41.641,
+          "top_layer_name": "t4m2"
+        },
+        {
+          "bottom_layer_name": "active",
+          "capacitance": 6.7886,
+          "top_layer_name": "rdl"
+        },
+        {
+          "bottom_layer_name": "poly",
+          "capacitance": 6.9154,
+          "top_layer_name": "rdl"
+        },
+        {
+          "bottom_layer_name": "met1",
+          "capacitance": 7.6197,
+          "top_layer_name": "rdl"
+        },
+        {
+          "bottom_layer_name": "met2",
+          "capacitance": 8.453,
+          "top_layer_name": "rdl"
+        },
+        {
+          "bottom_layer_name": "met3",
+          "capacitance": 9.5064,
+          "top_layer_name": "rdl"
+        },
+        {
+          "bottom_layer_name": "met4",
+          "capacitance": 10.8837,
+          "top_layer_name": "rdl"
+        },
+        {
+          "bottom_layer_name": "met5",
+          "capacitance": 12.7239,
+          "top_layer_name": "rdl"
+        },
+        {
+          "bottom_layer_name": "t4m2",
+          "capacitance": 42.4126,
+          "top_layer_name": "rdl"
+        }
+      ],
+      "sideoverlaps": [
+        {
+          "capacitance": 34.3341,
+          "in_layer_name": "poly",
+          "out_layer_name": "nwell"
+        },
+        {
+          "capacitance": 34.3341,
+          "in_layer_name": "poly",
+          "out_layer_name": "pwell"
+        },
+        {
+          "capacitance": 29.4082,
+          "in_layer_name": "met1",
+          "out_layer_name": "nwell"
+        },
+        {
+          "capacitance": 29.4082,
+          "in_layer_name": "met1",
+          "out_layer_name": "pwell"
+        },
+        {
+          "capacitance": 25.2375,
+          "in_layer_name": "met2",
+          "out_layer_name": "nwell"
+        },
+        {
+          "capacitance": 25.2375,
+          "in_layer_name": "met2",
+          "out_layer_name": "pwell"
+        },
+        {
+          "capacitance": 22.9676,
+          "in_layer_name": "met3",
+          "out_layer_name": "nwell"
+        },
+        {
+          "capacitance": 22.9676,
+          "in_layer_name": "met3",
+          "out_layer_name": "pwell"
+        },
+        {
+          "capacitance": 21.8156,
+          "in_layer_name": "met4",
+          "out_layer_name": "nwell"
+        },
+        {
+          "capacitance": 21.8156,
+          "in_layer_name": "met4",
+          "out_layer_name": "pwell"
+        },
+        {
+          "capacitance": 22.1636,
+          "in_layer_name": "met5",
+          "out_layer_name": "nwell"
+        },
+        {
+          "capacitance": 22.1636,
+          "in_layer_name": "met5",
+          "out_layer_name": "pwell"
+        },
+        {
+          "capacitance": 29.1815,
+          "in_layer_name": "t4m2",
+          "out_layer_name": "nwell"
+        },
+        {
+          "capacitance": 29.1815,
+          "in_layer_name": "t4m2",
+          "out_layer_name": "pwell"
+        },
+        {
+          "capacitance": 26.7072,
+          "in_layer_name": "rdl",
+          "out_layer_name": "nwell"
+        },
+        {
+          "capacitance": 26.7072,
+          "in_layer_name": "rdl",
+          "out_layer_name": "pwell"
+        },
+        {
+          "capacitance": 35.9123,
+          "in_layer_name": "met1",
+          "out_layer_name": "active"
+        },
+        {
+          "capacitance": 39.6339,
+          "in_layer_name": "met1",
+          "out_layer_name": "poly"
+        },
+        {
+          "capacitance": 27.9402,
+          "in_layer_name": "met2",
+          "out_layer_name": "active"
+        },
+        {
+          "capacitance": 29.0176,
+          "in_layer_name": "met2",
+          "out_layer_name": "poly"
+        },
+        {
+          "capacitance": 42.5025,
+          "in_layer_name": "met2",
+          "out_layer_name": "met1"
+        },
+        {
+          "capacitance": 24.565,
+          "in_layer_name": "met3",
+          "out_layer_name": "active"
+        },
+        {
+          "capacitance": 25.102,
+          "in_layer_name": "met3",
+          "out_layer_name": "poly"
+        },
+        {
+          "capacitance": 29.2732,
+          "in_layer_name": "met3",
+          "out_layer_name": "met1"
+        },
+        {
+          "capacitance": 42.5027,
+          "in_layer_name": "met3",
+          "out_layer_name": "met2"
+        },
+        {
+          "capacitance": 22.93,
+          "in_layer_name": "met4",
+          "out_layer_name": "active"
+        },
+        {
+          "capacitance": 23.2739,
+          "in_layer_name": "met4",
+          "out_layer_name": "poly"
+        },
+        {
+          "capacitance": 25.5899,
+          "in_layer_name": "met4",
+          "out_layer_name": "met1"
+        },
+        {
+          "capacitance": 29.6253,
+          "in_layer_name": "met4",
+          "out_layer_name": "met2"
+        },
+        {
+          "capacitance": 42.859,
+          "in_layer_name": "met4",
+          "out_layer_name": "met3"
+        },
+        {
+          "capacitance": 23.104,
+          "in_layer_name": "met5",
+          "out_layer_name": "active"
+        },
+        {
+          "capacitance": 23.38,
+          "in_layer_name": "met5",
+          "out_layer_name": "poly"
+        },
+        {
+          "capacitance": 25.0914,
+          "in_layer_name": "met5",
+          "out_layer_name": "met1"
+        },
+        {
+          "capacitance": 27.585,
+          "in_layer_name": "met5",
+          "out_layer_name": "met2"
+        },
+        {
+          "capacitance": 32.0926,
+          "in_layer_name": "met5",
+          "out_layer_name": "met3"
+        },
+        {
+          "capacitance": 46.3282,
+          "in_layer_name": "met5",
+          "out_layer_name": "met4"
+        },
+        {
+          "capacitance": 30.208,
+          "in_layer_name": "t4m2",
+          "out_layer_name": "active"
+        },
+        {
+          "capacitance": 30.5326,
+          "in_layer_name": "t4m2",
+          "out_layer_name": "poly"
+        },
+        {
+          "capacitance": 32.2331,
+          "in_layer_name": "t4m2",
+          "out_layer_name": "met1"
+        },
+        {
+          "capacitance": 34.279,
+          "in_layer_name": "t4m2",
+          "out_layer_name": "met2"
+        },
+        {
+          "capacitance": 36.9565,
+          "in_layer_name": "t4m2",
+          "out_layer_name": "met3"
+        },
+        {
+          "capacitance": 40.6969,
+          "in_layer_name": "t4m2",
+          "out_layer_name": "met4"
+        },
+        {
+          "capacitance": 46.4521,
+          "in_layer_name": "t4m2",
+          "out_layer_name": "met5"
+        },
+        {
+          "capacitance": 27.3156,
+          "in_layer_name": "rdl",
+          "out_layer_name": "active"
+        },
+        {
+          "capacitance": 27.4907,
+          "in_layer_name": "rdl",
+          "out_layer_name": "poly"
+        },
+        {
+          "capacitance": 28.3859,
+          "in_layer_name": "rdl",
+          "out_layer_name": "met1"
+        },
+        {
+          "capacitance": 29.3644,
+          "in_layer_name": "rdl",
+          "out_layer_name": "met2"
+        },
+        {
+          "capacitance": 30.5048,
+          "in_layer_name": "rdl",
+          "out_layer_name": "met3"
+        },
+        {
+          "capacitance": 31.8303,
+          "in_layer_name": "rdl",
+          "out_layer_name": "met4"
+        },
+        {
+          "capacitance": 33.4607,
+          "in_layer_name": "rdl",
+          "out_layer_name": "met5"
+        },
+        {
+          "capacitance": 49.2788,
+          "in_layer_name": "rdl",
+          "out_layer_name": "t4m2"
+        },
+        {
+          "capacitance": 8.4232,
+          "in_layer_name": "poly",
+          "out_layer_name": "met1"
+        },
+        {
+          "capacitance": 2.9316,
+          "in_layer_name": "poly",
+          "out_layer_name": "met2"
+        },
+        {
+          "capacitance": 1.4221,
+          "in_layer_name": "poly",
+          "out_layer_name": "met3"
+        },
+        {
+          "capacitance": 0.8465,
+          "in_layer_name": "poly",
+          "out_layer_name": "met4"
+        },
+        {
+          "capacitance": 0.5626,
+          "in_layer_name": "poly",
+          "out_layer_name": "met5"
+        },
+        {
+          "capacitance": 0.2345,
+          "in_layer_name": "poly",
+          "out_layer_name": "t4m2"
+        },
+        {
+          "capacitance": 0.0418,
+          "in_layer_name": "poly",
+          "out_layer_name": "rdl"
+        },
+        {
+          "capacitance": 18.05,
+          "in_layer_name": "met1",
+          "out_layer_name": "met2"
+        },
+        {
+          "capacitance": 5.6319,
+          "in_layer_name": "met1",
+          "out_layer_name": "met3"
+        },
+        {
+          "capacitance": 3.009,
+          "in_layer_name": "met1",
+          "out_layer_name": "met4"
+        },
+        {
+          "capacitance": 1.9217,
+          "in_layer_name": "met1",
+          "out_layer_name": "met5"
+        },
+        {
+          "capacitance": 1.0107,
+          "in_layer_name": "met1",
+          "out_layer_name": "t4m2"
+        },
+        {
+          "capacitance": 0.5811,
+          "in_layer_name": "met1",
+          "out_layer_name": "rdl"
+        },
+        {
+          "capacitance": 20.1495,
+          "in_layer_name": "met2",
+          "out_layer_name": "met3"
+        },
+        {
+          "capacitance": 6.9965,
+          "in_layer_name": "met2",
+          "out_layer_name": "met4"
+        },
+        {
+          "capacitance": 3.9809,
+          "in_layer_name": "met2",
+          "out_layer_name": "met5"
+        },
+        {
+          "capacitance": 1.6792,
+          "in_layer_name": "met2",
+          "out_layer_name": "t4m2"
+        },
+        {
+          "capacitance": 0.8231,
+          "in_layer_name": "met2",
+          "out_layer_name": "rdl"
+        },
+        {
+          "capacitance": 21.7922,
+          "in_layer_name": "met3",
+          "out_layer_name": "met4"
+        },
+        {
+          "capacitance": 8.122,
+          "in_layer_name": "met3",
+          "out_layer_name": "met5"
+        },
+        {
+          "capacitance": 2.8638,
+          "in_layer_name": "met3",
+          "out_layer_name": "t4m2"
+        },
+        {
+          "capacitance": 1.3319,
+          "in_layer_name": "met3",
+          "out_layer_name": "rdl"
+        },
+        {
+          "capacitance": 22.7121,
+          "in_layer_name": "met4",
+          "out_layer_name": "met5"
+        },
+        {
+          "capacitance": 4.549,
+          "in_layer_name": "met4",
+          "out_layer_name": "t4m2"
+        },
+        {
+          "capacitance": 1.8913,
+          "in_layer_name": "met4",
+          "out_layer_name": "rdl"
+        },
+        {
+          "capacitance": 8.7356,
+          "in_layer_name": "met5",
+          "out_layer_name": "t4m2"
+        },
+        {
+          "capacitance": 3.1835,
+          "in_layer_name": "met5",
+          "out_layer_name": "rdl"
+        },
+        {
+          "capacitance": 21.3014,
+          "in_layer_name": "t4m2",
+          "out_layer_name": "rdl"
+        }
+      ],
+      "sidewalls": [
+        {
+          "capacitance": 8.7062,
+          "layer_name": "poly",
+          "offset": 0.01873
+        },
+        {
+          "capacitance": 13.0209,
+          "layer_name": "met1",
+          "offset": 0.04997
+        },
+        {
+          "capacitance": 13.9789,
+          "layer_name": "met2",
+          "offset": 0.06425
+        },
+        {
+          "capacitance": 14.7963,
+          "layer_name": "met3",
+          "offset": 0.07324
+        },
+        {
+          "capacitance": 15.3457,
+          "layer_name": "met4",
+          "offset": 0.07953
+        },
+        {
+          "capacitance": 18.8558,
+          "layer_name": "met5",
+          "offset": 0.09935
+        },
+        {
+          "capacitance": 75.244,
+          "layer_name": "t4m2",
+          "offset": 0.25202
+        },
+        {
+          "capacitance": 75.8829,
+          "layer_name": "rdl",
+          "offset": -0.52894
+        }
+      ],
+      "substrates": [
+        {
+          "area_capacitance": 115.3275,
+          "layer_name": "poly",
+          "perimeter_capacitance": 34.3341
+        },
+        {
+          "area_capacitance": 62.1694,
+          "layer_name": "met1",
+          "perimeter_capacitance": 29.4082
+        },
+        {
+          "area_capacitance": 42.7244,
+          "layer_name": "met2",
+          "perimeter_capacitance": 25.2375
+        },
+        {
+          "area_capacitance": 33.1119,
+          "layer_name": "met3",
+          "perimeter_capacitance": 22.9676
+        },
+        {
+          "area_capacitance": 27.9911,
+          "layer_name": "met4",
+          "perimeter_capacitance": 21.8156
+        },
+        {
+          "area_capacitance": 24.191,
+          "layer_name": "met5",
+          "perimeter_capacitance": 22.1636
+        },
+        {
+          "area_capacitance": 11.1495,
+          "layer_name": "t4m2",
+          "perimeter_capacitance": 29.1815
+        },
+        {
+          "area_capacitance": 6.3701,
+          "layer_name": "rdl",
+          "perimeter_capacitance": 26.7072
+        }
+      ]
+    },
+    "resistance": {
+      "contacts": [
+        {
+          "contact_name": "NPOCT",
+          "device_layer_name": "poly",
+          "layer_above": "met1",
+          "resistance": 30000.0
+        },
+        {
+          "contact_name": "NDFCT",
+          "device_layer_name": "active",
+          "layer_above": "met1",
+          "resistance": 37000.0
+        },
+        {
+          "contact_name": "PDFCT",
+          "device_layer_name": "active",
+          "layer_above": "met1",
+          "resistance": 36000.0
+        }
+      ],
+      "layers": [
+        {
+          "layer_name": "poly",
+          "resistance": 11100.0
+        },
+        {
+          "layer_name": "met1",
+          "resistance": 112.2
+        },
+        {
+          "layer_name": "met2",
+          "resistance": 91.4
+        },
+        {
+          "layer_name": "met3",
+          "resistance": 91.4
+        },
+        {
+          "layer_name": "met4",
+          "resistance": 91.4
+        },
+        {
+          "layer_name": "met5",
+          "resistance": 91.4
+        },
+        {
+          "layer_name": "t4m2",
+          "resistance": 23.9
+        },
+        {
+          "layer_name": "rdl",
+          "resistance": 15.1
+        }
+      ],
+      "vias": [
+        {
+          "resistance": 2000.0,
+          "via_name": "via1"
+        },
+        {
+          "resistance": 2000.0,
+          "via_name": "via2"
+        },
+        {
+          "resistance": 2000.0,
+          "via_name": "via3"
+        },
+        {
+          "resistance": 2000.0,
+          "via_name": "via4"
+        },
+        {
+          "resistance": 250.0,
+          "via_name": "t4v2"
+        },
+        {
+          "resistance": 80.0,
+          "via_name": "rv"
+        }
+      ]
+    },
+    "side_halo": 8.0
+  },
+  "process_stack": {
+    "layers": [
+      {
+        "layer_type": "LAYER_TYPE_SUBSTRATE",
+        "name": "subs",
+        "substrate_layer": {
+          "height": 0.2536,
+          "reference": "fox",
+          "thickness": 0.33
+        }
+      },
+      {
+        "layer_type": "LAYER_TYPE_NWELL",
+        "name": "nwell",
+        "nwell_layer": {
+          "reference": "fox",
+          "z": 0.0
+        }
+      },
+      {
+        "diffusion_layer": {
+          "contact_above": {
+            "layer_below": "NSD",
+            "metal_above": "met1",
+            "name": "NDFCT",
+            "spacing": 0.11,
+            "thickness": 0.4464,
+            "width": 0.09
+          },
+          "reference": "fox",
+          "z": 0.0
+        },
+        "layer_type": "LAYER_TYPE_DIFFUSION",
+        "name": "NSD"
+      },
+      {
+        "diffusion_layer": {
+          "contact_above": {
+            "layer_below": "PSD",
+            "metal_above": "met1",
+            "name": "PDFCT",
+            "spacing": 0.11,
+            "thickness": 0.4464,
+            "width": 0.09
+          },
+          "reference": "fox",
+          "z": 0.0
+        },
+        "layer_type": "LAYER_TYPE_DIFFUSION",
+        "name": "PSD"
+      },
+      {
+        "diffusion_layer": {
+          "reference": "fox",
+          "z": 0.0
+        },
+        "layer_type": "LAYER_TYPE_DIFFUSION",
+        "name": "NTAP"
+      },
+      {
+        "diffusion_layer": {
+          "reference": "fox",
+          "z": 0.0
+        },
+        "layer_type": "LAYER_TYPE_DIFFUSION",
+        "name": "PTAP"
+      },
+      {
+        "field_oxide_layer": {
+          "dielectric_k": 3.6
+        },
+        "layer_type": "LAYER_TYPE_FIELD_OXIDE",
+        "name": "fox"
+      },
+      {
+        "layer_type": "LAYER_TYPE_METAL",
+        "metal_layer": {
+          "contact_above": {
+            "layer_below": "poly",
+            "metal_above": "met1",
+            "name": "NPOCT",
+            "spacing": 0.11,
+            "thickness": 0.2333,
+            "width": 0.09
+          },
+          "thickness": 0.1111,
+          "z": 0.102
+        },
+        "name": "poly"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 3.6,
+          "reference": "poly",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.0044,
+          "thickness_where_no_metal": 0.0
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "po_sp1"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 6.3,
+          "reference": "po_sp1",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.01,
+          "thickness_where_no_metal": 0.0
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "po_sp2"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 6.3,
+          "reference": "po_sp2",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.03,
+          "thickness_where_no_metal": 0.0
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "po_sp3"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 6.3,
+          "reference": "po_sp3",
+          "thickness_over_metal": 0.03,
+          "thickness_sidewall": 0.0233,
+          "thickness_where_no_metal": 0.0389
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "ild1a"
+      },
+      {
+        "layer_type": "LAYER_TYPE_SIMPLE_DIELECTRIC",
+        "name": "ild1b1",
+        "simple_dielectric_layer": {
+          "dielectric_k": 3.6,
+          "reference": "ild1a"
+        }
+      },
+      {
+        "layer_type": "LAYER_TYPE_METAL",
+        "metal_layer": {
+          "contact_above": {
+            "layer_below": "met1",
+            "metal_above": "met2",
+            "name": "VA1",
+            "spacing": 0.11,
+            "thickness": 0.1333,
+            "width": 0.09
+          },
+          "thickness": 0.2,
+          "z": 0.4464
+        },
+        "name": "met1"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 3.6,
+          "reference": "met1",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.0111
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "ild1b2"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 4.5,
+          "reference": "ild1b2",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.0444
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd1a"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 2.7,
+          "reference": "imd1a",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.2
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd1b"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 4.5,
+          "reference": "imd1b",
+          "thickness_over_metal": 0.0556,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.2556
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd2a"
+      },
+      {
+        "layer_type": "LAYER_TYPE_SIMPLE_DIELECTRIC",
+        "name": "imd2b1",
+        "simple_dielectric_layer": {
+          "dielectric_k": 2.7,
+          "reference": "imd2a"
+        }
+      },
+      {
+        "layer_type": "LAYER_TYPE_METAL",
+        "metal_layer": {
+          "contact_above": {
+            "layer_below": "met2",
+            "metal_above": "met3",
+            "name": "VA2",
+            "spacing": 0.11,
+            "thickness": 0.1333,
+            "width": 0.09
+          },
+          "thickness": 0.2333,
+          "z": 0.7798
+        },
+        "name": "met2"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 2.7,
+          "reference": "met2",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.2333
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd2b2"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 4.5,
+          "reference": "imd2b2",
+          "thickness_over_metal": 0.0556,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.2889
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd3a"
+      },
+      {
+        "layer_type": "LAYER_TYPE_SIMPLE_DIELECTRIC",
+        "name": "imd3b1",
+        "simple_dielectric_layer": {
+          "dielectric_k": 2.7,
+          "reference": "imd3a"
+        }
+      },
+      {
+        "layer_type": "LAYER_TYPE_METAL",
+        "metal_layer": {
+          "contact_above": {
+            "layer_below": "met3",
+            "metal_above": "met4",
+            "name": "VA3",
+            "spacing": 0.11,
+            "thickness": 0.1333,
+            "width": 0.09
+          },
+          "thickness": 0.2333,
+          "z": 1.1464
+        },
+        "name": "met3"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 2.7,
+          "reference": "met3",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.2333
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd3b2"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 4.5,
+          "reference": "imd3b2",
+          "thickness_over_metal": 0.0556,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.2889
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd4a"
+      },
+      {
+        "layer_type": "LAYER_TYPE_SIMPLE_DIELECTRIC",
+        "name": "imd4b1",
+        "simple_dielectric_layer": {
+          "dielectric_k": 2.7,
+          "reference": "imd4a"
+        }
+      },
+      {
+        "layer_type": "LAYER_TYPE_METAL",
+        "metal_layer": {
+          "contact_above": {
+            "layer_below": "met4",
+            "metal_above": "met5",
+            "name": "VA4",
+            "spacing": 0.11,
+            "thickness": 0.1333,
+            "width": 0.09
+          },
+          "thickness": 0.2333,
+          "z": 1.5131
+        },
+        "name": "met4"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 2.7,
+          "reference": "met4",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.2333
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd4b2"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 4.5,
+          "reference": "imd4b2",
+          "thickness_over_metal": 0.0556,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.2889
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd5a"
+      },
+      {
+        "layer_type": "LAYER_TYPE_SIMPLE_DIELECTRIC",
+        "name": "imd5b1",
+        "simple_dielectric_layer": {
+          "dielectric_k": 2.7,
+          "reference": "imd5a"
+        }
+      },
+      {
+        "layer_type": "LAYER_TYPE_METAL",
+        "metal_layer": {
+          "contact_above": {
+            "layer_below": "met5",
+            "metal_above": "t4m2",
+            "name": "VA5",
+            "spacing": 0.34,
+            "thickness": 0.8611,
+            "width": 0.36
+          },
+          "thickness": 0.2333,
+          "z": 1.8798
+        },
+        "name": "met5"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 2.7,
+          "reference": "met5",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.2333
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd5b2"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 6.3,
+          "reference": "imd5b2",
+          "thickness_over_metal": 0.0833,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.3167
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd7a"
+      },
+      {
+        "layer_type": "LAYER_TYPE_SIMPLE_DIELECTRIC",
+        "name": "imd7b2",
+        "simple_dielectric_layer": {
+          "dielectric_k": 3.6,
+          "reference": "imd7a"
+        }
+      },
+      {
+        "layer_type": "LAYER_TYPE_METAL",
+        "metal_layer": {
+          "contact_above": {
+            "layer_below": "t4m2",
+            "metal_above": "rdl",
+            "name": "PAS",
+            "spacing": 3.0,
+            "thickness": 0.8333,
+            "width": 3.0
+          },
+          "thickness": 1.0,
+          "z": 2.9742
+        },
+        "name": "t4m2"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 3.6,
+          "reference": "t4m2",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 1.0
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd7b1"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 6.3,
+          "reference": "imd7b1",
+          "thickness_over_metal": 0.0833,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 1.0833
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "pass1"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 3.6,
+          "reference": "pass1",
+          "thickness_over_metal": 0.4444,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 1.5278
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "pass2"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 6.3,
+          "reference": "pass2",
+          "thickness_over_metal": 0.0833,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 1.6111
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "pass3"
+      },
+      {
+        "layer_type": "LAYER_TYPE_SIMPLE_DIELECTRIC",
+        "name": "pass4",
+        "simple_dielectric_layer": {
+          "dielectric_k": 3.6,
+          "reference": "pass3"
+        }
+      },
+      {
+        "layer_type": "LAYER_TYPE_METAL",
+        "metal_layer": {
+          "thickness": 1.6111,
+          "z": 4.8076
+        },
+        "name": "rdl"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 3.6,
+          "reference": "rdl",
+          "thickness_over_metal": 0.4444,
+          "thickness_sidewall": 0.4444,
+          "thickness_where_no_metal": 0.4444
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "pass5"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 6.3,
+          "reference": "pass5",
+          "thickness_over_metal": 0.6667,
+          "thickness_sidewall": 0.6667,
+          "thickness_where_no_metal": 1.1111
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "pass6"
+      },
+      {
+        "layer_type": "LAYER_TYPE_SIMPLE_DIELECTRIC",
+        "name": "air",
+        "simple_dielectric_layer": {
+          "dielectric_k": 1.0,
+          "reference": "pass6"
+        }
+      }
+    ]
+  },
+  "substrate": {
+    "lvs_layer_names": [
+      "PWELL",
+      "PTAP"
+    ],
+    "net_names": [
+      "VSUBS"
+    ],
+    "well_lvs_layer_names": [
+      "NWELL"
+    ]
+  }
+}

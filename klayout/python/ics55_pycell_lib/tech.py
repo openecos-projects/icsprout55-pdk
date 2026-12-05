@@ -26,6 +26,10 @@ LAYERS = {
     'MET1mom': (81, 10), 'MET2mom': (82, 10), 'MET3mom': (83, 10), 'MET4mom': (84, 10),
     'MET5mom': (85, 10), 'MET1dmblk': (81, 3), 'MET2dmblk': (82, 3), 'MET3dmblk': (83, 3),
     'MET4dmblk': (84, 3), 'MET5dmblk': (85, 3), 'MOMLVS1': (323, 12), 'MOMTER': (282, 12),
+    # used by the devices of extra2.py (3-terminal resistors, varactors, BJTs, wells, RDL)
+    'DNW': (7, 1), 'DGOX': (27, 1), 'RDL': (123, 1), 'ALPADres': (122, 4),
+    'BJT': (195, 12), 'VARAM': (193, 12), 'RESCKTLVS': (314, 12), 'RES3TPOLY': (329, 12),
+    'RFTER': (243, 12), 'METBLK': (361, 12), 'RDLpin': (123, 6),
 }
 
 # Metal name of the Magic generator -> (drawing layer, resistor marker, pin layer)
@@ -69,12 +73,16 @@ TYPES.update({
     'hrp': ['HRP'], 'hrpblk': ['HRPBLK'],
     # not Magic types: markers of the devices of extra.py
     'actres': ['ACTres'], 'nwres': ['NW1res'], 'momlvs1': ['MOMLVS1'], 'momter': ['MOMTER'],
+    # markers and layers of extra2.py
+    'dnwell': ['DNW'], 'dgox': ['DGOX'], 'rdl': ['RDL'], 'alpadres': ['ALPADres'],
+    'bjtmk': ['BJT'], 'varam': ['VARAM'], 'resckt': ['RESCKTLVS'], 'res3t': ['RES3TPOLY'],
+    'rfter': ['RFTER'], 'metblk': ['METBLK'],
 })
 for _i in range(1, 6):
     TYPES['m%dmom' % _i] = ['MET%dmom' % _i]
     TYPES['m%ddmblk' % _i] = ['MET%ddmblk' % _i]
 # pin (port) layer per Magic metal type
-PINLAYER = {'m1': 'MET1', 'm2': 'MET2', 'm3': 'MET3', 'm4': 'MET4', 'm5': 'MET5', 'm6': 'T4M2'}
+PINLAYER = {'rdl': 'RDL', 'm1': 'MET1', 'm2': 'MET2', 'm3': 'MET3', 'm4': 'MET4', 'm5': 'MET5', 'm6': 'T4M2'}
 
 # Design rules (um): the R array of ics55.tcl, same names and values.
 R = {
