@@ -179,6 +179,10 @@ for name in [x.strip() for x in opt["layers"].split(",") if x.strip()]:
                         pya.Vector(step_x, 0), pya.Vector(0, step_y),
                         pya.Point(shift, shift), None, pya.Vector(0, 0), None, pya.Box())
         n = sum(i.size() for i in top.each_inst() if i.cell_index == fc.cell_index())
+        if n == 0 and fc.parent_cells() == 0:
+            # nothing fitted: drop the cell, else it is a second top cell (KLayout LVS
+            # "multiple top cells")
+            fc.delete()
         n_total += n
         placed = region((g, 2))
         report.append("%-5s %-10s %8d" % (name, "%gx%g" % (w, h), n))

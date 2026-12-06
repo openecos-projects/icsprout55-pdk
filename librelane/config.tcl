@@ -8,12 +8,17 @@ if { ![info exist ::env(STD_CELL_LIBRARY)] } {
     set ::env(STD_CELL_LIBRARY) "ICsprout55_9TSVT_basic"
 }
 
-# IO library: the generated ics55io (default since 2026-12-03: the vendor IC055L_GPIO3P3V_CDG GDS has
-# no active / gate poly layers, SYMBI-94, so it cannot be used), or the vendor one with
-# --pad IC055L_GPIO3P3V_CDG / PAD_CELL_LIBRARY (views selected further down, ring settings in
-# libs.tech/librelane/<pad library>/config.tcl)
+# IO library: the generated ics55io is the only one (views selected further down, ring settings in
+# libs.tech/librelane/ics55io/config.tcl). The vendor v2 IO IC055L_GPIO3P3V_CDG is excluded from this
+# PDK (decision of 2026-12-06): its GDS has no active / gate poly layers, so LVS and the front-end DRC
+# cannot be used on it (SYMBI-94); it is not installed. The vendor v1 IO
+# ICsprout_55LLULP1233_IO_251013 is deprecated and not installed either.
 if { ![info exist ::env(PAD_CELL_LIBRARY)] } {
 	set ::env(PAD_CELL_LIBRARY) "ics55io"
+}
+if { $::env(PAD_CELL_LIBRARY) ne "ics55io" } {
+	error "PAD_CELL_LIBRARY '$::env(PAD_CELL_LIBRARY)' is not part of this PDK: the only IO library is ics55io\
+ (the vendor IC055L_GPIO3P3V_CDG is excluded, its GDS has no active / gate poly layers, SYMBI-94)"
 }
 
 # Power/ground pins
@@ -235,40 +240,19 @@ if { [info exists scl_fill_views] } {
     set ::env(CELL_CDLS) [list "$scl_dir/cdl/$::env(STD_CELL_LIBRARY).cdl" "$fill_cdl"]
 }
 
-if { $::env(PAD_CELL_LIBRARY) eq "ics55io" } {
-    # Generated IO cells (iocell_gen/ics55io, ics55io/config.tcl): one GDS / LEF with the IO cells,
-    # corner, fillers and the bond pad. Liberty: ngspice characterization of the netlists
-    # (pre-layout, hacking/io_gen/sim/char.py), one file per STA corner.
-    set ::env(PAD_LEFS) [list "$io_dir/lef/ics55io.lef"]
-    set ::env(PAD_GDS) [list "$io_dir/gds/ics55io.gds"]
-    set ::env(PAD_VERILOG_MODELS) "$io_dir/verilog/ics55io.v"
-    set ::env(PAD_SPICE_MODELS) "$io_dir/spice/ics55io_lvs.spice"
-    set ::env(PAD_CDLS) "$io_dir/cdl/ics55io.cdl"
-    set io_lib_tt "$io_dir/liberty/ics55io_tt_025C_1v20.lib"
-    set io_lib_ss "$io_dir/liberty/ics55io_ss_125C_1v08.lib"
-    set io_lib_ff "$io_dir/liberty/ics55io_ff_n40C_1v32.lib"
-    set io_lib_ss_cold "$io_dir/liberty/ics55io_ss_n40C_1v08.lib"
-    set io_lib_ff_hot "$io_dir/liberty/ics55io_ff_125C_1v32.lib"
-} else {
-    # IO cells and their separate bond pad cells (IC055L_GPIO3P3V_CDG/config.tcl)
-    set ::env(PAD_LEFS) [list \
-        "$io_dir/lef/IC055L_GPIO3P3V_CDG_6M.lef" \
-        "$io_dir/lef/IC055L_PAD_1P6M_5IM_T4M2.lef" \
-    ]
-    set ::env(PAD_GDS) [list \
-        "$io_dir/gds/IC055L_GPIO3P3V_CDG_6M_0901.gds" \
-        "$io_dir/gds/IC055L_PAD_1P6M_5IM_T4M2.gds" \
-    ]
-    # with the supply pins of the LEF (hacking/io_verilog.py, install.sh)
-    set ::env(PAD_VERILOG_MODELS) "$io_dir/verilog/IC055L_GPIO3P3V_CDG_openpdk.v"
-    set ::env(PAD_SPICE_MODELS) "$io_dir/spice/IC055L_GPIO3P3V_CDG_lvs.spice"
-    set ::env(PAD_CDLS) "$io_dir/cdl/IC055L_GPIO3P3V_CDG.cdl"
-    set io_lib_tt "$io_dir/liberty/ic055l_gpio3p3v_cdg_tt_v1p20_v3p30_25c_nldm.lib"
-    set io_lib_ss "$io_dir/liberty/ic055l_gpio3p3v_cdg_ss_v1p08_v2p97_125c_nldm.lib"
-    set io_lib_ff "$io_dir/liberty/ic055l_gpio3p3v_cdg_ff_v1p32_v3p63_m40c_nldm.lib"
-    set io_lib_ss_cold "$io_dir/liberty/ic055l_gpio3p3v_cdg_ss_v1p08_v2p97_m40c_nldm.lib"
-    set io_lib_ff_hot "$io_dir/liberty/ic055l_gpio3p3v_cdg_ff_v1p32_v3p63_125c_nldm.lib"
-}
+# Generated IO cells (iocell_gen/ics55io, ics55io/config.tcl): one GDS / LEF with the IO cells,
+# corner, fillers and the bond pad. Liberty: ngspice characterization of the netlists
+# (pre-layout, hacking/io_gen/sim/char.py), one file per STA corner.
+set ::env(PAD_LEFS) [list "$io_dir/lef/ics55io.lef"]
+set ::env(PAD_GDS) [list "$io_dir/gds/ics55io.gds"]
+set ::env(PAD_VERILOG_MODELS) "$io_dir/verilog/ics55io.v"
+set ::env(PAD_SPICE_MODELS) "$io_dir/spice/ics55io_lvs.spice"
+set ::env(PAD_CDLS) "$io_dir/cdl/ics55io.cdl"
+set io_lib_tt "$io_dir/liberty/ics55io_tt_025C_1v20.lib"
+set io_lib_ss "$io_dir/liberty/ics55io_ss_125C_1v08.lib"
+set io_lib_ff "$io_dir/liberty/ics55io_ff_n40C_1v32.lib"
+set io_lib_ss_cold "$io_dir/liberty/ics55io_ss_n40C_1v08.lib"
+set io_lib_ff_hot "$io_dir/liberty/ics55io_ff_125C_1v32.lib"
 
 # --- Timing libraries (tech.yml: sta.libs) ------------------------------------
 # Exactly one entry must match DEFAULT_CORNER (nom_tt_025C_1v20). The RC corner

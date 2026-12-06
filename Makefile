@@ -103,10 +103,12 @@ clean-dir:
 # Open tool flow (LibreLane, KLayout, Magic, netgen, ngspice): make openpdk
 # =============================================================================
 # Builds an OpenPDK-style tree in $(OPENPDKS_INSTALL_DIR) (default ./ics55; PDK=$(PDK_NAME), PDK_ROOT=<this
-# repository>) from the v2 vendor views (make unzip runs first), the generated libraries (stdcell_gen/,
+# repository>) from the v2 vendor views (make open-unzip runs first), the generated libraries (stdcell_gen/,
 # iocell_gen/) and the open tool views of this repository. Same steps as install.sh of icsprout55-openpdk.
 # Everything is installed; the flow picks per design: --scl ICsprout55_9TSVT_basic (default) | ics55t9 | ics55t7,
-# --pad ics55io (default, generated) | IC055L_GPIO3P3V_CDG (vendor).
+# --pad ics55io (the only IO library). The vendor v2 IO IC055L_GPIO3P3V_CDG is excluded (its GDS has no active /
+# gate poly layers, so it cannot pass LVS or the front-end DRC): `make unzip` (upstream) still fetches it into IP/IO,
+# `make openpdk` neither downloads nor installs it.
 PDK_NAME ?= ics55
 OPENPDKS_INSTALL_DIR ?= $(abspath .)/$(PDK_NAME)
 
@@ -115,12 +117,10 @@ OPENPDKS_INSTALL_DIR ?= $(abspath .)/$(PDK_NAME)
 STD_LIBERTY ?= used
 LIBERTY_CORNERS := tt_v1p2_25c ss_v1p08_125c ss_v1p08_-40c ff_v1p32_-40c ff_v1p32_125c
 
-IO_LIB := IC055L_GPIO3P3V_CDG
-
 # The install needs the NLDM liberty and the GDS archives only (`make unzip` also fetches the CCS liberty, which is
 # far bigger); they are checked against release-assets.sha256 and extracted into the same IP/ directories.
-OPEN_ARCHIVES := $(foreach lib,$(STD_LIBRARIES),$(lib)_liberty_nldm.tar.bz2 $(lib)_gds.tar.bz2) $(RELEASE_FILE_GDS_IO)
-UNZIPPED := IP/IO/gds $(foreach lib,$(STD_LIBRARIES),IP/STD_cell/$(lib)/gds IP/STD_cell/$(lib)/liberty/.nldm)
+OPEN_ARCHIVES := $(foreach lib,$(STD_LIBRARIES),$(lib)_liberty_nldm.tar.bz2 $(lib)_gds.tar.bz2)
+UNZIPPED := $(foreach lib,$(STD_LIBRARIES),IP/STD_cell/$(lib)/gds IP/STD_cell/$(lib)/liberty/.nldm)
 
 open-unzip: $(OPEN_ARCHIVES)
 	@set -eu; \
@@ -130,8 +130,7 @@ open-unzip: $(OPEN_ARCHIVES)
 		tar --use-compress-program="$(BZIP2_TOOL)" -xf $${lib}_liberty_nldm.tar.bz2 -C $$t; \
 		tar --use-compress-program="$(BZIP2_TOOL)" -xf $${lib}_gds.tar.bz2 -C $$t; \
 		mkdir -p $$t/liberty; touch $$t/liberty/.nldm; \
-	done; \
-	tar --use-compress-program="$(BZIP2_TOOL)" -xf $(RELEASE_FILE_GDS_IO) -C IP/IO
+	done
 	@rm -f -- $(OPEN_ARCHIVES)
 
 $(UNZIPPED):
@@ -141,7 +140,7 @@ $(OPENPDKS_INSTALL_DIR)/checkpoint: $(UNZIPPED)
 	rm -rf $(OPENPDKS_INSTALL_DIR)
 	mkdir -p $(OPENPDKS_INSTALL_DIR)/libs.tech $(OPENPDKS_INSTALL_DIR)/libs.ref
 	cp -r prtech $(OPENPDKS_INSTALL_DIR)/libs.ref/
-	$(MAKE) install-std install-io install-generated
+	$(MAKE) install-std install-generated
 	for t in klayout librelane magic netgen ngspice hspice kpex xschem; do \
 		if [ -d $$t ]; then cp -r $$t $(OPENPDKS_INSTALL_DIR)/libs.tech/; fi; \
 	done
@@ -173,22 +172,6 @@ install-std:
 		python3 scripts/lvs_netlist.py "$$dst/spice/$$lib.spice" "$$dst/spice/$${lib}_lvs.spice" --tie-pins VNW=VDD,VPW=VSS; \
 	done
 
-# Vendor IO library IC055L_GPIO3P3V_CDG and its bond pads (its GDS has no active / poly layers: no LVS pass,
-# see CLAUDE.md of icsprout55-openpdk; the default IO is the generated ics55io)
-install-io:
-	@set -eu; \
-	src=IP/IO; dst=$(OPENPDKS_INSTALL_DIR)/libs.ref/$(IO_LIB); \
-	echo "[install-io] $(IO_LIB)"; \
-	mkdir -p $$dst/gds $$dst/spice; \
-	for view in cdl cell_list lef liberty verilog; do mkdir -p $$dst/$$view; cp $$src/$$view/* $$dst/$$view/; done; \
-	cp $$src/gds/* $$dst/gds/; \
-	for f in $$dst/gds/*.gds; do python3 scripts/gds_order.py "$$f" "$$f"; done; \
-	python3 scripts/cdl_convert.py $$src/cdl/$(IO_LIB).cdl $$dst/cdl/$(IO_LIB).cdl \
-		--lef $$dst/lef/IC055L_GPIO3P3V_CDG_6M.lef --lef $$dst/lef/IC055L_PAD_1P6M_5IM_T4M2.lef; \
-	python3 scripts/io_verilog.py $$dst/lef/IC055L_GPIO3P3V_CDG_6M.lef $$dst/verilog/$(IO_LIB)_openpdk.v; \
-	python3 scripts/cdl_to_spice.py $$dst/cdl/$(IO_LIB).cdl $$dst/spice/$(IO_LIB).spice; \
-	python3 scripts/lvs_netlist.py $$dst/spice/$(IO_LIB).spice $$dst/spice/$(IO_LIB)_lvs.spice
-
 # Generated libraries: standard cells ics55t9 / ics55t7 (stdcell_gen/) and the IO cells ics55io (iocell_gen/).
 # Used as delivered (GDS and liberty are committed gzipped); added: the netgen reference netlist.
 install-generated:
@@ -207,4 +190,4 @@ openpdk: $(OPENPDKS_INSTALL_DIR)/checkpoint
 clean-openpdk:
 	rm -rf $(OPENPDKS_INSTALL_DIR)
 
-.PHONY: open-unzip install-std install-io install-generated
+.PHONY: open-unzip install-std install-generated

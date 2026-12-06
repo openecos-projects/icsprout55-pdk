@@ -58,9 +58,11 @@ Point LibreLane at it with `--pdk ics55 --manual-pdk`. Everything is installed a
 | Choice | Option | Libraries |
 |---|---|---|
 | Standard cells | `--scl` | `ICsprout55_9TSVT_basic` (default) / `ICsprout55_9THVT_basic` / `ICsprout55_9TLVT_basic`: the vendor public 9-track cells (site `SC9T_site`, well bias pins `VNW` / `VPW`); `ics55t9` / `ics55t7`: our generated libraries from [stdcell-gen](https://github.com/ckdur/stdcell-gen) (`stdcell_gen/`) |
-| IO cells | `--pad` | `ics55io` (default, generated, `iocell_gen/`, experimental) / `IC055L_GPIO3P3V_CDG` (vendor v2 IO; its GDS has no active / poly layers, so it cannot pass LVS) |
+| IO cells | `--pad` | `ics55io` (the only one: generated, `iocell_gen/`, experimental) |
 
-`ics55io` stays the default IO until the vendor v2 IO is usable. `STD_LIBERTY=all` installs every NLDM corner of the
+The vendor v2 IO library `IC055L_GPIO3P3V_CDG` (`IP/IO/`) is not part of the open PDK: its GDS has no active / gate
+poly layers, so it can pass neither LVS nor the front-end DRC; `make openpdk` does not install it and the LibreLane
+config refuses any other `--pad`. `STD_LIBERTY=all` installs every NLDM corner of the
 9-track libraries instead of the STA corners of `librelane/config.tcl`. The vendor 7-track libraries were dropped by
 upstream v2 and are no longer installed. Excluded cells (no usable layout, no pin access) are listed in
 `librelane/<lib>/{synth,pnr}_exclude.cells`. RC extraction: OpenRCX rules for five corners in `librelane/rcx/`, kpex
