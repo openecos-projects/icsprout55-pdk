@@ -267,7 +267,7 @@
      "T4M2"
     ],
     "antenna_gate_um2": 0.0,
-    "antenna_diff_um2": 336.70320000000004
+    "antenna_diff_um2": 901.9612000000001
    },
    "padres": {
     "direction": "INOUT",
@@ -433,7 +433,7 @@
      "T4M2"
     ],
     "antenna_gate_um2": 0.0,
-    "antenna_diff_um2": 159.6804
+    "antenna_diff_um2": 901.9612000000001
    },
    "vdd": {
     "direction": "INOUT",
@@ -511,7 +511,7 @@
      "T4M2"
     ],
     "antenna_gate_um2": 0.0,
-    "antenna_diff_um2": 218.68800000000002
+    "antenna_diff_um2": 901.9612000000001
    },
    "vdd": {
     "direction": "INOUT",
@@ -589,7 +589,7 @@
      "T4M2"
     ],
     "antenna_gate_um2": 0.0,
-    "antenna_diff_um2": 288.85920000000004
+    "antenna_diff_um2": 901.9612000000001
    },
    "vdd": {
     "direction": "INOUT",
@@ -677,7 +677,7 @@
      "T4M2"
     ],
     "antenna_gate_um2": 0.0,
-    "antenna_diff_um2": 159.6804
+    "antenna_diff_um2": 901.9612000000001
    },
    "vdd": {
     "direction": "INOUT",
@@ -765,7 +765,7 @@
      "T4M2"
     ],
     "antenna_gate_um2": 0.0,
-    "antenna_diff_um2": 218.68800000000002
+    "antenna_diff_um2": 901.9612000000001
    },
    "vdd": {
     "direction": "INOUT",
@@ -853,7 +853,7 @@
      "T4M2"
     ],
     "antenna_gate_um2": 0.0,
-    "antenna_diff_um2": 288.85920000000004
+    "antenna_diff_um2": 901.9612000000001
    },
    "vdd": {
     "direction": "INOUT",
@@ -951,7 +951,7 @@
      "T4M2"
     ],
     "antenna_gate_um2": 0.0,
-    "antenna_diff_um2": 159.6804
+    "antenna_diff_um2": 901.9612000000001
    },
    "vdd": {
     "direction": "INOUT",
@@ -1049,7 +1049,7 @@
      "T4M2"
     ],
     "antenna_gate_um2": 0.0,
-    "antenna_diff_um2": 218.68800000000002
+    "antenna_diff_um2": 901.9612000000001
    },
    "vdd": {
     "direction": "INOUT",
@@ -1147,7 +1147,7 @@
      "T4M2"
     ],
     "antenna_gate_um2": 0.0,
-    "antenna_diff_um2": 288.85920000000004
+    "antenna_diff_um2": 901.9612000000001
    },
    "vdd": {
     "direction": "INOUT",

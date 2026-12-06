@@ -24,201 +24,67 @@ Xdcndiode iovss iovss iovdd C4MIO_DCNDiode
 Xdcpdiode iovss iovdd iovss C4MIO_DCPDiode
 .ends C4MIO_IOPadIOVss
 
-.subckt C4MIO_GuardRing_N16000W4658HFF conn
-.ends C4MIO_GuardRing_N16000W4658HFF
+.subckt C4MIO_GuardRing_N16000W8724HFF conn
+.ends C4MIO_GuardRing_N16000W8724HFF
 
-.subckt C4MIO_GuardRing_P15428W4086HFF conn
-.ends C4MIO_GuardRing_P15428W4086HFF
+.subckt C4MIO_GuardRing_P15428W8152HFF conn
+.ends C4MIO_GuardRing_P15428W8152HFF
 
-.subckt C4MIO_Clamp_N43N43D4R iovss iovdd pad gate
-XMclamp_g0_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g0_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g0_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g0_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g1_r0 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g1_r1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g1_r2 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g1_r3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g2_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g2_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g2_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g2_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g3_r0 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g3_r1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g3_r2 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g3_r3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g4_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g4_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g4_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g4_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g5_r0 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g5_r1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g5_r2 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g5_r3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g6_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g6_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g6_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g6_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g7_r0 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g7_r1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g7_r2 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g7_r3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g8_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g8_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g8_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g8_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g9_r0 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g9_r1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g9_r2 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g9_r3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g10_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g10_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g10_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g10_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g11_r0 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g11_r1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g11_r2 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g11_r3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g12_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g12_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g12_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g12_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g13_r0 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g13_r1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g13_r2 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g13_r3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g14_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g14_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g14_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g14_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g15_r0 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g15_r1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g15_r2 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g15_r3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g16_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g16_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g16_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g16_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g17_r0 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g17_r1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g17_r2 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g17_r3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g18_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g18_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g18_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g18_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g19_r0 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g19_r1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g19_r2 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g19_r3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g20_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g20_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g20_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g20_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g21_r0 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g21_r1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g21_r2 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g21_r3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g22_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g22_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g22_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g22_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g23_r0 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g23_r1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g23_r2 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g23_r3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g24_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g24_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g24_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g24_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g25_r0 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g25_r1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g25_r2 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g25_r3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g26_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g26_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g26_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g26_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g27_r0 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g27_r1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g27_r2 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g27_r3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g28_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g28_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g28_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g28_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g29_r0 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g29_r1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g29_r2 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g29_r3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g30_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g30_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g30_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g30_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g31_r0 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g31_r1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g31_r2 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g31_r3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g32_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g32_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g32_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g32_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g33_r0 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g33_r1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g33_r2 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g33_r3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g34_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g34_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g34_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g34_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g35_r0 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g35_r1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g35_r2 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g35_r3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g36_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g36_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g36_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g36_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g37_r0 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g37_r1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g37_r2 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g37_r3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g38_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g38_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g38_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g38_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g39_r0 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g39_r1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g39_r2 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g39_r3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g40_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g40_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g40_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g40_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g41_r0 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g41_r1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g41_r2 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g41_r3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g42_r0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g42_r1 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g42_r2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g42_r3 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XOuterRing iovdd C4MIO_GuardRing_N16000W4658HFF
-XInnerRing iovss C4MIO_GuardRing_P15428W4086HFF
+.subckt C4MIO_Clamp_N28N28D1RW38 iovss iovdd pad gate
+XMclamp_g0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g4 iovss gate pad iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g5 pad gate iovss iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g6 iovss gate pad iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g7 pad gate iovss iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g8 iovss gate pad iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g9 pad gate iovss iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g10 iovss gate pad iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g11 pad gate iovss iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g12 iovss gate pad iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g13 pad gate iovss iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g14 iovss gate pad iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g15 pad gate iovss iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g16 iovss gate pad iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g17 pad gate iovss iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g18 iovss gate pad iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g19 pad gate iovss iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g20 iovss gate pad iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g21 pad gate iovss iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g22 iovss gate pad iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g23 pad gate iovss iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g24 iovss gate pad iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g25 pad gate iovss iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g26 iovss gate pad iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XMclamp_g27 pad gate iovss iovss nmod3p3_lp l=5e-07 w=3.8e-05
+XOuterRing iovdd C4MIO_GuardRing_N16000W8724HFF
+XInnerRing iovss C4MIO_GuardRing_P15428W8152HFF
 DDGATE iovss gate dio_1p2_np_pw_lp area=5.7e-14 pj=1.06e-06
-.ends C4MIO_Clamp_N43N43D4R
+.ends C4MIO_Clamp_N28N28D1RW38
 
 .subckt C4MIO_RCClampResistor pin1 pin2
-Xres_fing[0] pin1 conn_0_1 re_ppo_sab_2t l=2e-05 w=1e-06
-Xres_fing[1] conn_0_1 conn_1_2 re_ppo_sab_2t l=2e-05 w=1e-06
-Xres_fing[2] conn_1_2 conn_2_3 re_ppo_sab_2t l=2e-05 w=1e-06
-Xres_fing[3] conn_2_3 conn_3_4 re_ppo_sab_2t l=2e-05 w=1e-06
-Xres_fing[4] conn_3_4 conn_4_5 re_ppo_sab_2t l=2e-05 w=1e-06
-Xres_fing[5] conn_4_5 conn_5_6 re_ppo_sab_2t l=2e-05 w=1e-06
-Xres_fing[6] conn_5_6 conn_6_7 re_ppo_sab_2t l=2e-05 w=1e-06
-Xres_fing[7] conn_6_7 conn_7_8 re_ppo_sab_2t l=2e-05 w=1e-06
-Xres_fing[8] conn_7_8 conn_8_9 re_ppo_sab_2t l=2e-05 w=1e-06
-Xres_fing[9] conn_8_9 pin2 re_ppo_sab_2t l=2e-05 w=1e-06
+Xres_fing[0] pin1 conn_0_1 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[1] conn_0_1 conn_1_2 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[2] conn_1_2 conn_2_3 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[3] conn_2_3 conn_3_4 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[4] conn_3_4 conn_4_5 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[5] conn_4_5 conn_5_6 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[6] conn_5_6 conn_6_7 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[7] conn_6_7 conn_7_8 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[8] conn_7_8 conn_8_9 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[9] conn_8_9 conn_9_10 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[10] conn_9_10 conn_10_11 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[11] conn_10_11 conn_11_12 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[12] conn_11_12 conn_12_13 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[13] conn_12_13 conn_13_14 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[14] conn_13_14 conn_14_15 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[15] conn_14_15 conn_15_16 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[16] conn_15_16 conn_16_17 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[17] conn_16_17 conn_17_18 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[18] conn_17_18 conn_18_19 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[19] conn_18_19 pin2 re_ppo_sab_2t l=1e-05 w=1e-06
 .ends C4MIO_RCClampResistor
 
 .subckt C4MIO_GuardRing_P16000W4098HFT conn
@@ -308,14 +174,14 @@ XMpmos49_r0 out in supply supply pmod3p3_lp l=5e-07 w=7e-06
 Xpmosguardring supply C4MIO_GuardRing_N8066W2048HTT
 .ends C4MIO_RCClampInverter
 
-.subckt C4MIO_GuardRing_N16000W6902HFF conn
-.ends C4MIO_GuardRing_N16000W6902HFF
+.subckt C4MIO_GuardRing_N16000W3836HFF conn
+.ends C4MIO_GuardRing_N16000W3836HFF
 
 .subckt C4MIO_IOPadIOVdd vss vdd iovss iovdd
-Xnclamp iovss iovdd iovdd ngate C4MIO_Clamp_N43N43D4R
+Xnclamp iovss iovdd iovdd ngate C4MIO_Clamp_N28N28D1RW38
 Xrcres iovdd res_cap C4MIO_RCClampResistor
 Xrcinv iovdd iovss res_cap ngate C4MIO_RCClampInverter
-Xpad_guard iovss C4MIO_GuardRing_N16000W6902HFF
+Xpad_guard iovss C4MIO_GuardRing_N16000W3836HFF
 .ends C4MIO_IOPadIOVdd
 
 .subckt C4MIO_IOPadVss vss vdd iovss iovdd
@@ -324,95 +190,51 @@ Xdcpdiode vss iovdd iovss C4MIO_DCPDiode
 .ends C4MIO_IOPadVss
 
 .subckt C4MIO_IOPadVdd vss vdd iovss iovdd
-Xnclamp iovss iovdd vdd ngate C4MIO_Clamp_N43N43D4R
+Xnclamp iovss iovdd vdd ngate C4MIO_Clamp_N28N28D1RW38
 Xrcres vdd res_cap C4MIO_RCClampResistor
 Xrcinv vdd iovss res_cap ngate C4MIO_RCClampInverter
-Xpad_guard iovss C4MIO_GuardRing_N16000W6902HFF
+Xpad_guard iovss C4MIO_GuardRing_N16000W3836HFF
 .ends C4MIO_IOPadVdd
 
-.subckt C4MIO_GuardRing_N16000W1796HFF conn
-.ends C4MIO_GuardRing_N16000W1796HFF
+.subckt C4MIO_GuardRing_N16000W7124HFF conn
+.ends C4MIO_GuardRing_N16000W7124HFF
 
-.subckt C4MIO_GuardRing_P15428W1224HFF conn
-.ends C4MIO_GuardRing_P15428W1224HFF
+.subckt C4MIO_GuardRing_P15428W6552HFF conn
+.ends C4MIO_GuardRing_P15428W6552HFF
 
-.subckt C4MIO_Clamp_N20N0D iovss iovdd pad
-XMclamp_g0 iovss off pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g1 pad off iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g2 iovss off pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g3 pad off iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g4 iovss off pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g5 pad off iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g6 iovss off pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g7 pad off iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g8 iovss off pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g9 pad off iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g10 iovss off pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g11 pad off iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g12 iovss off pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g13 pad off iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g14 iovss off pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g15 pad off iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g16 iovss off pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g17 pad off iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g18 iovss off pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g19 pad off iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XOuterRing iovdd C4MIO_GuardRing_N16000W1796HFF
-XInnerRing iovss C4MIO_GuardRing_P15428W1224HFF
-XRoff iovss off re_ppo_sab_2t l=3.78e-06 w=4e-07
-.ends C4MIO_Clamp_N20N0D
+.subckt C4MIO_Clamp_N6N0D1RW30 iovss iovdd pad
+XMclamp_g0 iovss off pad iovss nmod3p3_lp l=5e-07 w=3e-05
+XMclamp_g1 pad off iovss iovss nmod3p3_lp l=5e-07 w=3e-05
+XMclamp_g2 iovss off pad iovss nmod3p3_lp l=5e-07 w=3e-05
+XMclamp_g3 pad off iovss iovss nmod3p3_lp l=5e-07 w=3e-05
+XMclamp_g4 iovss off pad iovss nmod3p3_lp l=5e-07 w=3e-05
+XMclamp_g5 pad off iovss iovss nmod3p3_lp l=5e-07 w=3e-05
+XOuterRing iovdd C4MIO_GuardRing_N16000W7124HFF
+XInnerRing iovss C4MIO_GuardRing_P15428W6552HFF
+XRoff iovss off re_ppo_sab_2t l=2.938e-05 w=9.5e-06
+.ends C4MIO_Clamp_N6N0D1RW30
 
-.subckt C4MIO_GuardRing_P16000W3654HFF conn
-.ends C4MIO_GuardRing_P16000W3654HFF
+.subckt C4MIO_GuardRing_P16000W7324HFF conn
+.ends C4MIO_GuardRing_P16000W7324HFF
 
-.subckt C4MIO_GuardRing_N15428W3082HTF conn
-.ends C4MIO_GuardRing_N15428W3082HTF
+.subckt C4MIO_GuardRing_N15428W6752HTF conn
+.ends C4MIO_GuardRing_N15428W6752HTF
 
-.subckt C4MIO_Clamp_P20N0D iovss iovdd pad
-XMclamp_g0_r0 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g0_r1 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g1_r0 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g1_r1 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g2_r0 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g2_r1 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g3_r0 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g3_r1 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g4_r0 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g4_r1 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g5_r0 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g5_r1 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g6_r0 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g6_r1 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g7_r0 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g7_r1 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g8_r0 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g8_r1 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g9_r0 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g9_r1 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g10_r0 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g10_r1 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g11_r0 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g11_r1 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g12_r0 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g12_r1 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g13_r0 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g13_r1 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g14_r0 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g14_r1 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g15_r0 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g15_r1 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g16_r0 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g16_r1 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g17_r0 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g17_r1 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g18_r0 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g18_r1 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g19_r0 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g19_r1 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XOuterRing iovss C4MIO_GuardRing_P16000W3654HFF
-XInnerRing iovdd C4MIO_GuardRing_N15428W3082HTF
-XRoff iovdd off re_ppo_sab_2t l=1.307e-05 w=4e-07
-.ends C4MIO_Clamp_P20N0D
+.subckt C4MIO_Clamp_P10N0D1RW31 iovss iovdd pad
+XMclamp_g0 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g1 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g2 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g3 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g4 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g5 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g6 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g7 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g8 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g9 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XOuterRing iovss C4MIO_GuardRing_P16000W7324HFF
+XInnerRing iovdd C4MIO_GuardRing_N15428W6752HTF
+XRoff iovdd off re_ppo_sab_2t l=3.038e-05 w=9.5e-06
+.ends C4MIO_Clamp_P10N0D1RW31
 
 .subckt C4MIO_GuardRing_P732W868HFF conn
 .ends C4MIO_GuardRing_P732W868HFF
@@ -433,8 +255,8 @@ Xguard3 iovdd C4MIO_GuardRing_N1308W336HTF
 .ends C4MIO_SecondaryProtection
 
 .subckt C4MIO_IOPadAnalog vss vdd iovss iovdd pad padres
-Xnclamp iovss iovdd pad C4MIO_Clamp_N20N0D
-Xpclamp iovss iovdd pad C4MIO_Clamp_P20N0D
+Xnclamp iovss iovdd pad C4MIO_Clamp_N6N0D1RW30
+Xpclamp iovss iovdd pad C4MIO_Clamp_P10N0D1RW31
 Xdcndiode iovss pad iovdd C4MIO_DCNDiode
 Xdcpdiode pad iovdd iovss C4MIO_DCPDiode
 Xsecondprot iovdd iovss pad padres C4MIO_SecondaryProtection
@@ -458,23 +280,35 @@ Xdcpdiode pad iovdd iovss C4MIO_DCPDiode
 Xleveldown vdd vss iovdd iovss pad p2c C4MIO_LevelDown
 .ends C4MIO_IOPadIn
 
-.subckt C4MIO_Clamp_N2N2D iovss iovdd pad gate
-XMclamp_g0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XOuterRing iovdd C4MIO_GuardRing_N16000W1796HFF
-XInnerRing iovss C4MIO_GuardRing_P15428W1224HFF
+.subckt C4MIO_Clamp_N6N1D1RW30 iovss iovdd pad gate
+XMclamp_g0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=3e-05
+XMclamp_g1 pad off iovss iovss nmod3p3_lp l=5e-07 w=3e-05
+XMclamp_g2 iovss off pad iovss nmod3p3_lp l=5e-07 w=3e-05
+XMclamp_g3 pad off iovss iovss nmod3p3_lp l=5e-07 w=3e-05
+XMclamp_g4 iovss off pad iovss nmod3p3_lp l=5e-07 w=3e-05
+XMclamp_g5 pad off iovss iovss nmod3p3_lp l=5e-07 w=3e-05
+XOuterRing iovdd C4MIO_GuardRing_N16000W7124HFF
+XInnerRing iovss C4MIO_GuardRing_P15428W6552HFF
 DDGATE iovss gate dio_1p2_np_pw_lp area=5.7e-14 pj=1.06e-06
-.ends C4MIO_Clamp_N2N2D
+XRoff iovss off re_ppo_sab_2t l=2.938e-05 w=9.5e-06
+.ends C4MIO_Clamp_N6N1D1RW30
 
-.subckt C4MIO_Clamp_P2N2D iovss iovdd pad gate
-XMclamp_g0_r0 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g0_r1 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g1_r0 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g1_r1 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XOuterRing iovss C4MIO_GuardRing_P16000W3654HFF
-XInnerRing iovdd C4MIO_GuardRing_N15428W3082HTF
+.subckt C4MIO_Clamp_P10N1D1RW31 iovss iovdd pad gate
+XMclamp_g0 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g1 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g2 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g3 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g4 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g5 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g6 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g7 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g8 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g9 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XOuterRing iovss C4MIO_GuardRing_P16000W7324HFF
+XInnerRing iovdd C4MIO_GuardRing_N15428W6752HTF
 DDGATE gate iovdd dio_1p2_pp_nw_lp area=5.7e-14 pj=1.06e-06
-.ends C4MIO_Clamp_P2N2D
+XRoff iovdd off re_ppo_sab_2t l=3.038e-05 w=9.5e-06
+.ends C4MIO_Clamp_P10N1D1RW31
 
 .subckt C4MIO_LevelUpInv vdd iovdd vss i o
 XMn_i_inv i_n i vss vss nm1p2_svt_lp l=6e-08 w=3.19e-06
@@ -493,117 +327,84 @@ Xpgate_levelup vdd iovdd vss core pgate C4MIO_LevelUpInv
 .ends C4MIO_GateLevelUpInv
 
 .subckt C4MIO_IOPadOut4mA vss vdd iovss iovdd c2p pad
-Xnclamp iovss iovdd pad ngate C4MIO_Clamp_N2N2D
-Xpclamp iovss iovdd pad pgate C4MIO_Clamp_P2N2D
+Xnclamp iovss iovdd pad ngate C4MIO_Clamp_N6N1D1RW30
+Xpclamp iovss iovdd pad pgate C4MIO_Clamp_P10N1D1RW31
 Xdcndiode iovss pad iovdd C4MIO_DCNDiode
 Xdcpdiode pad iovdd iovss C4MIO_DCPDiode
 Xgatelu vdd vss iovdd c2p ngate pgate C4MIO_GateLevelUpInv
 .ends C4MIO_IOPadOut4mA
 
-.subckt C4MIO_Clamp_N8N8D iovss iovdd pad gate
-XMclamp_g0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g4 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g5 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g6 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g7 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XOuterRing iovdd C4MIO_GuardRing_N16000W1796HFF
-XInnerRing iovss C4MIO_GuardRing_P15428W1224HFF
+.subckt C4MIO_Clamp_N6N3D1RW30 iovss iovdd pad gate
+XMclamp_g0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=3e-05
+XMclamp_g1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=3e-05
+XMclamp_g2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=3e-05
+XMclamp_g3 pad off iovss iovss nmod3p3_lp l=5e-07 w=3e-05
+XMclamp_g4 iovss off pad iovss nmod3p3_lp l=5e-07 w=3e-05
+XMclamp_g5 pad off iovss iovss nmod3p3_lp l=5e-07 w=3e-05
+XOuterRing iovdd C4MIO_GuardRing_N16000W7124HFF
+XInnerRing iovss C4MIO_GuardRing_P15428W6552HFF
 DDGATE iovss gate dio_1p2_np_pw_lp area=5.7e-14 pj=1.06e-06
-.ends C4MIO_Clamp_N8N8D
+XRoff iovss off re_ppo_sab_2t l=2.938e-05 w=9.5e-06
+.ends C4MIO_Clamp_N6N3D1RW30
 
-.subckt C4MIO_Clamp_P8N8D iovss iovdd pad gate
-XMclamp_g0_r0 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g0_r1 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g1_r0 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g1_r1 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g2_r0 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g2_r1 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g3_r0 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g3_r1 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g4_r0 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g4_r1 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g5_r0 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g5_r1 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g6_r0 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g6_r1 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g7_r0 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g7_r1 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XOuterRing iovss C4MIO_GuardRing_P16000W3654HFF
-XInnerRing iovdd C4MIO_GuardRing_N15428W3082HTF
+.subckt C4MIO_Clamp_P10N4D1RW31 iovss iovdd pad gate
+XMclamp_g0 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g1 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g2 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g3 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g4 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g5 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g6 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g7 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g8 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g9 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XOuterRing iovss C4MIO_GuardRing_P16000W7324HFF
+XInnerRing iovdd C4MIO_GuardRing_N15428W6752HTF
 DDGATE gate iovdd dio_1p2_pp_nw_lp area=5.7e-14 pj=1.06e-06
-.ends C4MIO_Clamp_P8N8D
+XRoff iovdd off re_ppo_sab_2t l=3.038e-05 w=9.5e-06
+.ends C4MIO_Clamp_P10N4D1RW31
 
 .subckt C4MIO_IOPadOut16mA vss vdd iovss iovdd c2p pad
-Xnclamp iovss iovdd pad ngate C4MIO_Clamp_N8N8D
-Xpclamp iovss iovdd pad pgate C4MIO_Clamp_P8N8D
+Xnclamp iovss iovdd pad ngate C4MIO_Clamp_N6N3D1RW30
+Xpclamp iovss iovdd pad pgate C4MIO_Clamp_P10N4D1RW31
 Xdcndiode iovss pad iovdd C4MIO_DCNDiode
 Xdcpdiode pad iovdd iovss C4MIO_DCPDiode
 Xgatelu vdd vss iovdd c2p ngate pgate C4MIO_GateLevelUpInv
 .ends C4MIO_IOPadOut16mA
 
-.subckt C4MIO_Clamp_N15N15D iovss iovdd pad gate
-XMclamp_g0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g4 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g5 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g6 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g7 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g8 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g9 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g10 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g11 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g12 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g13 pad gate iovss iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XMclamp_g14 iovss gate pad iovss nmod3p3_lp l=5e-07 w=4.4e-06
-XOuterRing iovdd C4MIO_GuardRing_N16000W1796HFF
-XInnerRing iovss C4MIO_GuardRing_P15428W1224HFF
+.subckt C4MIO_Clamp_N6N5D1RW30 iovss iovdd pad gate
+XMclamp_g0 iovss gate pad iovss nmod3p3_lp l=5e-07 w=3e-05
+XMclamp_g1 pad gate iovss iovss nmod3p3_lp l=5e-07 w=3e-05
+XMclamp_g2 iovss gate pad iovss nmod3p3_lp l=5e-07 w=3e-05
+XMclamp_g3 pad gate iovss iovss nmod3p3_lp l=5e-07 w=3e-05
+XMclamp_g4 iovss gate pad iovss nmod3p3_lp l=5e-07 w=3e-05
+XMclamp_g5 pad off iovss iovss nmod3p3_lp l=5e-07 w=3e-05
+XOuterRing iovdd C4MIO_GuardRing_N16000W7124HFF
+XInnerRing iovss C4MIO_GuardRing_P15428W6552HFF
 DDGATE iovss gate dio_1p2_np_pw_lp area=5.7e-14 pj=1.06e-06
-.ends C4MIO_Clamp_N15N15D
+XRoff iovss off re_ppo_sab_2t l=2.938e-05 w=9.5e-06
+.ends C4MIO_Clamp_N6N5D1RW30
 
-.subckt C4MIO_Clamp_P15N15D iovss iovdd pad gate
-XMclamp_g0_r0 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g0_r1 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g1_r0 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g1_r1 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g2_r0 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g2_r1 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g3_r0 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g3_r1 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g4_r0 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g4_r1 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g5_r0 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g5_r1 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g6_r0 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g6_r1 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g7_r0 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g7_r1 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g8_r0 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g8_r1 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g9_r0 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g9_r1 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g10_r0 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g10_r1 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g11_r0 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g11_r1 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g12_r0 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g12_r1 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g13_r0 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g13_r1 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g14_r0 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XMclamp_g14_r1 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=6.66e-06
-XOuterRing iovss C4MIO_GuardRing_P16000W3654HFF
-XInnerRing iovdd C4MIO_GuardRing_N15428W3082HTF
+.subckt C4MIO_Clamp_P10N7D1RW31 iovss iovdd pad gate
+XMclamp_g0 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g1 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g2 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g3 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g4 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g5 pad gate iovdd iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g6 iovdd gate pad iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g7 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g8 iovdd off pad iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XMclamp_g9 pad off iovdd iovdd pmod3p3_lp l=5e-07 w=3.1e-05
+XOuterRing iovss C4MIO_GuardRing_P16000W7324HFF
+XInnerRing iovdd C4MIO_GuardRing_N15428W6752HTF
 DDGATE gate iovdd dio_1p2_pp_nw_lp area=5.7e-14 pj=1.06e-06
-.ends C4MIO_Clamp_P15N15D
+XRoff iovdd off re_ppo_sab_2t l=3.038e-05 w=9.5e-06
+.ends C4MIO_Clamp_P10N7D1RW31
 
 .subckt C4MIO_IOPadOut30mA vss vdd iovss iovdd c2p pad
-Xnclamp iovss iovdd pad ngate C4MIO_Clamp_N15N15D
-Xpclamp iovss iovdd pad pgate C4MIO_Clamp_P15N15D
+Xnclamp iovss iovdd pad ngate C4MIO_Clamp_N6N5D1RW30
+Xpclamp iovss iovdd pad pgate C4MIO_Clamp_P10N7D1RW31
 Xdcndiode iovss pad iovdd C4MIO_DCNDiode
 Xdcpdiode pad iovdd iovss C4MIO_DCPDiode
 Xgatelu vdd vss iovdd c2p ngate pgate C4MIO_GateLevelUpInv
@@ -652,32 +453,32 @@ Xpgate_levelup vdd iovdd vss pgate_core pgate C4MIO_LevelUp
 .ends C4MIO_GateDecode
 
 .subckt C4MIO_IOPadTriOut4mA vss vdd iovss iovdd c2p c2p_en pad
-Xnclamp iovss iovdd pad ngate C4MIO_Clamp_N2N2D
-Xpclamp iovss iovdd pad pgate C4MIO_Clamp_P2N2D
+Xnclamp iovss iovdd pad ngate C4MIO_Clamp_N6N1D1RW30
+Xpclamp iovss iovdd pad pgate C4MIO_Clamp_P10N1D1RW31
 Xdcndiode iovss pad iovdd C4MIO_DCNDiode
 Xdcpdiode pad iovdd iovss C4MIO_DCPDiode
 Xgatedec vdd vss iovdd c2p c2p_en ngate pgate C4MIO_GateDecode
 .ends C4MIO_IOPadTriOut4mA
 
 .subckt C4MIO_IOPadTriOut16mA vss vdd iovss iovdd c2p c2p_en pad
-Xnclamp iovss iovdd pad ngate C4MIO_Clamp_N8N8D
-Xpclamp iovss iovdd pad pgate C4MIO_Clamp_P8N8D
+Xnclamp iovss iovdd pad ngate C4MIO_Clamp_N6N3D1RW30
+Xpclamp iovss iovdd pad pgate C4MIO_Clamp_P10N4D1RW31
 Xdcndiode iovss pad iovdd C4MIO_DCNDiode
 Xdcpdiode pad iovdd iovss C4MIO_DCPDiode
 Xgatedec vdd vss iovdd c2p c2p_en ngate pgate C4MIO_GateDecode
 .ends C4MIO_IOPadTriOut16mA
 
 .subckt C4MIO_IOPadTriOut30mA vss vdd iovss iovdd c2p c2p_en pad
-Xnclamp iovss iovdd pad ngate C4MIO_Clamp_N15N15D
-Xpclamp iovss iovdd pad pgate C4MIO_Clamp_P15N15D
+Xnclamp iovss iovdd pad ngate C4MIO_Clamp_N6N5D1RW30
+Xpclamp iovss iovdd pad pgate C4MIO_Clamp_P10N7D1RW31
 Xdcndiode iovss pad iovdd C4MIO_DCNDiode
 Xdcpdiode pad iovdd iovss C4MIO_DCPDiode
 Xgatedec vdd vss iovdd c2p c2p_en ngate pgate C4MIO_GateDecode
 .ends C4MIO_IOPadTriOut30mA
 
 .subckt C4MIO_IOPadInOut4mA vss vdd iovss iovdd p2c c2p c2p_en pad
-Xnclamp iovss iovdd pad ngate C4MIO_Clamp_N2N2D
-Xpclamp iovss iovdd pad pgate C4MIO_Clamp_P2N2D
+Xnclamp iovss iovdd pad ngate C4MIO_Clamp_N6N1D1RW30
+Xpclamp iovss iovdd pad pgate C4MIO_Clamp_P10N1D1RW31
 Xdcndiode iovss pad iovdd C4MIO_DCNDiode
 Xdcpdiode pad iovdd iovss C4MIO_DCPDiode
 Xgatedec vdd vss iovdd c2p c2p_en ngate pgate C4MIO_GateDecode
@@ -685,8 +486,8 @@ Xleveldown vdd vss iovdd iovss pad p2c C4MIO_LevelDown
 .ends C4MIO_IOPadInOut4mA
 
 .subckt C4MIO_IOPadInOut16mA vss vdd iovss iovdd p2c c2p c2p_en pad
-Xnclamp iovss iovdd pad ngate C4MIO_Clamp_N8N8D
-Xpclamp iovss iovdd pad pgate C4MIO_Clamp_P8N8D
+Xnclamp iovss iovdd pad ngate C4MIO_Clamp_N6N3D1RW30
+Xpclamp iovss iovdd pad pgate C4MIO_Clamp_P10N4D1RW31
 Xdcndiode iovss pad iovdd C4MIO_DCNDiode
 Xdcpdiode pad iovdd iovss C4MIO_DCPDiode
 Xgatedec vdd vss iovdd c2p c2p_en ngate pgate C4MIO_GateDecode
@@ -694,8 +495,8 @@ Xleveldown vdd vss iovdd iovss pad p2c C4MIO_LevelDown
 .ends C4MIO_IOPadInOut16mA
 
 .subckt C4MIO_IOPadInOut30mA vss vdd iovss iovdd p2c c2p c2p_en pad
-Xnclamp iovss iovdd pad ngate C4MIO_Clamp_N15N15D
-Xpclamp iovss iovdd pad pgate C4MIO_Clamp_P15N15D
+Xnclamp iovss iovdd pad ngate C4MIO_Clamp_N6N5D1RW30
+Xpclamp iovss iovdd pad pgate C4MIO_Clamp_P10N7D1RW31
 Xdcndiode iovss pad iovdd C4MIO_DCNDiode
 Xdcpdiode pad iovdd iovss C4MIO_DCPDiode
 Xgatedec vdd vss iovdd c2p c2p_en ngate pgate C4MIO_GateDecode

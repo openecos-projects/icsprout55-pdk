@@ -1,12 +1,15 @@
 # ics55io: generated 3.3 V IO cells for ICsprout 55 nm
 
-> **EXPERIMENTAL. Not silicon proven. Not ESD / latch-up qualified.** The ESD MOS rules
-> `ESDN_*` / `ESDP_*` of the DRC deck were **not evaluated** (they only apply under the ESD marker
-> ESDIOE, which the cells do not draw; a probe with ESDIOE showed the clamps would fail several of
-> them, `hacking/io_gen/NOTES.md`). Clamp and diode sizes are partly guesses.
+> **EXPERIMENTAL. Not silicon proven. Not ESD / latch-up qualified.** Since 2026-12-07 every
+> clamp and driver array is an ESD device of the DRC deck (ESDIOE, SAB drain ballast, ESD1 on the
+> NMOS drains; 1064 um rail clamp, 180 um N / 310 um P on every output and analog pad) and the
+> ESD rules `ESDN_*` / `ESDP_*` / `ESD_*` pass in KLayout and Calibre. No TLP / HBM data exist:
+> `hacking/io_gen/ESD_ESTIMATES.md` estimates ~2 kV HBM from the netlists under stated
+> assumptions (IOPadIn 1 .. 2 kV). Diode sizes are partly guesses.
 > **No power-on control: VDD must be up before IOVDD, and IOVDD must go down before VDD.** With
 > IOVDD on and VDD off the output drivers are in an undefined latch state (Hi-Z, drive high, drive
-> low or both drivers on: up to 52 mA from IOVDD for the 30mA cells, simulated). Power-on control
+> low or both drivers on: up to 52 mA from IOVDD for the 30mA cells, simulated before the ESD
+> arrays; with the stronger drivers of 2026-12-07 expect more, not re-simulated). Power-on control
 > is tracked as SYMBI-91.
 
 Generated with c4m-flexio (Chips4Makers / PDKMaster) and the patches and technology of
@@ -23,9 +26,9 @@ All IO cells are 80 x 180 um (pad side at y = 0, core side at y = 180), site `ic
 | cell | pins | function | measured drive (ngspice, tt 25 C: IOL at 0.4 V / IOH at 2.4 V; ss 125 C 1.08 / 2.97 V) |
 |---|---|---|---|
 | `C4MIO_IOPadIn` | pad, p2c | p2c = pad | input: switching point 1.41 .. 1.75 V over corners (no hysteresis) |
-| `C4MIO_IOPadOut4mA` | c2p, pad | pad = c2p | 1.8 / 4.0 mA; ss 1.2 / 1.8 mA |
-| `C4MIO_IOPadOut16mA` | c2p, pad | pad = c2p | 7.3 / 16.2 mA; ss 4.6 / 7.1 mA |
-| `C4MIO_IOPadOut30mA` | c2p, pad | pad = c2p | 13.7 / 30.3 mA; ss 8.7 / 13.2 mA |
+| `C4MIO_IOPadOut4mA` | c2p, pad | pad = c2p | 6.2 / 4.6 mA; ss 3.9 / 2.0 mA |
+| `C4MIO_IOPadOut16mA` | c2p, pad | pad = c2p | 18.5 / 18.5 mA; ss 11.8 / 8.1 mA |
+| `C4MIO_IOPadOut30mA` | c2p, pad | pad = c2p | 30.8 / 32.3 mA; ss 19.7 / 14.2 mA |
 | `C4MIO_IOPadTriOut4mA` / `16mA` / `30mA` | c2p, c2p_en, pad | pad = c2p_en ? c2p : Z | as the Out cells |
 | `C4MIO_IOPadInOut4mA` / `16mA` / `30mA` | c2p, c2p_en, pad, p2c | as TriOut, p2c = pad | as the Out cells; input as IOPadIn |
 | `C4MIO_IOPadAnalog` | pad, padres | pad to core through the secondary protection (padres) | - |
@@ -35,7 +38,7 @@ All IO cells are 80 x 180 um (pad side at y = 0, core side at y = 180), site `ic
 | `C4MIO_Filler200` .. `Filler10000` | supplies | 1, 2, 5, 10, 20, 50 um spacers | - |
 | `C4MIO_Bondpad` | pad (T4M2) | bond pad: 60 x 60 um CB opening on T4M2, ALPAD; 63 x 63 um | - |
 
-The drive names come from the IHP reference: the NMOS side delivers about half of the name.
+Drive (since the ESD arrays of 2026-12-07; driven fingers N / P 1 / 1, 3 / 4, 5 / 7 of 30 / 31 um): the names now match IOL / IOH at tt; before, the NMOS side delivered about half of the name.
 Vendor 3.3 V IO for comparison: IOL 3.15 .. 28.5 mA, IOH 4.8 .. 43 mA typ. over 8 strengths.
 Full tables (all corners, transients, leakage, thresholds, input currents, sequencing):
 `hacking/io_gen/sim_results_v3.md`.

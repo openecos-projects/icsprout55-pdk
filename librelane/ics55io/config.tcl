@@ -1,6 +1,7 @@
 # IO library ics55io: IO cells generated with c4m-flexio (hacking/io_gen, iocell_gen/ics55io).
-# EXPERIMENTAL: not silicon proven, not ESD / latch-up qualified (the ESD MOS rules ESDN_* /
-# ESDP_* of the DRC deck were not evaluated), no power-on control: VDD must be up before IOVDD
+# EXPERIMENTAL: not silicon proven, not ESD / latch-up qualified (clamps and drivers are ESD
+# devices of the DRC deck and pass ESDN_* / ESDP_* / ESD_*; robustness only estimated,
+# hacking/io_gen/ESD_ESTIMATES.md), no power-on control: VDD must be up before IOVDD
 # and IOVDD down before VDD (power-on control: SYMBI-91).
 # The only IO library of this PDK and the default (`--pad ics55io`); the views and the liberty
 # files are picked in the PDK config.tcl. The vendor IC055L_GPIO3P3V_CDG is excluded (its GDS has
