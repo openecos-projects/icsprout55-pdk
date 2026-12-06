@@ -2865,40 +2865,209 @@ def sv_prune_isolated(n, l, others)
   $sv_prune_cache[key] = r
 end
 
+# Copies: sv_net_area returns every polygon of a layer as a copy when the constraint holds for
+# all nets (the diode layers M1_DIO .. RDL_DIO of the antenna deck are SD). Such a copy X of a
+# layer L in the same stage whose connections are a subset of those of L is on the same nets
+# as L, polygon by polygon (each X polygon is an L polygon touching the same shapes): it is
+# not registered, its nets are taken from L. SD was in the connectivity up to 6 times
+# (stage 18), each copy tested against the ~1.5 M contacts again. -rd dio_alias=0: off.
+$sv_copy_of = {}
+$sv_stage_alias = {}
+$sv_gn_cache = {}
+$sv_ext = nil
+$sv_stage_conn_names = nil
+$sv_reduced = {}
+
+# Via arrays (pruned stages, gate net path only): a via polygon strictly inside a polygon of
+# A AND B (A, B two of the layers it connects, shrunk by 1 dbu) that touches none of its other
+# layers connects exactly the A and the B polygon around it, and so does every other such via
+# in that polygon. One per polygon is kept, the connectivity is the same. The contact arrays
+# of the pad ring (~1.5 M CT1 on demo_chip) went into every extraction. The areas of a reduced
+# layer are not right any more: the gate net path refuses it (sv_nar_gate_nets) and the full
+# connectivity has all polygons. -rd via_reduce=0: off.
+$sv_reduce_cache = {}
+def sv_via_reduce(v, vl, others)
+  key = [vl.data.object_id] + others.collect { |n, l| l.data.object_id }
+  return $sv_reduce_cache[key] if $sv_reduce_cache.has_key?(key)
+  vd = vl.data
+  return vl unless vd.is_a?(RBA::Region) && !vd.is_deep?
+  drop = RBA::Region::new
+  one = RBA::Region::new
+  others.combination(2).each do |(na, a), (nb_, b)|
+    x = a.data & b.data
+    x.min_coherence = true
+    xs = x.sized(-1)
+    cand = vd.inside(xs)
+    others.each { |nc, c| cand = cand.not_interacting(c.data) unless nc == na || nc == nb_ }
+    next if cand.is_empty?
+    xp = RBA::Region::new
+    i = 0
+    xs.interacting(cand).each { |p| xp.insert(RBA::PolygonWithProperties::new(p, { 1 => i })); i += 1 }
+    seen = {}
+    xp.and(cand, RBA::Region::NoPropertyConstraint).each do |p|
+      id = p.property(1)
+      next if seen[id]
+      seen[id] = true
+      one.insert(p.to_simple_polygon)
+    end
+    drop += cand
+  end
+  r = vl
+  unless drop.is_empty?
+    kept = vd.not_inside(drop) + one
+    log("SVRF: #{v}: #{vd.count} -> #{kept.count} polygons for the connectivity (arrays)") if $sv_verbose
+    r = DRC::DRCLayer::new(self, kept)
+  end
+  $sv_reduce_cache[key] = r
+end
+
+# Stages that only hang a new layer V onto a layer M of the stage before (CONNECT CT1 PO,
+# CONNECT VIA1 M1 ...): every polygon of V that touches M joins the net of that M polygon,
+# nothing else changes, unless a V polygon touches two nets (or an M polygon that the stage
+# before left out as isolated together with a net): then the nets merge. The gate net path
+# (pruned stage, flat) keeps the extraction of the stage before and assigns the V polygons
+# to its nets by probing V AND M; if any V polygon would merge nets, or V polygons touch at
+# corners only (netter / min coherence), the stage is extracted as usual. Each of these
+# stages extracted the whole chip again (2 - 9 min on demo_chip). -rd stage_ext=0: off.
+def sv_stage_extend(stage)
+  return nil if $stage_ext.to_s == "0" || !$sv_flat || $sv_ext || !$sv_stage_conn_names
+  return nil unless $sv_stage_cur && $sv_stage_cur[0] == stage - 1
+  layers, via = $sv_connects[stage - 1]
+  return nil if via || layers.size != 2
+  old = $sv_stage_conn_names
+  vn = layers.find { |n| !old[n] }
+  mn = layers.find { |n| old[n] }
+  return nil unless vn && mn && vn != mn
+  l2n = _netter.l2n_data
+  vl = sv_p($sv_G[vn])
+  ml = sv_break_big(sv_p($sv_G[mn]))
+  mreg = $sv_conn_map[ml.data.object_id] || ml.data
+  return nil unless (l2n.layer_of(mreg) rescue nil)
+  vd = vl.data
+  return nil unless vd.is_a?(RBA::Region) && !vd.is_deep?
+  m1 = vd.dup
+  m1.min_coherence = true
+  blobs = m1.merged
+  m0 = vd.dup
+  m0.min_coherence = false
+  if m0.merged.count != blobs.count
+    log("SVRF: stage #{stage}: #{vn} polygons touch at corners, extracted") if $sv_verbose
+    return nil
+  end
+  md = ml.data.dup
+  md.merged_semantics = true
+  blobs = blobs.interacting(md)   # the others are left out of the stage (pruned)
+  bl = []
+  bp = RBA::Region::new
+  blobs.each { |p| bp.insert(RBA::PolygonWithProperties::new(p, { 1 => bl.size })); bl << p }
+  pieces = bp.and(md, RBA::Region::NoPropertyConstraint)
+  owner = {}
+  pieces.each do |p|
+    b = p.property(1)
+    tr = p.decompose_trapezoids(0)[0]
+    next unless tr
+    xs = 0
+    ys = 0
+    tr.each_point { |q| xs += q.x; ys += q.y }
+    pt = RBA::Point::new(xs / tr.num_points, ys / tr.num_points)
+    net = l2n.probe_net(mreg, pt)
+    o = net ? net.cluster_id : :none
+    if owner.has_key?(b) && owner[b] != o
+      log("SVRF: stage #{stage}: a #{vn} polygon joins two nets, extracted") if $sv_verbose
+      return nil
+    end
+    owner[b] = o
+  end
+  by_net = Hash.new { |h, k| h[k] = [] }
+  owner.each { |b, o| by_net[o] << bl[b] unless o == :none }
+  log("SVRF: stage #{stage}: #{vn} attached to the #{mn} nets of stage #{stage - 1} (#{owner.size} of #{bl.size} polygons), no extraction") if $sv_verbose
+  { :name => vn, :data => vd, :by_net => by_net }
+end
+
 def sv_stage(stage, prune = false)
   conns = $sv_connects[0...stage]
   # evaluate the layers first: they may need another stage themselves
   conns.each { |layers, via| (layers + [via]).compact.each { |n| sv_p($sv_G[n]) } }
   return if $sv_stage_cur == [stage, prune]
+  if prune && (e = sv_stage_extend(stage))
+    $sv_ext = e
+    $sv_stage_cur = [stage, prune]
+    return
+  end
   clear_connections
+  $sv_gn_cache = {}
+  $sv_ext = nil
   names = conns.collect { |layers, via| layers + [via] }.flatten.compact.uniq
   base = {}
   names.each { |n| base[n] = sv_break_big(sv_p($sv_G[n])) }
-  use = base
+  nb = Hash.new { |h, k| h[k] = [] }
+  conns.each do |layers, via|
+    if via
+      layers.each { |n| nb[n] << via; nb[via] << n }
+    else
+      (1...layers.size).each { |i| nb[layers[0]] << layers[i]; nb[layers[i]] << layers[0] }
+    end
+  end
+  nb.each_value(&:uniq!)
+  al = {}
+  if $dio_alias.to_s != "0"
+    names.each do |n|
+      src = $sv_copy_of[base[n].data.object_id]
+      next unless src
+      m = names.find { |k| k != n && !al[k] && base[k].data.equal?(src) }
+      next unless m && (nb[n] - [n]).all? { |k| k == m || nb[m].include?(al[k] || k) }
+      al[n] = m
+    end
+    log("SVRF: stage #{stage}: #{al.collect { |n, m| "#{n} = #{m}" }.join(', ')} (copies, not registered)") if $sv_verbose && !al.empty?
+  end
+  rn = lambda { |n| al[n] || n }
+  $sv_stage_conn_names = {}
+  names.each { |n| $sv_stage_conn_names[n] = true }
+  use = {}
+  names.each { |n| use[n] = base[n] unless al[n] }
   $sv_conn_map = {}
   if prune
-    nb = Hash.new { |h, k| h[k] = [] }
-    conns.each do |layers, via|
-      if via
-        layers.each { |n| nb[n] << via; nb[via] << n }
-      else
-        (1...layers.size).each { |i| nb[layers[0]] << layers[i]; nb[layers[i]] << layers[0] }
-      end
-    end
-    use = {}
     names.each do |n|
-      os = nb[n].uniq.reject { |m| m == n }.collect { |m| base[m] }
+      next if al[n]
+      os = nb[n].collect { |m| rn.call(m) }.uniq.reject { |m| m == n }.collect { |m| base[m] }
       use[n] = sv_prune_isolated(n, base[n], os)
       $sv_conn_map[base[n].data.object_id] = use[n].data
     end
   end
+  $sv_stage_alias = {}
+  al.each do |n, m|
+    $sv_conn_map[base[n].data.object_id] = use[m].data
+    $sv_stage_alias[base[n].data.object_id] = use[m]
+  end
+  $sv_reduced = {}
+  if prune && $via_reduce.to_s != "0"
+    vias = conns.collect { |layers, via| via }.compact.collect { |n| rn.call(n) }.uniq
+    vias.each do |v|
+      os = nb[v].collect { |m| rn.call(m) }.uniq.reject { |m| m == v }
+      next if os.size < 2
+      r = sv_via_reduce(v, use[v], os.collect { |m| [m, base[m]] })
+      next if r.equal?(use[v])
+      use[v] = r
+      $sv_conn_map[base[v].data.object_id] = r.data
+      $sv_reduced[base[v].data.object_id] = true
+    end
+  end
+  done = {}
   conns.each do |layers, via|
-    ls = layers.collect { |n| use[n] }
+    ls = layers.collect { |n| use[rn.call(n)] }
     if via
-      v = use[via]
-      ls.each { |l| connect(l, v) }
+      v = use[rn.call(via)]
+      ls.each do |l|
+        k = [l.data.object_id, v.data.object_id]
+        connect(l, v) unless done[k]
+        done[k] = true
+      end
     else
-      (1...ls.size).each { |i| connect(ls[0], ls[i]) }
+      (1...ls.size).each do |i|
+        k = [ls[0].data.object_id, ls[i].data.object_id]
+        connect(ls[0], ls[i]) unless done[k]
+        done[k] = true
+      end
     end
   end
   $sv_stage_cur = [stage, prune]
@@ -2912,6 +3081,7 @@ def sv_net_area(x, cons, stage)
      $sv_connects[0...stage].any? { |layers, via| (layers + [via]).compact.any? { |n| sv_p($sv_G[n]).equal?(a) } }
     # every polygon of X (the diode layers: NET AREA SD > 0): no extraction needed
     d = sv_break_big(a).data.dup
+    $sv_copy_of[d.object_id] = a.data
     return sv_w(d)
   end
   sv_stage(stage)
@@ -2947,7 +3117,7 @@ def sv_nar_all_nets(ls, bs, names)
   ls.each_with_index do |l, i|
     n = names[i]
     begin
-      ln = l.nets(prop(1))
+      ln = ($sv_stage_alias[l.data.object_id] || l).nets(prop(1))
     rescue => ex
       # not in the connectivity: nets of the layer it is derived from
       raise ex unless bs[i]
@@ -2995,21 +3165,30 @@ def sv_nar_gate_nets(ls, bs, names, fn)
   return nil unless sv_nar_needs(names, fn, g)
   l2n = _netter.l2n_data
   reg = lambda { |l| $sv_conn_map[l.data.object_id] || l.data }
-  idx = ls.collect { |l| (l2n.layer_of(reg.call(l)) rescue nil) }
-  return nil unless idx[g]
+  return nil if (ls + bs).compact.any? { |l| $sv_reduced[l.data.object_id] }
+  ext = $sv_ext
+  idx = ls.collect { |l| ext && ext[:data].equal?(l.data) ? :ext : (l2n.layer_of(reg.call(l)) rescue nil) }
+  return nil unless idx[g] && idx[g] != :ext
   bidx = bs.collect { |b| b ? (l2n.layer_of(reg.call(b)) rescue nil) : nil }
   ls.each_index { |i| return nil unless idx[i] || bidx[i] }
-  nets = {}
-  ls[g].data.each do |p|
-    tr = p.decompose_trapezoids(0)[0]
-    next unless tr
-    xs = 0
-    ys = 0
-    tr.each_point { |q| xs += q.x; ys += q.y }
-    pt = RBA::Point::new(xs / tr.num_points, ys / tr.num_points)
-    net = l2n.probe_net(reg.call(ls[g]), pt)
-    return nil unless net   # point not on the gate polygon: should not happen
-    nets[net.cluster_id] ||= net
+  # the gate nets and the per net values of a layer are kept for the other rules of the
+  # stage (cleared by sv_stage); same values, the rules of a stage share most layers
+  gkey = reg.call(ls[g]).object_id
+  nets = $sv_gn_cache[[:nets, gkey]]
+  unless nets
+    nets = {}
+    ls[g].data.each do |p|
+      tr = p.decompose_trapezoids(0)[0]
+      next unless tr
+      xs = 0
+      ys = 0
+      tr.each_point { |q| xs += q.x; ys += q.y }
+      pt = RBA::Point::new(xs / tr.num_points, ys / tr.num_points)
+      net = l2n.probe_net(reg.call(ls[g]), pt)
+      return nil unless net   # point not on the gate polygon: should not happen
+      nets[net.cluster_id] ||= net
+    end
+    $sv_gn_cache[[:nets, gkey]] = nets
   end
   u = dbu
   u2 = u * u
@@ -3020,18 +3199,43 @@ def sv_nar_gate_nets(ls, bs, names, fn)
   ls.each_with_index do |l, i|
     n = names[i]
     src = idx[i] || bidx[i]
-    nr = RBA::Region::new
-    nets.each do |cid, net|
-      l2n.polygons_of_net(net, src).each { |p| nr.insert(RBA::PolygonWithProperties::new(p, { 1 => cid })) }
+    want = (i == 0 || i == g)
+    key = [:layer, gkey, src, idx[i] ? nil : l.data.object_id]
+    ent = $sv_gn_cache[key]
+    if idx[i] == :ext
+      la = Hash.new(0.0)
+      lp = Hash.new(0.0)
+      lst = []
+      nets.each_key do |cid|
+        (ext[:by_net][cid] || []).each do |p|
+          la[cid] += p.area * u2
+          lp[cid] += p.perimeter * u
+          lst << [RBA::PolygonWithProperties::new(p, { 1 => cid }), cid] if want
+        end
+      end
+      ent = [la, lp, lst]
+    elsif !ent || (want && !ent[2])
+      nr = RBA::Region::new
+      nets.each do |cid, net|
+        l2n.polygons_of_net(net, src).each { |p| nr.insert(RBA::PolygonWithProperties::new(p, { 1 => cid })) }
+      end
+      nr = nr.and(l.data, RBA::Region::NoPropertyConstraint) unless idx[i]
+      la = Hash.new(0.0)
+      lp = Hash.new(0.0)
+      lst = want ? [] : nil
+      nr.merged.each do |p|
+        id = p.property(1)
+        la[id] += p.area * u2
+        lp[id] += p.perimeter * u
+        lst << [p, id] if want
+      end
+      ent = [la, lp, lst]
+      $sv_gn_cache[key] = ent
     end
-    nr = nr.and(l.data, RBA::Region::NoPropertyConstraint) unless idx[i]
-    nr.merged.each do |p|
-      id = p.property(1)
-      area[id][n] += p.area * u2
-      perim[id][n] += p.perimeter * u
-      first << [p, id] if i == 0
-      last << [p, id] if i == g
-    end
+    ent[0].each { |id, a| area[id][n] += a }
+    ent[1].each { |id, pv| perim[id][n] += pv }
+    first.concat(ent[2]) if i == 0
+    last.concat(ent[2]) if i == g
   end
   [area, perim, first, last, true]
 end
@@ -3421,6 +3625,12 @@ def sv_release_after(roots)
       $sv_via_parts = []
       $sv_conn_map = {}
       $sv_prune_cache = {}
+      $sv_gn_cache = {}
+      $sv_stage_alias = {}
+      $sv_ext = nil
+      $sv_stage_conn_names = nil
+      $sv_reduced = {}
+      $sv_reduce_cache = {}
     end
   end
   # caches keyed by object ids: only for layers still alive (a freed id can be reused)
@@ -3488,6 +3698,12 @@ def sv_mem_probe_end
   $sv_density_cache = {} if $sv_density_cache
   $sv_merged_cache.clear
   $sv_prune_cache = {}
+  $sv_gn_cache = {}
+  $sv_stage_alias = {}
+  $sv_ext = nil
+  $sv_stage_conn_names = nil
+  $sv_reduced = {}
+  $sv_reduce_cache = {}
   clear_connections
   $sv_netter_ready = false
   $sv_stage_cur = nil
