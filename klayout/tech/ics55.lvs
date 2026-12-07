@@ -2669,6 +2669,32 @@ $sv_netter_ready = false
 # layer next to the AND pieces doubled the shapes of the extraction, IO library 63 -> 143 s).
 # $sv_via_parts: [via layer, its parts], for sv_nets.
 $sv_via_parts = []
+# Flat runs: a connectivity layer with polygons of more than SV_BREAK_POINTS points is
+# registered as a copy with those polygons broken (like sv_break_big of the antenna deck, but
+# not in place: the checks keep the drawn polygons). On the filled small demo_chip the well
+# PWi (extent NOT NW, one polygon with a hole per N-well) and the guard rings of the abutted pad
+# ring are such polygons; tested against ~1.5 M contacts they made the net extraction grow
+# past 14 GB (flat DRC OOM after 832 s, 2026-12-06). The nets of the original layer are read
+# from the copy (sv_layer_nets). -rd conn_break=0: off.
+# $sv_conn_sub: data object id of the original -> [original, broken copy]
+$sv_conn_sub = {}
+def sv_conn_layer(l)
+  d = l.data
+  return l if $conn_break.to_s == "0"
+  return l unless d.is_a?(RBA::Region) && !d.is_deep?
+  e = $sv_conn_sub[d.object_id]
+  return e[1] if e && e[0].data.equal?(d)
+  n = 0
+  d.each { |p| n += 1 if p.num_points > SV_BREAK_POINTS }
+  return l if n == 0
+  c = d.dup
+  c.break(SV_BREAK_POINTS, 0.0)
+  b = sv_w(c)
+  $sv_conn_sub[d.object_id] = [l, b]
+  log("SVRF: connectivity: #{n} polygons with > #{SV_BREAK_POINTS} points broken (#{d.count} -> #{c.count})") if $sv_verbose
+  b
+end
+
 def sv_setup_connect
   return if $sv_netter_ready
   $sv_netter_ready = true
@@ -2677,6 +2703,7 @@ def sv_setup_connect
     (layers + [via]).compact.each { |n| sv_p($sv_G[n]) }
   end
   sv_mem_log("connectivity layers computed") if $sv_mem_log
+  cl = lambda { |n| sv_conn_layer(sv_p($sv_G[n])) }
   # parts of the via layers
   parts = {}
   joins = Hash.new { |h, k| h[k] = [] }
@@ -2690,7 +2717,7 @@ def sv_setup_connect
       lk = sv_p($sv_G[layers[i]])
       t = vm.and(lk)
       pieces[via] << t
-      joins[via] << [l0, lk, v.interacting(t)]
+      joins[via] << [cl.call(layers[0]), cl.call(layers[i]), v.interacting(t)]
     end
   end
   joins.each do |via, js|
@@ -2699,27 +2726,92 @@ def sv_setup_connect
     parts[via] = js.collect { |_, _, vk| vk } + [fl]
     $sv_via_parts << [v, parts[via]]
   end
-  lay = lambda { |n| parts[n] || [sv_p($sv_G[n])] }
+  lay = lambda { |n| parts[n] || [cl.call(n)] }
+  pairs = []
+  cn = lambda { |a, b| pairs << [a, b] }
   joins.each_value do |js|
-    js.each { |l0, lk, vk| connect(l0, vk); connect(lk, vk) }
+    js.each { |l0, lk, vk| cn.call(l0, vk); cn.call(lk, vk) }
   end
-  parts.each_value { |ps| connect(ps[-1], ps[-1]) }   # floating vias: nets of their own
+  parts.each_value { |ps| cn.call(ps[-1], ps[-1]) }   # floating vias: nets of their own
   $sv_connects.each do |layers, via|
     next if via && layers.size >= 2
     if via
-      lay.call(via).each { |v| layers.each { |n| lay.call(n).each { |l| connect(l, v) } } }
+      lay.call(via).each { |v| layers.each { |n| lay.call(n).each { |l| cn.call(l, v) } } }
     else
-      (1...layers.size).each { |i| lay.call(layers[0]).each { |a| lay.call(layers[i]).each { |b| connect(a, b) } } }
+      (1...layers.size).each { |i| lay.call(layers[0]).each { |a| lay.call(layers[i]).each { |b| cn.call(a, b) } } }
     end
   end
+  sv_split_netters(pairs)
+end
+
+# Flat runs: the CONNECT statements form independent groups of layers (the deck copies the
+# whole front end / metal stack into separate node sets: CT_1 / M1i_EMPTY5 ..., the ESD
+# E*_EMPTY layers, the seal ring S_RING layers). One flat netter for all of them grew past
+# 14 GB on the filled small demo_chip (1.33 M contacts per copy; the main group alone: 4.4 GB,
+# 310 s, 2026-12-07). Each group gets its own netter, extracted when a rule first asks for its
+# nets. Net ids are made unique across netters (sv_layer_nets). -rd conn_split=0: one netter.
+# Deep runs keep the default netter (their extraction is hierarchical and fits).
+$sv_netter_of = {}   # data object id -> [netter, group index]
+$sv_netters = []
+def sv_split_netters(pairs)
+  flat = pairs.all? { |a, b| !a.data.is_deep? }
+  if !flat || $conn_split.to_s == "0"
+    pairs.each { |a, b| connect(a, b) }
+    return
+  end
+  par = {}
+  find = lambda { |x| par[x] = par[x] == x ? x : find.call(par[x]) }
+  pairs.each do |a, b|
+    ia = a.data.object_id; ib = b.data.object_id
+    par[ia] ||= ia; par[ib] ||= ib
+    ra = find.call(ia); rb = find.call(ib)
+    par[ra] = rb if ra != rb
+  end
+  groups = {}
+  pairs.each do |a, b|
+    g = (groups[find.call(a.data.object_id)] ||= [netter, groups.size])
+    g[0].connect(a, b)
+    $sv_netter_of[a.data.object_id] = g
+    $sv_netter_of[b.data.object_id] = g
+  end
+  $sv_netters = groups.values.collect { |g| g[0] }
+  log("SVRF: connectivity: #{groups.size} independent groups, one netter each") if $sv_verbose
+end
+
+def sv_clear_netters
+  $sv_netters.each { |n| n._clear_data rescue nil }
+  $sv_netters = []
+  $sv_netter_of = {}
+end
+
+# nets of a layer from its own netter (flat, split); several netters: the net id is prefixed
+# with the group index (ids of different netters would collide: "$1" in each)
+def sv_nets_of(l)
+  g = $sv_netter_of[l.data.object_id]
+  return l.nets(prop(1)) unless g
+  # an empty layer (the floating rest of a via layer whose vias all join): its group may have
+  # no shapes at all, and an empty netlist has no top circuit
+  return sv_w(RBA::Region::new) if l.data.is_empty?
+  r = l.nets(g[0], prop(1))
+  return r if $sv_netters.size < 2
+  x = RBA::Region::new
+  gi = g[1]
+  r.data.each { |p| x.insert(RBA::PolygonWithProperties::new(p, { 1 => [gi, p.property(1)] })) }
+  sv_w(x)
 end
 
 # nets of a layer of the connectivity (a via layer: of its parts)
 def sv_layer_nets(l)
   vp = $sv_via_parts.find { |v, _| v.equal?(l) }
-  return l.nets(prop(1)) unless vp
+  e = $sv_conn_sub[l.data.object_id]
+  if e && e[0].data.equal?(l.data)
+    # broken copy in the connectivity: its pieces carry the nets; ANDed with the drawn
+    # polygons (the result is merged per net, the pieces of one polygon join again)
+    return sv_w(sv_nets_of(e[1]).data.and(l.data, RBA::Region::NoPropertyConstraint))
+  end
+  return sv_nets_of(l) unless vp
   ps = vp[1]
-  ns = ps.collect { |q| q.nets(prop(1)) }
+  ns = ps.collect { |q| sv_nets_of(q) }
   return ns.inject { |x, y| x + y } if ns[0].data.is_deep?
   # flat: Region#join_with / + / insert(Region) kept only the first net layer (KLayout 0.30)
   r = RBA::Region::new
@@ -3610,6 +3702,8 @@ def sv_release_after(roots)
       $sv_netter_ready = false
       $sv_stage_cur = nil
       $sv_via_parts = []
+      $sv_conn_sub = {}
+      sv_clear_netters
       $sv_conn_map = {}
       $sv_prune_cache = {}
       $sv_gn_cache = {}
@@ -3695,6 +3789,8 @@ def sv_mem_probe_end
   $sv_netter_ready = false
   $sv_stage_cur = nil
   $sv_via_parts = []
+  $sv_conn_sub = {}
+  sv_clear_netters
   GC.start
   sv_trim
   sv_mem_log("end, all caches dropped")

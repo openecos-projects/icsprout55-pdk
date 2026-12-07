@@ -2,10 +2,10 @@
 
 > **EXPERIMENTAL. Not silicon proven. Not ESD / latch-up qualified.** Since 2026-12-07 every
 > clamp and driver array is an ESD device of the DRC deck (ESDIOE, SAB drain ballast, ESD1 on the
-> NMOS drains; 1064 um rail clamp, 180 um N / 310 um P on every output and analog pad) and the
+> NMOS drains; 1064 um rail clamp, 180 um N / 310 um P on every output, analog and input pad) and the
 > ESD rules `ESDN_*` / `ESDP_*` / `ESD_*` pass in KLayout and Calibre. No TLP / HBM data exist:
 > `hacking/io_gen/ESD_ESTIMATES.md` estimates ~2 kV HBM from the netlists under stated
-> assumptions (IOPadIn 1 .. 2 kV). Diode sizes are partly guesses.
+> assumptions (IOPadIn too since its gate-off arrays, patch 0017). Diode sizes are partly guesses.
 > **Power-on control (since 2026-12-07, SYMBI-91):** a VDD detector on IOVDD in every output pad
 > holds the driver Hi-Z while VDD is below 0.45 .. 0.86 V (corners), so the supplies may come up
 > and go down in any order. With VDD off I(IOVDD) is < 2.4 nA per output cell from every latch

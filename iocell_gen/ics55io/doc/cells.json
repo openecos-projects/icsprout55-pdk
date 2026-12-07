@@ -355,7 +355,7 @@
      "T4M2"
     ],
     "antenna_gate_um2": 0.0,
-    "antenna_diff_um2": 140.0112
+    "antenna_diff_um2": 901.9612000000001
    },
    "vdd": {
     "direction": "INOUT",

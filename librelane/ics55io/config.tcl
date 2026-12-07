@@ -46,4 +46,5 @@ set ::env(PAD_EDGE_SPACING) 85
 # drawn in the IO cells, and Magic derives the device types per cell, so these subcells are
 # flattened while the GDS is read (hacking/magic/testing/lvs_lib.py does the same).
 set ::env(ICS55_MAGIC_FLATGLOB) [list C4MIO_GuardRing_* C4MIO_Level* C4MIO_sc_* \
-    C4MIO_SecondaryProtection C4MIO_Gate* C4MIO_Clamp_* C4MIO_RCClamp* C4MIO_DC*]
+    C4MIO_SecondaryProtection C4MIO_Gate* C4MIO_Clamp_* C4MIO_RCClamp* C4MIO_DC* \
+    C4MIO_PowerOnDetect]

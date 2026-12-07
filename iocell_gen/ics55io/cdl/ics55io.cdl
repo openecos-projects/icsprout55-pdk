@@ -279,6 +279,8 @@ Mp_ioinv2 iovdd padres_ion padres_io iovdd pmod3p3_lp l=5e-07 w=4.23e-06
 .ends C4MIO_LevelDown
 
 .subckt C4MIO_IOPadIn vss vdd iovss iovdd p2c pad
+Xnclamp iovss iovdd pad C4MIO_Clamp_N6N0D1RW30
+Xpclamp iovss iovdd pad C4MIO_Clamp_P10N0D1RW31
 Xdcndiode iovss pad iovdd C4MIO_DCNDiode
 Xdcpdiode pad iovdd iovss C4MIO_DCPDiode
 Xleveldown vdd vss iovdd iovss pad p2c C4MIO_LevelDown
