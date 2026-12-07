@@ -6,11 +6,14 @@
 > ESD rules `ESDN_*` / `ESDP_*` / `ESD_*` pass in KLayout and Calibre. No TLP / HBM data exist:
 > `hacking/io_gen/ESD_ESTIMATES.md` estimates ~2 kV HBM from the netlists under stated
 > assumptions (IOPadIn 1 .. 2 kV). Diode sizes are partly guesses.
-> **No power-on control: VDD must be up before IOVDD, and IOVDD must go down before VDD.** With
-> IOVDD on and VDD off the output drivers are in an undefined latch state (Hi-Z, drive high, drive
-> low or both drivers on: up to 52 mA from IOVDD for the 30mA cells, simulated before the ESD
-> arrays; with the stronger drivers of 2026-12-07 expect more, not re-simulated). Power-on control
-> is tracked as SYMBI-91.
+> **Power-on control (since 2026-12-07, SYMBI-91):** a VDD detector on IOVDD in every output pad
+> holds the driver Hi-Z while VDD is below 0.45 .. 0.86 V (corners), so the supplies may come up
+> and go down in any order. With VDD off I(IOVDD) is < 2.4 nA per output cell from every latch
+> state (before: up to 52 mA in the 30mA cells); with VDD on the detector draws 0.31 .. 1.35 uA
+> from IOVDD per output cell and the output delay grows by up to 0.07 ns. Residual: during an
+> IOVDD ramp below ~1.2 V, with VDD off, an output can drive its pad up to ~1.2 V for ~0.1 us
+> (1 us ramp); bring VDD up first if the board cannot accept that. Details:
+> `hacking/io_gen/NOTES.md` "Power-on control", `hacking/io_gen/sim_results_v5.md`.
 
 Generated with c4m-flexio (Chips4Makers / PDKMaster) and the patches and technology of
 `hacking/io_gen` (README / NOTES there: decisions, guesses, verification). IO devices: the ICS55
@@ -40,8 +43,8 @@ All IO cells are 80 x 180 um (pad side at y = 0, core side at y = 180), site `ic
 
 Drive (since the ESD arrays of 2026-12-07; driven fingers N / P 1 / 1, 3 / 4, 5 / 7 of 30 / 31 um): the names now match IOL / IOH at tt; before, the NMOS side delivered about half of the name.
 Vendor 3.3 V IO for comparison: IOL 3.15 .. 28.5 mA, IOH 4.8 .. 43 mA typ. over 8 strengths.
-Full tables (all corners, transients, leakage, thresholds, input currents, sequencing):
-`hacking/io_gen/sim_results_v3.md`.
+Full tables (all corners, transients, leakage, thresholds, input currents, sequencing, power-on
+control): `hacking/io_gen/sim_results_v5.md` (v3: before the ESD arrays).
 
 Input stage: an IOVDD powered inverter pair in front of the level down shifter (patch 0014), so
 the switching point follows IOVDD (VT / IOVDD = 0.47 .. 0.48): 1.41 V at ss / IOVDD 2.97 V,

@@ -310,7 +310,7 @@ DDGATE gate iovdd dio_1p2_pp_nw_lp area=5.7e-14 pj=1.06e-06
 XRoff iovdd off re_ppo_sab_2t l=3.038e-05 w=9.5e-06
 .ends C4MIO_Clamp_P10N1D1RW31
 
-.subckt C4MIO_LevelUpInv vdd iovdd vss i o
+.subckt C4MIO_LevelUpInvPOCN vdd iovdd vss i o poc
 XMn_i_inv i_n i vss vss nm1p2_svt_lp l=6e-08 w=3.19e-06
 XMp_i_inv i_n i vdd vdd pm1p2_svt_lp l=6e-08 w=5.19e-06
 XMn_lvld_n vss i_n lvld_n vss nmod3p3_lp l=5e-07 w=2.23e-06
@@ -319,11 +319,32 @@ XMp_lvld_n iovdd lvld lvld_n iovdd pmod3p3_lp l=5e-07 w=2.1e-07
 XMp_lvld lvld lvld_n iovdd iovdd pmod3p3_lp l=5e-07 w=2.1e-07
 XMn_lvld_n_inv vss lvld_n o vss nmod3p3_lp l=5e-07 w=2.23e-06
 XMp_lvld_n_inv iovdd lvld_n o iovdd pmod3p3_lp l=5e-07 w=4.23e-06
-.ends C4MIO_LevelUpInv
+XMp_poc lvld_n poc iovdd iovdd pmod3p3_lp l=5e-07 w=2.1e-07
+.ends C4MIO_LevelUpInvPOCN
+
+.subckt C4MIO_LevelUpInvPOCP vdd iovdd vss i o poc
+XMn_i_inv i_n i vss vss nm1p2_svt_lp l=6e-08 w=3.19e-06
+XMp_i_inv i_n i vdd vdd pm1p2_svt_lp l=6e-08 w=5.19e-06
+XMn_lvld_n vss i_n lvld_n vss nmod3p3_lp l=5e-07 w=2.23e-06
+XMn_lvld lvld i vss vss nmod3p3_lp l=5e-07 w=2.23e-06
+XMp_lvld_n iovdd lvld lvld_n iovdd pmod3p3_lp l=5e-07 w=2.1e-07
+XMp_lvld lvld lvld_n iovdd iovdd pmod3p3_lp l=5e-07 w=2.1e-07
+XMn_lvld_n_inv vss lvld_n o vss nmod3p3_lp l=5e-07 w=2.23e-06
+XMp_lvld_n_inv iovdd lvld_n o iovdd pmod3p3_lp l=5e-07 w=4.23e-06
+XMn_poc lvld_n poc vss vss nmod3p3_lp l=5e-07 w=2.23e-06
+.ends C4MIO_LevelUpInvPOCP
+
+.subckt C4MIO_PowerOnDetect vdd iovdd vss vddoff vddoff_n
+XMp_inv vddoff_n vddoff iovdd iovdd pmod3p3_lp l=5e-07 w=2.1e-07
+XMn_inv vddoff_n vddoff vss vss nmod3p3_lp l=5e-07 w=1e-06
+XMp_det iovdd vdd vddoff iovdd pmod3p3_lp l=2e-05 w=2.1e-07
+XMn_det vss vdd vddoff vss nmod3p3_lp l=5e-07 w=2.23e-06
+.ends C4MIO_PowerOnDetect
 
 .subckt C4MIO_GateLevelUpInv vdd vss iovdd core ngate pgate
-Xngate_levelup vdd iovdd vss core ngate C4MIO_LevelUpInv
-Xpgate_levelup vdd iovdd vss core pgate C4MIO_LevelUpInv
+Xngate_levelup vdd iovdd vss core ngate vddoff_n C4MIO_LevelUpInvPOCN
+Xpgate_levelup vdd iovdd vss core pgate vddoff C4MIO_LevelUpInvPOCP
+Xpoc_det vdd iovdd vss vddoff vddoff_n C4MIO_PowerOnDetect
 .ends C4MIO_GateLevelUpInv
 
 .subckt C4MIO_IOPadOut4mA vss vdd iovss iovdd c2p pad
@@ -425,7 +446,7 @@ XMi1_nmos nq i1 vss vss nm1p2_svt_lp l=6e-08 w=4.61e-06
 XMi1_pmos _net0 i1 nq vdd pm1p2_svt_lp l=6e-08 w=5.09e-06
 .ends C4MIO_sc_nor2_x1
 
-.subckt C4MIO_LevelUp vdd iovdd vss i o
+.subckt C4MIO_LevelUpPOCN vdd iovdd vss i o poc
 XMn_i_inv i_n i vss vss nm1p2_svt_lp l=6e-08 w=3.19e-06
 XMp_i_inv i_n i vdd vdd pm1p2_svt_lp l=6e-08 w=5.19e-06
 XMn_lvld_n vss i lvld_n vss nmod3p3_lp l=5e-07 w=2.23e-06
@@ -434,7 +455,8 @@ XMp_lvld_n iovdd lvld lvld_n iovdd pmod3p3_lp l=5e-07 w=2.1e-07
 XMp_lvld lvld lvld_n iovdd iovdd pmod3p3_lp l=5e-07 w=2.1e-07
 XMn_lvld_n_inv vss lvld_n o vss nmod3p3_lp l=5e-07 w=2.23e-06
 XMp_lvld_n_inv iovdd lvld_n o iovdd pmod3p3_lp l=5e-07 w=4.23e-06
-.ends C4MIO_LevelUp
+XMp_poc lvld_n poc iovdd iovdd pmod3p3_lp l=5e-07 w=2.1e-07
+.ends C4MIO_LevelUpPOCN
 
 .subckt C4MIO_sc_nand2_x1 vdd vss nq i0 i1
 XMi0_nmos vss i0 _net0 vss nm1p2_svt_lp l=6e-08 w=4.61e-06
@@ -443,13 +465,26 @@ XMi1_nmos _net0 i1 nq vss nm1p2_svt_lp l=6e-08 w=4.61e-06
 XMi1_pmos nq i1 vdd vdd pm1p2_svt_lp l=6e-08 w=5.09e-06
 .ends C4MIO_sc_nand2_x1
 
+.subckt C4MIO_LevelUpPOCP vdd iovdd vss i o poc
+XMn_i_inv i_n i vss vss nm1p2_svt_lp l=6e-08 w=3.19e-06
+XMp_i_inv i_n i vdd vdd pm1p2_svt_lp l=6e-08 w=5.19e-06
+XMn_lvld_n vss i lvld_n vss nmod3p3_lp l=5e-07 w=2.23e-06
+XMn_lvld lvld i_n vss vss nmod3p3_lp l=5e-07 w=2.23e-06
+XMp_lvld_n iovdd lvld lvld_n iovdd pmod3p3_lp l=5e-07 w=2.1e-07
+XMp_lvld lvld lvld_n iovdd iovdd pmod3p3_lp l=5e-07 w=2.1e-07
+XMn_lvld_n_inv vss lvld_n o vss nmod3p3_lp l=5e-07 w=2.23e-06
+XMp_lvld_n_inv iovdd lvld_n o iovdd pmod3p3_lp l=5e-07 w=4.23e-06
+XMn_poc lvld_n poc vss vss nmod3p3_lp l=5e-07 w=2.23e-06
+.ends C4MIO_LevelUpPOCP
+
 .subckt C4MIO_GateDecode vdd vss iovdd core en ngate pgate
 Xtieinst vdd vss C4MIO_sc_tie
 Xen_inv vdd vss en en_n C4MIO_sc_inv_x1
 Xngate_nor vdd vss ngate_core core en_n C4MIO_sc_nor2_x1
-Xngate_levelup vdd iovdd vss ngate_core ngate C4MIO_LevelUp
+Xngate_levelup vdd iovdd vss ngate_core ngate vddoff_n C4MIO_LevelUpPOCN
 Xpgate_nand vdd vss pgate_core core en C4MIO_sc_nand2_x1
-Xpgate_levelup vdd iovdd vss pgate_core pgate C4MIO_LevelUp
+Xpgate_levelup vdd iovdd vss pgate_core pgate vddoff C4MIO_LevelUpPOCP
+Xpoc_det vdd iovdd vss vddoff vddoff_n C4MIO_PowerOnDetect
 .ends C4MIO_GateDecode
 
 .subckt C4MIO_IOPadTriOut4mA vss vdd iovss iovdd c2p c2p_en pad

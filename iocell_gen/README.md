@@ -2,9 +2,9 @@
 
 > **EXPERIMENTAL. Not silicon proven. Not ESD / latch-up qualified** (the clamps and drivers are
 > ESD devices of the DRC deck and pass its ESD rules since 2026-12-07; robustness only estimated,
-> `hacking/io_gen/ESD_ESTIMATES.md`). **No power-on control:
-> VDD must be up before IOVDD, and IOVDD must go down before VDD** (power-on control is tracked as
-> SYMBI-91).
+> `hacking/io_gen/ESD_ESTIMATES.md`). Power-on control since
+> 2026-12-07 (SYMBI-91): with VDD off every output is Hi-Z, the supply order is free (residual:
+> ~1.2 V pad pulse during an IOVDD ramp below ~1.2 V, `hacking/io_gen/NOTES.md`).
 
 | Library | What | Cells |
 |---|---|---|
