@@ -84,43 +84,73 @@ Xres_fing[15] conn_14_15 conn_15_16 re_ppo_sab_2t l=1e-05 w=1e-06
 Xres_fing[16] conn_15_16 conn_16_17 re_ppo_sab_2t l=1e-05 w=1e-06
 Xres_fing[17] conn_16_17 conn_17_18 re_ppo_sab_2t l=1e-05 w=1e-06
 Xres_fing[18] conn_17_18 conn_18_19 re_ppo_sab_2t l=1e-05 w=1e-06
-Xres_fing[19] conn_18_19 pin2 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[19] conn_18_19 conn_19_20 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[20] conn_19_20 conn_20_21 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[21] conn_20_21 conn_21_22 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[22] conn_21_22 conn_22_23 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[23] conn_22_23 conn_23_24 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[24] conn_23_24 conn_24_25 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[25] conn_24_25 conn_25_26 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[26] conn_25_26 conn_26_27 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[27] conn_26_27 conn_27_28 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[28] conn_27_28 conn_28_29 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[29] conn_28_29 conn_29_30 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[30] conn_29_30 conn_30_31 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[31] conn_30_31 conn_31_32 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[32] conn_31_32 conn_32_33 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[33] conn_32_33 conn_33_34 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[34] conn_33_34 conn_34_35 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[35] conn_34_35 conn_35_36 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[36] conn_35_36 conn_36_37 re_ppo_sab_2t l=1e-05 w=1e-06
+Xres_fing[37] conn_36_37 pin2 re_ppo_sab_2t l=1e-05 w=1e-06
 .ends C4MIO_RCClampResistor
 
-.subckt C4MIO_GuardRing_P16000W4098HFT conn
-.ends C4MIO_GuardRing_P16000W4098HFT
+.subckt C4MIO_GuardRing_P16000W3298HFT conn
+.ends C4MIO_GuardRing_P16000W3298HFT
 
 .subckt C4MIO_GuardRing_N8066W2048HTT conn
 .ends C4MIO_GuardRing_N8066W2048HTT
 
 .subckt C4MIO_RCClampInverter supply ground in out
-XMcapmos0_r0 ground in ground ground nmod3p3_lp l=9.5e-06 w=9e-06
-XMcapmos1_r0 ground in ground ground nmod3p3_lp l=9.5e-06 w=9e-06
-XMcapmos2_r0 ground in ground ground nmod3p3_lp l=9.5e-06 w=9e-06
-XMcapmos3_r0 ground in ground ground nmod3p3_lp l=9.5e-06 w=9e-06
-XMcapmos4_r0 ground in ground ground nmod3p3_lp l=9.5e-06 w=9e-06
-XMcapmos5_r0 ground in ground ground nmod3p3_lp l=9.5e-06 w=9e-06
-XMcapmos6_r0 ground in ground ground nmod3p3_lp l=9.5e-06 w=9e-06
-XMnmos0_r0 ground in out ground nmod3p3_lp l=5e-07 w=9e-06
-XMnmos1_r0 out in ground ground nmod3p3_lp l=5e-07 w=9e-06
-XMnmos2_r0 ground in out ground nmod3p3_lp l=5e-07 w=9e-06
-XMnmos3_r0 out in ground ground nmod3p3_lp l=5e-07 w=9e-06
-XMnmos4_r0 ground in out ground nmod3p3_lp l=5e-07 w=9e-06
-XMnmos5_r0 out in ground ground nmod3p3_lp l=5e-07 w=9e-06
-XMcapmos0_r1 ground in ground ground nmod3p3_lp l=9.5e-06 w=9e-06
-XMcapmos1_r1 ground in ground ground nmod3p3_lp l=9.5e-06 w=9e-06
-XMcapmos2_r1 ground in ground ground nmod3p3_lp l=9.5e-06 w=9e-06
-XMcapmos3_r1 ground in ground ground nmod3p3_lp l=9.5e-06 w=9e-06
-XMcapmos4_r1 ground in ground ground nmod3p3_lp l=9.5e-06 w=9e-06
-XMcapmos5_r1 ground in ground ground nmod3p3_lp l=9.5e-06 w=9e-06
-XMcapmos6_r1 ground in ground ground nmod3p3_lp l=9.5e-06 w=9e-06
-XMnmos0_r1 ground in out ground nmod3p3_lp l=5e-07 w=9e-06
-XMnmos1_r1 out in ground ground nmod3p3_lp l=5e-07 w=9e-06
-XMnmos2_r1 ground in out ground nmod3p3_lp l=5e-07 w=9e-06
-XMnmos3_r1 out in ground ground nmod3p3_lp l=5e-07 w=9e-06
-XMnmos4_r1 ground in out ground nmod3p3_lp l=5e-07 w=9e-06
-XMnmos5_r1 out in ground ground nmod3p3_lp l=5e-07 w=9e-06
-Xnmosguardring ground C4MIO_GuardRing_P16000W4098HFT
+XMcapmos0_r0 ground in ground ground nmod3p3_lp l=8.8e-06 w=4.5e-06
+XMcapmos1_r0 ground in ground ground nmod3p3_lp l=8.8e-06 w=4.5e-06
+XMcapmos2_r0 ground in ground ground nmod3p3_lp l=8.8e-06 w=4.5e-06
+XMcapmos3_r0 ground in ground ground nmod3p3_lp l=8.8e-06 w=4.5e-06
+XMcapmos4_r0 ground in ground ground nmod3p3_lp l=8.8e-06 w=4.5e-06
+XMcapmos5_r0 ground in ground ground nmod3p3_lp l=8.8e-06 w=4.5e-06
+XMcapmos6_r0 ground in ground ground nmod3p3_lp l=8.8e-06 w=4.5e-06
+XMnmos0_r0 ground in out ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos1_r0 out in ground ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos2_r0 ground in out ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos3_r0 out in ground ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos4_r0 ground in out ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos5_r0 out in ground ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos6_r0 ground in out ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos7_r0 out in ground ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos8_r0 ground in out ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos9_r0 out in ground ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos10_r0 ground in out ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos11_r0 out in ground ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMcapmos0_r1 ground in ground ground nmod3p3_lp l=8.8e-06 w=4.5e-06
+XMcapmos1_r1 ground in ground ground nmod3p3_lp l=8.8e-06 w=4.5e-06
+XMcapmos2_r1 ground in ground ground nmod3p3_lp l=8.8e-06 w=4.5e-06
+XMcapmos3_r1 ground in ground ground nmod3p3_lp l=8.8e-06 w=4.5e-06
+XMcapmos4_r1 ground in ground ground nmod3p3_lp l=8.8e-06 w=4.5e-06
+XMcapmos5_r1 ground in ground ground nmod3p3_lp l=8.8e-06 w=4.5e-06
+XMcapmos6_r1 ground in ground ground nmod3p3_lp l=8.8e-06 w=4.5e-06
+XMnmos0_r1 ground in out ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos1_r1 out in ground ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos2_r1 ground in out ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos3_r1 out in ground ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos4_r1 ground in out ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos5_r1 out in ground ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos6_r1 ground in out ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos7_r1 out in ground ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos8_r1 ground in out ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos9_r1 out in ground ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos10_r1 ground in out ground nmod3p3_lp l=5e-07 w=4.5e-06
+XMnmos11_r1 out in ground ground nmod3p3_lp l=5e-07 w=4.5e-06
+Xnmosguardring ground C4MIO_GuardRing_P16000W3298HFT
 XMpmos0_r0 supply in out supply pmod3p3_lp l=5e-07 w=7e-06
 XMpmos1_r0 out in supply supply pmod3p3_lp l=5e-07 w=7e-06
 XMpmos2_r0 supply in out supply pmod3p3_lp l=5e-07 w=7e-06

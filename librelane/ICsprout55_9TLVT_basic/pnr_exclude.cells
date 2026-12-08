@@ -1,2 +1,8 @@
 # Not usable in place and route: no access point for pin D (hacking/pin_access_scan.tcl, DRT-0073)
 XNOR4X2_9TLVT
+# density filler cells (physical only, FILL_CELLS; not in the liberty)
+FILLDENS4_9TLVT
+FILLDENS8_9TLVT
+FILLDENS16_9TLVT
+FILLDENS32_9TLVT
+FILLDENS64_9TLVT

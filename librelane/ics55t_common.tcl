@@ -51,7 +51,13 @@ set ::env(SYNTH_TIEHI_CELL) "TIEH/z"
 set ::env(SYNTH_TIELO_CELL) "TIEL/zn"
 
 # --- Fill / decap / diode -----------------------------------------------------------
-set ::env(FILL_CELLS) [list "FILL1" "FILL2" "FILL4" "FILL8" "FILL16" "FILL32" "FILL64"]
+# The density filler cells FILLDENS{4..64} (field poly + floating well-type AA, PO 33.8 % / AA 21.4 %
+# (ics55t7 28.0 % / 25.5 %); own GDS / LEF / CDL from stdcell_fixed/<lib>/filldens, hacking/stdcell_fix/
+# density_fill9.py) carry the PO / AA density of the rows (PO_D_2 / ACT_D_1 >= 20 % per 100 um
+# window; dummy fill cannot enter the rows, the generated FILL* have no PO / AA). FILL1 / FILL2
+# close the gaps below 4 sites; the larger plain fillers are left out: OpenROAD fills largest
+# first and would take them instead.
+set ::env(FILL_CELLS) [list "FILLDENS*" "FILL2" "FILL1"]
 # Decaps only through the routing aware step ICS55.FillInsertion (librelane_plugin_ics55,
 # substitute OpenROAD.FillInsertion). OpenROAD.FillInsertion inserts DECAP_CELLS after detailed
 # routing without looking at the routing, and the DCAP* cells of ics55t7 have MET1 inside the
@@ -62,6 +68,10 @@ set ::env(FILL_CELLS) [list "FILL1" "FILL2" "FILL4" "FILL8" "FILL16" "FILL32" "F
 set ::env(DECAP_CELLS) [list]
 if { $tracks == 7 } {
     set ::env(ICS55_DECAP_CELLS) [list "DCAP64" "DCAP16" "DCAP8" "DCAP4" "DCAP"]
+    # the DCAP* have 11 - 15 % PO: only placed while every 100 um window of the row area keeps
+    # AA >= 20 % (ACT_D_1) and PO >= 25 % (+ ICS55_DECAP_DENSITY_MARGIN; above PO_D_2's 20 % because a
+    # chip window also covers sparser areas, see ICsprout55_SC9T_common.tcl), free sites as FILLDENS
+    set ::env(ICS55_DECAP_DENSITY_LAYERS) [list "2/1:0.20" "41/1:0.25"]
 }
 # Antenna diode: its liberty cell (junction capacitance) is in the delivered liberty and the
 # per pin antenna areas in the delivered cell LEF (stdcell-gen lef_antenna.py, the same

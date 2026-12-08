@@ -104,9 +104,14 @@ set ::env(KLAYOUT_DENSITY_RUNSET) "$::env(PDK_ROOT)/$::env(PDK)/libs.tech/klayou
 # (TypeError while the PDK config loads), the step then ran the whole deck (4 h on a 1.6 mm
 # chip), and brackets inside "dict create" come through with Tcl braces around them. "_D_."
 # matches the same 35 rules as "_D_[0-9]".
-set ::env(KLAYOUT_DENSITY_DEFINES) [dict create flat 1 select _D_. ]
+# density_edge skip (the deck's default, written out here): the 100 um windows of the windowed
+# density rules (ACT_D_1, PO_D_2, the *_D_3 gradients ...) whose measured area overlaps the seal ring
+# (SRINGBLK) are not checked. DELIBERATE DEVIATION FROM CALIBRE (which checks them: the ring has
+# no poly and little AA, its windows always fail). Without SRINGBLK nothing is skipped; the
+# whole-chip rules (ACT_D_4, PO_D_1 ...) always run. density_edge check = the Calibre result.
+set ::env(KLAYOUT_DENSITY_DEFINES) [dict create flat 1 density_edge skip select _D_. ]
 if { $::env(PAD_CELL_LIBRARY) eq "ics55io" } {
-    set ::env(KLAYOUT_DENSITY_DEFINES) [dict create flat 1 IO 1825 select _D_. ]
+    set ::env(KLAYOUT_DENSITY_DEFINES) [dict create flat 1 IO 1825 density_edge skip select _D_. ]
 }
 # Antenna: the vendor Calibre antenna runset (.ant), translated by the same generator
 # (incremental connectivity, per gate accumulation, diode allowance); KLayout.Antenna
@@ -212,9 +217,20 @@ if { [regexp {^ics55t[79]$} $::env(STD_CELL_LIBRARY)] } {
     set scl_lib_tt "$scl_lib_tt $scl_lib_ant"
     set scl_lib_ss "$scl_lib_ss $scl_lib_ant"
     set scl_lib_ff "$scl_lib_ff $scl_lib_ant"
-    # density filler cells FILLDENS{4,8,16} (floating AA + field poly, no devices) for the
+    # density filler cells FILLDENS{4..64} (floating AA + field poly, no devices) for the
     # AA / PO density minima of the rows, hacking/stdcell_fix/density_fill.py. Own files:
     # one GDS for both pin views (no signal pins), empty subcircuits for LVS.
+    set scl_fill_views [list \
+        "$scl_dir/lef/$::env(STD_CELL_LIBRARY)_filldens.lef" \
+        "$scl_dir/gds/$::env(STD_CELL_LIBRARY)_filldens.gds" \
+        "$scl_dir/spice/$::env(STD_CELL_LIBRARY)_filldens.spice" \
+        "$scl_dir/cdl/$::env(STD_CELL_LIBRARY)_filldens.cdl"]
+}
+# density filler cells FILLDENS{4..64}<sfx> of the 9-track and the generated libraries (field poly
+# + floating well-type AA, no devices; PO 28 - 34 %, the libraries' own FILL4.. 0 - 14 %), the PO / AA
+# density of the rows, hacking/stdcell_fix/density_fill9.py, installed from stdcell_fixed/<lib>/filldens.
+# Own files (no signal pins, no liberty: physical cells only), empty subcircuits for LVS.
+if { [regexp {^(ics55t[79]|ICsprout55_9T[A-Z]+_basic)$} $::env(STD_CELL_LIBRARY)] } {
     set scl_fill_views [list \
         "$scl_dir/lef/$::env(STD_CELL_LIBRARY)_filldens.lef" \
         "$scl_dir/gds/$::env(STD_CELL_LIBRARY)_filldens.gds" \

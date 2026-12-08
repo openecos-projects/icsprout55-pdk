@@ -43,3 +43,9 @@ OA222D0
 # The detailed router of the latch test design (2026-11-28) shorts routes to the internal MET2 of
 # LNCNQD1 (0.165 .. 1.925 strap over the d / cdn pins): 9 shorts on 8 instances, it never converged
 LNCNQD1
+# density filler cells (physical only, FILL_CELLS; not in the liberty)
+FILLDENS4
+FILLDENS8
+FILLDENS16
+FILLDENS32
+FILLDENS64

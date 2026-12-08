@@ -3,7 +3,8 @@
 #   klayout -b -r ics55_fill.py -rd input=in.gds -rd output=out.gds [-rd topcell=TOP]
 #           [-rd layers=AA,PO,M1,...] [-rd exclude_cells=REGEX] [-rd exclude_layers=...]
 #           [-rd target=0.4 | target=AA:0.35,M3:0.5] [-rd max_margin=0.03] [-rd min_margin=0.02]
-#           [-rd grad_margin=0.03] [-rd aware=1] [-rd report_only=1] [-rd map=1] [-rd density=1.0]
+#           [-rd grad_margin=0.03] [-rd grad_chase=AA] [-rd aware=1] [-rd report_only=1] [-rd map=1]
+#           [-rd density=1.0]
 #
 # This is LibreLane's KLAYOUT_FILLER_SCRIPT (KLayout.Filler passes input / output).
 #
@@ -42,8 +43,11 @@
 # no two neighbouring gradient windows differ by more than gradient - grad_margin (the lower
 # one is raised first, the higher one lowered if that is not enough; the max limit wins). A
 # gradient pair that even full / no fill cannot repair (the drawn layout alone breaks it) is
-# left at the target; for AA and PO a gradient rule with such a pair is not chased at all
-# (raising AA takes the room PO needs and vice versa). The kept dummies are picked by a low
+# left at the target. PO does not chase its gradient rule at all when it has such a pair
+# (raising PO takes the room AA needs and vice versa); AA chases every pair it can repair
+# (`grad_chase`, default AA: the dense IO supply cells next to the IO / core edge windows,
+# 2026-12-08: 22 -> 10 failing ACT_D_3 windows on demo_chip, PO_D_1 17.0 -> 16.4 %, PO_D_3
+# unchanged; `-rd grad_chase=` restores the former policy). The kept dummies are picked by a low
 # discrepancy dither (R2 sequence on the dummy grid index), so the fill stays uniform inside a
 # bin. The DRM (3.3.43.1) wants the fill uniform over the whole chip, not only where a window
 # fails: every bin gets the target, not just the failing windows. AA is processed first with a
@@ -104,6 +108,9 @@ opt = {
     "bin": float(globals().get("bin", "10")),
     "report_only": globals().get("report_only", "0") not in ("0", "false", "False", "no"),
     "map": globals().get("map", "0") not in ("0", "false", "False", "no"),
+    # AA / PO: layers whose gradient rule is chased pair by pair even when some pairs cannot
+    # be met by fill (the others skip the rule then)
+    "grad_chase": [x.strip() for x in globals().get("grad_chase", "AA").split(",") if x.strip()],
 }
 if not opt["input"] or (not opt["output"] and not opt["report_only"]):
     raise RuntimeError("ics55_fill.py: -rd input=... -rd output=... are required")
@@ -495,9 +502,9 @@ def plan_fraction(name, meas, drawn_r, fill_area_bin, bins):
         return True
 
     # A gradient rule that the drawn layout breaks beyond repair in one pair of windows fails
-    # anyway: for AA / PO (which share the free area) it is then not chased at all, since
-    # raising one of them takes the room the other needs for its own D_1 / D_2 limits; for
-    # the metals every repairable pair is still corrected
+    # anyway: for PO (AA and PO share the free area) it is then not chased at all, since
+    # raising it takes the room AA needs for its own D_1 limits; AA (grad_chase) and the
+    # metals still correct every repairable pair (the loop below skips the others)
     keep = []
     for c in cons:
         rule, kind, bound, lo, hi, ws, nbp = c
@@ -506,7 +513,9 @@ def plan_fraction(name, meas, drawn_r, fill_area_bin, bins):
                    if abs(dens_at(ws[p[0]], bound, 0.0) - dens_at(ws[p[1]], bound, 1.0)) > lo
                    and dens_at(ws[p[0]], bound, 0.0) > dens_at(ws[p[1]], bound, 1.0)
                    or dens_at(ws[p[1]], bound, 0.0) - dens_at(ws[p[0]], bound, 1.0) > lo]
-            if bad:
+            if bad and name in opt["grad_chase"]:
+                print("%s: %s cannot be met by fill in %d window pairs, the others are chased" % (name, rule, len(bad)))
+            elif bad:
                 print("%s: %s cannot be met by fill in %d window pairs, not chased" % (name, rule, len(bad)))
                 continue
         keep.append(c)

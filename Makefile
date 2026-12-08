@@ -171,6 +171,7 @@ install-std:
 		python3 scripts/cdl_to_spice.py "$$src/cdl/$$lib.cdl" "$$dst/spice/$$lib.spice"; \
 		python3 scripts/lvs_netlist.py "$$dst/spice/$$lib.spice" "$$dst/spice/$${lib}_lvs.spice" --tie-pins VNW=VDD,VPW=VSS; \
 	done
+	$(MAKE) install-filldens FILLDENS_LIBS="ICsprout55_9TSVT_basic ICsprout55_9THVT_basic ICsprout55_9TLVT_basic"
 
 # Generated libraries: standard cells ics55t9 / ics55t7 (stdcell_gen/) and the IO cells ics55io (iocell_gen/).
 # Used as delivered (GDS and liberty are committed gzipped); added: the netgen reference netlist.
@@ -184,10 +185,26 @@ install-generated:
 		find "$$dst/gds" "$$dst/liberty" -name '*.gz' -exec gunzip -f {} +; \
 		python3 scripts/lvs_netlist.py "$$dst/spice/$$lib.spice" "$$dst/spice/$${lib}_lvs.spice"; \
 	done
+	$(MAKE) install-filldens FILLDENS_LIBS="ics55t9 ics55t7"
+
+# Density filler cells FILLDENS{4..64} of the standard cell libraries (field poly + floating well-type AA, no
+# devices; committed in stdcell_fixed/<lib>/filldens, made by density_fill9.py of icsprout55-openpdk): own GDS / LEF /
+# CDL / netgen spice, added to the CELL_* views and FILL_CELLS by librelane/config.tcl.
+install-filldens:
+	@set -eu; \
+	for lib in $(FILLDENS_LIBS); do \
+		src="stdcell_fixed/$$lib/filldens"; dst="$(OPENPDKS_INSTALL_DIR)/libs.ref/$$lib"; \
+		echo "[install-filldens] $$lib"; \
+		mkdir -p "$$dst/gds" "$$dst/lef" "$$dst/cdl" "$$dst/spice"; \
+		cp "$$src/$${lib}_filldens.gds" "$$dst/gds/"; \
+		cp "$$src/$${lib}_filldens.lef" "$$dst/lef/"; \
+		cp "$$src/$${lib}_filldens.cdl" "$$dst/cdl/"; \
+		cp "$$src/$${lib}_filldens.spice" "$$dst/spice/"; \
+	done
 
 openpdk: $(OPENPDKS_INSTALL_DIR)/checkpoint
 
 clean-openpdk:
 	rm -rf $(OPENPDKS_INSTALL_DIR)
 
-.PHONY: open-unzip install-std install-generated
+.PHONY: open-unzip install-std install-generated install-filldens

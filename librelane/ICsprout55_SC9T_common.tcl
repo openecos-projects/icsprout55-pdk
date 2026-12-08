@@ -80,16 +80,20 @@ set ::env(ICS55_DECAP_CELLS) [list \
     "FILLCAP8${sfx}" \
     "FILLCAP4${sfx}" \
 ]
-# Listed explicitly instead of as "FILL*": that wildcard would also match the
-# FILLCAP decaps and the GFILL* variants, which carry a well tie on MET1.
-set ::env(FILL_CELLS) [list \
-    "FILL1${sfx}" \
-    "FILL2${sfx}" \
-    "FILL4${sfx}" \
-    "FILL8${sfx}" \
-    "FILL16${sfx}" \
-    "FILL32${sfx}" \
-]
+# The decaps have 9 - 22 % PO (FILLCAP4 8.9 %, FILLCAP32 21.8 %): they are only placed while every
+# 100 um window of the row area keeps AA >= 20 % (ACT_D_1) and PO >= 25 % (+ ICS55_DECAP_DENSITY_MARGIN),
+# with the free sites counted as FILLDENS. PO 25 % instead of the rule's 20 %: a chip window also
+# covers areas below 20 % PO (core margin, macro halos, the IO ring); with 20 % here the decaps took
+# the rows down to 21 % PO (demo_counter, 2026-12-08: 842 decaps, 91 % of the filled area).
+set ::env(ICS55_DECAP_DENSITY_LAYERS) [list "2/1:0.20" "41/1:0.25"]
+# The density filler cells FILLDENS{4..64} (field poly + floating well-type AA, PO 33.8 % / AA 21.4 %;
+# own GDS / LEF / CDL from stdcell_fixed/<lib>/filldens, hacking/stdcell_fix/density_fill9.py)
+# carry the PO density of the rows (PO_D_2 >= 20 % per 100 um window; dummy fill cannot enter the
+# rows, and the vendor FILL4 .. FILL32 have only 11 - 14 % PO). FILL1 / FILL2 close the gaps below 4 sites;
+# the larger plain fillers are left out: OpenROAD fills largest first and would take them instead.
+# Explicit names, not "FILL*": that would also match the FILLCAP decaps and the GFILL* variants,
+# which carry a well tie on MET1.
+set ::env(FILL_CELLS) [list "FILLDENS*${sfx}" "FILL2${sfx}" "FILL1${sfx}"]
 
 # Antenna diode. Unlike the 7-track libraries these do have one.
 set ::env(DIODE_CELL) "ANTENNAX1${sfx}/A"

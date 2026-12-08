@@ -67,8 +67,13 @@ The bond pad is a separate cell outside the IO cell (towards the die edge): its 
 3 um pad pin at the pad edge of the cell. LibreLane places it with `place_bondpad` (offset 8.5,
 -61.5 from the cell origin) and makes the chip terminal on it; the pad ring therefore starts 85 um
 from the die edge (`PAD_EDGE_SPACING`: 61.5 um bond pad + 10 um seal ring + 10 um isolation +
-margin). The cells have no dummy fill; the chip level fill (`KLAYOUT_FILLER_SCRIPT`,
-`ics55_fill.py`) adds it, and the seal ring (`ics55_sealring.py`) is drawn on the die edge as for
+margin). Since 2026-12-08 the cells carry dummy poly of their own (PODUM 41;2 in the free area,
+also in the gaps of the substrate / n-well tap strips under the tracks, which are now ~3.7 um strips
+with 4.2 um gaps instead of solid: AA / M1 at most ~49 % in a 100 um band, was 81 % in IOPadVss /
+IOPadIOVss; `hacking/io_gen/README.md` Step 8). The MOS capacitor of the RC trigger in IOPadIOVdd /
+IOPadVdd is about half its former area (~3.35 pF, resistor 276 kohm, same time constant; the 1064 um
+rail clamp is unchanged; Step 9), for the AA gradient (ACT_D_3) next to the supply pads. The chip level fill (`KLAYOUT_FILLER_SCRIPT`,
+`ics55_fill.py`) adds the rest, and the seal ring (`ics55_sealring.py`) is drawn on the die edge as for
 the vendor IO.
 
 ## Views

@@ -21,3 +21,9 @@ LHSNQD2
 # (a3 is a 0.10 x 0.62 MET1 pin boxed in by the MET2 of a1 and a2; mix test design 2026-11-27, MET1
 # short of a3 to VDD / zn; 2026-11-28 mix run: MET2 short of a net with the cell)
 AOI31D2
+# density filler cells (physical only, FILL_CELLS; not in the liberty)
+FILLDENS4
+FILLDENS8
+FILLDENS16
+FILLDENS32
+FILLDENS64
