@@ -1,0 +1,241 @@
+simulator lang = spectre
+
+library icsprout_55llulp1225_v1p1_spe
+section pre_layout
+
+setoption1 options scale = 0.9 
+parameters prelayout = 1.0          
+
+endsection pre_layout
+
+
+section tt_mos
+
+setoption2 options scale = 0.9 
+include "model_wrapper1_spe.lib" section=tt
+include "model_wrapper1_spe.lib" section=mos_total
+parameters corner_ratio = 1.0       
+
+endsection tt_mos
+
+
+section ff_mos
+
+setoption3 options scale = 0.9 
+include "model_wrapper1_spe.lib" section=ff
+include "model_wrapper1_spe.lib" section=mos_total
+parameters corner_ratio = 1.0       
+
+endsection ff_mos
+
+
+section ss_mos
+
+setoption4 options scale = 0.9 
+include "model_wrapper1_spe.lib" section=ss
+include "model_wrapper1_spe.lib" section=mos_total
+parameters corner_ratio = 1.0       
+
+endsection ss_mos
+
+
+section fnsp_mos
+
+setoption5 options scale = 0.9 
+include "model_wrapper1_spe.lib" section=fnsp
+include "model_wrapper1_spe.lib" section=mos_total
+parameters corner_ratio = 1.0       
+
+endsection fnsp_mos
+
+
+section snfp_mos
+
+setoption6 options scale = 0.9 
+include "model_wrapper1_spe.lib" section=snfp
+include "model_wrapper1_spe.lib" section=mos_total
+parameters corner_ratio = 1.0       
+
+endsection snfp_mos
+
+
+section mc_mos
+
+setoption7 options scale = 0.9 
+include "model_wrapper1_spe.lib" section=mos_mc
+include "model_wrapper1_spe.lib" section=mos_total
+parameters corner_ratio = 1.0       
+parameters mismod   = 0             
+
+endsection mc_mos
+
+
+section tt_bjt
+
+setoption8 options scale = 0.9 
+include "model_wrapper2_spe.lib" section=bjt_core12_tt
+include "model_wrapper2_spe.lib" section=bjt_io25_tt
+
+endsection tt_bjt
+
+
+section ff_bjt
+
+setoption9 options scale = 0.9 
+include "model_wrapper2_spe.lib" section=bjt_core12_ff
+include "model_wrapper2_spe.lib" section=bjt_io25_ff
+
+endsection ff_bjt
+
+
+section ss_bjt
+
+setoption10 options scale = 0.9 
+include "model_wrapper2_spe.lib" section=bjt_core12_ss
+include "model_wrapper2_spe.lib" section=bjt_io25_ss
+
+endsection ss_bjt
+
+
+section mc_bjt
+
+setoption11 options scale = 0.9 
+include "model_wrapper2_spe.lib" section=bjt_core12_mc
+include "model_wrapper2_spe.lib" section=bjt_io25_mc
+parameters mismod_bjt = 0           
+
+endsection mc_bjt
+
+
+section tt_dio
+
+setoption12 options scale = 0.9 
+include "model_wrapper2_spe.lib" section=dio_tt
+
+endsection tt_dio
+
+
+section ff_dio
+
+setoption13 options scale = 0.9 
+include "model_wrapper2_spe.lib" section=dio_ff
+
+endsection ff_dio
+
+
+section ss_dio
+
+setoption14 options scale = 0.9 
+include "model_wrapper2_spe.lib" section=dio_ss
+
+endsection ss_dio
+
+
+section mc_dio
+
+setoption15 options scale = 0.9 
+include "model_wrapper2_spe.lib" section=dio_tt
+
+endsection mc_dio
+
+
+section tt_res
+
+setoption16 options scale = 0.9 
+include "model_wrapper2_spe.lib" section=res_tt
+
+endsection tt_res
+
+
+section ff_res
+
+setoption17 options scale = 0.9 
+include "model_wrapper2_spe.lib" section=res_ff
+
+endsection ff_res
+
+
+section ss_res
+
+setoption18 options scale = 0.9 
+include "model_wrapper2_spe.lib" section=res_ss
+
+endsection ss_res
+
+
+section mc_res
+
+setoption19 options scale = 0.9 
+include "model_wrapper2_spe.lib" section=res_mc
+parameters resmis_mod = 0           
+
+endsection mc_res
+
+
+section tt_var
+
+setoption20 options scale = 0.9 
+include "model_wrapper2_spe.lib" section=var_tt
+
+endsection tt_var
+
+
+section ff_var
+
+setoption21 options scale = 0.9 
+include "model_wrapper2_spe.lib" section=var_ff
+
+endsection ff_var
+
+
+section ss_var
+
+setoption22 options scale = 0.9 
+include "model_wrapper2_spe.lib" section=var_ss
+
+endsection ss_var
+
+
+section mc_var
+
+setoption23 options scale = 0.9 
+include "model_wrapper2_spe.lib" section=var_mc
+parameters mismod_var = 0           
+
+endsection mc_var
+
+
+section tt_mom
+
+setoption24 options scale = 0.9 
+include "model_wrapper2_spe.lib" section=mom_tt
+
+endsection tt_mom
+
+
+section ff_mom
+
+setoption25 options scale = 0.9 
+include "model_wrapper2_spe.lib" section=mom_ff
+
+endsection ff_mom
+
+
+section ss_mom
+
+setoption26 options scale = 0.9 
+include "model_wrapper2_spe.lib" section=mom_ss
+
+endsection ss_mom
+
+
+section mc_mom
+
+setoption27 options scale = 0.9 
+include "model_wrapper2_spe.lib" section=mom_mc
+parameters mismod_mom = 0           
+
+endsection mc_mom
+
+
+endlibrary icsprout_55llulp1225_v1p1_spe
