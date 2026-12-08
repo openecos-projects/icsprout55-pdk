@@ -35,6 +35,30 @@ Structure from the design rule manual 3.3.46 (SR.*) and the Calibre SRCK_* check
   CT / V1-V4 / T4V2 squares (V(n) and V(n+1) shifted, no stacked vias), over the AA / PP of the
   corner. 300 um test die: KLayout = Calibre on all 712 rules, no SRCK / CHIPEDGE marker;
   demo_chip: Calibre unchanged on all rules, KLayout chip-level rules 0 markers.
+
+Optional (all off by default; without them the output is unchanged):
+  --poly-dummy-edge / --poly-dummy-corner: dummy poly squares (PODUM 41;2, part of PO_all =
+  POLYi OR POLYdmi of the PO density rules; not gate poly for LVS) in the isolation band between
+  the inner ring and the inner SRINGBLK edge (d 10 - --sringblk-depth), on the straight sides
+  (edge) and / or in the four corner squares of side cut(--sringblk-depth) (corner: the 45
+  degree part of the band). The DRM ring cross section (3.3.46.1) has no poly; the dummies are
+  extra, inside SRINGBLK, only where no gate can form: 0.92 squares (0.68 apart, PODUM_W_1 /
+  S_2) then 0.381 squares (0.36, S_3) on a fixed lattice from the die origin, >= 0.8 from every
+  AA / PO (S_4 / S_5: the ring AA and the input's core AA / PO), 0.3 from NW edges (S_6), 0.6
+  from NW1res (S_7), 0.1 LOGO (S_8), 2 INDALL / PODUMB / DMYBLK (S_9 / S_11 / S_12), not on CT
+  (R_1), 0.68 from existing dummy poly; never over the ring AA. The DRM has no rule on poly in
+  SRINGBLK (open question to the foundry, SYMBI-97). --poly-dummy-density F (default 0.30) thins
+  the lattice (error diffusion) to F of the band area (full lattice: ~0.28 - 0.30).
+  --nodrc-density: NODRC 357;12 over the band d 0 - --nodrc-depth (default --sringblk-depth:
+  ring + isolation + corners, square corners), so the rules written "... NOT INSIDE NODRC" are
+  waived there in Calibre and KLayout alike. NOTE: a window density marker (100 um windows,
+  merged) is only waived if it lies completely inside NODRC, so the default band (20 um) waives
+  no window marker; --nodrc-depth 100 covers the outer window row but then also waives every
+  NODRC-exempt front-end / metal rule in the outer 100 um of the core: not for sign-off. The
+  KLayout deck option -rd density_edge=skip (default) drops the windows touching SRINGBLK instead.
+  --fab-ring: the fab adds the seal ring: only CHIPBLK / frame are drawn (no ring, no
+  SRINGBLK). DRM 3.3.46.4 then wants the 35 um corner triangles empty (SR_CORNER_1), so the
+  poly dummy and NODRC options are refused with it (the ring geometry is the fab's).
 """
 import argparse
 import math
@@ -72,6 +96,16 @@ CUTS = [
     ("T4V2", "T4V2bar", 0.36, 0.44, 0.6, 0.48, 0.6, 0.24, 0),
 ]
 METALS = ["M1", "M2", "M3", "M4", "M5", "T4M2"]
+# optional layers (only created when used, so the default output keeps its layers)
+PODUM, NODRC = (41, 2), (357, 12)
+# poly dummy classes: (square, spacing within the class); between classes the larger spacing
+PODUM_CLASSES = [(0.92, 0.68), (0.381, 0.36)]
+PODUM_DENSITY = 0.30
+# keep-outs of the poly dummies in the input layout: (layer, distance), PODUM_S_* / R_1
+PODUM_KEEP = [((2, 1), 0.8), ((41, 1), 0.8), ((41, 2), 0.68), ((72, 1), 0.0), ((72, 7), 0.0),
+              ((2, 2), 0.3), ((9, 4), 0.6), ((355, 12), 0.1), ((302, 12), 2.0), ((41, 3), 2.0),
+              ((359, 12), 2.0)]
+NW = (9, 1)
 
 
 def snap(x):
@@ -169,8 +203,93 @@ def corner_plate(c):
     return out
 
 
+def poly_dummies(ly, top, ring, sringblk_depth, edge, corner, density):
+    """Dummy poly squares (PODUM 41;2) in the isolation band between the inner ring and the
+    inner SRINGBLK edge: edge = straight sides, corner = the four corner squares of side
+    cut(sringblk_depth). Keep-outs from the input layout (top cell and below) and the ring AA.
+    Returns (list of Box in dbu, band area in dbu^2)."""
+    dbu = ly.dbu
+    um = lambda v: int(round(v / dbu))
+    w, h = ring.w, ring.h
+    oct_ = lambda d: db.Region(ring.octagon(d).to_itype(dbu))
+    # band: chip side of the inner ring (d >= 10), inside SRINGBLK (square outer corner, its inner
+    # edge is the octagon at sringblk_depth)
+    band = oct_(INNER[1]) - oct_(sringblk_depth)
+    lc = um(ring.cut(sringblk_depth))
+    W, H = um(w), um(h)
+    csq = db.Region()
+    for x0, y0 in ((0, 0), (W - lc, 0), (0, H - lc), (W - lc, H - lc)):
+        csq.insert(db.Box(x0, y0, x0 + lc, y0 + lc))
+    zone = db.Region()
+    if corner:
+        zone += band & csq
+    if edge:
+        zone += band - csq
+    zone.merge()
+    allowed = zone.dup()
+    # ring AA (d 2.2 - 9.8, square outer corner): 0.8 (PODUM_S_4)
+    allowed -= ring.band_square(OUTER[0] + 0.2, INNER[1] - 0.2).sized(um(0.8))
+
+    def reg(ld):
+        li = ly.find_layer(*ld)
+        return db.Region(top.begin_shapes_rec(li)) if li is not None else db.Region()
+
+    for ld, d in PODUM_KEEP:
+        r = reg(ld)
+        if not r.is_empty():
+            allowed -= r.sized(um(d)) if d > 0 else r
+    nw = reg(NW)
+    nw.merge()
+    if not nw.is_empty():
+        allowed -= nw.edges().extended(um(0.3), um(0.3), um(0.3), um(0.3), True)
+    allowed.merge()
+    boxes = []
+    placed = db.Region()
+    tmp = ly.create_cell("__ics55_podum_tmp")
+    tli = ly.layer(*PODUM)
+    spacings = [c[1] for c in PODUM_CLASSES]
+    for ci, (s, sp) in enumerate(PODUM_CLASSES):
+        a = allowed - placed.sized(um(max(spacings[:ci + 1])))
+        if a.is_empty():
+            continue
+        cw, step = um(s), um(s + sp)
+        fc = ly.create_cell("__ics55_podum_sq")
+        fc.shapes(tli).insert(db.Box(0, 0, cw, cw))
+        # fixed lattice from the die origin: the footprint is the square, the step gives the spacing
+        tmp.fill_region(a, fc.cell_index(), db.Box(0, 0, cw, cw), db.Vector(step, 0), db.Vector(0, step),
+                        db.Point(0, 0), None, db.Vector(0, 0), None, db.Box())
+        new = []
+        for inst in tmp.each_inst():
+            ca = inst.cell_inst
+            na, nb = (max(ca.na, 1), max(ca.nb, 1)) if ca.is_regular_array() else (1, 1)
+            for ia in range(na):
+                for ib in range(nb):
+                    d = ca.trans.disp + ((ca.a * ia + ca.b * ib) if ca.is_regular_array() else db.Vector())
+                    new.append(db.Box(d.x, d.y, d.x + cw, d.y + cw))
+        tmp.clear_insts()
+        fc.delete()
+        boxes += new
+        placed += db.Region(new)
+        placed.merge()
+    tmp.delete()
+    area = zone.area()
+    full = sum(b.area() for b in boxes)
+    if area > 0 and full > density * area:
+        # thin to `density` of the band: error diffusion in a fixed (side, row) order
+        k = density * area / full
+        acc, kept = 0.0, []
+        for b in sorted(boxes, key=lambda b: (b.left, b.bottom)):
+            acc += k
+            if acc >= 1.0 - 1e-9:
+                acc -= 1.0
+                kept.append(b)
+        boxes = kept
+    return boxes, area
+
+
 def build(ly, top, w, h, corner=CORNER, name="ICS55_SEALRING", plate=False, sringblk_depth=SRINGBLK_DEPTH,
-          chipblk=True, frame=True):
+          chipblk=True, frame=True, poly_edge=False, poly_corner=False, poly_density=PODUM_DENSITY,
+          nodrc_depth=None, fab_ring=False):
     cell = ly.create_cell(name)
     ring = Ring(w, h, corner)
     li = {k: ly.layer(*v) for k, v in L.items()}
@@ -184,6 +303,23 @@ def build(ly, top, w, h, corner=CORNER, name="ICS55_SEALRING", plate=False, srin
         top.shapes(li["FRAME"]).insert(db.DBox(0, 0, w, h))
     if chipblk:
         top.shapes(li["CHIPBLK"]).insert(db.DBox(0, 0, w, h))
+    if fab_ring:
+        # the fab adds the seal ring (DRM 3.3.46.4): nothing but the outline layers
+        return cell
+    if poly_edge or poly_corner:
+        # before the ring shapes go in: the keep-outs come from the input layout only
+        boxes, area = poly_dummies(ly, top, ring, sringblk_depth, poly_edge, poly_corner, poly_density)
+        sh = cell.shapes(ly.layer(*PODUM))
+        for b in boxes:
+            sh.insert(b)
+        print("poly dummies: %d squares, %.1f %% of the %.0f um2 band" %
+              (len(boxes), 100.0 * sum(b.area() for b in boxes) / area if area else 0.0, area * ly.dbu ** 2))
+    if nodrc_depth is not None:
+        # the SRINGBLK-like band (45 degree inner corner) plus the square band of the same depth
+        # (a deeper band then contains the corner windows as well)
+        nd = ring.band_square(0.0, nodrc_depth) + (db.Region(ring.rect(0.0).to_itype(1e-3)) -
+                                                   db.Region(ring.rect(nodrc_depth).to_itype(1e-3)))
+        cell.shapes(ly.layer(*NODRC)).insert(nd.merged())
     # square outer corner: SRINGBLK, PP, AA
     put("SRINGBLK", ring.band_square(0.0, sringblk_depth))
     put("SRINGBLK_DRM", ring.band_square(0.0, sringblk_depth))
@@ -249,7 +385,34 @@ def main():
     ap.add_argument("--no-corner-plate", dest="corner_plate", action="store_false")
     ap.add_argument("--sringblk-depth", type=float, default=SRINGBLK_DEPTH,
                     help="SRINGBLK from the die edge to this depth (default %(default)s: ring + isolation)")
+    ap.add_argument("--poly-dummy-edge", action="store_true",
+                    help="dummy poly (41;2) in the isolation band of the straight sides (off by default)")
+    ap.add_argument("--poly-dummy-corner", action="store_true",
+                    help="dummy poly (41;2) in the isolation band of the four corners (off by default)")
+    ap.add_argument("--poly-dummy-density", type=float, default=PODUM_DENSITY,
+                    help="poly dummy density in the band (default %(default)s; only with a --poly-dummy-* flag)")
+    ap.add_argument("--nodrc-density", action="store_true",
+                    help="NODRC 357;12 over ring + isolation + corners (off by default; see the module doc: "
+                         "window density markers are only waived if they lie completely inside NODRC)")
+    ap.add_argument("--nodrc-depth", type=float, default=None,
+                    help="depth of the NODRC band (default: --sringblk-depth)")
+    ap.add_argument("--fab-ring", action="store_true",
+                    help="the fab adds the seal ring: draw only CHIPBLK / frame (DRM 3.3.46.4)")
     a = ap.parse_args()
+    if a.fab_ring:
+        bad = [f for f, v in (("--poly-dummy-corner", a.poly_dummy_corner), ("--poly-dummy-edge", a.poly_dummy_edge),
+                              ("--nodrc-density", a.nodrc_density)) if v]
+        if bad:
+            ap.error("%s refused with --fab-ring: when the fab adds the seal ring the 35 um corner triangles of "
+                     "the die must stay empty (DRM 3.3.46.4, KLayout rule SR_CORNER_1) and the ring geometry is "
+                     "the fab's; poly dummies / NODRC are only for the seal ring drawn by this script" % ", ".join(bad))
+    if not 0.0 < a.poly_dummy_density <= 1.0:
+        ap.error("--poly-dummy-density must be in (0, 1]")
+    if a.nodrc_depth is not None and not a.nodrc_density:
+        ap.error("--nodrc-depth needs --nodrc-density")
+    if (a.poly_dummy_edge or a.poly_dummy_corner or a.nodrc_density) and a.sringblk_depth < INNER[1]:
+        ap.error("--poly-dummy-* / --nodrc-density need SRINGBLK over the whole ring (--sringblk-depth >= %g)" % INNER[1])
+    nodrc_depth = (a.nodrc_depth if a.nodrc_depth is not None else a.sringblk_depth) if a.nodrc_density else None
     ly = db.Layout()
     if a.input:
         ly.read(a.input)
@@ -263,7 +426,9 @@ def main():
     li = ly.find_layer(*L["FRAME"])
     frame = li is None or top.bbox_per_layer(li).empty()
     ring = build(ly, top, a.die_width, a.die_height, a.corner, name="%s_SEALRING" % top.name,
-                 plate=a.corner_plate, sringblk_depth=a.sringblk_depth, chipblk=chipblk, frame=frame)
+                 plate=a.corner_plate and not a.fab_ring, sringblk_depth=a.sringblk_depth, chipblk=chipblk,
+                 frame=frame, poly_edge=a.poly_dummy_edge, poly_corner=a.poly_dummy_corner,
+                 poly_density=a.poly_dummy_density, nodrc_depth=nodrc_depth, fab_ring=a.fab_ring)
     top.insert(db.DCellInstArray(ring.cell_index(), db.DTrans()))
     ly.write(a.output)
     print("seal ring %g x %g um -> %s" % (a.die_width, a.die_height, a.output))
