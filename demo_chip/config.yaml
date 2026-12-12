@@ -1,0 +1,230 @@
+# demo_chip with the generated IO library ics55io (experimental, see iocell_gen/README.md): a small
+# chip (0.9 x 0.9 mm, 16 pads) so that the full flow including KLayout DRC, density and
+# full-chip KLayout LVS runs in reasonable time. Pads C4MIO_* (IOPadIn, IOPadOut16mA,
+# IOPadInOut4mA, the four supply pads; one IOVDD / IOVSS pair per side, ESD review fix 1 in
+# hacking/io_gen/ESD_LATCHUP_REVIEW.md). Run demo_counter first (its final views are the macro).
+
+meta:
+  version: 3
+  flow: Chip
+  substituting_steps:
+
+    # Endcaps (FILLER1) at the row ends and the top / bottom row of every row
+    # block filled with fillers (see librelane_plugin_ics55)
+    OpenROAD.TapEndcapInsertion: ICS55.TapEndcapInsertion
+
+    # Magic reports some overlaps which can be ignored
+    Checker.IllegalOverlap: null
+
+    # KLayout DRC (flat, chip_level auto: the seal ring of KLayout.SealRing is drawn, so
+    # the chip edge / seal ring rules run) and KLayout.Density run on this small chip. Run one
+    # such flow at a time (memory, see KLAYOUT_DRC_DEFINES below and CLAUDE.md).
+    # KLayout.Antenna runs (flat, KLAYOUT_ANTENNA_DEFINES of the PDK): ~7 min, 3.6 GB on this
+    # chip since the via stage / via array / diode copy shortcuts of the deck (2026-12-06; it did
+    # not finish in 75 min before; 2026-12-07 with the rebuilt ics55io: 4 min 50 s, 2 GB, 0, Calibre's
+    # antenna runset 0 as well). OpenROAD's antenna check (CheckAntennas) runs as well.
+
+    # Magic DRC (translated subset of the Calibre deck, on the routing over the
+    # cell abstracts, MAGIC_DRC_USE_GDS below) and Magic extraction + Netgen LVS
+    # run; signoff is KLayout. No XOR against the Magic stream-out.
+    KLayout.XOR: null
+    Checker.XOR: null
+
+    # No Magic stream-out: it takes the macro size from the PR boundary of its
+    # GDS, which is on layer 351/12 (DIEAREA), and Magic reads no GDS layer
+    # above 255. The GDS is the KLayout one (PRIMARY_GDSII_STREAMOUT_TOOL).
+    Magic.StreamOut: null
+
+    # LVS: Magic extraction (cells and pads as abstracts) + Netgen, then the full-chip KLayout
+    # LVS (transistor level, pads, macro and fill flattened) of the final GDS; one Checker.LVS
+    # fails if either fails (ICS55.KLayoutLVS adds its count to Netgen's)
+    "-Netgen.LVS": OpenROAD.WriteCDL
+    "+Netgen.LVS": ICS55.KLayoutLVS
+
+    # Use Magic.Filler instead of KLayout.Filler
+    # This can help in some cases where the target
+    # density cannot be met using KLayout.
+    #KLayout.Filler: Magic.Filler
+
+# the IO library (also: librelane --pad ics55io)
+PAD_CELL_LIBRARY: ics55io
+
+DESIGN_NAME: chip_top
+VERILOG_FILES:
+- dir::src/chip_top.sv
+- dir::src/chip_core.sv
+
+VERILOG_DEFINES: [FUNCTIONAL]
+
+# Enable plugin for better SystemVerilog support
+# USE_SLANG: True
+# SLANG_ARGUMENTS: ['--keep-hierarchy']
+
+# Slightly smaller file sizes
+PRIMARY_GDSII_STREAMOUT_TOOL: klayout
+
+# Specify the pad instances for the padring: 4 per side, an IOVDD / IOVSS pair on every side
+PAD_SOUTH: [
+    "bidirs\\[0\\].bidir_pad",
+    "iovdd_pads\\[0\\].iovdd_pad",
+    "iovss_pads\\[0\\].iovss_pad",
+    "vss_pads\\[0\\].vss_pad"
+]
+
+PAD_EAST: [
+    clk_pad,
+    "iovdd_pads\\[1\\].iovdd_pad",
+    "iovss_pads\\[1\\].iovss_pad",
+    "vdd_pads\\[0\\].vdd_pad"
+]
+
+PAD_NORTH: [
+    "outputs\\[1\\].output_pad",
+    "iovdd_pads\\[2\\].iovdd_pad",
+    "iovss_pads\\[2\\].iovss_pad",
+    "outputs\\[0\\].output_pad"
+]
+
+PAD_WEST: [
+    "inputs\\[0\\].input_pad",
+    "iovdd_pads\\[3\\].iovdd_pad",
+    "iovss_pads\\[3\\].iovss_pad",
+    rst_n_pad
+]
+
+# SDC files
+PNR_SDC_FILE: dir::chip_top.sdc
+SIGNOFF_SDC_FILE: dir::chip_top.sdc
+FALLBACK_SDC: dir::chip_top.sdc
+
+# Power / ground nets
+VDD_NETS:
+- VDD
+GND_NETS:
+- VSS
+
+# Clock
+CLOCK_PORT: clk_PAD
+CLOCK_NET: clk_pad/p2c
+
+CLOCK_PERIOD: 20
+# board load on the output pads (fF): the pad liberty is characterized for 2 .. 50 pF
+OUTPUT_CAP_LOAD: 10000
+
+# Floorplanning
+FP_SIZING: absolute
+# 0.9 x 0.9 mm. The pad ring: seal ring + bond pads (PAD_EDGE_SPACING 85 of ics55io/config.tcl)
+# + 180 um IO cells = 265 um from the die edge; the core ring (offset 12.45 + 2 x (10 + 5) um)
+# needs ~43 um more -> core from 320 um. Per side 900 - 2 x 265 = 370 um between the corners:
+# 4 pads of 80 um (5 would need 400)
+DIE_AREA: [0, 0, 900, 900]
+CORE_AREA: [320, 320, 580, 580]
+# pad spacing in steps of 2 um: the remaining space at both ends of a side must be a multiple of
+# the 1 um pad site (ics55io_site), which holds when the space between pads is even
+PAD_SPACING_MULTIPLE: 2
+
+# Increase for more logic
+# on your die
+PL_TARGET_DENSITY_PCT: 10
+GRT_ALLOW_CONGESTION: true
+
+# PDN
+PDN_CORE_RING: True
+
+PDN_CORE_RING_VWIDTH: 10
+PDN_CORE_RING_HWIDTH: 10
+# TODO: Check if this ensures enough spacing
+PDN_CORE_RING_VSPACING: 5
+PDN_CORE_RING_HSPACING: 5
+
+PDN_CORE_RING_CONNECT_TO_PADS: True
+PDN_ENABLE_PINS: False
+
+# Because we have multiple power pads for one power domain
+MAGIC_EXT_UNIQUE: notopports
+
+# Remember to run the demo_counter!
+MACROS:
+  counter:
+    gds:
+      - dir::../demo_counter/runs/debug_ics/final/gds/counter.gds
+    lef:
+      - dir::../demo_counter/runs/debug_ics/final/lef/counter.lef
+    vh:
+      - dir::../demo_counter/runs/debug_ics/final/vh/counter.vh
+    lib:
+      "*_ff_n40C_1v32":
+        - dir::../demo_counter/runs/debug_ics/final/lib/nom_ff_n40C_1v32/counter__nom_ff_n40C_1v32.lib
+      "*_ss_125C_1v08":
+        - dir::../demo_counter/runs/debug_ics/final/lib/nom_ss_125C_1v08/counter__nom_ss_125C_1v08.lib
+      "*_tt_025C_1v20":
+        - dir::../demo_counter/runs/debug_ics/final/lib/nom_tt_025C_1v20/counter__nom_tt_025C_1v20.lib
+      "*_ss_n40C_1v08":
+        - dir::../demo_counter/runs/debug_ics/final/lib/nom_ss_n40C_1v08/counter__nom_ss_n40C_1v08.lib
+      "*_ff_125C_1v32":
+        - dir::../demo_counter/runs/debug_ics/final/lib/nom_ff_125C_1v32/counter__nom_ff_125C_1v32.lib
+    instances:
+      # Make sure to specify the macros in pdn_cfg.tcl
+      i_chip_core.counter_1:
+        # offsets from the core origin congruent (mod 16) to those of the former 1.6 mm chip
+        # (190 / 660 um): the macro PDN connects only where its pins meet the core stripes
+        # (pitch 16 from the core origin)
+        location: [350, 350]
+        orientation: N
+      i_chip_core.counter_2:
+        # x: the PDN_HORIZONTAL_HALO of 10 um ends 18 um before the core edge, so the row
+        # pieces right of the macro are long enough for a tap cell (at 468 they were 2 um,
+        # untapped: 132 NW1_R_1 floating N-well markers)
+        location: [452, 462]
+        orientation: N
+
+# KLayout DRC: report, but do not fail (IO cell intrinsic findings, see CLAUDE.md).
+ERROR_ON_KLAYOUT_DRC: false
+# Density: report, but do not fail. 1 window marker (2026-12-08: ACT_D_3 cleared by the fill's AA
+# gradient chase and the halved RC trigger capacitor of IOPadIOVdd / IOPadVdd, io_gen README Step 9;
+# 5 before, 29 with full fill and the IO cells kept out): PO_D_2_min (IO cell windows 12-27 % PO,
+# dummy PO needs 0.8 um from every AA; core rows ~15 % without poly in the 9-track fillers; edge
+# windows with the PO-free seal ring)
+# KLayout.Density uses the PDK's KLAYOUT_DENSITY_DEFINES with density_edge skip (windows on the
+# seal ring not checked, a deliberate deviation from Calibre; ics55io_rc: PO_D_2_min 238 -> 174
+# windows). For the Calibre result set the whole dict here, e.g.
+# KLAYOUT_DENSITY_DEFINES: {flat: "1", IO: "1825", density_edge: check, select: _D_.}
+ERROR_ON_KLAYOUT_DENSITY: false
+# chip_level auto: the chip border / seal ring rules run because SRINGBLK is drawn. The dict
+# replaces the PDK's value as a whole (repeat its keys; IO 1825 = ics55io devices).
+# Flat (the Calibre-verified mode), 1 job: ~37 min, peak 5.3 GB, 0 markers (2026-12-07, since the
+# deck runs one netter per independent CONNECT group; before, the one flat netter of the ~1.3 M
+# pad ring contacts and their copies went past 14 GB). Deep (`flat: "0"`) also gives 0 markers:
+# 35.6 min, 3.5 GB in the flow. Give the container >= 8 GB; one such flow at a time.
+# 4 threads (the deck's default; LibreLane passes the number of CPUs otherwise)
+KLAYOUT_DRC_THREADS: 4
+KLAYOUT_DRC_DEFINES:
+  densityRules: "False"
+  flat: "1"
+  jobs: "1"
+  IO: "1825"
+  chip_level: auto
+
+# Magic DRC: the translated subset of the Calibre deck (hacking/magic/README.md).
+# Checked on the routing over the cell / pad / macro abstracts: the vendor cells
+# carry the same library-intrinsic findings as with KLayout, and the full chip
+# GDS (pads, fill) is too large for Magic's derived-layer rules.
+MAGIC_DRC_USE_GDS: false
+ERROR_ON_MAGIC_DRC: false
+
+# Schematic of the counter macro for LVS (KLayout LVS merges it into the chip CDL)
+EXTRA_CDLS:
+- dir::../demo_counter/runs/debug_ics/final/cdl/counter.cdl
+
+# This is an alternative method compared to
+# specifying the power connections in the RTL
+PDN_MACRO_CONNECTIONS:
+- "i_chip_core.counter_1 VDD VSS VDD VSS"
+- "i_chip_core.counter_2 VDD VSS VDD VSS"
+
+# Custom PDN config to connect macros
+PDN_CFG: dir::pdn_cfg.tcl
+
+# The bond pad cells have a pin (pad) that place_bondpad does not connect
+IGNORE_DISCONNECTED_MODULES:
+- C4MIO_Bondpad
