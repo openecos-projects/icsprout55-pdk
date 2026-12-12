@@ -30,6 +30,8 @@ LAYERS = {
     'DNW': (7, 1), 'DGOX': (27, 1), 'RDL': (123, 1), 'ALPADres': (122, 4),
     'BJT': (195, 12), 'VARAM': (193, 12), 'RESCKTLVS': (314, 12), 'RES3TPOLY': (329, 12),
     'RFTER': (243, 12), 'METBLK': (361, 12), 'RDLpin': (123, 6),
+    # used by the devices of rf.py (spiral inductor)
+    'RV': (120, 1), 'INDALL': (302, 12), 'DMYBLK': (359, 12),
 }
 
 # Metal name of the Magic generator -> (drawing layer, resistor marker, pin layer)
@@ -77,12 +79,14 @@ TYPES.update({
     'dnwell': ['DNW'], 'dgox': ['DGOX'], 'rdl': ['RDL'], 'alpadres': ['ALPADres'],
     'bjtmk': ['BJT'], 'varam': ['VARAM'], 'resckt': ['RESCKTLVS'], 'res3t': ['RES3TPOLY'],
     'rfter': ['RFTER'], 'metblk': ['METBLK'],
+    # rf.py: RDL and RV (Magic m7 / via6), inductor markers (not Magic types)
+    'm7': ['RDL'], 'via6': ['RV', 'T4M2', 'RDL'], 'indall': ['INDALL'], 'dmyblk': ['DMYBLK'],
 })
 for _i in range(1, 6):
     TYPES['m%dmom' % _i] = ['MET%dmom' % _i]
     TYPES['m%ddmblk' % _i] = ['MET%ddmblk' % _i]
 # pin (port) layer per Magic metal type
-PINLAYER = {'rdl': 'RDL', 'm1': 'MET1', 'm2': 'MET2', 'm3': 'MET3', 'm4': 'MET4', 'm5': 'MET5', 'm6': 'T4M2'}
+PINLAYER = {'rdl': 'RDL', 'm7': 'RDL', 'm1': 'MET1', 'm2': 'MET2', 'm3': 'MET3', 'm4': 'MET4', 'm5': 'MET5', 'm6': 'T4M2'}
 
 # Design rules (um): the R array of ics55.tcl, same names and values.
 R = {

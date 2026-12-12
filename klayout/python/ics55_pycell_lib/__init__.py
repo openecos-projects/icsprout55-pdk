@@ -2,7 +2,7 @@
 
 The KLayout counterpart of the Magic device generators (libs.tech/magic/ics55.tcl): the
 same devices, parameter names and geometry (drawing ported 1:1, draw.py), plus devices
-Magic has no extraction for (extra.py). Registered as library "ICS55" for technology
+Magic has no extraction for (extra.py, extra2.py) and the RF devices (rf.py). Registered as library "ICS55" for technology
 "ics55" by tech/pymacros/ics55_pcells.lym (KLayout GUI), or from a script:
 
     import ics55_pycell_lib
@@ -18,7 +18,7 @@ except ImportError:
     import klayout.db as pya
 
 from .pcells import all_devices, make_pcell, spice  # noqa: F401
-from . import draw, extra, extra2, netlist, tech  # noqa: F401
+from . import draw, extra, extra2, netlist, rf, tech  # noqa: F401
 
 LIBNAME = 'ICS55'
 TECHNOLOGY = 'ics55'

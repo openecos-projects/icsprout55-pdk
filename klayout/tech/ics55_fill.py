@@ -20,10 +20,19 @@
 # Not covered: BMIM keep-out (no MIM in the flow).
 # Every class is placed on one fixed grid (step = size + dummy spacing), which gives the
 # dummy-to-dummy spacing by construction; the next class then fills what is left. Dummy PO
-# keeps `dummy_cross` (0.3) to dummy AA and vice versa: no rule relates the two (AADUM_S_5 /
-# PODUM_S_4 only see drawn PO / AA), they are just not overlapped. AA 1x1 (pitch 1.6) and PO
-# 0.92 (pitch 1.6) share one lattice, the AA square centred on the PO site: every lattice site
-# the AA thinning leaves free takes a PO dummy, so the two layers split the free area.
+# keeps `dummy_cross` (0.1) to dummy AA and vice versa: no rule relates the two (AADUM_S_5 /
+# PODUM_S_4 only see drawn PO / AA), they are just not overlapped.
+# AA and PO lattices (2026-12-10, density closure step 5): PO 0.92 sits on a 1.6 um lattice
+# (33 % at full fill); AA comes first with its 0.467 class on the 0.8 um grid of the same
+# origin: 3 of its 4 sites lie in the 0.68 um channels between the PO sites (0.1065 um from the
+# PO squares), the 4th on a PO site. The thinning uses the channel sites first and the PO sites
+# only above a fill fraction of 3/4, so AA gets up to 25.6 % without taking any PO site. Bins
+# where that is not enough for a window limit (`short`) switch to the AA 1x1 class on the PO
+# sites (39 %, the former shared lattice). Before, AA 1x1 and PO 0.92 shared one lattice: in an
+# empty area AA needs ~56 % of the sites for its 20 % (+ margin) window minimum, which left PO
+# ~15 %: the cause of the PO_D_2_min windows on the bond pads, the 55 um core ring gap and the
+# seal ring edge of demo_chip (final_fd: 218 failing windows, 105 with this lattice). The PO
+# 0.381 class sits on the same 0.8 grid (spacing 0.419 >= PODUM_S_3 0.36).
 #
 # Density (aware=1, default). The script measures the density of every layer on the windows
 # of the deck's density rules, from the drawn layout before and from the result after the fill:
@@ -73,7 +82,7 @@
 # Apache-2.0, (c) IHP PDK Authors), adapted, no code copied: the fill area is the whole die
 # inside the edge keep-out with the keep-outs subtracted per layer instead of special casing
 # cells; patterns from large to small, each filling what the previous left ("fill_with_left");
-# Activ and GatPoly fill interleaved on matched patterns (here the shared AA / PO lattice); and
+# Activ and GatPoly fill interleaved on matched patterns (here the AA / PO lattices); and
 # a pattern density chosen between the min and max limits instead of maximum fill (IHP fixes
 # it per pattern, here it is set per window from the measured density). The IHP scripts do
 # not measure density; that part is our own.
@@ -99,7 +108,7 @@ opt = {
     "exclude_halo": float(globals().get("exclude_halo", "3.0")),
     "density": float(globals().get("density", "1.0")),
     # dummy AA <-> dummy PO clearance: no rule (AADUM_S_5 / PODUM_S_4 only see drawn PO / AA)
-    "dummy_cross": float(globals().get("dummy_cross", "0.3")),
+    "dummy_cross": float(globals().get("dummy_cross", "0.1")),
     "aware": globals().get("aware", "1") not in ("0", "false", "False", "no"),
     "target": globals().get("target", ""),
     "max_margin": float(globals().get("max_margin", "0.03")),
@@ -131,16 +140,17 @@ MET_SHIFT = [0.2, 0.075, 0.07]
 
 LAYERS = {
     # name: gds layer, classes, chip edge margin, keep-outs [(layer, distance)], extra
-    # AA 1x1 and PO 0.92 share one 1.6 um lattice (same pitch, the AA square centred on the PO
-    # site): a site the thinning frees on AA takes a PO dummy and vice versa
-    "AA": dict(gds=2, classes=[(1.0, 1.0, 0.6, 1.6), (3.0, 3.0, 2.0, 1.6), (0.467, 0.467, 0.28, 1.6)],
-               edge=0.6, block=2.0, dmyblk=2.0, shift=[-0.04, 0.0, 0.0],
+    # AA 0.467 on the 0.8 um grid (shift 0.2265: centred in the channels / on the sites of the
+    # PO 0.92 lattice, see the header), AA 1x1 on the PO sites (only in the `short` bins, see
+    # the fill loop), po_sites: the thinning of the 0.467 class prefers the channel sites
+    "AA": dict(gds=2, classes=[(0.467, 0.467, 0.333, 1.6), (1.0, 1.0, 0.6, 1.6), (3.0, 3.0, 2.0, 1.6)],
+               edge=0.6, block=2.0, dmyblk=2.0, shift=[0.2265, -0.04, 0.0], po_sites=True,
                keep=[((41, 1), 1.6), ((41, 2), opt["dummy_cross"]), (FUSEALL, 2.0), (EFUSEALL, 2.0), (NW1RES, 0.6), (LOGO, 0.1),
                      (INDALL, 2.0), (CT, 0.0)],
                nw_edge=0.3),
     # PO: the 0.92 class first (33 % on its grid, the 2.4 class only 23 % with its 2.6 spacing)
-    "PO": dict(gds=41, classes=[(0.92, 0.92, 0.68, 0.8), (2.4, 2.4, 2.6, 0.8), (0.381, 0.381, 0.36, 0.8)],
-               edge=0.6, block=2.0, dmyblk=2.0,
+    "PO": dict(gds=41, classes=[(0.92, 0.92, 0.68, 0.8), (2.4, 2.4, 2.6, 0.8), (0.381, 0.381, 0.419, 0.8)],
+               edge=0.6, block=2.0, dmyblk=2.0, shift=[0.0, 0.0, 0.2695],
                keep=[((2, 1), 0.8), ((2, 2), opt["dummy_cross"]), (NW1RES, 0.6), (LOGO, 0.1), (INDALL, 2.0), (CT, 0.0)],
                nw_edge=0.3),
 }
@@ -433,9 +443,12 @@ class Bins:
         return out
 
 
-def plan_fraction(name, meas, drawn_r, fill_area_bin, bins):
-    """fill fraction per bin: target, then window corrections (max wins)"""
+def plan_fraction(name, meas, drawn_r, fill_area_bin, bins, xmax=None):
+    """fill fraction per bin: target, then window corrections (max wins); xmax: upper limit
+    of the fraction per bin (default 1)"""
     nb = bins.nx * bins.ny
+    if xmax is None:
+        xmax = [1.0] * nb
     tgt = TARGET.get(name, 0.4)
     # per bound: drawn and bound area per bin
     per = {}
@@ -458,7 +471,7 @@ def plan_fraction(name, meas, drawn_r, fill_area_bin, bins):
     for i in range(nb):
         f = fill_area_bin[i]
         if f > 0:
-            x[i] = min(1.0, max(0.0, (tgt * a0[i] - n0[i]) / f))
+            x[i] = min(xmax[i], max(0.0, (tgt * a0[i] - n0[i]) / f))
     # windows with their bin weights
     cons = []
     for rule, (kind, bound, lo, hi, bx, den, nbp) in meas.wins.items():
@@ -483,12 +496,12 @@ def plan_fraction(name, meas, drawn_r, fill_area_bin, bins):
     def add(ws, bound, need):
         # raise the fill of a window by `need` area (dbu^2), spread over its spare fill
         f = fb[bound]
-        spare = sum(w * (1 - x[i]) * f[i] for i, w in ws)
+        spare = sum(w * max(0.0, xmax[i] - x[i]) * f[i] for i, w in ws)
         if spare <= 0 or need <= 0:
             return False
         k = min(1.0, need / spare)
         for i, w in ws:
-            x[i] += (1 - x[i]) * k
+            x[i] += max(0.0, xmax[i] - x[i]) * k
         return True
 
     def remove(ws, bound, need):
@@ -537,7 +550,7 @@ def plan_fraction(name, meas, drawn_r, fill_area_bin, bins):
                     need = (dh - dl - g)
                     # raise the lower window (up to the target band), else lower the higher one
                     f = fb[bound]
-                    spare = sum(w * (1 - x[k]) * f[k] for k, w in lo_w)
+                    spare = sum(w * max(0.0, xmax[k] - x[k]) * f[k] for k, w in lo_w)
                     up = min(need * al, spare)
                     if up > 0:
                         add(lo_w, bound, up)
@@ -574,7 +587,35 @@ def plan_fraction(name, meas, drawn_r, fill_area_bin, bins):
                         rule, bx[i].to_dtype(dbu), bx[j].to_dtype(dbu), 100 * di, 100 * dj,
                         100 * dens_at(ws[i], bound, 0), 100 * dens_at(ws[j], bound, 0),
                         100 * dens_at(ws[i], bound, 1), 100 * dens_at(ws[j], bound, 1)))
-    return x
+    # bins at full fill in windows the plan leaves short (below min + min_margin / 2, or the
+    # lower window of a gradient pair above the limit - grad_margin / 2)
+    short = []
+    for rule, kind, bound, lo, hi, ws, nbp in cons:
+        if kind == "grad":
+            for i, j in nbp:
+                di, dj = dens(ws[i], bound)[0], dens(ws[j], bound)[0]
+                if abs(di - dj) > lo - gm / 2:
+                    short.append(ws[j] if di > dj else ws[i])
+        elif lo is not None:
+            for w in ws:
+                if dens(w, bound)[0] < lo + mn / 2:
+                    short.append(w)
+    hot = set(k for w in short for k, f in w if x[k] >= 0.999 and f > 0)
+    # bins at their xmax (< 1) in windows that fail a limit itself (not only its margin): the
+    # caller lifts the cap there
+    capped = set()
+    for rule, kind, bound, lo, hi, ws, nbp in cons:
+        if kind == "grad":
+            for i, j in nbp:
+                di, dj = dens(ws[i], bound)[0], dens(ws[j], bound)[0]
+                if abs(di - dj) > lo:
+                    capped |= set(k for k, f in (ws[j] if di > dj else ws[i])
+                                  if xmax[k] < 1.0 and x[k] >= xmax[k] - 1e-3)
+        elif lo is not None:
+            for w in ws:
+                if dens(w, bound)[0] < lo and dens_at(w, bound, 1.0) >= lo:
+                    capped |= set(k for k, f in w if xmax[k] < 1.0 and x[k] >= xmax[k] - 1e-3)
+    return x, hot, capped
 
 
 # ---------------------------------------------------------------------------------------
@@ -642,73 +683,130 @@ for name in LAYER_LIST:
         # MnDUM_S_8 / T4MnDUM: 0.4 from 45 degree metal (seal ring corners, IO cells)
         diag = drawn.edges().with_angle(pya.Edges.DiagonalEdges, False)
         if not diag.is_empty():
-            d45 = um(0.4)
+            # 0.4 + 10 nm: the extended box of a 45 degree edge has its corners rounded to the
+            # grid, a dummy corner on it can be 0.5 nm too close (M1DUM_S_8 on demo_chip, 2026-12-10)
+            d45 = um(0.41)
             base -= diag.extended(d45, d45, d45, d45, False)
     out_li = ly.layer(g, 2)
-    cls_sp = [c[2] for c in L["classes"]]
-    # all legal dummies first, in a holder cell (then thinned into the top cell)
-    holder = ly.create_cell("%s_FILLHOLD_%s" % (top.name, name))
-    cand = []  # per class: (fill cell, w, h, step_x, step_y, shift, [points])
-    for ci, (w, h, sp, sd) in enumerate(L["classes"]):
-        cw, chh = um(w), um(h)
-        is_wide = min(w, h) >= 1.5
-        allowed = base - drawn.sized(um(sd))
-        if wide and not is_wide:
-            allowed -= wide.sized(um(0.6))
-        # to dummies already placed: the larger of the two spacings, 0.6 to wide dummies
-        sp_prev = max([sp] + cls_sp[:ci] + ([0.6] if ci > 0 and L.get("wide") else []))
-        allowed -= placed.sized(um(sp_prev))
-        allowed.merge()
-        cname = "%s_FILL_%s_%s" % (top.name, name, ("%gx%g" % (w, h)).replace(".", "p"))
-        fc = ly.cell(cname) or ly.create_cell(cname)
-        fc.clear()
-        fc.shapes(out_li).insert(pya.Box(0, 0, cw, chh))
-        shift = um(L.get("shift", [0, 0, 0])[ci])
-        step_x = um((w + sp) / opt["density"]) if opt["density"] < 1 else cw + um(sp)
-        step_y = um((h + sp) / opt["density"]) if opt["density"] < 1 else chh + um(sp)
-        pts = []
-        if not allowed.is_empty():
-            holder.fill_region(allowed, fc.cell_index(), pya.Box(0, 0, cw, chh),
-                               pya.Vector(step_x, 0), pya.Vector(0, step_y),
-                               pya.Point(shift, shift), None, pya.Vector(0, 0), None, pya.Box())
-            for inst in holder.each_inst():
-                if inst.cell_index != fc.cell_index():
-                    continue
-                ca = inst.cell_inst
-                if ca.is_regular_array():
-                    for ia in range(ca.na):
-                        for ib in range(ca.nb):
-                            d = ca.trans.disp + ca.a * ia + ca.b * ib
-                            pts.append((d.x, d.y))
-                else:
-                    d = ca.trans.disp
-                    pts.append((d.x, d.y))
-            for p in pts:
-                placed.insert(pya.Box(p[0], p[1], p[0] + cw, p[1] + chh))
-        cand.append((fc, w, h, step_x, step_y, shift, pts))
-    holder.delete()
+    placed0 = placed.dup()
 
-    # fill fraction per bin
-    bins = Bins(ext, opt["bin"])
-    nbin = bins.nx * bins.ny
-    if opt["aware"] and meas:
+    def gen_cands(order, only=None):
+        # all legal dummies of the classes in `order` (indices into L["classes"]), in a holder
+        # cell (then thinned into the top cell); only = {class: region} restricts a class
+        pl = placed0.dup()
+        holder = ly.create_cell("%s_FILLHOLD_%s" % (top.name, name))
+        out = []  # per class: (class, fill cell, w, h, step_x, step_y, shift, [points])
+        done = []
+        for ci in order:
+            w, h, sp, sd = L["classes"][ci]
+            cw, chh = um(w), um(h)
+            is_wide = min(w, h) >= 1.5
+            allowed = base - drawn.sized(um(sd))
+            if only and ci in only:
+                allowed &= only[ci]
+            if wide and not is_wide:
+                allowed -= wide.sized(um(0.6))
+            # to dummies already placed: the larger of the two spacings, 0.6 to wide dummies
+            sp_prev = max([sp] + [L["classes"][k][2] for k in done] + ([0.6] if done and L.get("wide") else []))
+            allowed -= pl.sized(um(sp_prev))
+            allowed.merge()
+            cname = "%s_FILL_%s_%s" % (top.name, name, ("%gx%g" % (w, h)).replace(".", "p"))
+            fc = ly.cell(cname) or ly.create_cell(cname)
+            fc.clear()
+            fc.shapes(out_li).insert(pya.Box(0, 0, cw, chh))
+            shift = um(L.get("shift", [0, 0, 0])[ci])
+            step_x = um((w + sp) / opt["density"]) if opt["density"] < 1 else cw + um(sp)
+            step_y = um((h + sp) / opt["density"]) if opt["density"] < 1 else chh + um(sp)
+            pts = []
+            if not allowed.is_empty():
+                holder.clear_insts()
+                holder.fill_region(allowed, fc.cell_index(), pya.Box(0, 0, cw, chh),
+                                   pya.Vector(step_x, 0), pya.Vector(0, step_y),
+                                   pya.Point(shift, shift), None, pya.Vector(0, 0), None, pya.Box())
+                for inst in holder.each_inst():
+                    if inst.cell_index != fc.cell_index():
+                        continue
+                    ca = inst.cell_inst
+                    if ca.is_regular_array():
+                        for ia in range(ca.na):
+                            for ib in range(ca.nb):
+                                d = ca.trans.disp + ca.a * ia + ca.b * ib
+                                pts.append((d.x, d.y))
+                    else:
+                        d = ca.trans.disp
+                        pts.append((d.x, d.y))
+                for q in pts:
+                    pl.insert(pya.Box(q[0], q[1], q[0] + cw, q[1] + chh))
+            out.append((ci, fc, w, h, step_x, step_y, shift, pts))
+            done.append(ci)
+        holder.delete()
+        return out
+
+    def plan(cand, xmax=None):
         fab = [0.0] * nbin
-        for fc, w, h, sx, sy, shift, pts in cand:
+        for ci, fc, w, h, sx, sy, shift, pts in cand:
             a = float(um(w)) * um(h)
             for px, py in pts:
                 fab[bins.of_point(px + um(w) // 2, py + um(h) // 2)] += a
-        xb = plan_fraction(name, meas, drawn_dens, fab, bins)
+        return plan_fraction(name, meas, drawn_dens, fab, bins, xmax)
+
+    bins = Bins(ext, opt["bin"])
+    nbin = bins.nx * bins.ny
+    cand = gen_cands(list(range(len(L["classes"]))))
+    # fill fraction per bin
+    if opt["aware"] and meas:
+        # AA (po_sites): the fraction is capped at 3/4 = the channel sites of the 0.467 grid
+        # (25.6 %), so AA leaves every PO site to PO, also where it only chases its margins
+        # (min_margin / grad_margin) or a gradient against a dense neighbour; the cap is lifted
+        # in the bins of windows that would fail a limit itself (2026-12-10: the core ring gap
+        # of demo_chip took 30 % AA for the margins of the core windows next to it, its PO
+        # windows fell to 19.9 %)
+        xmax = [0.75 if L.get("po_sites") else 1.0] * nbin
+        xb, hot, capped = plan(cand, xmax)
+        for it in range(4):
+            if not capped:
+                break
+            print("%s: cap lifted in %d bins" % (name, len(capped)))
+            for k in capped:
+                xmax[k] = 1.0
+            xb, hot, capped = plan(cand, xmax)
+        # AA: the 0.467 grid (34 % at full fill, PO keeps its lattice) is not enough in some
+        # bins of windows that stay below a limit: those bins take the 1x1 lattice (39 %, on
+        # the PO sites) instead, then the plan is redone (until no new bin is short)
+        allhot = set()
+        for it in range(4):
+            if not (L.get("po_sites") and hot - allhot):
+                break
+            allhot |= hot
+            hr = pya.Region()
+            for k in allhot:
+                hr.insert(bins.box(k))
+                xmax[k] = 1.0
+            hr.merge()
+            print("%s: %d bins short of fill, 1x1 lattice there" % (name, len(allhot)))
+            k1 = [k for k, c in enumerate(L["classes"]) if c[0] == 1.0][0]
+            cand = gen_cands([k1] + [k for k in range(len(L["classes"])) if k != k1], {k1: hr})
+            xb, hot, capped = plan(cand, xmax)
     else:
         xb = [1.0] * nbin
 
     n_total = 0
-    for ci, (fc, w, h, sx, sy, shift, pts) in enumerate(cand):
+    for ci, fc, w, h, sx, sy, shift, pts in cand:
         n = 0
         off = 0.31 * ci
         for px, py in pts:
             xk = xb[bins.of_point(px + um(w) // 2, py + um(h) // 2)]
             if xk < 1.0:
                 i, j = int(round((px - shift) / sx)), int(round((py - shift) / sy))
+                if ci == 0 and L.get("po_sites"):  # the 0.467 class
+                    # AA 0.467 grid: 3 of 4 sites lie in the channels of the PO 0.92 lattice,
+                    # the 4th on a PO site; the channel sites are used first, the PO sites only
+                    # for a fill fraction above 3/4 (where AA needs it), so PO keeps its sites
+                    if i % 2 == 0 and j % 2 == 0:
+                        xk = max(0.0, (xk - 0.75) * 4.0)
+                        i, j = i // 2, j // 2
+                    else:
+                        xk = min(1.0, xk * 4.0 / 3.0)
                 if (i * R2A + j * R2B + off) % 1.0 >= xk:
                     continue
             top.insert(pya.CellInstArray(fc.cell_index(), pya.Trans(pya.Vector(px, py))))

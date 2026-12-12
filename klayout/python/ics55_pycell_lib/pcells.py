@@ -8,6 +8,7 @@ except ImportError:
 from . import draw as D
 from . import extra as E
 from . import extra2 as E2
+from . import rf as RF
 from . import layout as L
 from . import netlist as N
 
@@ -29,6 +30,7 @@ SPECS = {
 }
 SPECS.update(E.SPECS)
 SPECS.update(E2.SPECS)
+SPECS.update(RF.SPECS)
 
 _TYPES = {'double': pya.PCellParameterDeclaration.TypeDouble,
           'int': pya.PCellParameterDeclaration.TypeInt,
@@ -44,6 +46,10 @@ DESCRIPTIONS = {
     'pmod3p3_lp': 'pmos 2.5 V overdrive 3.3 V', 'nnatod3p3_lp': 'native nmos overdrive 3.3 V',
     'ptap': 'P+ substrate tap', 'ntap': 'N+ well tap (in NW)', 'pguard': 'P+ guard ring',
     'nguard': 'N+ guard ring (in NW)',
+    'nm1p2_svt_rf': 'nmos 1.2 V svt, RF layout', 'nm1p2_lvt_rf': 'nmos 1.2 V lvt, RF layout',
+    'nm1p2_hvt_rf': 'nmos 1.2 V hvt, RF layout', 'pm1p2_svt_rf': 'pmos 1.2 V svt, RF layout',
+    'pm1p2_lvt_rf': 'pmos 1.2 V lvt, RF layout', 'pm1p2_hvt_rf': 'pmos 1.2 V hvt, RF layout',
+    'ind_tm2': 'square spiral inductor, T4M2 + RDL overpass',
 }
 
 
@@ -52,6 +58,7 @@ def all_devices():
     devs = dict(D.DEVICES)
     devs.update(E.DEVICES)
     devs.update(E2.DEVICES)
+    devs.update(RF.DEVICES)
     return devs
 
 

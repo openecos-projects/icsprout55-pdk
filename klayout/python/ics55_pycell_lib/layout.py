@@ -8,7 +8,7 @@ except ImportError:  # standalone Python with the klayout package
 from .tech import LAYERS
 
 # cut layers stay single boxes; every other layer is merged into polygons
-_CUTS = {'CT', 'VIA1', 'VIA2', 'VIA3', 'VIA4', 'T4V2'}
+_CUTS = {'CT', 'VIA1', 'VIA2', 'VIA3', 'VIA4', 'T4V2', 'RV'}
 
 
 def insert(painter, layout, cell):

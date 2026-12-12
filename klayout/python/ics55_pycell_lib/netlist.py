@@ -6,6 +6,8 @@ Parameter to model mapping as in hacking/magic/devices.md:
   diode     D<n> anode cathode <model> area= pj=
   resistor  X<n> PLUS MINUS <model> w= l= mr=1              (ngspice subckt pins n2 n1)
   MOM       X<n> PLUS MINUS mom_2t lf= nf= bm= tm= mr=1
+  RF MOS    as the core MOS it extracts as (nm1p2_svt_rf -> nm1p2_svt_lp), nf fingers
+  inductor  none (ind_tm2: no inductor device in the models or the LVS decks)
 `w` of a MOS is the total width of one multiplier (all fingers); the PCell draws m
 multipliers as extra fingers on the same diffusion, so LVS extracts W = w * m.
 """
@@ -19,9 +21,11 @@ def _u(x):
 
 def pins(dev, p=None):
     """terminal names in symbol / subcircuit order"""
-    from . import extra2
+    from . import extra2, rf
     if dev in extra2.DEVICES:
         return extra2.pins(dev, p)
+    if dev in rf.DEVICES:
+        return rf.pins(dev, p)
     if dev in MOSDEV:
         return ['D', 'G', 'S', 'B']
     if dev in ('ptap', 'pguard'):
@@ -36,10 +40,12 @@ def pins(dev, p=None):
 
 def instance(dev, p, name='0', nets=None, fmt='spice'):
     """one instance line (fmt 'spice' for ngspice, 'cdl' for LVS); None for taps"""
-    from . import extra, extra2
+    from . import extra, extra2, rf
     nets = nets or pins(dev, p)
     if dev in extra2.DEVICES:
         return extra2.instance(dev, p, name, nets, fmt)
+    if dev in rf.DEVICES:
+        return rf.instance(dev, p, name, nets, fmt)
     if dev in MOSDEV:
         w = float(p['w'])
         if fmt == 'cdl':

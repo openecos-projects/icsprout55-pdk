@@ -506,6 +506,14 @@
   "provenance": {
     "assumptions": [
       {
+        "description": "ITF CAPACITIVE_ONLY_ETCH applied in the FasterCap solutions of the 2.5D coefficients (line width - 2 x etch, spacing + 2 x etch), not in the process stack (no etch in kpex) nor in the resistance",
+        "id": "capacitive-etch",
+        "reason": "corner capacitance as in the vendor extraction decks",
+        "source_ids": [
+          "itf"
+        ]
+      },
+      {
         "description": "Drawn layout shrunk by 0.9 (ITF HALF_NODE_SCALE_FACTOR, xRC PEX MAGNIFY): stack z / thicknesses / films x 1/0.9 and permittivities x 0.9; 2.5D coefficients per drawn um",
         "id": "half-node",
         "reason": "kpex has no magnification option",

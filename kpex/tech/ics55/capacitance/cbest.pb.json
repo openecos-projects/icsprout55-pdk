@@ -4,739 +4,739 @@
       "overlaps": [
         {
           "bottom_layer_name": "nwell",
-          "capacitance": 107.4068,
+          "capacitance": 108.7487,
           "top_layer_name": "poly"
         },
         {
           "bottom_layer_name": "pwell",
-          "capacitance": 107.4068,
+          "capacitance": 108.7487,
           "top_layer_name": "poly"
         },
         {
           "bottom_layer_name": "nwell",
-          "capacitance": 57.8946,
+          "capacitance": 58.6001,
           "top_layer_name": "met1"
         },
         {
           "bottom_layer_name": "pwell",
-          "capacitance": 57.8946,
+          "capacitance": 58.6001,
           "top_layer_name": "met1"
         },
         {
           "bottom_layer_name": "nwell",
-          "capacitance": 39.9588,
+          "capacitance": 40.5019,
           "top_layer_name": "met2"
         },
         {
           "bottom_layer_name": "pwell",
-          "capacitance": 39.9588,
+          "capacitance": 40.5019,
           "top_layer_name": "met2"
         },
         {
           "bottom_layer_name": "nwell",
-          "capacitance": 31.1404,
+          "capacitance": 31.7882,
           "top_layer_name": "met3"
         },
         {
           "bottom_layer_name": "pwell",
-          "capacitance": 31.1404,
+          "capacitance": 31.7882,
           "top_layer_name": "met3"
         },
         {
           "bottom_layer_name": "nwell",
-          "capacitance": 26.6665,
+          "capacitance": 27.1254,
           "top_layer_name": "met4"
         },
         {
           "bottom_layer_name": "pwell",
-          "capacitance": 26.6665,
+          "capacitance": 27.1254,
           "top_layer_name": "met4"
         },
         {
           "bottom_layer_name": "nwell",
-          "capacitance": 23.2228,
+          "capacitance": 23.6819,
           "top_layer_name": "met5"
         },
         {
           "bottom_layer_name": "pwell",
-          "capacitance": 23.2228,
+          "capacitance": 23.6819,
           "top_layer_name": "met5"
         },
         {
           "bottom_layer_name": "nwell",
-          "capacitance": 9.9211,
+          "capacitance": 10.0399,
           "top_layer_name": "t4m2"
         },
         {
           "bottom_layer_name": "pwell",
-          "capacitance": 9.9211,
+          "capacitance": 10.0399,
           "top_layer_name": "t4m2"
         },
         {
           "bottom_layer_name": "nwell",
-          "capacitance": 5.8732,
+          "capacitance": 5.9087,
           "top_layer_name": "rdl"
         },
         {
           "bottom_layer_name": "pwell",
-          "capacitance": 5.8732,
+          "capacitance": 5.9087,
           "top_layer_name": "rdl"
         },
         {
           "bottom_layer_name": "active",
-          "capacitance": 104.993,
+          "capacitance": 105.8282,
           "top_layer_name": "met1"
         },
         {
           "bottom_layer_name": "poly",
-          "capacitance": 131.8652,
+          "capacitance": 132.6616,
           "top_layer_name": "met1"
         },
         {
           "bottom_layer_name": "active",
-          "capacitance": 53.6924,
+          "capacitance": 54.2545,
           "top_layer_name": "met2"
         },
         {
           "bottom_layer_name": "poly",
-          "capacitance": 58.4234,
+          "capacitance": 59.0225,
           "top_layer_name": "met2"
         },
         {
           "bottom_layer_name": "met1",
-          "capacitance": 157.9502,
+          "capacitance": 158.5979,
           "top_layer_name": "met2"
         },
         {
           "bottom_layer_name": "active",
-          "capacitance": 37.4146,
+          "capacitance": 38.0937,
           "top_layer_name": "met3"
         },
         {
           "bottom_layer_name": "poly",
-          "capacitance": 39.2214,
+          "capacitance": 39.9261,
           "top_layer_name": "met3"
         },
         {
           "bottom_layer_name": "met1",
-          "capacitance": 58.1934,
+          "capacitance": 58.9854,
           "top_layer_name": "met3"
         },
         {
           "bottom_layer_name": "met2",
-          "capacitance": 158.701,
+          "capacitance": 159.5468,
           "top_layer_name": "met3"
         },
         {
           "bottom_layer_name": "active",
-          "capacitance": 30.4029,
+          "capacitance": 30.8923,
           "top_layer_name": "met4"
         },
         {
           "bottom_layer_name": "poly",
-          "capacitance": 31.4052,
+          "capacitance": 31.9012,
           "top_layer_name": "met4"
         },
         {
           "bottom_layer_name": "met1",
-          "capacitance": 39.8102,
+          "capacitance": 40.3351,
           "top_layer_name": "met4"
         },
         {
           "bottom_layer_name": "met2",
-          "capacitance": 59.12,
+          "capacitance": 59.7735,
           "top_layer_name": "met4"
         },
         {
           "bottom_layer_name": "met3",
-          "capacitance": 159.592,
+          "capacitance": 160.1899,
           "top_layer_name": "met4"
         },
         {
           "bottom_layer_name": "active",
-          "capacitance": 25.7906,
+          "capacitance": 26.2854,
           "top_layer_name": "met5"
         },
         {
           "bottom_layer_name": "poly",
-          "capacitance": 26.441,
+          "capacitance": 26.934,
           "top_layer_name": "met5"
         },
         {
           "bottom_layer_name": "met1",
-          "capacitance": 31.4032,
+          "capacitance": 31.9538,
           "top_layer_name": "met5"
         },
         {
           "bottom_layer_name": "met2",
-          "capacitance": 40.0404,
+          "capacitance": 40.6779,
           "top_layer_name": "met5"
         },
         {
           "bottom_layer_name": "met3",
-          "capacitance": 59.6641,
+          "capacitance": 60.4214,
           "top_layer_name": "met5"
         },
         {
           "bottom_layer_name": "met4",
-          "capacitance": 160.964,
+          "capacitance": 161.881,
           "top_layer_name": "met5"
         },
         {
           "bottom_layer_name": "active",
-          "capacitance": 10.8309,
+          "capacitance": 10.9544,
           "top_layer_name": "t4m2"
         },
         {
           "bottom_layer_name": "poly",
-          "capacitance": 11.0547,
+          "capacitance": 11.1794,
           "top_layer_name": "t4m2"
         },
         {
           "bottom_layer_name": "met1",
-          "capacitance": 12.5659,
+          "capacitance": 12.7478,
           "top_layer_name": "t4m2"
         },
         {
           "bottom_layer_name": "met2",
-          "capacitance": 14.6757,
+          "capacitance": 14.8484,
           "top_layer_name": "t4m2"
         },
         {
           "bottom_layer_name": "met3",
-          "capacitance": 17.728,
+          "capacitance": 17.9093,
           "top_layer_name": "t4m2"
         },
         {
           "bottom_layer_name": "met4",
-          "capacitance": 22.6653,
+          "capacitance": 22.8669,
           "top_layer_name": "t4m2"
         },
         {
           "bottom_layer_name": "met5",
-          "capacitance": 31.7233,
+          "capacitance": 31.9365,
           "top_layer_name": "t4m2"
         },
         {
           "bottom_layer_name": "active",
-          "capacitance": 6.2633,
+          "capacitance": 6.2965,
           "top_layer_name": "rdl"
         },
         {
           "bottom_layer_name": "poly",
-          "capacitance": 6.352,
+          "capacitance": 6.3867,
           "top_layer_name": "rdl"
         },
         {
           "bottom_layer_name": "met1",
-          "capacitance": 6.958,
+          "capacitance": 6.9881,
           "top_layer_name": "rdl"
         },
         {
           "bottom_layer_name": "met2",
-          "capacitance": 7.717,
+          "capacitance": 7.7431,
           "top_layer_name": "rdl"
         },
         {
           "bottom_layer_name": "met3",
-          "capacitance": 8.6755,
+          "capacitance": 8.7045,
           "top_layer_name": "rdl"
         },
         {
           "bottom_layer_name": "met4",
-          "capacitance": 9.9202,
+          "capacitance": 9.9491,
           "top_layer_name": "rdl"
         },
         {
           "bottom_layer_name": "met5",
-          "capacitance": 11.5913,
+          "capacitance": 11.6156,
           "top_layer_name": "rdl"
         },
         {
           "bottom_layer_name": "t4m2",
-          "capacitance": 38.5496,
+          "capacitance": 38.5566,
           "top_layer_name": "rdl"
         }
       ],
       "sideoverlaps": [
         {
-          "capacitance": 32.9704,
+          "capacitance": 32.0049,
           "in_layer_name": "poly",
           "out_layer_name": "nwell"
         },
         {
-          "capacitance": 32.9704,
+          "capacitance": 32.0049,
           "in_layer_name": "poly",
           "out_layer_name": "pwell"
         },
         {
-          "capacitance": 28.397,
+          "capacitance": 27.6196,
           "in_layer_name": "met1",
           "out_layer_name": "nwell"
         },
         {
-          "capacitance": 28.397,
+          "capacitance": 27.6196,
           "in_layer_name": "met1",
           "out_layer_name": "pwell"
         },
         {
-          "capacitance": 23.9909,
+          "capacitance": 23.3788,
           "in_layer_name": "met2",
           "out_layer_name": "nwell"
         },
         {
-          "capacitance": 23.9909,
+          "capacitance": 23.3788,
           "in_layer_name": "met2",
           "out_layer_name": "pwell"
         },
         {
-          "capacitance": 21.9624,
+          "capacitance": 21.3807,
           "in_layer_name": "met3",
           "out_layer_name": "nwell"
         },
         {
-          "capacitance": 21.9624,
+          "capacitance": 21.3807,
           "in_layer_name": "met3",
           "out_layer_name": "pwell"
         },
         {
-          "capacitance": 20.8648,
+          "capacitance": 20.4223,
           "in_layer_name": "met4",
           "out_layer_name": "nwell"
         },
         {
-          "capacitance": 20.8648,
+          "capacitance": 20.4223,
           "in_layer_name": "met4",
           "out_layer_name": "pwell"
         },
         {
-          "capacitance": 21.4374,
+          "capacitance": 21.0464,
           "in_layer_name": "met5",
           "out_layer_name": "nwell"
         },
         {
-          "capacitance": 21.4374,
+          "capacitance": 21.0464,
           "in_layer_name": "met5",
           "out_layer_name": "pwell"
         },
         {
-          "capacitance": 27.891,
+          "capacitance": 27.2472,
           "in_layer_name": "t4m2",
           "out_layer_name": "nwell"
         },
         {
-          "capacitance": 27.891,
+          "capacitance": 27.2472,
           "in_layer_name": "t4m2",
           "out_layer_name": "pwell"
         },
         {
-          "capacitance": 26.3911,
+          "capacitance": 24.426,
           "in_layer_name": "rdl",
           "out_layer_name": "nwell"
         },
         {
-          "capacitance": 26.3911,
+          "capacitance": 24.426,
           "in_layer_name": "rdl",
           "out_layer_name": "pwell"
         },
         {
-          "capacitance": 34.6001,
+          "capacitance": 33.3467,
           "in_layer_name": "met1",
           "out_layer_name": "active"
         },
         {
-          "capacitance": 37.245,
+          "capacitance": 35.759,
           "in_layer_name": "met1",
           "out_layer_name": "poly"
         },
         {
-          "capacitance": 26.4599,
+          "capacitance": 25.7027,
           "in_layer_name": "met2",
           "out_layer_name": "active"
         },
         {
-          "capacitance": 27.2376,
+          "capacitance": 26.4143,
           "in_layer_name": "met2",
           "out_layer_name": "poly"
         },
         {
-          "capacitance": 37.0768,
+          "capacitance": 35.2341,
           "in_layer_name": "met2",
           "out_layer_name": "met1"
         },
         {
-          "capacitance": 23.4158,
+          "capacitance": 22.7588,
           "in_layer_name": "met3",
           "out_layer_name": "active"
         },
         {
-          "capacitance": 23.8126,
+          "capacitance": 23.1249,
           "in_layer_name": "met3",
           "out_layer_name": "poly"
         },
         {
-          "capacitance": 27.1718,
+          "capacitance": 26.2587,
           "in_layer_name": "met3",
           "out_layer_name": "met1"
         },
         {
-          "capacitance": 37.1194,
+          "capacitance": 35.1832,
           "in_layer_name": "met3",
           "out_layer_name": "met2"
         },
         {
-          "capacitance": 21.8859,
+          "capacitance": 21.3934,
           "in_layer_name": "met4",
           "out_layer_name": "active"
         },
         {
-          "capacitance": 22.1352,
+          "capacitance": 21.6314,
           "in_layer_name": "met4",
           "out_layer_name": "poly"
         },
         {
-          "capacitance": 24.0488,
+          "capacitance": 23.4466,
           "in_layer_name": "met4",
           "out_layer_name": "met1"
         },
         {
-          "capacitance": 27.4937,
+          "capacitance": 26.6395,
           "in_layer_name": "met4",
           "out_layer_name": "met2"
         },
         {
-          "capacitance": 37.3966,
+          "capacitance": 35.5708,
           "in_layer_name": "met4",
           "out_layer_name": "met3"
         },
         {
-          "capacitance": 22.3167,
+          "capacitance": 21.8844,
           "in_layer_name": "met5",
           "out_layer_name": "active"
         },
         {
-          "capacitance": 22.5284,
+          "capacitance": 22.092,
           "in_layer_name": "met5",
           "out_layer_name": "poly"
         },
         {
-          "capacitance": 24.0198,
+          "capacitance": 23.5089,
           "in_layer_name": "met5",
           "out_layer_name": "met1"
         },
         {
-          "capacitance": 26.2294,
+          "capacitance": 25.6029,
           "in_layer_name": "met5",
           "out_layer_name": "met2"
         },
         {
-          "capacitance": 30.0756,
+          "capacitance": 29.2028,
           "in_layer_name": "met5",
           "out_layer_name": "met3"
         },
         {
-          "capacitance": 40.8587,
+          "capacitance": 38.93,
           "in_layer_name": "met5",
           "out_layer_name": "met4"
         },
         {
-          "capacitance": 28.8223,
+          "capacitance": 28.1316,
           "in_layer_name": "t4m2",
           "out_layer_name": "active"
         },
         {
-          "capacitance": 29.0258,
+          "capacitance": 28.3252,
           "in_layer_name": "t4m2",
           "out_layer_name": "poly"
         },
         {
-          "capacitance": 30.4297,
+          "capacitance": 29.5709,
           "in_layer_name": "t4m2",
           "out_layer_name": "met1"
         },
         {
-          "capacitance": 32.1582,
+          "capacitance": 31.2435,
           "in_layer_name": "t4m2",
           "out_layer_name": "met2"
         },
         {
-          "capacitance": 34.3692,
+          "capacitance": 33.3276,
           "in_layer_name": "t4m2",
           "out_layer_name": "met3"
         },
         {
-          "capacitance": 37.3757,
+          "capacitance": 36.1037,
           "in_layer_name": "t4m2",
           "out_layer_name": "met4"
         },
         {
-          "capacitance": 41.8481,
+          "capacitance": 40.2475,
           "in_layer_name": "t4m2",
           "out_layer_name": "met5"
         },
         {
-          "capacitance": 27.0085,
+          "capacitance": 24.9296,
           "in_layer_name": "rdl",
           "out_layer_name": "active"
         },
         {
-          "capacitance": 27.1523,
+          "capacitance": 25.0404,
           "in_layer_name": "rdl",
           "out_layer_name": "poly"
         },
         {
-          "capacitance": 28.0075,
+          "capacitance": 25.7168,
           "in_layer_name": "rdl",
           "out_layer_name": "met1"
         },
         {
-          "capacitance": 28.9922,
+          "capacitance": 26.479,
           "in_layer_name": "rdl",
           "out_layer_name": "met2"
         },
         {
-          "capacitance": 30.1337,
+          "capacitance": 27.3299,
           "in_layer_name": "rdl",
           "out_layer_name": "met3"
         },
         {
-          "capacitance": 31.4962,
+          "capacitance": 28.3254,
           "in_layer_name": "rdl",
           "out_layer_name": "met4"
         },
         {
-          "capacitance": 33.1278,
+          "capacitance": 29.473,
           "in_layer_name": "rdl",
           "out_layer_name": "met5"
         },
         {
-          "capacitance": 48.8004,
+          "capacitance": 37.1686,
           "in_layer_name": "rdl",
           "out_layer_name": "t4m2"
         },
         {
-          "capacitance": 7.2776,
+          "capacitance": 6.715,
           "in_layer_name": "poly",
           "out_layer_name": "met1"
         },
         {
-          "capacitance": 2.5587,
+          "capacitance": 2.3785,
           "in_layer_name": "poly",
           "out_layer_name": "met2"
         },
         {
-          "capacitance": 1.2442,
+          "capacitance": 1.1553,
           "in_layer_name": "poly",
           "out_layer_name": "met3"
         },
         {
-          "capacitance": 0.7456,
+          "capacitance": 0.6905,
           "in_layer_name": "poly",
           "out_layer_name": "met4"
         },
         {
-          "capacitance": 0.5,
+          "capacitance": 0.4613,
           "in_layer_name": "poly",
           "out_layer_name": "met5"
         },
         {
-          "capacitance": 0.2066,
+          "capacitance": 0.1827,
           "in_layer_name": "poly",
           "out_layer_name": "t4m2"
         },
         {
-          "capacitance": 0.0501,
+          "capacitance": 0.0154,
           "in_layer_name": "poly",
           "out_layer_name": "rdl"
         },
         {
-          "capacitance": 13.6728,
+          "capacitance": 12.4606,
           "in_layer_name": "met1",
           "out_layer_name": "met2"
         },
         {
-          "capacitance": 4.7397,
+          "capacitance": 4.4093,
           "in_layer_name": "met1",
           "out_layer_name": "met3"
         },
         {
-          "capacitance": 2.583,
+          "capacitance": 2.4091,
           "in_layer_name": "met1",
           "out_layer_name": "met4"
         },
         {
-          "capacitance": 1.6658,
+          "capacitance": 1.5538,
           "in_layer_name": "met1",
           "out_layer_name": "met5"
         },
         {
-          "capacitance": 0.7965,
+          "capacitance": 0.7518,
           "in_layer_name": "met1",
           "out_layer_name": "t4m2"
         },
         {
-          "capacitance": 0.4226,
+          "capacitance": 0.407,
           "in_layer_name": "met1",
           "out_layer_name": "rdl"
         },
         {
-          "capacitance": 15.3471,
+          "capacitance": 13.9556,
           "in_layer_name": "met2",
           "out_layer_name": "met3"
         },
         {
-          "capacitance": 5.9149,
+          "capacitance": 5.5174,
           "in_layer_name": "met2",
           "out_layer_name": "met4"
         },
         {
-          "capacitance": 3.4509,
+          "capacitance": 3.2318,
           "in_layer_name": "met2",
           "out_layer_name": "met5"
         },
         {
-          "capacitance": 1.4369,
+          "capacitance": 1.3541,
           "in_layer_name": "met2",
           "out_layer_name": "t4m2"
         },
         {
-          "capacitance": 0.7911,
+          "capacitance": 0.7431,
           "in_layer_name": "met2",
           "out_layer_name": "rdl"
         },
         {
-          "capacitance": 16.7839,
+          "capacitance": 15.4297,
           "in_layer_name": "met3",
           "out_layer_name": "met4"
         },
         {
-          "capacitance": 6.8859,
+          "capacitance": 6.5383,
           "in_layer_name": "met3",
           "out_layer_name": "met5"
         },
         {
-          "capacitance": 2.3387,
+          "capacitance": 2.2931,
           "in_layer_name": "met3",
           "out_layer_name": "t4m2"
         },
         {
-          "capacitance": 1.1936,
+          "capacitance": 1.2121,
           "in_layer_name": "met3",
           "out_layer_name": "rdl"
         },
         {
-          "capacitance": 17.6568,
+          "capacitance": 16.1914,
           "in_layer_name": "met4",
           "out_layer_name": "met5"
         },
         {
-          "capacitance": 3.7121,
+          "capacitance": 3.513,
           "in_layer_name": "met4",
           "out_layer_name": "t4m2"
         },
         {
-          "capacitance": 1.763,
+          "capacitance": 1.6741,
           "in_layer_name": "met4",
           "out_layer_name": "rdl"
         },
         {
-          "capacitance": 6.8645,
+          "capacitance": 6.497,
           "in_layer_name": "met5",
           "out_layer_name": "t4m2"
         },
         {
-          "capacitance": 2.8976,
+          "capacitance": 2.7624,
           "in_layer_name": "met5",
           "out_layer_name": "rdl"
         },
         {
-          "capacitance": 19.7783,
+          "capacitance": 18.348,
           "in_layer_name": "t4m2",
           "out_layer_name": "rdl"
         }
       ],
       "sidewalls": [
         {
-          "capacitance": 8.9357,
+          "capacitance": 8.5987,
           "layer_name": "poly",
-          "offset": 0.02817
+          "offset": 0.03723
         },
         {
-          "capacitance": 13.0166,
+          "capacitance": 12.7449,
           "layer_name": "met1",
-          "offset": 0.05627
+          "offset": 0.07718
         },
         {
-          "capacitance": 13.5775,
+          "capacitance": 13.3635,
           "layer_name": "met2",
-          "offset": 0.07076
+          "offset": 0.09511
         },
         {
-          "capacitance": 14.3491,
+          "capacitance": 14.1039,
           "layer_name": "met3",
-          "offset": 0.07985
+          "offset": 0.10496
         },
         {
-          "capacitance": 14.8001,
+          "capacitance": 14.6877,
           "layer_name": "met4",
-          "offset": 0.08535
+          "offset": 0.11312
         },
         {
-          "capacitance": 18.4804,
+          "capacitance": 18.5003,
           "layer_name": "met5",
-          "offset": 0.10732
+          "offset": 0.13968
         },
         {
-          "capacitance": 74.4087,
+          "capacitance": 73.4419,
           "layer_name": "t4m2",
-          "offset": 0.29056
+          "offset": 0.39176
         },
         {
-          "capacitance": 85.655,
+          "capacitance": 77.748,
           "layer_name": "rdl",
-          "offset": -0.38032
+          "offset": -0.10967
         }
       ],
       "substrates": [
         {
-          "area_capacitance": 107.4068,
+          "area_capacitance": 108.7487,
           "layer_name": "poly",
-          "perimeter_capacitance": 32.9704
+          "perimeter_capacitance": 32.0049
         },
         {
-          "area_capacitance": 57.8946,
+          "area_capacitance": 58.6001,
           "layer_name": "met1",
-          "perimeter_capacitance": 28.397
+          "perimeter_capacitance": 27.6196
         },
         {
-          "area_capacitance": 39.9588,
+          "area_capacitance": 40.5019,
           "layer_name": "met2",
-          "perimeter_capacitance": 23.9909
+          "perimeter_capacitance": 23.3788
         },
         {
-          "area_capacitance": 31.1404,
+          "area_capacitance": 31.7882,
           "layer_name": "met3",
-          "perimeter_capacitance": 21.9624
+          "perimeter_capacitance": 21.3807
         },
         {
-          "area_capacitance": 26.6665,
+          "area_capacitance": 27.1254,
           "layer_name": "met4",
-          "perimeter_capacitance": 20.8648
+          "perimeter_capacitance": 20.4223
         },
         {
-          "area_capacitance": 23.2228,
+          "area_capacitance": 23.6819,
           "layer_name": "met5",
-          "perimeter_capacitance": 21.4374
+          "perimeter_capacitance": 21.0464
         },
         {
-          "area_capacitance": 9.9211,
+          "area_capacitance": 10.0399,
           "layer_name": "t4m2",
-          "perimeter_capacitance": 27.891
+          "perimeter_capacitance": 27.2472
         },
         {
-          "area_capacitance": 5.8732,
+          "area_capacitance": 5.9087,
           "layer_name": "rdl",
-          "perimeter_capacitance": 26.3911
+          "perimeter_capacitance": 24.426
         }
       ]
     },
@@ -746,6 +746,14 @@
   "id": "cbest",
   "provenance": {
     "assumptions": [
+      {
+        "description": "ITF CAPACITIVE_ONLY_ETCH applied in the FasterCap solutions of the 2.5D coefficients (line width - 2 x etch, spacing + 2 x etch), not in the process stack (no etch in kpex) nor in the resistance",
+        "id": "capacitive-etch",
+        "reason": "corner capacitance as in the vendor extraction decks",
+        "source_ids": [
+          "itf"
+        ]
+      },
       {
         "description": "Drawn layout shrunk by 0.9 (ITF HALF_NODE_SCALE_FACTOR, xRC PEX MAGNIFY): stack z / thicknesses / films x 1/0.9 and permittivities x 0.9; 2.5D coefficients per drawn um",
         "id": "half-node",

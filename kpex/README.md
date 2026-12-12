@@ -64,15 +64,19 @@ FasterCap on a whole standard cell (INVX1_9TSVT, with the substrate) did not fin
 converge in a first run); 2.5D runs on cells in seconds (INVX1, NAND2X1, DFFQX1).
 
 Corners `cworst` / `cbest` (2026-12-05, ITF Cworst / Cbest, R at 25 C; FasterCap solutions in
-`hacking/kpex/solutions/`): the 2D solutions average 1.127 x (cworst) and 0.926 x (cbest) of typ
-(rcworst 1.026, rcbest 0.980). INVX1_9TSVT, `--2.5D`, total of the extracted capacitors: cbest 0.3975 fF,
-typ 0.4161 fF, cworst 0.4372 fF. Like typ, the corners are derived from the ITF only: not correlated to
-a foundry extraction.
+`hacking/kpex/solutions/`). Since 2026-12-12 the non-typ solutions apply the ITF `CAPACITIVE_ONLY_ETCH`
+(line width - 2 x etch, spacing + 2 x etch; kpex's own process stack has no etch, so `--fastercap` /
+MAGIC do not see it). The 2D solutions average 1.166 x (cworst), 0.897 x (cbest), 0.993 x (rcworst) and
+1.014 x (rcbest) of typ (before the etch 1.127 / 0.926 / 1.026 / 0.980). INVX1_9TSVT, `--2.5D`, total of the
+extracted capacitors: cbest 0.3757 fF, rcworst 0.3914, typ 0.4161, rcbest 0.4472, cworst 0.4655 (before the
+etch cbest 0.3975, cworst 0.4372; typ unchanged). The corners are derived from the ITF only; the same
+FasterCap patterns agree with the vendor xRC capacitance models as described in `docs/xrc_correlation.md`
+(OpenRCX rules); kpex itself was not compared with xRC.
 
 ## Gaps
 
-- Calibre xRC: `rules.C` (the capacitance tables) is encrypted and Calibre 2012.2 here fails with
-  `DECRYPT2 ... Unable to initialize the decryption system. Status = Corrupted Data`: no xRC reference.
+- Calibre xRC cannot run here (Calibre 2012.2 is older than the decks, `docs/xrc_correlation.md`): no
+  extracted xRC reference on cells; only its capacitance models on 2D line patterns.
 - kpex wants KLayout >= 0.30.13 (container 0.30.12: `--tool-version-checks warn`).
 - Poly resistance is the NPOLY value for both poly types; NDIFF / PDIFF sheet resistance is not
   used (xRC ignores nSD / pSD resistance as well); no metal resistor / MOM / varactor models.

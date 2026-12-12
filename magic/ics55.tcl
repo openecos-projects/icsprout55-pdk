@@ -13,6 +13,9 @@
 #           dio_2p5_np_pw_lp  dio_2p5_pp_nw_lp
 #   poly R  re_npo_2t  re_ppo_2t  re_npo_sab_2t  re_ppo_sab_2t  re_hrpo_2t
 #   taps    ptap  ntap  (one tap contact patch)  pguard  nguard  (rings)
+#   RF      nm1p2_{svt,lvt,hvt}_rf  pm1p2_{svt,lvt,hvt}_rf  (RF layout of the core MOS)
+#           ind_tm2  (square spiral inductor, T4M2 + RDL overpass; layout only)
+#   (also, layout only: well / native diodes, BJTs, varactors, see hacking/magic/devices.md)
 #
 # Batch use (any Magic, also -dnull):
 #   magic::gencell ics55::nm1p2_svt_lp M1 w 1.0 l 0.06 nf 2
@@ -227,6 +230,11 @@ proc ics55::addtechmenu {framename} {
     foreach dev {re_npo_2t re_ppo_2t re_npo_sab_2t re_ppo_sab_2t re_hrpo_2t} {
         magic::add_toolkit_command $layoutframe "poly resistor $dev" "magic::gencell ics55::$dev" pdk
     }
+    magic::add_toolkit_separator $layoutframe pdk
+    foreach dev {nm1p2_svt_rf nm1p2_lvt_rf nm1p2_hvt_rf pm1p2_svt_rf pm1p2_lvt_rf pm1p2_hvt_rf} {
+        magic::add_toolkit_command $layoutframe "RF MOS $dev" "magic::gencell ics55::$dev" pdk
+    }
+    magic::add_toolkit_command $layoutframe "spiral inductor ind_tm2" "magic::gencell ics55::ind_tm2" pdk
     magic::add_toolkit_separator $layoutframe pdk
     foreach {lbl dev} {"P+ substrate tap" ptap "N+ well tap" ntap
                        "P+ guard ring" pguard "N+ guard ring (in NW)" nguard} {
@@ -1354,6 +1362,357 @@ foreach dev [array names ics55::vardev] {
     proc ics55::${dev}_convert {parameters} "return \[ics55::var_convert \$parameters\]"
     foreach f {dialog check draw} {
         proc ics55::${dev}_$f {parameters} "return \[ics55::var_$f $dev \$parameters\]"
+    }
+}
+unset -nocomplain dev f
+
+#-----------------------------------------------------------------------------
+# RF devices (2026-12-10): RF MOS layout and a square spiral inductor (T4M2 + RDL).
+# Adapted from ics55_rf_mos.py / ics55_ind.py of the icsprout55-pdk KLayout PCells by
+# Yan Lu (Copyright 2026 Yan Lu, Apache License 2.0,
+# http://www.apache.org/licenses/LICENSE-2.0; distributed "AS IS", WITHOUT WARRANTIES OR
+# CONDITIONS OF ANY KIND). Modified: rewritten in the style of this file; the changes are
+# listed in the KLayout port, libs.tech/klayout/python/ics55_pycell_lib/rf.py, whose
+# procedures these are line by line (XOR identical; keep both in sync).
+#   nm1p2_{svt,lvt,hvt}_rf, pm1p2_{svt,lvt,hvt}_rf: extract as the core MOS of the same name
+#     with _lp (Magic, netgen, KLayout / Calibre LVS)
+#   ind_tm2: layout only (no inductor device in this tech, the netgen setup or the vendor
+#     LVS deck); the markers INDALL 302/12 and DMYBLK 359/12 are above GDS layer 255 and
+#     are drawn by the KLayout PCell only.
+#-----------------------------------------------------------------------------
+namespace eval ics55 {
+    variable rfmosdev
+    array set rfmosdev {
+        nm1p2_svt_rf nm1p2_svt_lp nm1p2_lvt_rf nm1p2_lvt_lp nm1p2_hvt_rf nm1p2_hvt_lp
+        pm1p2_svt_rf pm1p2_svt_lp pm1p2_lvt_rf pm1p2_lvt_lp pm1p2_hvt_rf pm1p2_hvt_lp
+    }
+    # sd_in / sd_end: S/D between gates / outer S/D; m1_sd: M1 strap over a contact column;
+    # via_y: AA edge to the via1 rows outside the AA; gbus_*: gate M1 bus (AA edge to bus,
+    # height, past the outer cuts); rail_h: M2 S / D rail height
+    variable F
+    array set F {sd_in 0.30 sd_end 0.24 m1_sd 0.20 via_y 0.135 gbus_y 0.50 gbus_h 0.22
+                 gbus_enc 0.06 rail_h 0.20}
+    # inductor: RV_W_1 / RV_S_1 / RV_EN_*, transition pads (two RVs: RV_R_1), pad gap, inner
+    # hole, shield margin, stripe end to the quadrant diagonal (x space), PSUB and marker
+    # margins, T4M2_W_1 / T4M2_S_2
+    variable K
+    array set K {rv 3.0 rv_s 3.0 rv_enc 1.5 pad_l 12.0 pad_w 6.0 pad_gap 2.5 hole 25.0
+                 pgs_m 4.0 pgs_g 0.5 psub_m 1.0 mark_m 8.0 w_min 0.4 w_max 20.0 s_min 0.5}
+}
+
+# x rounded up to a multiple of g
+proc ics55::upg {x g} {
+    return [format %.3f [expr {ceil($x / $g - 1e-6) * $g}]]
+}
+
+proc ics55::rfmos_defaults {dev} {
+    variable rfmosdev
+    variable mosdev
+    array set d $mosdev($rfmosdev($dev))
+    return [list w $d(wmin) l $d(lmin) nf 1 gc top sdswap 0 guard 1 doports 0 class mosfet]
+}
+proc ics55::rfmos_dialog {dev parameters} {
+    magic::add_entry w "Total width W (um)" $parameters
+    magic::add_entry l "Length L (um)" $parameters
+    magic::add_entry nf "Fingers nf" $parameters
+    magic::add_selectlist gc "Gate contacts" {top both} $parameters top
+    magic::add_checkbox sdswap "Drain on the leftmost diffusion" $parameters
+    magic::add_checkbox guard "Add pickup ring (bulk)" $parameters
+    magic::add_checkbox doports "Add ports (D G S B)" $parameters
+}
+proc ics55::rfmos_check {dev parameters} {
+    variable rfmosdev
+    variable mosdev
+    array set d $mosdev($rfmosdev($dev))
+    set nf [expr {min(max(1, int([dict get $parameters nf])), 128)}]
+    set l [up [expr {min(max(double([dict get $parameters l]), $d(lmin)), 100.0)}]]
+    set fw [dn [expr {double([dict get $parameters w]) / $nf}]]
+    if {$fw < $d(wmin)} {set fw $d(wmin)}
+    dict set parameters l $l
+    dict set parameters w [format %.3f [expr {$fw * $nf}]]
+    dict set parameters nf $nf
+    if {[lsearch {top both} [dict get $parameters gc]] < 0} {dict set parameters gc top}
+    return $parameters
+}
+proc ics55::rfmos_draw {dev parameters} {
+    variable R
+    variable F
+    variable rfmosdev
+    variable mosdev
+    array set d $mosdev($rfmosdev($dev))
+    reset
+    set l [dict get $parameters l]
+    set nf [dict get $parameters nf]
+    set fw [dn [expr {[dict get $parameters w] / double($nf)}]]
+    set both [expr {[dict get $parameters gc] == "both"}]
+    set swap [dict get $parameters sdswap]
+    set guard [dict get $parameters guard]
+    set doports [dict get $parameters doports]
+    if {$d(pol) == "n"} {
+        set diff ndiff; set dct ndc; set imp nimp
+    } else {
+        set diff pdiff; set dct pdc; set imp pimp
+    }
+    set c $R(ct)
+    set sdi $F(sd_in)
+    set sde $F(sd_end)
+    set pitch [expr {$l + $sdi}]
+    set aax2 [expr {2 * $sde + $nf * $l + ($nf - 1) * $sdi}]
+    rect $diff 0 0 $aax2 $fw aa
+    set hw [expr {max($l, $c + 2 * $R(ct_po_enc))}]
+    set hh [expr {$c + 2 * $R(ct_po_enc2)}]
+    set ho [expr {$F(gbus_y) + ($F(gbus_h) - $hh) / 2.0}]
+    set ybot [expr {$both ? -($ho + $hh) : -$R(po_ext)}]
+    set gct {}
+    set gcb {}
+    for {set i 0} {$i < $nf} {incr i} {
+        set gx1 [expr {$sde + $i * $pitch}]
+        set gx2 [expr {$gx1 + $l}]
+        rect poly $gx1 $ybot $gx2 [expr {$fw + $ho + $hh}] poly
+        rect $d(gate) $gx1 0 $gx2 $fw
+        set gm [expr {($gx1 + $gx2) / 2.0}]
+        set hx1 [dn [expr {$gm - $hw / 2.0}]]
+        set cx1 [dn [expr {$gm - $c / 2.0}]]
+        rect poly $hx1 [expr {$fw + $ho}] [expr {$hx1 + $hw}] [expr {$fw + $ho + $hh}] poly
+        lappend gct [list $cx1 [expr {$fw + $ho + $R(ct_po_enc2)}]]
+        if {$both} {
+            rect poly $hx1 [expr {-$ho - $hh}] [expr {$hx1 + $hw}] [expr {-$ho}] poly
+            lappend gcb [list $cx1 [expr {-$ho - $hh + $R(ct_po_enc2)}]]
+        }
+    }
+    set gbars {}
+    foreach cs [list $gct $gcb] by1 [list [expr {$fw + $F(gbus_y)}] [expr {-$F(gbus_y) - $F(gbus_h)}]] {
+        if {$cs == {}} continue
+        set gb [list [expr {[lindex $cs 0 0] - $F(gbus_enc)}] $by1 \
+                    [expr {[lindex $cs end 0] + $c + $F(gbus_enc)}] [expr {$by1 + $F(gbus_h)}]]
+        set gb [minarea $gb $R(m1_a) x]
+        rectb m1 $gb m1
+        lappend gbars $gb
+        foreach xy $cs {
+            lassign $xy x y
+            rect pc $x $y [expr {$x + $c}] [expr {$y + $c}]
+        }
+    }
+    # S/D contact columns, M1 straps to the via rows
+    set ny [max 1 [ncuts [expr {$fw - 2 * $R(ct_aa_enc)}] $c $R(ct_s)]]
+    set span [expr {$ny * $c + ($ny - 1) * $R(ct_s)}]
+    set cy0 [dn [expr {($fw - $span) / 2.0}]]
+    set e [expr {($F(m1_sd) - $c) / 2.0}]
+    set ev [expr {($F(rail_h) - $R(v_w)) / 2.0}]
+    set vys [expr {-$F(via_y) - $R(v_w)}]
+    set vyd [expr {$fw + $F(via_y)}]
+    set cols(S) {}
+    set cols(D) {}
+    set dcuts {}
+    for {set k 0} {$k <= $nf} {incr k} {
+        if {$k == 0} {
+            set xc [expr {$sde / 2.0}]
+        } elseif {$k == $nf} {
+            set xc [expr {$aax2 - $sde / 2.0}]
+        } else {
+            set xc [expr {$sde + $k * $pitch - $sdi / 2.0}]
+        }
+        set cx [dn [expr {$xc - $c / 2.0}]]
+        set net [expr {(($k % 2 == 0) != ($swap != 0)) ? "S" : "D"}]
+        set sy1 [expr {$cy0 - $R(ct_m1_enc2)}]
+        set sy2 [expr {$cy0 + $span + $R(ct_m1_enc2)}]
+        if {$net == "S"} {
+            set vy $vys
+            set sy1 [expr {$vy - $e}]
+        } else {
+            set vy $vyd
+            set sy2 [expr {$vy + $R(v_w) + $e}]
+        }
+        rect m1 [expr {$cx - $e}] $sy1 [expr {$cx + $c + $e}] $sy2 m1
+        rect via1 $cx $vy [expr {$cx + $R(v_w)}] [expr {$vy + $R(v_w)}]
+        lappend cols($net) $cx
+        for {set j 0} {$j < $ny} {incr j} {
+            lappend dcuts [list $cx [expr {$cy0 + $j * ($c + $R(ct_s))}]]
+        }
+    }
+    foreach net {S D} vy [list $vys $vyd] {
+        set xs $cols($net)
+        set rb [list [expr {[lindex $xs 0] - $e}] [expr {$vy - $ev}] \
+                    [expr {[lindex $xs end] + $c + $e}] [expr {$vy + $R(v_w) + $ev}]]
+        set rb [minarea $rb $R(m2_a) x]
+        rectb m2 $rb m2
+        set rails($net) $rb
+    }
+    foreach xy $dcuts {
+        lassign $xy x y
+        rect $dct $x $y [expr {$x + $c}] [expr {$y + $c}]
+    }
+    set aab [list 0 0 $aax2 $fw]
+    set exs [expr {max($R(imp_aa_enc), $R(imp_gate_sd) - $sde)}]
+    set impb [bb_union [grow $aab $exs $R(imp_gate_po)] [grow [bb_get poly] $R(imp_po_enc)]]
+    lassign $impb a b cc dd
+    set impb [list [dn $a] [dn $b] [up $cc] [up $dd]]
+    rectb $imp $impb imp
+    foreach vt $d(vt) {rectb $vt $impb}
+    set inner [bb_union $impb [grow [bb_get m1] $R(ring_m1_s)] [grow [bb_get m2] 0]]
+    set inner [grow $inner $R(imp_tap_s)]
+    set outer $impb
+    if {$guard} {
+        set outer [ring $inner [expr {$d(pol) == "n" ? "p" : "n"}] 0 B $doports]
+    }
+    if {$d(pol) == "p"} {
+        lassign [bb_union [grow $aab $R(nw_aa_enc)] [grow $outer $R(nw_aa_enc)]] a b cc dd
+        rectb nwell [list [dn $a] [dn $b] [up $cc] [up $dd]]
+    }
+    if {$doports} {
+        pin G m1 [lindex $gbars 0]
+        pin S m2 $rails(S)
+        pin D m2 $rails(D)
+    }
+    return
+}
+
+proc ics55::ind_defaults {dev} {
+    return {nt 2.0 dout 0.0 w 4.0 s 2.0 pgs 1 pgsw 1.0 pgss 1.0 doports 0 class inductor}
+}
+proc ics55::ind_dialog {dev parameters} {
+    magic::add_entry nt "Turns (quarter steps, 2 .. 8)" $parameters
+    magic::add_entry dout "Outer size (um, 0 = smallest)" $parameters
+    magic::add_entry w "T4M2 trace width (um)" $parameters
+    magic::add_entry s "T4M2 turn space (um)" $parameters
+    magic::add_checkbox pgs "Patterned ground shield (P+ AA, ring = B)" $parameters
+    magic::add_entry pgsw "Shield stripe width (um)" $parameters
+    magic::add_entry pgss "Shield stripe space (um)" $parameters
+    magic::add_checkbox doports "Add ports (PLUS MINUS B)" $parameters
+}
+proc ics55::ind_check {dev parameters} {
+    variable K
+    set n [expr {int(floor(double([dict get $parameters nt]) * 4 + 0.5))}]
+    set n [expr {min(max($n, 8), 32)}]
+    set w [upg [expr {min(max(double([dict get $parameters w]), $K(w_min)), $K(w_max))}] 0.01]
+    set s [upg [expr {max(double([dict get $parameters s]), $K(s_min))}] 0.01]
+    if {int(floor(($w + $s) / 0.01 + 0.5)) % 2} {set s [format %.3f [expr {$s + 0.01}]]}
+    set nt [expr {$n / 4.0}]
+    set dmin [expr {2 * ($nt * ($w + $s) + $w + $K(hole))}]
+    dict set parameters nt $nt
+    dict set parameters w $w
+    dict set parameters s $s
+    dict set parameters dout [upg [expr {max(double([dict get $parameters dout]), $dmin)}] 0.02]
+    dict set parameters pgs [expr {int([dict get $parameters pgs])}]
+    dict set parameters pgsw [upg [expr {max(double([dict get $parameters pgsw]), 0.3)}] 0.01]
+    dict set parameters pgss [upg [expr {max(double([dict get $parameters pgss]), 0.3)}] 0.01]
+    return $parameters
+}
+proc ics55::ind_draw {dev parameters} {
+    variable R
+    variable K
+    reset
+    set w [dict get $parameters w]
+    set s [dict get $parameters s]
+    set H [expr {[dict get $parameters dout] / 2.0}]
+    set pt [expr {$w + $s}]
+    set n [expr {int(floor([dict get $parameters nt] * 4 + 0.5))}]
+    set hw [expr {$w / 2.0}]
+    set h0 [expr {$H - $hw}]
+    set d {}
+    for {set i 0} {$i <= $n} {incr i} {lappend d [expr {$h0 - $i * $pt / 4.0}]}
+    set pts [list [list [lindex $d 0] 0.0]]
+    for {set i 0} {$i < $n} {incr i} {
+        set a [lindex $d $i]
+        set b [lindex $d [expr {$i + 1}]]
+        switch [expr {$i % 4}] {
+            0 {lappend pts [list $a $b]}
+            1 {lappend pts [list [expr {-$b}] $a]}
+            2 {lappend pts [list [expr {-$a}] [expr {-$b}]]}
+            3 {lappend pts [list $b [expr {-$a}]]}
+        }
+    }
+    for {set i 0} {$i < $n} {incr i} {
+        lassign [lindex $pts $i] ax ay
+        lassign [lindex $pts [expr {$i + 1}]] bx by
+        rect m6 [expr {min($ax, $bx) - $hw}] [expr {min($ay, $by) - $hw}] \
+                [expr {max($ax, $bx) + $hw}] [expr {max($ay, $by) + $hw}]
+    }
+    set pl $K(pad_l)
+    set pw $K(pad_w)
+    set po [expr {$H + $K(pad_gap)}]
+    # terminal A
+    set pwa [expr {max($pw, $w)}]
+    rect m6 $h0 [expr {-$hw}] $po $hw
+    set pada [list $po [expr {-$pwa / 2.0}] [expr {$po + $pl}] [expr {$pwa / 2.0}]]
+    rectb m6 $pada
+    # terminal B: u = direction of the last leg, v = its outward normal (exit side)
+    set k [expr {($n - 1) % 4}]
+    lassign [lindex {{0 1} {-1 0} {0 -1} {1 0}} $k] U0 U1
+    lassign [lindex {{1 0} {0 1} {-1 0} {0 -1}} $k] V0 V1
+    lassign [lindex $pts end] ex ey
+    set eu [expr {$ex * $U0 + $ey * $U1}]
+    set ev [expr {$ex * $V0 + $ey * $V1}]
+    set tu [expr {$eu + $hw - $pl / 2.0}]
+    set tv [expr {$ev + $hw - $pw / 2.0}]
+    set bv [expr {$po + $pl / 2.0}]
+    set ro [expr {($K(rv_s) + $K(rv)) / 2.0}]
+    set uv [list $U0 $U1 $V0 $V1]
+    set tap [ics55::uvbox $uv $tu $tv [expr {$pl / 2.0}] [expr {$pw / 2.0}]]
+    set padb [ics55::uvbox $uv $tu $bv [expr {$pw / 2.0}] [expr {$pl / 2.0}]]
+    set over [ics55::uvbox $uv $tu [expr {($tv + $bv) / 2.0}] [expr {$pw / 2.0}] [expr {($bv - $tv) / 2.0}]]
+    rectb m6 $tap
+    rectb m6 $padb
+    rectb m7 $tap
+    rectb m7 $over
+    rectb m7 $padb
+    set hr [expr {$K(rv) / 2.0}]
+    foreach {cu cv} [list [expr {$tu - $ro}] $tv [expr {$tu + $ro}] $tv $tu [expr {$bv - $ro}] $tu [expr {$bv + $ro}]] {
+        rectb via6 [ics55::uvbox $uv $cu $cv $hr $hr]
+    }
+    # patterned ground shield
+    if {[dict get $parameters pgs]} {
+        set sh [expr {$H + $K(pgs_m)}]
+        set sw [dict get $parameters pgsw]
+        set ss [dict get $parameters pgss]
+        set sp [expr {$sw + $ss}]
+        set g [expr {$ss * $K(pgs_g)}]
+        set m [expr {int(floor(($sh - $sw / 2.0) / $sp + 1e-9))}]
+        for {set j [expr {-$m}]} {$j <= $m} {incr j} {
+            set c0 [expr {$j * $sp}]
+            set x0 [expr {abs($c0) + $sw / 2.0 + $g}]
+            if {$x0 > $sh - $sw} continue
+            set a [expr {$c0 - $sw / 2.0}]
+            set b [expr {$c0 + $sw / 2.0}]
+            rect psd $x0 $a $sh $b
+            rect psd [expr {-$sh}] $a [expr {-$x0}] $b
+            rect psd $a $x0 $b $sh
+            rect psd $a [expr {-$sh}] $b [expr {-$x0}]
+        }
+        set ie $R(imp_tap_enc)
+        rect pimp [expr {-$sh - $ie}] [expr {-$sh - $ie}] [expr {$sh + $ie}] [expr {$sh + $ie}]
+        set outer [ring [list [expr {-$sh}] [expr {-$sh}] $sh $sh] p 0 B [dict get $parameters doports]]
+        rectb psubmk [grow $outer $K(psub_m)]
+    }
+    # INDALL / DMYBLK (302/12, 359/12): KLayout PCell only (above GDS layer 255)
+    if {[dict get $parameters doports]} {
+        pin PLUS m6 $pada
+        pin MINUS m6 $padb
+    }
+    return
+}
+# box centred at cu * u + cv * v with half sizes hu (along u) and hv (along v); uv = {u0 u1 v0 v1}
+proc ics55::uvbox {uv cu cv hu hv} {
+    lassign $uv U0 U1 V0 V1
+    set x [expr {$cu * $U0 + $cv * $V0}]
+    set y [expr {$cu * $U1 + $cv * $V1}]
+    set hx [expr {abs($U0) * $hu + abs($V0) * $hv}]
+    set hy [expr {abs($U1) * $hu + abs($V1) * $hv}]
+    return [list [expr {$x - $hx}] [expr {$y - $hy}] [expr {$x + $hx}] [expr {$y + $hy}]]
+}
+
+foreach dev [array names ics55::rfmosdev] {
+    proc ics55::${dev}_defaults {} "return \[ics55::rfmos_defaults $dev\]"
+    proc ics55::${dev}_convert {parameters} "return \[ics55::mos_convert \$parameters\]"
+    foreach f {dialog check draw} {
+        proc ics55::${dev}_$f {parameters} "return \[ics55::rfmos_$f $dev \$parameters\]"
+    }
+}
+foreach dev {ind_tm2} {
+    proc ics55::${dev}_defaults {} "return \[ics55::ind_defaults $dev\]"
+    proc ics55::${dev}_convert {parameters} "return \$parameters"
+    foreach f {dialog check draw} {
+        proc ics55::${dev}_$f {parameters} "return \[ics55::ind_$f $dev \$parameters\]"
     }
 }
 unset -nocomplain dev f
