@@ -1,0 +1,29 @@
+ANTENNA
+BHD
+CKLHQD1
+CKLNQD1
+CKLNQD2
+CKLNQD3
+CKLNQD6
+CKLNQD8
+FILL1
+FILL2
+FILL4
+FILL8
+FILL16
+FILL32
+FILL64
+TAPCELL
+# Signal pins the OpenROAD detailed router has no access point for (DRT-0073): test/pin_access.sh
+# on the 2026-11-28 deliverable LEF (1 pin)
+LHSNQD2
+# Reachable in the pin access scan, but the detailed router of a real design leaves a short on it
+# (a3 is a 0.10 x 0.62 MET1 pin boxed in by the MET2 of a1 and a2; mix test design 2026-11-27, MET1
+# short of a3 to VDD / zn; 2026-11-28 mix run: MET2 short of a net with the cell)
+AOI31D2
+# density filler cells (physical only, FILL_CELLS; not in the liberty)
+FILLDENS4
+FILLDENS8
+FILLDENS16
+FILLDENS32
+FILLDENS64

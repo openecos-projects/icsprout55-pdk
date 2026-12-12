@@ -40,6 +40,36 @@ clone the `ics55-v1` branch or check out a v1 release tag. The root `VERSION` fi
 
 IP for ICS55 includes [IO libraries](IP/IO/), [standard cell libraries](IP/STD_cell/), [PLL](https://github.com/openecos-projects/ics55_ecos_pll), [DDR3/DDR2 PHY](https://github.com/openecos-projects/55nm-ddr3-ddr2-phy), SRAM, and ROM. Use the **[SRAM Compiler](https://factory.openecos.com/ip/sram)** and **[ROM Compiler](https://factory.openecos.com/ip/rom)** to generate memory macros for your design. See the [ECOS IP Library](https://factory.openecos.com/ip) for documentation and project status.
 
+### Open tool flow (LibreLane, KLayout, Magic, netgen, ngspice)
+
+`make openpdk` builds an OpenPDK-style tree in `ics55/` (`PDK_NAME=<name>` to change it) from the v2 views, the generated
+libraries and the open tool views of this repository. It downloads only the NLDM liberty and GDS archives it needs
+(checked against `release-assets.sha256`), not the CCS liberty. `make clean-openpdk` removes the tree.
+
+```bash
+make openpdk
+export PDK_ROOT=$(pwd)
+export PDK=ics55
+export PYTHONPATH=$PDK_ROOT/$PDK/libs.tech/librelane:$PYTHONPATH   # plugin steps (ICS55.*)
+```
+
+Point LibreLane at it with `--pdk ics55 --manual-pdk`. Everything is installed and chosen per design:
+
+| Choice | Option | Libraries |
+|---|---|---|
+| Standard cells | `--scl` | `ICsprout55_9TSVT_basic` (default) / `ICsprout55_9THVT_basic` / `ICsprout55_9TLVT_basic`: the vendor public 9-track cells (site `SC9T_site`, well bias pins `VNW` / `VPW`); `ics55t9` / `ics55t7`: our generated libraries from [stdcell-gen](https://github.com/ckdur/stdcell-gen) (`stdcell_gen/`) |
+| IO cells | `--pad` | `ics55io` (the only one: generated, `iocell_gen/`, experimental) |
+
+The vendor v2 IO library `IC055L_GPIO3P3V_CDG` (`IP/IO/`) is not part of the open PDK: its GDS has no active / gate
+poly layers, so it can pass neither LVS nor the front-end DRC; `make openpdk` does not install it and the LibreLane
+config refuses any other `--pad`. `STD_LIBERTY=all` installs every NLDM corner of the
+9-track libraries instead of the STA corners of `librelane/config.tcl`. The vendor 7-track libraries were dropped by
+upstream v2 and are no longer installed. Excluded cells (no usable layout, no pin access) are listed in
+`librelane/<lib>/{synth,pnr}_exclude.cells`. RC extraction: OpenRCX rules for five corners in `librelane/rcx/`, kpex
+technology in `kpex/`. The KLayout DRC / LVS decks and regression are generated and tested in
+[icsprout55-openpdk](https://github.com/ckdur/icsprout55-openpdk).
+
+
 ## Introduction
 
 The **ICsprout 55nm Open Source PDK** (hereinafter referred to as ICS55) is an open source [Process Design Kit](https://en.wikipedia.org/wiki/Process_design_kit) independently developed by ICsprout Integrated Circuit Co., Ltd. (hereinafter referred to as ICsprout) and College of Integrated Circuits Zhejiang University (hereinafter referred to as IC, ZJU), maintained and released (first released in October 2025) by **ECOS Team, Institute of Computing Technology, Chinese Academy of Sciences (hereinafter referred to as ECOS Team).** A significant breakthrough in the global open source chip ecosystem, **ICS55 represents the industry's most advanced open source process node at the time of its release**. Built on mature 55nm CMOS process technology, it provides a complete and production-proven design rule files, device models, standard cell libraries, and parameterized cells. It fully supports the backend physical design flow of digital integrated circuits, including key steps such as logic synthesis, place and route, and physical verification, etc. Ultimately, it can be taped out on ICsprout's own production lines.
@@ -124,6 +154,35 @@ The ICsprout55 Open Source PDK contents:
         ├── ICsprout_CalLVS_55LLULP1233_REV1_0_OS.lvs
         └── subckt.sp
 ```
+
+The open tool views added for the LibreLane flow, installed into `icsprout55/`
+by `make openpdk`:
+
+```
+├── klayout                                  # KLayout DRC and LVS decks
+│   └── tech
+│       ├── ics55.drc, ics55.lvs             # self-contained decks, generated from pv/
+│       ├── ics55.lyp, ics55.lyt, ics55.map  # layer properties / stack / DEF map
+│       └── rule_decks                       # earlier hand translation, no longer used
+├── librelane                                # LibreLane PDK configuration
+│   ├── config.tcl                           # PDK level: views, corners, routing
+│   ├── N551P6M_ecos.lef                     # technology LEF
+│   ├── ics55_LLSC_H7C_common.tcl            # shared 7-track configuration
+│   ├── ICsprout55_SC9T_common.tcl           # shared 9-track configuration
+│   ├── ics55t_common.tcl                    # shared configuration of ics55t9 / ics55t7
+│   ├── <standard cell library>              # cells, synthesis maps, tracks, RCX
+│   └── librelane_plugin_ics55               # ICS55.KLayoutLVS / TapEndcapInsertion steps
+├── magic                                    # Magic technology file
+├── netgen                                   # netgen setup
+├── ngspice                                  # device models for ngspice
+├── hspice                                   # the vendor models the ngspice ones come from
+├── scripts                                  # generators: CDL conversion, layer maps
+├── stdcell_fixed                            # DRC fixed 7-track GDS / LEF (see above)
+├── stdcell_gen                              # generated libraries ics55t9 / ics55t7 (see above)
+├── demo_counter, demo_chip, demo_sim        # see Demos above
+└── Makefile
+```
+
 
 ## About
 
