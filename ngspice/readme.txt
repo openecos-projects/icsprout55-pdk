@@ -53,7 +53,7 @@
                                                                                w = 3.29 um, sa = sb = 0.2 um: -19 V, Idsat x13.6). kvth0 and steta0 are scaled so
                                                                                that the divisor is max(sqrt(K^2+1e-9), 0.2): unchanged wherever |K| >= 0.2 (every
                                                                                other MOS card has |K| >= 0.196 in its legal range), elsewhere at most 5*kvth0*OD_offset.
-                                                                            Not fixable here (simulator): ngspice-47 and its master of 2026-12-15 drop the stress
+                                                                            Not fixable here (simulator, fixed for ngspice-48): ngspice-47 drops the stress
                                                                             (sa / sb / sd) and well proximity factors of the low field mobility in BSIM4v5 and
                                                                             BSIM4 (b4v5temp.c / b4temp.c: u0temp = pParam->u0temp * mulu0 after the stress code).
                                                                             At the default sa / sb it changes Id by ~1e-5, away from it more: ngspice's Id is 0.8 %

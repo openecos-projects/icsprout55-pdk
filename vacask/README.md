@@ -63,7 +63,7 @@ Lengths are drawn sizes in metres, as in ngspice.
   newer). Against ngspice-47 the MOS results agree to the solver tolerance (Id ~1e-5), with
   two exceptions where this model is the right one: ngspice-47 drops the stress (`sa sb sd`)
   and well proximity (`sca scb scc`) factors of the low field mobility (a bug of its BSIM4
-  codes; the Berkeley code keeps them, as this model does), so with these parameters set,
+  codes, fixed for ngspice-48; the Berkeley code keeps them, as this model does), so with these parameters set,
   e.g. from a layout extraction, ngspice-47's Id is off by up to 6 % (sa / sb) or more (well
   proximity: 13 - 19 % on `nmod3p3_lp` with sca = 20); and its hand-coded small-signal
   conductances differ from the derivative of its own currents by up to ~6e-5 (VACASK
