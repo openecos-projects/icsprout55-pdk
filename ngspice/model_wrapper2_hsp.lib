@@ -108,7 +108,9 @@
 +dbf_vnpn2p5_10x_lp= -0.44785 dis_vnpn2p5_10x_lp= -2.05008E-18 dnf_vnpn2p5_10x_lp= 0.00806 
 +dcje_vnpn2p5_10x_lp= 4.05E-15 dcjc_vnpn2p5_10x_lp= 1.7E-15  dbf_vnpn2p5_5x_lp= -0.59952
 +dis_vnpn2p5_5x_lp= -5.936E-19 dnf_vnpn2p5_5x_lp= 0.00802  dcje_vnpn2p5_5x_lp= 1.01E-15
-+dcjc_vnpn2p5_5x_lp= 4.3E-16  dbf_vnpn2p5_2x_lp= -1.20192 dis_vnpn2p5_2x_lp= -1.54299E-18
+* ics55 (2026-12-15): dis_vnpn2p5_2x_lp = -6.71533E-19 (= -ff, as every other BJT parameter here).
+* The vendor value -1.54299E-18 gave is = 1.3431E-18 - 1.54299E-18 = -2.0E-19 A in ss (negative).
++dcjc_vnpn2p5_5x_lp= 4.3E-16  dbf_vnpn2p5_2x_lp= -1.20192 dis_vnpn2p5_2x_lp= -6.71533E-19
 +dnf_vnpn2p5_2x_lp= 0.0107   dcje_vnpn2p5_2x_lp= 1.91478E-16 dcjc_vnpn2p5_2x_lp= 6.86551E-17
 +dbf_vpnp2p5_10x_lp= -0.1106197 dis_vpnp2p5_10x_lp= -6.142E-19 dnf_vpnp2p5_10x_lp= 0.007895
 +dcje_vpnp2p5_10x_lp= 4.79E-15 dcjc_vpnp2p5_10x_lp= 3.24E-16 dbf_vpnp2p5_5x_lp= -0.1305521
@@ -173,6 +175,10 @@
 
 .LIB bjt_io25_mc
 .PARAM
+* ics55 (2026-12-15): the device lines below used bjt12_par0..2 (the 1.2 V BJT variables, a
+* copy of bjt_core12_mc) and left bjt25_par0..2 unused: now bjt25_par0..2, so 2.5 V and 1.2 V
+* BJTs vary independently. dis_vnpn2p5_2x_lp: c0 = its ff offset, c1 = -0.0039675*c0 as for
+* the other 29 parameters (the vendor 1.0807e-18 / +2.4103e-19 were fitted to the broken ss value).
 +bjt25_rnd0    = agauss(0,1,3)  
 +bjt25_rnd1    = agauss(0,1,3)  
 +bjt25_rnd2    = agauss(0,1,3)  
@@ -185,36 +191,36 @@
 .PARAM
 +sigma_mis_bjt25_a= agauss(0,1,1)
 +sigma_mis_bjt25_b= agauss(0,1,1)
-+dbf_vnpn2p5_10x_lp= '0+(0.44785)*bjt12_par0+(-0.0017768)*bjt12_par1+(0)*bjt12_par2'
-+dis_vnpn2p5_10x_lp= '0+(2.0501e-18)*bjt12_par0+(-8.1337e-21)*bjt12_par1+(0)*bjt12_par2'
-+dnf_vnpn2p5_10x_lp= '0+(-0.0080599)*bjt12_par0+(3.1978e-05)*bjt12_par1+(0)*bjt12_par2'
-+dcje_vnpn2p5_10x_lp= '0+(-4.0500e-15)*bjt12_par0+(1.6068e-17)*bjt12_par1+(0)*bjt12_par2'
-+dcjc_vnpn2p5_10x_lp= '0+(-1.7000e-15)*bjt12_par0+(6.7448e-18)*bjt12_par1+(0)*bjt12_par2'
-+dbf_vnpn2p5_5x_lp= '0+(0.59952)*bjt12_par0+(-0.0023786)*bjt12_par1+(0)*bjt12_par2'
-+dis_vnpn2p5_5x_lp= '0+(5.9360e-19)*bjt12_par0+(-2.3551e-21)*bjt12_par1+(0)*bjt12_par2'
-+dnf_vnpn2p5_5x_lp= '0+(-0.0080199)*bjt12_par0+(3.1819e-05)*bjt12_par1+(0)*bjt12_par2'
-+dcje_vnpn2p5_5x_lp= '0+(-1.0100e-15)*bjt12_par0+(4.0072e-18)*bjt12_par1+(0)*bjt12_par2'
-+dcjc_vnpn2p5_5x_lp= '0+(-4.3000e-16)*bjt12_par0+(1.7060e-18)*bjt12_par1+(0)*bjt12_par2'
-+dbf_vnpn2p5_2x_lp= '0+(1.2019)*bjt12_par0+(-0.0047686)*bjt12_par1+(0)*bjt12_par2'
-+dis_vnpn2p5_2x_lp= '0+(1.0807e-18)*bjt12_par0+(2.4103e-19)*bjt12_par1+(0)*bjt12_par2'
-+dnf_vnpn2p5_2x_lp= '0+(-0.010700)*bjt12_par0+(4.2452e-05)*bjt12_par1+(0)*bjt12_par2'
-+dcje_vnpn2p5_2x_lp= '0+(-1.9148e-16)*bjt12_par0+(7.5969e-19)*bjt12_par1+(0)*bjt12_par2'
-+dcjc_vnpn2p5_2x_lp= '0+(-6.8655e-17)*bjt12_par0+(2.7239e-19)*bjt12_par1+(0)*bjt12_par2'
-+dbf_vpnp2p5_10x_lp= '0+(0.11062)*bjt12_par0+(-0.00043888)*bjt12_par1+(0)*bjt12_par2'
-+dis_vpnp2p5_10x_lp= '0+(6.1420e-19)*bjt12_par0+(-2.4368e-21)*bjt12_par1+(0)*bjt12_par2'
-+dnf_vpnp2p5_10x_lp= '0+(-0.0078949)*bjt12_par0+(3.1324e-05)*bjt12_par1+(0)*bjt12_par2'
-+dcje_vpnp2p5_10x_lp= '0+(-4.7900e-15)*bjt12_par0+(1.9004e-17)*bjt12_par1+(0)*bjt12_par2'
-+dcjc_vpnp2p5_10x_lp= '0+(-3.2400e-16)*bjt12_par0+(1.2855e-18)*bjt12_par1+(0)*bjt12_par2'
-+dbf_vpnp2p5_5x_lp= '0+(0.13055)*bjt12_par0+(-0.00051797)*bjt12_par1+(0)*bjt12_par2'
-+dis_vpnp2p5_5x_lp= '0+(2.7780e-19)*bjt12_par0+(-1.1022e-21)*bjt12_par1+(0)*bjt12_par2'
-+dnf_vpnp2p5_5x_lp= '0+(-0.0079209)*bjt12_par0+(3.1427e-05)*bjt12_par1+(0)*bjt12_par2'
-+dcje_vpnp2p5_5x_lp= '0+(-1.2000e-15)*bjt12_par0+(4.7610e-18)*bjt12_par1+(0)*bjt12_par2'
-+dcjc_vpnp2p5_5x_lp= '0+(-8.1199e-17)*bjt12_par0+(3.2216e-19)*bjt12_par1+(0)*bjt12_par2'
-+dbf_vpnp2p5_2x_lp= '0+(0.25600)*bjt12_par0+(-0.0010157)*bjt12_par1+(0)*bjt12_par2'
-+dis_vpnp2p5_2x_lp= '0+(5.7700e-20)*bjt12_par0+(-2.2893e-22)*bjt12_par1+(0)*bjt12_par2'
-+dnf_vpnp2p5_2x_lp= '0+(-0.0080799)*bjt12_par0+(3.2057e-05)*bjt12_par1+(0)*bjt12_par2'
-+dcje_vpnp2p5_2x_lp= '0+(-1.9200e-16)*bjt12_par0+(7.6176e-19)*bjt12_par1+(0)*bjt12_par2'
-+dcjc_vpnp2p5_2x_lp= '0+(-1.2900e-17)*bjt12_par0+(5.1181e-20)*bjt12_par1+(0)*bjt12_par2'
++dbf_vnpn2p5_10x_lp= '0+(0.44785)*bjt25_par0+(-0.0017768)*bjt25_par1+(0)*bjt25_par2'
++dis_vnpn2p5_10x_lp= '0+(2.0501e-18)*bjt25_par0+(-8.1337e-21)*bjt25_par1+(0)*bjt25_par2'
++dnf_vnpn2p5_10x_lp= '0+(-0.0080599)*bjt25_par0+(3.1978e-05)*bjt25_par1+(0)*bjt25_par2'
++dcje_vnpn2p5_10x_lp= '0+(-4.0500e-15)*bjt25_par0+(1.6068e-17)*bjt25_par1+(0)*bjt25_par2'
++dcjc_vnpn2p5_10x_lp= '0+(-1.7000e-15)*bjt25_par0+(6.7448e-18)*bjt25_par1+(0)*bjt25_par2'
++dbf_vnpn2p5_5x_lp= '0+(0.59952)*bjt25_par0+(-0.0023786)*bjt25_par1+(0)*bjt25_par2'
++dis_vnpn2p5_5x_lp= '0+(5.9360e-19)*bjt25_par0+(-2.3551e-21)*bjt25_par1+(0)*bjt25_par2'
++dnf_vnpn2p5_5x_lp= '0+(-0.0080199)*bjt25_par0+(3.1819e-05)*bjt25_par1+(0)*bjt25_par2'
++dcje_vnpn2p5_5x_lp= '0+(-1.0100e-15)*bjt25_par0+(4.0072e-18)*bjt25_par1+(0)*bjt25_par2'
++dcjc_vnpn2p5_5x_lp= '0+(-4.3000e-16)*bjt25_par0+(1.7060e-18)*bjt25_par1+(0)*bjt25_par2'
++dbf_vnpn2p5_2x_lp= '0+(1.2019)*bjt25_par0+(-0.0047686)*bjt25_par1+(0)*bjt25_par2'
++dis_vnpn2p5_2x_lp= '0+(6.7153e-19)*bjt25_par0+(-2.6643e-21)*bjt25_par1+(0)*bjt25_par2'
++dnf_vnpn2p5_2x_lp= '0+(-0.010700)*bjt25_par0+(4.2452e-05)*bjt25_par1+(0)*bjt25_par2'
++dcje_vnpn2p5_2x_lp= '0+(-1.9148e-16)*bjt25_par0+(7.5969e-19)*bjt25_par1+(0)*bjt25_par2'
++dcjc_vnpn2p5_2x_lp= '0+(-6.8655e-17)*bjt25_par0+(2.7239e-19)*bjt25_par1+(0)*bjt25_par2'
++dbf_vpnp2p5_10x_lp= '0+(0.11062)*bjt25_par0+(-0.00043888)*bjt25_par1+(0)*bjt25_par2'
++dis_vpnp2p5_10x_lp= '0+(6.1420e-19)*bjt25_par0+(-2.4368e-21)*bjt25_par1+(0)*bjt25_par2'
++dnf_vpnp2p5_10x_lp= '0+(-0.0078949)*bjt25_par0+(3.1324e-05)*bjt25_par1+(0)*bjt25_par2'
++dcje_vpnp2p5_10x_lp= '0+(-4.7900e-15)*bjt25_par0+(1.9004e-17)*bjt25_par1+(0)*bjt25_par2'
++dcjc_vpnp2p5_10x_lp= '0+(-3.2400e-16)*bjt25_par0+(1.2855e-18)*bjt25_par1+(0)*bjt25_par2'
++dbf_vpnp2p5_5x_lp= '0+(0.13055)*bjt25_par0+(-0.00051797)*bjt25_par1+(0)*bjt25_par2'
++dis_vpnp2p5_5x_lp= '0+(2.7780e-19)*bjt25_par0+(-1.1022e-21)*bjt25_par1+(0)*bjt25_par2'
++dnf_vpnp2p5_5x_lp= '0+(-0.0079209)*bjt25_par0+(3.1427e-05)*bjt25_par1+(0)*bjt25_par2'
++dcje_vpnp2p5_5x_lp= '0+(-1.2000e-15)*bjt25_par0+(4.7610e-18)*bjt25_par1+(0)*bjt25_par2'
++dcjc_vpnp2p5_5x_lp= '0+(-8.1199e-17)*bjt25_par0+(3.2216e-19)*bjt25_par1+(0)*bjt25_par2'
++dbf_vpnp2p5_2x_lp= '0+(0.25600)*bjt25_par0+(-0.0010157)*bjt25_par1+(0)*bjt25_par2'
++dis_vpnp2p5_2x_lp= '0+(5.7700e-20)*bjt25_par0+(-2.2893e-22)*bjt25_par1+(0)*bjt25_par2'
++dnf_vpnp2p5_2x_lp= '0+(-0.0080799)*bjt25_par0+(3.2057e-05)*bjt25_par1+(0)*bjt25_par2'
++dcje_vpnp2p5_2x_lp= '0+(-1.9200e-16)*bjt25_par0+(7.6176e-19)*bjt25_par1+(0)*bjt25_par2'
++dcjc_vpnp2p5_2x_lp= '0+(-1.2900e-17)*bjt25_par0+(5.1181e-20)*bjt25_par1+(0)*bjt25_par2'
 .INC './bjt/pnp25_lp.mdl'
 .INC './bjt/npn25_lp.mdl'
 .ENDL bjt_io25_mc
@@ -583,11 +589,14 @@
 +var_par2    = 'var_rnd2*var_p2'      
 .PARAM
 +sigma_mis_var= agauss(0,1,1)
-+ac0_var1var_p2_npd_nw_lp= '1.18E-14+(0)*var_par0+(0)*var_par1+(0)*var_par2'
-+bc0_var1var_p2_npd_nw_lp= '4.9E-9+(0)*var_par0+(0)*var_par1+(0)*var_par2'
-+cc0_var1var_p2_npd_nw_lp= '0+(0)*var_par0+(0)*var_par1+(0)*var_par2'
-+dcgg_var1var_p2_npd_nw_lp= '0+(0.03)*var_par0+(-8.4814e-12)*var_par1+(-7.4300e-11)*var_par2'
-+dtox_var1var_p2_npd_nw_lp= '0+(-4.8E-11)*var_par0+(1.3570e-20)*var_par1+(1.1888e-19)*var_par2'
+* ics55 (2026-12-15): var1p2 names fixed. The vendor file defines ac0_var1var_p2_npd_nw_lp,
+* bc0_..., cc0_..., dcgg_..., dtox_... here (a search-and-replace mangling of var1p2), which
+* var1p2_npd_nw_lp never reads: with mc_var every var1p2 instance stopped on undefined parameters.
++ac0_var1p2_npd_nw_lp= '1.18E-14+(0)*var_par0+(0)*var_par1+(0)*var_par2'
++bc0_var1p2_npd_nw_lp= '4.9E-9+(0)*var_par0+(0)*var_par1+(0)*var_par2'
++cc0_var1p2_npd_nw_lp= '0+(0)*var_par0+(0)*var_par1+(0)*var_par2'
++dcgg_var1p2_npd_nw_lp= '0+(0.03)*var_par0+(-8.4814e-12)*var_par1+(-7.4300e-11)*var_par2'
++dtox_var1p2_npd_nw_lp= '0+(-4.8E-11)*var_par0+(1.3570e-20)*var_par1+(1.1888e-19)*var_par2'
 +sigma_mis_cgmin_area= agauss(0,3,3)
 +sigma_mis_dcg_area= agauss(0,3,3)
 +sigma_mis_xl= agauss(0,3,3)
@@ -629,18 +638,21 @@
 +sigma_mom= agauss(0,1,3) 
 +sigma_mis_mom= agauss(0,1,1)
 +dmom_mnx= '-0.1*sigma_mom'
-+var_rnd0    = agauss(0,1,3)  
-+var_rnd1    = agauss(0,1,3)  
-+var_rnd2    = agauss(0,1,3)  
-+var_p0      = 1.0            
-+var_p1      = 1.0            
-+var_p2      = 1.0            
-+var_par0    = 'var_rnd0*var_p0'      
-+var_par1    = 'var_rnd1*var_p1'      
-+var_par2    = 'var_rnd2*var_p2'      
+* ics55 (2026-12-15): process variables renamed var_* -> mom_*. The vendor section reused the
+* varactor's names (every other family has its own prefix: res_, var_, bjt12_, bjt25_), so with
+* mc_var and mc_mom in one deck MOM and varactor capacitance moved together (correlation 1).
++mom_rnd0    = agauss(0,1,3)  
++mom_rnd1    = agauss(0,1,3)  
++mom_rnd2    = agauss(0,1,3)  
++mom_p0      = 1.0            
++mom_p1      = 1.0            
++mom_p2      = 1.0            
++mom_par0    = 'mom_rnd0*mom_p0'      
++mom_par1    = 'mom_rnd1*mom_p1'      
++mom_par2    = 'mom_rnd2*mom_p2'      
 .PARAM
 +sigma_mis_mom= agauss(0,1,1)
-+dmom_mnx= '0+(0.1)*var_par0+(0)*var_par1+(0)*var_par2'
++dmom_mnx= '0+(0.1)*mom_par0+(0)*mom_par1+(0)*mom_par2'
 .INC './mom/mom.ckt'
 .ENDL mom_mc
 

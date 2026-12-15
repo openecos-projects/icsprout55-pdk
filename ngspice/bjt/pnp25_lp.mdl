@@ -23,7 +23,10 @@
 *******************************************************************************
 *    2.5v vertival p+/nwell/psub bipolar model (emitter area=2x2x0.81um^2)    *
 *******************************************************************************
-.subckt vpnp2p5_2x_lp c b e mismod_bjt=1 
+* ics55 (2026-12-15): mismod_bjt default 0 (vendor 1), as mismod / resmis_mod / mismod_var /
+* mismod_mom in this copy: ngspice draws the mismatch variables in every run, so the vendor default made
+* every BJT corner simulation random. Set mismod_bjt=1 on an instance for mismatch.
+.subckt vpnp2p5_2x_lp c b e mismod_bjt=0 
 .PARAM
 +dbf_vpnp2p5_2x_lp_mis= '0.00579*sigma_mis_bjt25_a*mismod_bjt'
 +dis_vpnp2p5_2x_lp_mis= '1e-23*sigma_mis_bjt25_b*mismod_bjt'
@@ -91,7 +94,7 @@ q1 c b e vpnp2p5_2x_lp
 ********************************************************************************
 *    2.5v vertival p+/nwell/psub bipolar model (emitter area=5x5x0.81um^2)     *
 ********************************************************************************
-.subckt vpnp2p5_5x_lp c b e mismod_bjt=1 
+.subckt vpnp2p5_5x_lp c b e mismod_bjt=0 
 .PARAM
 +dbf_vpnp2p5_5x_lp_mis= '0.0017*sigma_mis_bjt25_a*mismod_bjt'
 +dis_vpnp2p5_5x_lp_mis= '3.2E-21*sigma_mis_bjt25_b*mismod_bjt'
@@ -160,7 +163,7 @@ q1 c b e vpnp2p5_5x_lp
 *********************************************************************************
 *    2.5v vertival p+/nwell/psub bipolar model (emitter area=10x10x0.81um^2)    *
 *********************************************************************************
-.subckt vpnp2p5_10x_lp c b e mismod_bjt=1 
+.subckt vpnp2p5_10x_lp c b e mismod_bjt=0 
 .PARAM
 +dbf_vpnp2p5_10x_lp_mis= '8.26E-4*sigma_mis_bjt25_a*mismod_bjt'
 +dis_vpnp2p5_10x_lp_mis= '1.545E-20*sigma_mis_bjt25_b*mismod_bjt'

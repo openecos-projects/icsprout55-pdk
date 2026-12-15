@@ -21,6 +21,45 @@
 					        5. update res
      v1.1-ngspice          2026-10-07               CKDur                   1. Adapt many syntaxes that hspice handles but ngspice don't.
                                                                             2. Re-write the limits of detection of the transistor models due to rounding errors.
+     v1.1-ngspice          2026-12-15               CKDur                   Fixes found while translating the library to VACASK (libs.tech/vacask):
+                                                                            1. prelayout is a global switch, as in HSPICE: mos_total defines .param prelayout = 0 and
+                                                                               the 13 MOS subcircuits default to it (prelayout=prelayout, an instance value still
+                                                                               overrides). Before, the subcircuit default 0 shadowed it and pre_layout had no effect.
+                                                                               New sections tt/ff/ss/fnsp/snfp/mc_mos_pre = <corner>_mos followed by pre_layout.
+                                                                            2. var_mc: the var1p2_npd_nw_lp variables were defined as ac0_var1var_p2_npd_nw_lp ...
+                                                                               (a search-and-replace error of the vendor file): var1p2_npd_nw_lp failed in mc_var.
+                                                                            3. bjt_io25_mc: the 2.5 V BJTs used the 1.2 V process variables bjt12_par0..2 (their own
+                                                                               bjt25_par0..2 were defined but unused): now bjt25_par0..2, the two vary independently.
+                                                                            4. vnpn2p5_2x_lp in ss: dis = -6.71533E-19 (= -ff, as every other BJT parameter); the
+                                                                               vendor -1.54299E-18 gave a negative is (-2.0E-19 A). Its mc term by the same rule.
+                                                                            5. mom_mc: own process variables mom_rnd*/mom_p*/mom_par* (it reused the varactor's
+                                                                               var_*: MOM and varactor moved together when mc_var and mc_mom were both loaded).
+                                                                            6. BJT subcircuits: mismod_bjt default 0 (vendor 1, unlike mismod / resmis_mod /
+                                                                               mismod_var / mismod_mom): BJT corner simulations were random in ngspice.
+                                                                            7. Resistors: noisy=1 on the 60 voltage dependent resistors (ngspice makes them B
+                                                                               sources, noiseless by default; HSPICE / Spectre resistors are noisy). Use mr, not
+                                                                               the subcircuit m, for parallel resistors in noise simulation: ngspice gives m to the
+                                                                               resistor current but not to its noise source (half the noise of two in parallel).
+                                                                            8. nnat1p2_lp: vsat(T) = vsat - at*(T/tnom-1) reaches 0 below 125 C for W per finger
+                                                                               0.94-1.02 um, L 0.92-1.92 um, first at 112.8 C (fatal error in ngspice, Idsat
+                                                                               0.02x at 112 C). at is lowered above the temperature where vsat(T) would fall
+                                                                               below half its 25 C value; no change below 68.9 C or for W per finger >= 1.4 um.
+                                                                            9. nnat1p2_lp, pm2p5_lp: floor of the stress (LOD) factor Kstress_vth0 = 1 + lkvth0/L +
+                                                                               wkvth0/W + pkvth0/(L*W) at 0.2. It passes through 0 in the legal geometry range
+                                                                               (nnat1p2_lp: (L+0.85um)*(W+0.8um) = 2.98 um^2, e.g. w = 0.99 um at l = 1 um;
+                                                                               pm2p5_lp: w = 3.29 um per finger at any l), and BSIM4 divides the threshold and DIBL
+                                                                               shifts kvth0*OD_offset and steta0*OD_offset by sqrt(K^2+1e-9): with sa / sb from
+                                                                               the LVS extraction such a device got volts of threshold shift (pm2p5_lp l = 0.28 um,
+                                                                               w = 3.29 um, sa = sb = 0.2 um: -19 V, Idsat x13.6). kvth0 and steta0 are scaled so
+                                                                               that the divisor is max(sqrt(K^2+1e-9), 0.2): unchanged wherever |K| >= 0.2 (every
+                                                                               other MOS card has |K| >= 0.196 in its legal range), elsewhere at most 5*kvth0*OD_offset.
+                                                                            Not fixable here (simulator): ngspice-47 and its master of 2026-12-15 drop the stress
+                                                                            (sa / sb / sd) and well proximity factors of the low field mobility in BSIM4v5 and
+                                                                            BSIM4 (b4v5temp.c / b4temp.c: u0temp = pParam->u0temp * mulu0 after the stress code).
+                                                                            At the default sa / sb it changes Id by ~1e-5, away from it more: ngspice's Id is 0.8 %
+                                                                            high at sa = sb = 0.2 um (nm1p2_svt_lp), 2.1 % (nm2p5_lp, 0.25 um), against the VACASK copy
+                                                                            (which keeps both factors, as the Berkeley BSIM4.5 code does). Over all MOS cards up to
+                                                                            ~6 % with sa / sb set and more with sca / scb / scc (13 % for nmod3p3_lp at sca = 20).
                                                                                         
 
 2.device list
@@ -163,6 +202,8 @@
    Please notice that the library "pre_layout" need to be placed behind tt/ff/ss/fnsp/snfp/mos_mc sections to prevent from the redefine(this flag changes back to 0)
    for example, add such statement: .lib '/xxx/xxx/ICsprout_55LLULP1225_V1p0_hsp.lib' pre_layout
    Need to turn off this flag when do post-layout simulation
+   ngspice (this copy, since 2026-12-15): pre_layout works as described; tt_mos_pre ... mc_mos_pre select a MOS
+   corner with prelayout = 1 in one section (VACASK has only these, libs.tech/vacask).
 
 
       a. specify mos, diode ,bjt,resistor, varactor and mom capacitor model corner by the '.lib' statement;

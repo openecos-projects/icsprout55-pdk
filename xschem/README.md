@@ -44,7 +44,7 @@ Place one per test bench (`only_toplevel=true`). Attributes:
 | attribute | values | netlist |
 |---|---|---|
 | `corner` | `tt` `ff` `ss` `fs` `sf` (`fnsp` / `snfp` / `mc` also) | `.lib <ngspice>/ICsprout_55LLULP1225_V1p1_hsp.lib <c>_mos` and `<c>_dio`, `_res`, `_mom`, `_var`, `_bjt` (the passive sections have tt / ff / ss only: tt for fs / sf) |
-| `prelayout` | `0` / `1` | `1` adds the `pre_layout` section (contact to poly edge capacitance) |
+| `prelayout` | `0` / `1` | `1` selects `<corner>_mos_pre` (contact to poly edge capacitance of pre-layout simulation) |
 | `libs` | `none` or comma separated libs.ref names | `.include libs.ref/<lib>/spice/<lib>.spice` per library (standard cell / IO subcircuits) |
 
 ## Device symbols (`ics55_pr`)

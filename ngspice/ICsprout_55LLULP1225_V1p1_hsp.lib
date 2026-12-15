@@ -54,6 +54,73 @@
 +mismod  = 0              
 .ENDL mc_mos
 
+* ics55 (2026-12-15): <corner>_mos_pre = <corner>_mos with prelayout=1 (the contact to poly
+* edge capacitance of pre-layout simulation), i.e. <corner>_mos followed by pre_layout. For
+* simulators without global parameters (VACASK has only these: its pre_layout stops with an
+* error naming them).
+
+.LIB tt_mos_pre
+.option scale = 0.9 
+.LIB 'model_wrapper1_hsp.lib' tt
+.LIB 'model_wrapper1_hsp.lib' mos_total
+.PARAM
++corner_ratio= 1.0        
+.PARAM
++prelayout= 1.0
+.ENDL tt_mos_pre
+
+.LIB ff_mos_pre
+.option scale = 0.9 
+.LIB 'model_wrapper1_hsp.lib' ff
+.LIB 'model_wrapper1_hsp.lib' mos_total
+.PARAM
++corner_ratio= 1.0        
+.PARAM
++prelayout= 1.0
+.ENDL ff_mos_pre
+
+.LIB ss_mos_pre
+.option scale = 0.9 
+.LIB 'model_wrapper1_hsp.lib' ss
+.LIB 'model_wrapper1_hsp.lib' mos_total
+.PARAM
++corner_ratio= 1.0        
+.PARAM
++prelayout= 1.0
+.ENDL ss_mos_pre
+
+.LIB fnsp_mos_pre
+.option scale = 0.9 
+.LIB 'model_wrapper1_hsp.lib' fnsp
+.LIB 'model_wrapper1_hsp.lib' mos_total
+.PARAM
++corner_ratio= 1.0        
+.PARAM
++prelayout= 1.0
+.ENDL fnsp_mos_pre
+
+.LIB snfp_mos_pre
+.option scale = 0.9 
+.LIB 'model_wrapper1_hsp.lib' snfp
+.LIB 'model_wrapper1_hsp.lib' mos_total
+.PARAM
++corner_ratio= 1.0        
+.PARAM
++prelayout= 1.0
+.ENDL snfp_mos_pre
+
+.LIB mc_mos_pre
+.option scale = 0.9 
+.LIB 'model_wrapper1_hsp.lib' mos_mc
+.LIB 'model_wrapper1_hsp.lib' mos_total
+.PARAM
++corner_ratio= 1.0        
+.PARAM
++mismod  = 0               
+.PARAM
++prelayout= 1.0
+.ENDL mc_mos_pre
+
 .LIB tt_bjt
 .option scale = 0.9 
 .LIB 'model_wrapper2_hsp.lib' bjt_core12_tt

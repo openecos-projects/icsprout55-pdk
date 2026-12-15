@@ -93,15 +93,16 @@ proc ics55::models {corner {prelayout 0} args} {
             set mos tt_mos; set pas tt
         }
     }
+    if {$prelayout ne {} && $prelayout ne 0} {
+        # contact to poly edge capacitance of pre-layout simulation: <corner>_mos_pre
+        # (= <corner>_mos followed by the vendor pre_layout section)
+        append mos _pre
+    }
     set lib $::ICS55_MODELS/ICsprout_55LLULP1225_V1p1_hsp.lib
     set out "** ICS55 models, corner $corner\n"
     append out ".lib $lib $mos\n"
     foreach kind {dio res mom var bjt} {
         append out ".lib $lib ${pas}_$kind\n"
-    }
-    if {$prelayout ne {} && $prelayout ne 0} {
-        # contact to poly edge capacitance of pre-layout simulation (after the corners)
-        append out ".lib $lib pre_layout\n"
     }
     foreach l [split [join $args ,] ,] {
         set l [string trim $l]

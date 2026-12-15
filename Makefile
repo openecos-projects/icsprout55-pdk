@@ -100,7 +100,7 @@ clean-dir:
 	@rm -rf -- $(MANAGED_DIRS)
 
 # =============================================================================
-# Open tool flow (LibreLane, KLayout, Magic, netgen, ngspice): make openpdk
+# Open tool flow (LibreLane, KLayout, Magic, netgen, ngspice, VACASK): make openpdk
 # =============================================================================
 # Builds an OpenPDK-style tree in $(OPENPDKS_INSTALL_DIR) (default ./ics55; PDK=$(PDK_NAME), PDK_ROOT=<this
 # repository>) from the v2 vendor views (make open-unzip runs first), the generated libraries (stdcell_gen/,
@@ -141,7 +141,7 @@ $(OPENPDKS_INSTALL_DIR)/checkpoint: $(UNZIPPED)
 	mkdir -p $(OPENPDKS_INSTALL_DIR)/libs.tech $(OPENPDKS_INSTALL_DIR)/libs.ref
 	cp -r prtech $(OPENPDKS_INSTALL_DIR)/libs.ref/
 	$(MAKE) install-std install-generated
-	for t in klayout librelane magic netgen ngspice hspice kpex xschem; do \
+	for t in klayout librelane magic netgen ngspice vacask hspice kpex xschem; do \
 		if [ -d $$t ]; then cp -r $$t $(OPENPDKS_INSTALL_DIR)/libs.tech/; fi; \
 	done
 	find $(OPENPDKS_INSTALL_DIR) -name __pycache__ -prune -exec rm -rf {} + || true

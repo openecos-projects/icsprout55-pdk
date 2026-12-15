@@ -40,7 +40,7 @@ clone the `ics55-v1` branch or check out a v1 release tag. The root `VERSION` fi
 
 IP for ICS55 includes [IO libraries](IP/IO/), [standard cell libraries](IP/STD_cell/), [PLL](https://github.com/openecos-projects/ics55_ecos_pll), [DDR3/DDR2 PHY](https://github.com/openecos-projects/55nm-ddr3-ddr2-phy), SRAM, and ROM. Use the **[SRAM Compiler](https://factory.openecos.com/ip/sram)** and **[ROM Compiler](https://factory.openecos.com/ip/rom)** to generate memory macros for your design. See the [ECOS IP Library](https://factory.openecos.com/ip) for documentation and project status.
 
-### Open tool flow (LibreLane, KLayout, Magic, netgen, ngspice)
+### Open tool flow (LibreLane, KLayout, Magic, netgen, ngspice, VACASK)
 
 `make openpdk` builds an OpenPDK-style tree in `ics55/` (`PDK_NAME=<name>` to change it) from the v2 views, the generated
 libraries and the open tool views of this repository. It downloads only the NLDM liberty and GDS archives it needs
@@ -175,6 +175,8 @@ by `make openpdk`:
 ├── magic                                    # Magic technology file
 ├── netgen                                   # netgen setup
 ├── ngspice                                  # device models for ngspice
+├── vacask                                   # the same models for VACASK (generated from ngspice/;
+│                                            #   osdi/bsim4v5.va: AGPL-3.0-or-later, see vacask/README.md)
 ├── hspice                                   # the vendor models the ngspice ones come from
 ├── scripts                                  # generators: CDL conversion, layer maps
 ├── stdcell_fixed                            # DRC fixed 7-track GDS / LEF (see above)

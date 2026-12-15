@@ -17,6 +17,21 @@
 *  valid temperature range is from -40c to 125c
 *
 
+* ics55 (2026-12-15): floor of BSIM4's stress (LOD) factor. BSIM4 divides the threshold and DIBL
+* shifts of the stress model, kvth0*OD_offset and steta0*OD_offset (OD_offset = 1/(sa+L/2) + 1/(sb+L/2)
+* - the same at saref / sbref), by sqrt(K^2+1e-9) with K = 1 + lkvth0/Lnew + wkvth0/Wnew + pkvth0/(Lnew*Wnew)
+* (llodvth = wlodvth = 1, wlod = 0). With wkvth0 = -3e-6, K is 0 at Wnew = 2.98 um (w = 3.29 um per finger
+* at any l), so such a device with sa / sb away from 0.414 um (the vendor LVS extracts them) gets volts of
+* threshold shift and a large negative eta0 (l = 0.28 um, sa = sb = 0.2 um: w = 3.29 um -19 V, Idsat x13.6;
+* 3.2 um -0.15 V; 20 um -4.7 mV). The floor divides by max(sqrt(K^2+1e-9), 0.2) instead: unchanged wherever
+* |K| >= 0.2 (w per finger below ~2.75 um or above ~4.15 um), elsewhere a shift of at most
+* 5*kvth0*OD_offset, the largest factor any other MOS card of the library has in its legal range
+* (nm2p5_lp at l = 0.28 um: |K| = 0.196). pm2p5_lnew / pm2p5_wnew are BSIM4's Lnew / Wnew (xl, xw of
+* the card below).
+.param pm2p5_lnew = 'l*0.9+3e-009+dxl_pm2p5_lp'
+.param pm2p5_wnew = 'w*0.9/nf+1.5e-008+dxw_pm2p5_lp'
+.param pm2p5_lod_k = '1+2.0e-9/pm2p5_lnew-3.0e-6/pm2p5_wnew'
+.param pm2p5_lod_fix = 'min(1,sqrt(pm2p5_lod_k*pm2p5_lod_k+1e-9)/0.2)'
 
 ***********************************************************************************
 *                              2.5v io pmos model                               *
@@ -184,12 +199,12 @@
 *                Stress Effect Related Parameter
 ****************************************************************
 +saref   = 4.14E-7         sbref   = 4.14E-7         wlod    = 0              
-+ku0     = 7.3E-9          kvsat   = -1.0            kvth0   = 1.5E-9         
++ku0     = 7.3E-9          kvsat   = -1.0            kvth0   = '1.5E-9*pm2p5_lod_fix'
 +tku0    = 0               llodku0 = 1.0             wlodku0 = 1.0            
 +llodvth = 1.0             wlodvth = 1.0             lku0    = 6.0E-7         
 +wku0    = 1.0E-6          pku0    = 4.0E-12         lkvth0  = 2.0E-9         
 +wkvth0  = -3.0E-6         pkvth0  = 0               stk2    = 0              
-+lodk2   = 1.0             steta0  = -3.5E-8         lodeta0 = 1.0            
++lodk2   = 1.0             steta0  = '-3.5E-8*pm2p5_lod_fix' lodeta0 = 1.0            
 
 ****************************************************************
 *            Well Proximity Effect Model Parameters

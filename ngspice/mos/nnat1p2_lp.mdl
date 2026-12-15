@@ -155,6 +155,41 @@
 .param eta0_c(x,y) = 'selectp3(x, eta0_w0p5(y), eta0_w1(y), eta0_w10(y))'
 .param eta0_q = 'evalbin(eta0_c(xbin+1,ybin+1), eta0_c(xbin+1,ybin), eta0_c(xbin,ybin), eta0_c(xbin,ybin+1))'
 
+* ics55 (2026-12-15): floor of the saturation velocity at temperature. The vsat table above
+* lowers vsat at W ~ 1 um (-51000 at L = 1 um: vsat ~ 28500 m/s at 25 C) while at (~97000 m/s)
+* is not binned, so BSIM4's vsat(T) = vsat - at*(T/tnom-1) reaches 0 below 125 C for W per finger
+* 0.94-1.02 um, L 0.92-1.92 um, first at 112.8 C (W = 1.0, L = 1.01 um; all corners, the vsat table
+* is the same in each) (ngspice: 'Fatal: Vsat at current temperature ... is not positive', no result;
+* Idsat already 0.51x of its 25 C value at 85 C, 0.02x at 112 C, against 0.86x / 0.81x at W = 10 um).
+* The floor keeps vsat(T) >= 0.5*vsat(tnom) by lowering at where needed: nnat_at_cut is exactly 0
+* wherever the vendor model keeps half of its vsat (nothing changes below 68.9 C; up to 125 C only
+* W per finger 0.50-1.38 um is affected). nnat_vsat / nnat_at are BSIM4's binned values (binunit 2:
+* lvsat/Leff + pvsat/(Leff*Weff); Leff / Weff from lint, ll, wint, ww). The cut is applied to at
+* and not to vsat because ngspice writes a temperature dependent parameter back with 6 digits
+* (inp_evaluate_temper, %g): at = 110110 stays exact, vsat would not.
+.param nnat_lnew = 'l*0.9-2e-009+dxl_nnat1p2_lp'
+.param nnat_wnew = 'w*0.9/nf+1.5e-008+dxw_nnat1p2_lp'
+.param nnat_leff = 'nnat_lnew-2*(-3.5e-8+5.36e-16/nnat_lnew)'
+.param nnat_weff = 'nnat_wnew-2*(1.72e-8-1.32e-15*pow(nnat_wnew,-1.07))'
+.param nnat_vsat = '79316.0+vsat_qq+dvsat_nnat1p2_lp_mis-0.0012738/nnat_leff+1.3054e-9/(nnat_leff*nnat_weff)'
+.param nnat_at = '110110.0-0.012856/nnat_leff+2.3248e-10/(nnat_leff*nnat_weff)'
+.param nnat_at_cut = 'max(0,nnat_at*((temper+273.15)/298.15-1)-0.5*nnat_vsat)/max(1e-6,(temper+273.15)/298.15-1)'
+
+* ics55 (2026-12-15): floor of BSIM4's stress (LOD) factor. BSIM4 divides the threshold and DIBL
+* shifts of the stress model, kvth0*OD_offset and steta0*OD_offset (OD_offset = 1/(sa+L/2) + 1/(sb+L/2)
+* - the same at saref / sbref), by sqrt(K^2+1e-9) with K = 1 + lkvth0/Lnew + wkvth0/Wnew + pkvth0/(Lnew*Wnew)
+* (llodvth = wlodvth = 1, wlod = 0). With pkvth0 = -2.3e-12, K is 0 on (Lnew+0.85um)*(Wnew+0.8um) =
+* 2.98 um^2, inside the legal range (l 0.7 um / w 1.34 um to l 1.68 um / w 0.5 um), so a device near
+* that line with sa / sb away from 0.365 um (the vendor LVS extracts them) gets volts of threshold shift
+* (l = 1 um, sa = sb = 0.2 um: w = 0.99 um +15.6 V, 0.95 um +0.43 V, 10 um +19 mV). The floor divides by
+* max(sqrt(K^2+1e-9), 0.2) instead: unchanged wherever |K| >= 0.2, elsewhere a shift of at most
+* 5*kvth0*OD_offset, the largest factor any other MOS card of the library has in its legal range
+* (nm2p5_lp at l = 0.28 um: |K| = 0.196). At the default sa / sb (0.36504 um, 4e-5 um from saref) the vendor
+* model already shifted w = 0.99 um by -13.5 mV (Id 0.7 %); now by -27 uV. nnat_lnew / nnat_wnew are
+* BSIM4's Lnew / Wnew (xl, xw of the card below).
+.param nnat_lod_k = '1+8.0e-7/nnat_lnew+8.5e-7/nnat_wnew-2.3e-12/(nnat_lnew*nnat_wnew)'
+.param nnat_lod_fix = 'min(1,sqrt(nnat_lod_k*nnat_lod_k+1e-9)/0.2)'
+
 ***********************************************************************************
 *                              1.2v core native nmos model                               *
 ***********************************************************************************
@@ -306,7 +341,7 @@
 +lua1 = -3.0E-16           wua1 = 9.0E-17            pua1 = -3.3087E-24
 +ub1 = -4.75E-18           lub1    = 0               pub1 = 2.0E-32
 +uc1 = -6.0E-10            luc1 = 1.33514E-16        puc1 = 1.8208E-23
-+ud1     = 0               at = 110110.0             lat = -0.012856
++ud1     = 0               at = '110110.0-nnat_at_cut' lat = -0.012856
 +pat = 2.3248000e-10       prt     = 0               tvoff = 0.0037989
 +ltvoff = 0
 
@@ -314,12 +349,12 @@
 *                Stress Effect Related Parameter
 ****************************************************************
 +saref   = 3.65E-7         sbref   = 3.65E-7         wlod    = 0              
-+ku0 = -6.5E-8             kvsat = -0.10504000       kvth0 = 4.5E-8
++ku0 = -6.5E-8             kvsat = -0.10504000       kvth0 = '4.5E-8*nnat_lod_fix'
 +tku0    = 0               llodku0 = 1.0             wlodku0 = 1.0            
 +llodvth = 1.0             wlodvth = 1.0             lku0 = 1.0000000e-07
 +wku0 = 5.0000000e-07      pku0 = 3.7E-13            lkvth0 = 8.0E-7
 +wkvth0 = 8.5E-7           pkvth0 = -2.3000000e-12   stk2    = 0              
-+lodk2   = 1.0             steta0  = -2.0E-9         lodeta0 = 1.0            
++lodk2   = 1.0             steta0  = '-2.0E-9*nnat_lod_fix' lodeta0 = 1.0            
 
 + 
 + 

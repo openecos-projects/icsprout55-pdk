@@ -95,6 +95,10 @@
 ************************************************************************************  
 *        silicide n+ diffusion resistor subcircuit netlist                         *  
 ************************************************************************************ 
+* ics55 (2026-12-15): noisy=1 on every resistor line. ngspice turns a resistor whose value
+* depends on v() into a B source, which is noiseless unless noisy=1 (or set enable_noisy_r):
+* all 60 resistors here were. noisy=1 adds the thermal noise 4kT/R(v) at the operating point;
+* HSPICE and Spectre resistors are noisy by default.
 .subckt re_ndif_2t n2 n1 l=lr w=wr mr=1 
 .param  
 +rsh      = '1.15E+01+drsh_re_ndif_2t'   rtc1   = 2.08E-03       rtc2 = 1.77E-06   
@@ -104,7 +108,7 @@
 +rvc0 = 1E-12           rvc1 = 3.00E-11             rvc2 = 1.99E-14 
 +r0 = 'rsh*leff/weff/mr'  rvc = 'max(0,((rvc0 + rvc1 * weff + rvc2 * l/w)/leff/leff))'            
 
-r1    n2   n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' 
+r1    n2   n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 
 .ends re_ndif_2t  
 
@@ -121,13 +125,13 @@ r1    n2   n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
 +r0 = 'rsh*leff/weff/mr'  rvc = 'max(0,((rvc0 + rvc1 * weff + rvc2 * l/w)/leff/leff))'            
 
 d1    sub  n2 dio_1p2_np_pw_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='((w-(2/0.9)*dw)+2*l/5)*mr'
-r1    n2   na 'r0/4*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' 
+r1    n2   na 'r0/4*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 d2    sub  na dio_1p2_np_pw_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='2*l/5*mr'
-r2    na   nb 'r0/4*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' 
+r2    na   nb 'r0/4*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 d3    sub  nb dio_1p2_np_pw_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='2*l/5*mr'
-r3    nb   nc 'r0/4*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' 
+r3    nb   nc 'r0/4*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 d4    sub  nc dio_1p2_np_pw_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='2*l/5*mr'
-r4    nc   n1 'r0/4*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' 
+r4    nc   n1 'r0/4*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 d5    sub  n1 dio_1p2_np_pw_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='((w-(2/0.9)*dw)+2*l/5)*mr'  
 .ends re_ndif_3t  
 
@@ -146,7 +150,7 @@ d5    sub  n1 dio_1p2_np_pw_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='((w-(2/0.9)*dw)+
 +rvc0    = 0.999E-12         rvc1    = 5.261E-12         rvc2    = 0.0382E-12             
 +r0 = 'rsh*leff/weff/mr'  rvc = 'max(0,((rvc0 + rvc1 * weff + rvc2 * l/w)/leff/leff))' 
 
-r1    n2   n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' 
+r1    n2   n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 
 .ends re_pdif_2t  
 
@@ -166,13 +170,13 @@ r1    n2   n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
 +r0 = 'rsh*leff/weff/mr'  rvc = 'max(0,((rvc0 + rvc1 * weff + rvc2 * l/w)/leff/leff))' 
 
 d1    n2  sub dio_1p2_pp_nw_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='((w-(2/0.9)*dw)+2*l/5)*mr'
-r1    n2   na 'r0/4*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' 
+r1    n2   na 'r0/4*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 d2    na  sub dio_1p2_pp_nw_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='2*l/5*mr'
-r2    na   nb 'r0/4*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' 
+r2    na   nb 'r0/4*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 d3    nb  sub dio_1p2_pp_nw_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='2*l/5*mr'
-r3    nb   nc 'r0/4*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' 
+r3    nb   nc 'r0/4*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 d4    nc  sub dio_1p2_pp_nw_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='2*l/5*mr'
-r4    nc   n1 'r0/4*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' 
+r4    nc   n1 'r0/4*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 d5    n1  sub dio_1p2_pp_nw_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='((w-(2/0.9)*dw)+2*l/5)*mr'   
 .ends re_pdif_3t  
 
@@ -189,7 +193,7 @@ d5    n1  sub dio_1p2_pp_nw_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='((w-(2/0.9)*dw)+
 +r0 = 'rsh*leff/weff/mr'  rvc = 'max(0,((rvc0 + rvc1 * weff + rvc2 * l/w)/leff/leff))' 
 
 
-r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' 
+r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 .ends re_npo_2t  
 
 ************************************************************************************  
@@ -206,7 +210,7 @@ r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
 +cox      = '1.18e-4+dcox_re_npo_3t'             capsw   = '(7.708e-11+dcapsw_re_npo_3t)*flag_cc'
 
 c1 n2 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr' 
-r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' 
+r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 c2 n1 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr' 
 .ends re_npo_3t  
 
@@ -224,7 +228,7 @@ c2 n1 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'
 +tcoef     = '1.0+(temper-25.0)*(rtc1+rtc2*(temper-25.0))' 
 +r0 = 'rsh*leff/weff/mr'  rvc = 'max(0,((rvc0 + rvc1 * weff + rvc2 * l/w)/leff/leff))' 
 
-r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
+r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 .ends re_ppo_2t  
 ************************************************************************************  
 *          silicide p+ poly resistor subcircuit netlist (three terminal)           *  
@@ -242,7 +246,7 @@ r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
 +cox      = '1.18e-4+dcox_re_ppo_3t'              capsw   = '(7.708e-11+dcapsw_re_ppo_3t)*flag_cc'
 
 c1 n2 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr' 
-r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'  
+r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 c2 n1 sub '(cox*weff*l/2+capsw*weff+capsw*l)*mr'
 .ends re_ppo_3t 
 
@@ -263,7 +267,7 @@ c2 n1 sub '(cox*weff*l/2+capsw*weff+capsw*l)*mr'
 +tcoef     = '1.0+(temper-25.0)*(rtc1+rtc2*(temper-25.0))' 
 +r0 = 'rsh*leff/weff/mr'  rvc = 'max(0,((rvc0 + rvc1 * weff + rvc2 * l/w)/leff/leff))' 
 
-r1 n2 n1 'r0*tcoef*(0.5+1/(2+rvc*v(n2,n1)*v(n2,n1)))'
+r1 n2 n1 'r0*tcoef*(0.5+1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 .ends re_hrpo_2t 
  
 ************************************************************************************  
@@ -287,7 +291,7 @@ r1 n2 n1 'r0*tcoef*(0.5+1/(2+rvc*v(n2,n1)*v(n2,n1)))'
 +cox      = '1.18e-4+dcox_re_hrpo_3t'              capsw   = '(7.708e-11+dcapsw_re_hrpo_3t)*flag_cc'
 
 c1 n2 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr' 
-r1 n2 n1 'r0*tcoef*(0.5+1/(2+rvc*v(n2,n1)*v(n2,n1)))'  
+r1 n2 n1 'r0*tcoef*(0.5+1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 c2 n1 sub '(cox*weff*l/2+capsw*weff+capsw*l)*mr'
 .ends re_hrpo_3t 
 
@@ -310,7 +314,7 @@ c2 n1 sub '(cox*weff*l/2+capsw*weff+capsw*l)*mr'
 +tcoef     = '1.0+(temper-25.0)*(rtc1+rtc2*(temper-25.0))' 
 +r0 = 'rsh*leff/weff/mr' rvc='max(0,((rvc0 + rvc1 * weff +rvc2 * l/w)/leff/leff))'
  *************************************
-r1    n2   n1 'rsh*leff/weff*tcoef*(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)))' 
+r1    n2   n1 'rsh*leff/weff*tcoef*(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 .ends re_nwsti_2t 
 
 ************************************************************************************  
@@ -333,13 +337,13 @@ r1    n2   n1 'rsh*leff/weff*tcoef*(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)))'
 +r0 = 'rsh*leff/weff/mr' rvc='max(0,((rvc0 + rvc1 * weff +rvc2 * l/w)/leff/leff))'
  *************************************
 d1    sub  n2 dio_1p2_nw_psub_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='((w-(2/0.9)*dw)+2*l/5)*mr'
-r1    n2   na 'rsh*leff/4/weff*tcoef*(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)))' 
+r1    n2   na 'rsh*leff/4/weff*tcoef*(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 d2    sub  na dio_1p2_nw_psub_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='2*l/5*mr'
-r2    na   nb 'rsh*leff/4/weff*tcoef*(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)))'  
+r2    na   nb 'rsh*leff/4/weff*tcoef*(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 d3    sub  nb dio_1p2_nw_psub_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='2*l/5*mr'
-r3    nb   nc 'rsh*leff/4/weff*tcoef*(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)))'  
+r3    nb   nc 'rsh*leff/4/weff*tcoef*(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 d4    sub  nc dio_1p2_nw_psub_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='2*l/5*mr'
-r4    nc   n1 'rsh*leff/4/weff*tcoef*(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)))'  
+r4    nc   n1 'rsh*leff/4/weff*tcoef*(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 d5    sub  n1 dio_1p2_nw_psub_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='((w-(2/0.9)*dw)+2*l/5)*mr'  
 .ends re_nwsti_3t 
 
@@ -361,7 +365,7 @@ d5    sub  n1 dio_1p2_nw_psub_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='((w-(2/0.9)*dw
 +tcoef     = '1.0+(temper-25.0)*(rtc1+rtc2*(temper-25.0))' 
 +r0 = 'rsh*leff/weff/mr' rvc='max(0,((rvc0 + rvc1 * weff +rvc2 * l/w)/leff/leff))'
  *************************************
-r1    n2   n1 'r0*tcoef*min(max(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)), 0.85), 1.15)'  
+r1    n2   n1 'r0*tcoef*min(max(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)), 0.85), 1.15)' noisy=1
 
 .ends re_nwaa_2t 
 
@@ -385,13 +389,13 @@ r1    n2   n1 'r0*tcoef*min(max(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)), 0.85), 1.15)'
  *************************************
 
 d1    sub  n2 dio_1p2_nw_psub_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='((w-(2/0.9)*dw)+2*l/5)*mr'
-r1    n2   na 'r0/4*tcoef*min(max(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)), 0.85), 1.15)'  
+r1    n2   na 'r0/4*tcoef*min(max(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)), 0.85), 1.15)' noisy=1
 d2    sub  na dio_1p2_nw_psub_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='2*l/5*mr'
-r2    na   nb 'r0/4*tcoef*min(max(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)), 0.85), 1.15)'  
+r2    na   nb 'r0/4*tcoef*min(max(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)), 0.85), 1.15)' noisy=1
 d3    sub  nb dio_1p2_nw_psub_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='2*l/5*mr'
-r3    nb   nc 'r0/4*tcoef*min(max(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)), 0.85), 1.15)'  
+r3    nb   nc 'r0/4*tcoef*min(max(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)), 0.85), 1.15)' noisy=1
 d4    sub  nc dio_1p2_nw_psub_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='2*l/5*mr'
-r4    nc   n1 'r0/4*tcoef*min(max(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)), 0.85), 1.15)'  
+r4    nc   n1 'r0/4*tcoef*min(max(2 - 1/(1+ rvc*v(n2,n1)*v(n2,n1)), 0.85), 1.15)' noisy=1
 d5    sub  n1 dio_1p2_nw_psub_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='((w-(2/0.9)*dw)+2*l/5)*mr'
 .ends re_nwaa_3t  
 
@@ -414,7 +418,7 @@ d5    sub  n1 dio_1p2_nw_psub_lp area='(w-(2/0.9)*dw)*l/5*mr' pj='((w-(2/0.9)*dw
 +r0 = 'rsh*(leff + (-5e-28)/l/l/l)/weff/mr'  rvc = 'max(0,((rvc0 + rvc1 * weff + rvc2 * l/w)/leff/leff))' 
 
 ************************************* 
-r1    n2   n1 'r0*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))'
+r1    n2   n1 'r0*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 .ends re_ndif_sab_2t 
 
 ************************************************************************************  
@@ -438,13 +442,13 @@ r1    n2   n1 'r0*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))'
 
 *************************************
 d1    sub  n2 dio_1p2_np_pw_lp area='(w-(2/0.9)*dw)*(l-(2/0.9)*dl)/5*mr' pj='((w-(2/0.9)*dw)+2*(l-(2/0.9)*dl)/5)*mr'  
-r1    n2   nb 'r0/4*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))'
+r1    n2   nb 'r0/4*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 d2    sub  nb dio_1p2_np_pw_lp area='(w-(2/0.9)*dw)*(l-(2/0.9)*dl)/5*mr' pj='2*(l-(2/0.9)*dl)/5*mr'
-r2    nb   nc 'r0/4*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))'
+r2    nb   nc 'r0/4*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 d3    sub  nc dio_1p2_np_pw_lp area='(w-(2/0.9)*dw)*(l-(2/0.9)*dl)/5*mr' pj='2*(l-(2/0.9)*dl)/5*mr'
-r3    nc   nd 'r0/4*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))'
+r3    nc   nd 'r0/4*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 d4    sub  nd dio_1p2_np_pw_lp area='(w-(2/0.9)*dw)*(l-(2/0.9)*dl)/5*mr' pj='2*(l-(2/0.9)*dl)/5*mr'
-r4    nd   n1 'r0/4*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))'
+r4    nd   n1 'r0/4*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 d5    sub  n1 dio_1p2_np_pw_lp area='(w-(2/0.9)*dw)*(l-(2/0.9)*dl)/5*mr' pj='((w-(2/0.9)*dw)+2*(l-(2/0.9)*dl)/5)*mr'  
 .ends re_ndif_sab_3t   
 
@@ -469,7 +473,7 @@ d5    sub  n1 dio_1p2_np_pw_lp area='(w-(2/0.9)*dw)*(l-(2/0.9)*dl)/5*mr' pj='((w
 +r0 = 'rsh*leff/weff/mr'  rvc = 'max(0,((rvc0 + rvc1 * weff + rvc2 * l/w)/leff/leff))' 
 
 *************************************
-r1    n2   n1 'r0*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))'
+r1    n2   n1 'r0*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 .ends re_pdif_sab_2t 
 
 ************************************************************************************  
@@ -494,13 +498,13 @@ r1    n2   n1 'r0*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))'
 
 *************************************
 d1    n2   sub dio_1p2_pp_nw_lp area='(w-(2/0.9)*dw)*(l-(2/0.9)*dl)/5*mr' pj='((w-(2/0.9)*dw)+2*(l-(2/0.9)*dl)/5)*mr'
-r1    n2   na 'r0/4*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))'
+r1    n2   na 'r0/4*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 d2    na   sub dio_1p2_pp_nw_lp area='(w-(2/0.9)*dw)*(l-(2/0.9)*dl)/5*mr' pj='2*(l-(2/0.9)*dl)/5*mr'
-r2    na   nb 'r0/4*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))'
+r2    na   nb 'r0/4*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 d3    nb   sub dio_1p2_pp_nw_lp area='(w-(2/0.9)*dw)*(l-(2/0.9)*dl)/5*mr' pj='2*(l-(2/0.9)*dl)/5*mr'
-r3    nb   nc 'r0/4*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))'
+r3    nb   nc 'r0/4*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 d4    nc   sub dio_1p2_pp_nw_lp area='(w-(2/0.9)*dw)*(l-(2/0.9)*dl)/5*mr' pj='2*(l-(2/0.9)*dl)/5*mr'
-r4    nc   n1 'r0/4*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))'
+r4    nc   n1 'r0/4*tcoef*(2-1/(1+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 d5    n1   sub dio_1p2_pp_nw_lp area='(w-(2/0.9)*dw)*(l-(2/0.9)*dl)/5*mr' pj='((w-(2/0.9)*dw)+2*(l-(2/0.9)*dl)/5)*mr'
 .ends re_pdif_sab_3t  
 
@@ -522,7 +526,7 @@ d5    n1   sub dio_1p2_pp_nw_lp area='(w-(2/0.9)*dw)*(l-(2/0.9)*dl)/5*mr' pj='((
 +r0 = 'rsh*leff/weff/mr'  rvc = 'max(0,((rvc0 + rvc1 * weff + rvc2 * l/w)/leff/leff))' 
 *************************************
 
-r1    n2 n1 'r0*tcoef*(0.5+1/(2+rvc*v(n2,n1)*v(n2,n1)))'
+r1    n2 n1 'r0*tcoef*(0.5+1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 .ends re_npo_sab_2t  
 
 ************************************************************************************  
@@ -547,7 +551,7 @@ r1    n2 n1 'r0*tcoef*(0.5+1/(2+rvc*v(n2,n1)*v(n2,n1)))'
 *************************************
 
 c1    n2 sub '(cox*weff*leff/2+capsw*weff+capsw*leff)*mr' 
-r1    n2 n1 'r0*tcoef*(0.5+1/(2+rvc*v(n2,n1)*v(n2,n1)))'
+r1    n2 n1 'r0*tcoef*(0.5+1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 c2    n1 sub '(cox*weff*leff/2+capsw*weff+capsw*leff)*mr'
 .ends re_npo_sab_3t  
 
@@ -570,7 +574,7 @@ c2    n1 sub '(cox*weff*leff/2+capsw*weff+capsw*leff)*mr'
 +tcoef     = '1.0+(temper-25.0)*(rtc1+rtc2*(temper-25.0))' 
 +r0 = 'rsh*leff/weff/mr'  rvc = 'max(0,((rvc0 + rvc1 * weff + rvc2 * l/w)/leff/leff))' 
 
-r1    n2 n1 'r0*tcoef*(0.5+1/(2+rvc*v(n2,n1)*v(n2,n1)))'
+r1    n2 n1 'r0*tcoef*(0.5+1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 .ends re_ppo_sab_2t 
 
 ************************************************************************************  
@@ -596,7 +600,7 @@ r1    n2 n1 'r0*tcoef*(0.5+1/(2+rvc*v(n2,n1)*v(n2,n1)))'
 +cox      = '1.18e-4+dcox_re_ppo_sab_3t'              capsw   = '(7.708e-11+dcapsw_re_ppo_sab_3t)*flag_cc'
 
 c1    n2 sub '(cox*weff*leff/2+capsw*weff+capsw*leff)*mr' 
-r1    n2 n1 'r0*tcoef*(0.5+1/(2+rvc*v(n2,n1)*v(n2,n1)))'
+r1    n2 n1 'r0*tcoef*(0.5+1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 c2    n1 sub '(cox*weff*leff/2+capsw*weff+capsw*leff)*mr'
 .ends re_ppo_sab_3t 
 
@@ -617,7 +621,7 @@ c2    n1 sub '(cox*weff*leff/2+capsw*weff+capsw*leff)*mr'
 +r0 = 'rsh*leff/weff/mr'  rvc = 'max(0,((rvc0 + rvc1 * weff + rvc2 * l/w)/leff/leff))' 
 
    
-r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
+r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 .ends re_m1_2t
 
 *****************************************  
@@ -637,7 +641,7 @@ r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
 +cox       = '5.713e-05+dcox_re_m1_2t'            capsw  = '(9.441e-11+dcapsw_re_m1_2t)*flag_cc'
 
 c1 n2 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'    
-r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
+r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 c2 n1 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'  
 .ends re_m1_3t
 
@@ -656,7 +660,7 @@ c2 n1 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'
 +r0 = 'rsh*leff/weff/mr'  rvc = 'max(0,((rvc0 + rvc1 * weff + rvc2 * l/w)/leff/leff))' 
 
   
-r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
+r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 
 .ends re_m2_2t
  
@@ -676,7 +680,7 @@ r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
 +cox       = '3.500e-05+dcox_re_m2_2t'            capsw  = '(9.741e-11+dcapsw_re_m2_2t)*flag_cc'
 
 c1 n2 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'    
-r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
+r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 c2 n1 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'  
 .ends re_m2_3t
  
@@ -697,7 +701,7 @@ c2 n1 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'
 +r0 = 'rsh*leff/weff/mr'  rvc = 'max(0,((rvc0 + rvc1 * weff + rvc2 * l/w)/leff/leff))' 
 
    
-r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
+r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
   
 .ends re_m3_2t
 
@@ -717,7 +721,7 @@ r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
 +cox       = '2.433e-05+dcox_re_m3_2t'            capsw  = '(9.719e-11+dcapsw_re_m3_2t)*flag_cc'
 
 c1 n2 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'    
-r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
+r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 c2 n1 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'   
 .ends re_m3_3t
 *****************************************  
@@ -737,7 +741,7 @@ c2 n1 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'
 +r0 = 'rsh*leff/weff/mr'  rvc = 'max(0,((rvc0 + rvc1 * weff + rvc2 * l/w)/leff/leff))' 
 
   
-r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
+r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 
 .ends re_m4_2t
 
@@ -757,7 +761,7 @@ r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
 +cox       = '1.856e-05+dcox_re_m4_2t'            capsw  = '(9.702e-11+dcapsw_re_m4_2t)*flag_cc'
 
 c1 n2 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'    
-r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
+r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 c2 n1 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr' 
 .ends re_m4_3t
 *****************************************  
@@ -777,7 +781,7 @@ c2 n1 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'
 +r0 = 'rsh*leff/weff/mr'  rvc = 'max(0,((rvc0 + rvc1 * weff + rvc2 * l/w)/leff/leff))' 
 
     
-r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
+r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
  
 .ends re_m5_2t
 
@@ -797,7 +801,7 @@ r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
 +cox       = '1.511e-05+dcox_re_m5_2t'            capsw  = '(9.708e-11+dcapsw_re_m5_2t)*flag_cc'
 
 c1 n2 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'    
-r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
+r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 c2 n1 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'  
 .ends re_m5_3t
 *****************************************  
@@ -817,7 +821,7 @@ c2 n1 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'
 +r0 = 'rsh*leff/weff/mr'  rvc = 'max(0,((rvc0 + rvc1 * weff + rvc2 * l/w)/leff/leff))' 
 
    
-r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' 
+r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 .ends re_m6_2t
 
 *****************************************  
@@ -836,7 +840,7 @@ r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
 +cox       = '1.267e-05+dcox_re_m6_2t'            capsw  = '(9.698e-11+dcapsw_re_m6_2t)*flag_cc'
 
 c1 n2 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'    
-r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
+r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 c2 n1 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'  
 .ends re_m6_3t
 *****************************************  
@@ -855,7 +859,7 @@ c2 n1 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'
 +tcoef     = '1.0+(temper-25.0)*(rtc1+rtc2*(temper-25.0))' 
 +r0 = 'rsh*leff/weff/mr'  rvc = 'max(0,((rvc0 + rvc1 * weff + rvc2 * l/w)/leff/leff))' 
    
-r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' 
+r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 .ends re_m7_2t
 
 *****************************************  
@@ -874,7 +878,7 @@ r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
 +cox       = '1.092e-05+dcox_re_m7_2t'            capsw  = '(9.686e-11+dcapsw_re_m7_2t)*flag_cc'
 
 c1 n2 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'    
-r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
+r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 c2 n1 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'  
 .ends re_m7_3t
 *****************************************  
@@ -893,7 +897,7 @@ c2 n1 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'
 +tcoef     = '1.0+(temper-25.0)*(rtc1+rtc2*(temper-25.0))' 
 +r0 = 'rsh*leff/weff/mr'  rvc = 'max(0,((rvc0 + rvc1 * weff + rvc2 * l/w)/leff/leff))' 
  
-r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
+r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 .ends re_m8_2t
 
 *****************************************  
@@ -912,7 +916,7 @@ r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
 +cox       = '9.60e-06+dcox_re_m8_2t'            capsw  = '(1.20e-10+dcapsw_re_m8_2t)*flag_cc'
 
 c1 n2 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'    
-r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))'
+r1 n2 n1 'r0*tcoef*(1.5-1/(2+rvc*v(n2,n1)*v(n2,n1)))' noisy=1
 c2 n1 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'  
 .ends re_m8_3t
 *****************************************  
@@ -931,7 +935,7 @@ c2 n1 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'
 +weff      = 'w*0.9-2*dw'              
 +tcoef     = '1.0+(temper-25.0)*(rtc1+rtc2*(temper-25.0))' 
     
-r1 n2 n1 'rsh/mr*l*0.9/weff*tcoef*min(1.0+rvc1*abs(v(n2,n1))+rvc2*v(n2,n1)*v(n2,n1), 1.1)'
+r1 n2 n1 'rsh/mr*l*0.9/weff*tcoef*min(1.0+rvc1*abs(v(n2,n1))+rvc2*v(n2,n1)*v(n2,n1), 1.1)' noisy=1
 
 .ends re_tm2_2t
 
@@ -951,7 +955,7 @@ r1 n2 n1 'rsh/mr*l*0.9/weff*tcoef*min(1.0+rvc1*abs(v(n2,n1))+rvc2*v(n2,n1)*v(n2,
 +cox       = '7.667e-06+dcox_re_tm2_2t'             capsw  = '(1.310e-10+dcapsw_re_tm2_2t)*flag_cc'
 
 c1 n2 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'    
-r1 n2 n1 'rsh/mr*l*0.9/weff*tcoef*min(1.0+rvc1*abs(v(n2,n1))+rvc2*v(n2,n1)*v(n2,n1), 1.1)'
+r1 n2 n1 'rsh/mr*l*0.9/weff*tcoef*min(1.0+rvc1*abs(v(n2,n1))+rvc2*v(n2,n1)*v(n2,n1), 1.1)' noisy=1
 c2 n1 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'  
 .ends re_tm2_3t
 
@@ -970,7 +974,7 @@ c2 n1 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'
 +tcoef     = '1.0+(temper-25.0)*(rtc1+rtc2*(temper-25.0))' 
 
    
-r1 n2 n1 'rsh/mr*l*0.9/weff*tcoef*min(1.0+rvc1*abs(v(n2,n1))+rvc2*v(n2,n1)*v(n2,n1), 1.1)'
+r1 n2 n1 'rsh/mr*l*0.9/weff*tcoef*min(1.0+rvc1*abs(v(n2,n1))+rvc2*v(n2,n1)*v(n2,n1), 1.1)' noisy=1
  
 .ends re_alpa_2t
 
@@ -990,7 +994,7 @@ r1 n2 n1 'rsh/mr*l*0.9/weff*tcoef*min(1.0+rvc1*abs(v(n2,n1))+rvc2*v(n2,n1)*v(n2,
 +cox       = '4.519e-06+dcox_re_alpa_2t'             capsw  = '(6.993e-11+dcapsw_re_alpa_2t)*flag_cc'
 
 c1 n2 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'    
-r1 n2 n1 'rsh/mr*l*0.9/weff*tcoef*min(1.0+rvc1*abs(v(n2,n1))+rvc2*v(n2,n1)*v(n2,n1), 1.1)'
+r1 n2 n1 'rsh/mr*l*0.9/weff*tcoef*min(1.0+rvc1*abs(v(n2,n1))+rvc2*v(n2,n1)*v(n2,n1), 1.1)' noisy=1
 c2 n1 sub '(cox*weff*l*0.9/2+capsw*weff+capsw*l*0.9)*mr'  
 .ends re_alpa_3t
 
