@@ -381,6 +381,12 @@ if out_netlist
   target_netlist(out_netlist, write_spice, "ics55")
 end
 if $schematic
+  # -rd blackbox_cells=A,B,...: compare these circuits by their pins only
+  # (abstract LVS). Use it for library cells that are verified on their own,
+  # so the run checks the wiring between them.
+  if $blackbox_cells
+    $blackbox_cells.split(",").map(&:strip).reject(&:empty?).each { |name| blank_circuit(name) }
+  end
   netlist.simplify
   schematic.simplify
   align

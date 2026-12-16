@@ -184,6 +184,67 @@ def test_lvs_match_on_tapped_invx1(tmp_path: Path):
     )
 
 
+
+@pytest.mark.parametrize("blackbox", [False, True])
+def test_blackbox_cells_compares_a_cell_by_its_pins(tmp_path: Path, blackbox: bool):
+    """AOI22X2's CDL folds its series stacks unlike its layout; black-boxed it matches."""
+    db = pytest.importorskip("klayout.db")
+    if not STD_SVT_GDS.is_file():
+        pytest.skip(f"Release GDS not unpacked: {STD_SVT_GDS}")
+
+    ly = db.Layout()
+    ly.read(str(STD_SVT_GDS))
+    cell = ly.cell("AOI22X2_9TSVT")
+    tap = ly.cell("TAPX1_9TSVT")
+    assert cell is not None and tap is not None
+    top = ly.create_cell("TOP")
+    top.insert(db.CellInstArray(cell.cell_index(), db.Trans(0, 0)))
+    # The abutting tap ties the wells to the rails, as in a placed design.
+    top.insert(db.CellInstArray(tap.cell_index(), db.Trans(cell.bbox().width(), 0)))
+    # Top-level copies of the cell's M1 pin texts make those nets pins of the
+    # cell, as routing to them would.
+    m1_text = ly.layer(81, 6)
+    labelled: set[str] = set()
+    for shape in cell.shapes(m1_text).each():
+        if shape.is_text() and shape.text.string not in labelled:
+            labelled.add(shape.text.string)
+            top.shapes(m1_text).insert(db.Text(shape.text.string, shape.text.x, shape.text.y))
+    gds_path = tmp_path / "top.gds"
+    options = db.SaveLayoutOptions()
+    options.select_cell(top.cell_index())
+    ly.write(str(gds_path), options)
+
+    spice_path = tmp_path / "top.spice"
+    spice_path.write_text(
+        f'.INCLUDE "{STD_SVT_CDL}"\n'
+        ".SUBCKT TOP A0 A1 B0 B1 Y VDD VSS\n"
+        "X0 A0 A1 B0 B1 VDD VSS Y VDD VSS AOI22X2_9TSVT\n"
+        ".ENDS\n",
+        encoding="utf-8",
+    )
+    report = tmp_path / "top.lvsdb"
+    rd_vars = {
+        "input": str(gds_path),
+        "topcell": "TOP",
+        "schematic": str(spice_path),
+        "report": str(report),
+    }
+    if blackbox:
+        rd_vars["blackbox_cells"] = " AOI22X2_9TSVT ,"
+    _run_klayout(LVS_DECK, rd_vars)
+
+    lvs = db.LayoutVsSchematic()
+    lvs.read(str(report))
+    xref = lvs.xref()
+    assert xref is not None
+    status = {
+        pair.first().name: pair.status()
+        for pair in xref.each_circuit_pair()
+        if pair.first() is not None
+    }
+    expected = db.NetlistCrossReference.Match if blackbox else db.NetlistCrossReference.NoMatch
+    assert status["AOI22X2_9TSVT"] == expected
+
 def test_filler_and_density_on_250um_frame(tmp_path: Path):
     db = pytest.importorskip("klayout.db")
 
