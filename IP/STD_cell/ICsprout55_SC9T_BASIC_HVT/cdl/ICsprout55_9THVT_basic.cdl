@@ -300,8 +300,10 @@ MPM0 CINN CIN VDD VNW pm1p2_hvt_lp W=300n L=60n MR=1
 .ENDS
 .SUBCKT ADDHCINX4_9THVT A CIN CO S VDD VSS VNW VPW
 MNM8 CO net32 VSS VPW nm1p2_hvt_lp W=1.88e-6 L=60e-9 MR=1
-MNM7 net39 CINN VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM6 net32 A net39 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM7 net39 CINN VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM7_f1 net39_f1 CINN VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM6 net32 A net39 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM6_f1 net32 A net39_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MNM5 S out VSS VPW nm1p2_hvt_lp W=1.88e-6 L=60e-9 MR=1
 MNM4 out CINN AA VPW nm1p2_hvt_lp W=470e-9 L=60e-9 MR=1
 MNM3 out CIN AN VPW nm1p2_hvt_lp W=470e-9 L=60e-9 MR=1
@@ -380,8 +382,10 @@ MPM0 BN B VDD VNW pm1p2_hvt_lp W=300n L=60n MR=1
 .ENDS
 .SUBCKT ADDHX4_9THVT A B CO S VDD VSS VNW VPW
 MNM8 CO net32 VSS VPW nm1p2_hvt_lp W=1.88e-6 L=60e-9 MR=1
-MNM7 net39 B VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM6 net32 A net39 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM7 net39 B VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM7_f1 net39_f1 B VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM6 net32 A net39 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM6_f1 net32 A net39_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MNM5 S out VSS VPW nm1p2_hvt_lp W=1.88e-6 L=60e-9 MR=1
 MNM4 out BN AN VPW nm1p2_hvt_lp W=470e-9 L=60e-9 MR=1
 MNM3 out B AA VPW nm1p2_hvt_lp W=470e-9 L=60e-9 MR=1
@@ -432,16 +436,20 @@ MPM0 net13 A VDD VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
 .ENDS
 .SUBCKT AND2X4_9THVT A B VDD VSS Y VNW VPW
 MNM2 Y net13 VSS VPW nm1p2_hvt_lp W=1.88e-6 L=60e-9 MR=1
-MNM1 net19 B VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM0 net13 A net19 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM1 net19 B VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM1_f1 net19_f1 B VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0 net13 A net19 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0_f1 net13 A net19_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MPM2 Y net13 VDD VNW pm1p2_hvt_lp W=2.36e-6 L=60e-9 MR=1
 MPM1 net13 B VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 MPM0 net13 A VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 .ENDS
 .SUBCKT AND2X6_9THVT A B VDD VSS Y VNW VPW
 MNM2 Y net13 VSS VPW nm1p2_hvt_lp W=2.82e-6 L=60e-9 MR=1
-MNM1 net19 B VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM0 net13 A net19 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM1 net19 B VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM1_f1 net19_f1 B VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0 net13 A net19 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0_f1 net13 A net19_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MPM2 Y net13 VDD VNW pm1p2_hvt_lp W=3.54e-6 L=60e-9 MR=1
 MPM1 net13 B VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 MPM0 net13 A VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
@@ -651,11 +659,15 @@ MPM0 net18 A0 net17 VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
 MNM4 Y net18 VSS VPW nm1p2_hvt_lp W=1.88e-6 L=60e-9 MR=1
 MNM3 net18 C0 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
 MNM2 net18 B0 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM1 net26 A1 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM0 net18 A0 net26 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM1 net26 A1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM1_f1 net26_f1 A1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0 net18 A0 net26 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0_f1 net18 A0 net26_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MPM4 Y net18 VDD VNW pm1p2_hvt_lp W=2.36e-6 L=60e-9 MR=1
-MPM3 net25 C0 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
-MPM2 net17 B0 net25 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
+MPM3 net25 C0 VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM3_f1 net25_f1 C0 VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM2 net17 B0 net25 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM2_f1 net17 B0 net25_f1 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
 MPM1 net18 A1 net17 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 MPM0 net18 A0 net17 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 .ENDS
@@ -744,10 +756,14 @@ MPM0 net21 A0 net19 VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
 .SUBCKT AO221X4_9THVT A0 A1 B0 B1 C0 VDD VSS Y VNW VPW
 MNM5 Y net21 VSS VPW nm1p2_hvt_lp W=1.88e-6 L=60e-9 MR=1
 MNM4 net21 C0 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM3 net31 B1 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM2 net21 B0 net31 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM1 net32 A1 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM0 net21 A0 net32 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM3 net31 B1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM3_f1 net31_f1 B1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM2 net21 B0 net31 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM2_f1 net21 B0 net31_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM1 net32 A1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM1_f1 net32_f1 A1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0 net21 A0 net32 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0_f1 net21 A0 net32_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MPM5 Y net21 VDD VNW pm1p2_hvt_lp W=2.36e-6 L=60e-9 MR=1
 MPM4 net20 C0 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 MPM3 net19 B1 net20 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
@@ -805,12 +821,18 @@ MPM0 net23 A0 net21 VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
 .ENDS
 .SUBCKT AO222X4_9THVT A0 A1 B0 B1 C0 C1 VDD VSS Y VNW VPW
 MNM6 Y net23 VSS VPW nm1p2_hvt_lp W=1.88e-6 L=60e-9 MR=1
-MNM5 net34 C1 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM4 net23 C0 net34 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM3 net35 B1 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM2 net23 B0 net35 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM1 net36 A1 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM0 net23 A0 net36 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM5 net34 C1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM5_f1 net34_f1 C1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM4 net23 C0 net34 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM4_f1 net23 C0 net34_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM3 net35 B1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM3_f1 net35_f1 B1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM2 net23 B0 net35 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM2_f1 net23 B0 net35_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM1 net36 A1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM1_f1 net36_f1 A1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0 net23 A0 net36 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0_f1 net23 A0 net36_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MPM6 Y net23 VDD VNW pm1p2_hvt_lp W=2.36e-6 L=60e-9 MR=1
 MPM5 net22 C1 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 MPM4 net22 C0 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
@@ -857,10 +879,14 @@ MPM0 net18 A0 net17 VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
 .ENDS
 .SUBCKT AO22X4_9THVT A0 A1 B0 B1 VDD VSS Y VNW VPW
 MNM4 Y net18 VSS VPW nm1p2_hvt_lp W=1.88e-6 L=60e-9 MR=1
-MNM3 net26 B1 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM2 net18 B0 net26 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM1 net27 A1 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM0 net18 A0 net27 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM3 net26 B1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM3_f1 net26_f1 B1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM2 net18 B0 net26 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM2_f1 net18 B0 net26_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM1 net27 A1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM1_f1 net27_f1 A1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0 net18 A0 net27 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0_f1 net18 A0 net27_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MPM4 Y net18 VDD VNW pm1p2_hvt_lp W=2.36e-6 L=60e-9 MR=1
 MPM3 net17 B1 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 MPM2 net17 B0 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
@@ -1058,10 +1084,14 @@ MPM0 Y A0 net17 VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
 .SUBCKT AOI211X2_9THVT A0 A1 B0 C0 VDD VSS Y VNW VPW
 MNM3 Y C0 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
 MNM2 Y B0 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM1 net23 A1 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM0 Y A0 net23 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MPM3 net22 C0 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
-MPM2 net17 B0 net22 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
+MNM1 net23 A1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM1_f1 net23_f1 A1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0 Y A0 net23 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0_f1 Y A0 net23_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MPM3 net22 C0 VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM3_f1 net22_f1 C0 VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM2 net17 B0 net22 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM2_f1 net17 B0 net22_f1 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
 MPM1 Y A1 net17 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 MPM0 Y A0 net17 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 .ENDS
@@ -1141,8 +1171,10 @@ MPM0 Y A0 net15 VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
 .ENDS
 .SUBCKT AOI21X2_9THVT A0 A1 B0 VDD VSS Y VNW VPW
 MNM2 Y B0 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM1 net19 A1 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM0 Y A0 net19 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM1 net19 A1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM1_f1 net19_f1 A1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0 Y A0 net19 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0_f1 Y A0 net19_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MPM2 net15 B0 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 MPM1 Y A1 net15 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 MPM0 Y A0 net15 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
@@ -1185,10 +1217,14 @@ MPM0 Y A0 net19 VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
 .ENDS
 .SUBCKT AOI221X2_9THVT A0 A1 B0 B1 C0 VDD VSS Y VNW VPW
 MNM4 Y C0 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM3 net28 B1 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM2 Y B0 net28 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM1 net29 A1 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM0 Y A0 net29 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM3 net28 B1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM3_f1 net28_f1 B1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM2 Y B0 net28 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM2_f1 Y B0 net28_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM1 net29 A1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM1_f1 net29_f1 A1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0 Y A0 net29 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0_f1 Y A0 net29_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MPM4 net20 C0 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 MPM3 net19 B1 net20 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 MPM2 net19 B0 net20 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
@@ -1240,12 +1276,18 @@ MPM1 Y A1 net21 VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
 MPM0 Y A0 net21 VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
 .ENDS
 .SUBCKT AOI222X2_9THVT A0 A1 B0 B1 C0 C1 VDD VSS Y VNW VPW
-MNM5 net31 C1 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM4 Y C0 net31 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM3 net32 B1 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM2 Y B0 net32 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM1 net33 A1 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM0 Y A0 net33 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM5 net31 C1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM5_f1 net31_f1 C1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM4 Y C0 net31 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM4_f1 Y C0 net31_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM3 net32 B1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM3_f1 net32_f1 B1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM2 Y B0 net32 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM2_f1 Y B0 net32_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM1 net33 A1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM1_f1 net33_f1 A1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0 Y A0 net33 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0_f1 Y A0 net33_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MPM5 net22 C1 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 MPM4 net22 C0 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 MPM3 net21 B1 net22 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
@@ -1301,8 +1343,10 @@ MPM3 net23 B0 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 MPM2 Y net16 net23 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 MPM1 net27 AN1 VDD VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
 MPM0 net16 AN0 net27 VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
-MNM4 net26 B1 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM3 Y B0 net26 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM4 net26 B1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM4_f1 net26_f1 B1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM3 Y B0 net26 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM3_f1 Y B0 net26_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MNM2 Y net16 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
 MNM1 net16 AN1 VSS VPW nm1p2_hvt_lp W=470e-9 L=60e-9 MR=1
 MNM0 net16 AN0 VSS VPW nm1p2_hvt_lp W=470e-9 L=60e-9 MR=1
@@ -1344,10 +1388,14 @@ MPM1 Y A1 net17 VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
 MPM0 Y A0 net17 VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
 .ENDS
 .SUBCKT AOI22X2_9THVT A0 A1 B0 B1 VDD VSS Y VNW VPW
-MNM3 net23 B1 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM2 Y B0 net23 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM1 net24 A1 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM0 Y A0 net24 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM3 net23 B1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM3_f1 net23_f1 B1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM2 Y B0 net23 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM2_f1 Y B0 net23_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM1 net24 A1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM1_f1 net24_f1 A1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0 Y A0 net24 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0_f1 Y A0 net24_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MPM3 net17 B1 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 MPM2 net17 B0 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 MPM1 Y A1 net17 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
@@ -1436,8 +1484,10 @@ MPM1 Y A1 net19 VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
 MPM0 Y A0 net19 VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
 .ENDS
 .SUBCKT AOI32X2_9THVT A0 A1 A2 B0 B1 VDD VSS Y VNW VPW
-MNM4 net27 B1 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM3 Y B0 net27 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM4 net27 B1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM4_f1 net27_f1 B1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM3 Y B0 net27 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM3_f1 Y B0 net27_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MNM2 net28 A2 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
 MNM1 net29 A1 net28 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
 MNM0 Y A0 net29 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
@@ -1581,11 +1631,15 @@ MNM0 M0N M0 VSS VPW nm1p2_hvt_lp W=470n L=60n MR=1
 .ENDS
 .SUBCKT BENCX2_9THVT A M0 M1 M2 S VDD VSS X2 VNW VPW
 MPM15 S M2 VDD VNW pm1p2_hvt_lp W=1.18u L=60n MR=1
-MPM14 net50 M1N VDD VNW pm1p2_hvt_lp W=1.18u L=60n MR=1
-MPM13 S M0N net50 VNW pm1p2_hvt_lp W=1.18u L=60n MR=1
+MPM14 net50 M1N VDD VNW pm1p2_hvt_lp W=590n L=60n MR=1
+MPM14_f1 net50_f1 M1N VDD VNW pm1p2_hvt_lp W=590n L=60n MR=1
+MPM13 S M0N net50 VNW pm1p2_hvt_lp W=590n L=60n MR=1
+MPM13_f1 S M0N net50_f1 VNW pm1p2_hvt_lp W=590n L=60n MR=1
 MPM12 A M2N VDD VNW pm1p2_hvt_lp W=1.18u L=60n MR=1
-MPM11 net51 M1 VDD VNW pm1p2_hvt_lp W=1.18u L=60n MR=1
-MPM10 A M0 net51 VNW pm1p2_hvt_lp W=1.18u L=60n MR=1
+MPM11 net51 M1 VDD VNW pm1p2_hvt_lp W=590n L=60n MR=1
+MPM11_f1 net51_f1 M1 VDD VNW pm1p2_hvt_lp W=590n L=60n MR=1
+MPM10 A M0 net51 VNW pm1p2_hvt_lp W=590n L=60n MR=1
+MPM10_f1 A M0 net51_f1 VNW pm1p2_hvt_lp W=590n L=60n MR=1
 MPM9 M2N M2 VDD VNW pm1p2_hvt_lp W=590n L=60n MR=1
 MPM5 X2 net31 VDD VNW pm1p2_hvt_lp W=1.18u L=60n MR=1
 MPM4 net31 M1 net53 VNW pm1p2_hvt_lp W=590n L=60n MR=1
@@ -1813,8 +1867,10 @@ MNM4 net18 ckb net39 VPW nm1p2_hvt_lp W=470e-9 L=60e-9 MR=1
 MNM1 ckb cknn VSS VPW nm1p2_hvt_lp W=230n L=60n MR=1
 MNM0 cknn CKN VSS VPW nm1p2_hvt_lp W=230n L=60n MR=1
 MPM11 QN net32 VDD VNW pm1p2_hvt_lp W=2.36e-6 L=60e-9 MR=1
-MPM10 net43 net27 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
-MPM9 net32 CKN net43 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
+MPM10 net43 net27 VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM10_f1 net43_f1 net27 VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM9 net32 CKN net43 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM9_f1 net32 CKN net43_f1 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
 MPM8 net27 net24 VDD VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
 MPM7 net18 ckb net45 VNW pm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MPM6 net45 net24 VDD VNW pm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
@@ -1925,8 +1981,10 @@ MPM0 ckn CK VDD VNW pm1p2_hvt_lp W=300e-9 L=60e-9 MR=1
 .ENDS
 .SUBCKT CKGTX4_9THVT CK E Q TE VDD VSS VNW VPW
 MNM10 Q net28 VSS VPW nm1p2_hvt_lp W=1.88e-6 L=60e-9 MR=1
-MNM9 net39 net24 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM8 net28 CK net39 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM9 net39 net24 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM9_f1 net39_f1 net24 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM8 net28 CK net39 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM8_f1 net28 CK net39_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MNM6 net40 net24 VSS VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM7 net18 ckb net40 VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM5 net24 net18 VSS VPW nm1p2_hvt_lp W=470e-9 L=60e-9 MR=1
@@ -2005,16 +2063,20 @@ MPM0 net13 A VDD VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
 .ENDS
 .SUBCKT CLKAND2X4_9THVT A B VDD VSS Y VNW VPW
 MNM2 Y net13 VSS VPW nm1p2_hvt_lp W=1.4e-6 L=60e-9 MR=1
-MNM1 net19 B VSS VPW nm1p2_hvt_lp W=820e-9 L=60e-9 MR=1
-MNM0 net13 A net19 VPW nm1p2_hvt_lp W=820e-9 L=60e-9 MR=1
+MNM1 net19 B VSS VPW nm1p2_hvt_lp W=410n L=60e-9 MR=1
+MNM1_f1 net19_f1 B VSS VPW nm1p2_hvt_lp W=410n L=60e-9 MR=1
+MNM0 net13 A net19 VPW nm1p2_hvt_lp W=410n L=60e-9 MR=1
+MNM0_f1 net13 A net19_f1 VPW nm1p2_hvt_lp W=410n L=60e-9 MR=1
 MPM2 Y net13 VDD VNW pm1p2_hvt_lp W=2.36e-6 L=60e-9 MR=1
 MPM1 net13 B VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 MPM0 net13 A VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 .ENDS
 .SUBCKT CLKAND2X6_9THVT A B VDD VSS Y VNW VPW
 MNM2 Y net13 VSS VPW nm1p2_hvt_lp W=2.1e-6 L=60e-9 MR=1
-MNM1 net19 B VSS VPW nm1p2_hvt_lp W=820e-9 L=60e-9 MR=1
-MNM0 net13 A net19 VPW nm1p2_hvt_lp W=820e-9 L=60e-9 MR=1
+MNM1 net19 B VSS VPW nm1p2_hvt_lp W=410n L=60e-9 MR=1
+MNM1_f1 net19_f1 B VSS VPW nm1p2_hvt_lp W=410n L=60e-9 MR=1
+MNM0 net13 A net19 VPW nm1p2_hvt_lp W=410n L=60e-9 MR=1
+MNM0_f1 net13 A net19_f1 VPW nm1p2_hvt_lp W=410n L=60e-9 MR=1
 MPM2 Y net13 VDD VNW pm1p2_hvt_lp W=3.54e-6 L=60e-9 MR=1
 MPM1 net13 B VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 MPM0 net13 A VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
@@ -3175,8 +3237,10 @@ MPM0 cknn CKN VDD VNW pm1p2_hvt_lp W=300e-9 L=60e-9 MR=1
 MNM11 Q net31 VSS VPW nm1p2_hvt_lp W=1.88e-6 L=60e-9 MR=1
 MNM9 net43 net31 VSS VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM10 net28 ckb net43 VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
-MNM_RN2 net45 RN VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM8 net31 net28 net45 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM_RN2 net45 RN VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM_RN2_f1 net45_f1 RN VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM8 net31 net28 net45 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM8_f1 net31 net28 net45_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MNM7 net28 cknn net25 VPW nm1p2_hvt_lp W=230n L=60n MR=1
 MNM_RN net46 RN VSS VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM5 net47 net25 net46 VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
@@ -3308,8 +3372,10 @@ MNM11 Q net32 VSS VPW nm1p2_hvt_lp W=1.88e-6 L=60e-9 MR=1
 MNM9 net48 net32 VSS VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM_SN2 net49 SN net48 VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM10 net29 ckb net49 VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
-MNM_RN2 net50 RN VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM8 net32 net29 net50 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM_RN2 net50 RN VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM_RN2_f1 net50_f1 RN VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM8 net32 net29 net50 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM8_f1 net32 net29 net50_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MNM7 net29 cknn net24 VPW nm1p2_hvt_lp W=230n L=60n MR=1
 MNM_RN net51 RN VSS VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM5 net52 net24 net51 VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
@@ -3655,8 +3721,10 @@ MPM0 ckn CK VDD VNW pm1p2_hvt_lp W=300e-9 L=60e-9 MR=1
 MNM11 Q net31 VSS VPW nm1p2_hvt_lp W=1.88e-6 L=60e-9 MR=1
 MNM9 net43 net31 VSS VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM10 net28 ckn net43 VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
-MNM_RN2 net45 RN VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM8 net31 net28 net45 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM_RN2 net45 RN VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM_RN2_f1 net45_f1 RN VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM8 net31 net28 net45 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM8_f1 net31 net28 net45_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MNM7 net28 ckb net25 VPW nm1p2_hvt_lp W=230n L=60n MR=1
 MNM_RN net46 RN VSS VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM5 net47 net25 net46 VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
@@ -3788,8 +3856,10 @@ MNM11 Q net32 VSS VPW nm1p2_hvt_lp W=1.88e-6 L=60e-9 MR=1
 MNM9 net48 net32 VSS VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM_SN2 net49 SN net48 VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM10 net29 ckn net49 VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
-MNM_RN2 net50 RN VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM8 net32 net29 net50 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM_RN2 net50 RN VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM_RN2_f1 net50_f1 RN VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM8 net32 net29 net50 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM8_f1 net32 net29 net50_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MNM7 net29 ckb net24 VPW nm1p2_hvt_lp W=230n L=60n MR=1
 MNM_RN net51 RN VSS VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM5 net52 net24 net51 VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
@@ -5160,8 +5230,10 @@ MPM1 net30 A1 VDD VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
 MPM0 net17 A0 net30 VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
 MNM5 Y net22 VSS VPW nm1p2_hvt_lp W=1.88e-6 L=60e-9 MR=1
 MNM4 net22 net17 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM3 net29 B1 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM2 net22 B0 net29 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM3 net29 B1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM3_f1 net29_f1 B1 VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM2 net22 B0 net29 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM2_f1 net22 B0 net29_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MNM1 net17 A1 VSS VPW nm1p2_hvt_lp W=470e-9 L=60e-9 MR=1
 MNM0 net17 A0 VSS VPW nm1p2_hvt_lp W=470e-9 L=60e-9 MR=1
 .ENDS
@@ -7386,10 +7458,14 @@ MNM1 net22 A1 net18 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
 MNM0 net22 A0 net18 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
 MPM5 Y net22 VDD VNW pm1p2_hvt_lp W=2.36e-6 L=60e-9 MR=1
 MPM4 net22 C0 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
-MPM3 net30 B1 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
-MPM2 net22 B0 net30 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
-MPM1 net31 A1 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
-MPM0 net22 A0 net31 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
+MPM3 net30 B1 VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM3_f1 net30_f1 B1 VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM2 net22 B0 net30 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM2_f1 net22 B0 net30_f1 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM1 net31 A1 VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM1_f1 net31_f1 A1 VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM0 net22 A0 net31 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM0_f1 net22 A0 net31_f1 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
 .ENDS
 .SUBCKT OA222X0P5_9THVT A0 A1 B0 B1 C0 C1 VDD VSS Y VNW VPW
 MNM6 Y net25 VSS VPW nm1p2_hvt_lp W=230e-9 L=60e-9 MR=1
@@ -7448,12 +7524,18 @@ MNM2 net20 B0 net19 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
 MNM1 net25 A1 net20 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
 MNM0 net25 A0 net20 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
 MPM6 Y net25 VDD VNW pm1p2_hvt_lp W=2.36e-6 L=60e-9 MR=1
-MPM5 net33 C1 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
-MPM4 net25 C0 net33 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
-MPM3 net34 B1 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
-MPM2 net25 B0 net34 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
-MPM1 net35 A1 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
-MPM0 net25 A0 net35 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
+MPM5 net33 C1 VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM5_f1 net33_f1 C1 VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM4 net25 C0 net33 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM4_f1 net25 C0 net33_f1 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM3 net34 B1 VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM3_f1 net34_f1 B1 VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM2 net25 B0 net34 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM2_f1 net25 B0 net34_f1 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM1 net35 A1 VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM1_f1 net35_f1 A1 VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM0 net25 A0 net35 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM0_f1 net25 A0 net35_f1 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
 .ENDS
 .SUBCKT OA22X0P5_9THVT A0 A1 B0 B1 VDD VSS Y VNW VPW
 MNM4 Y net19 VSS VPW nm1p2_hvt_lp W=230e-9 L=60e-9 MR=1
@@ -7498,10 +7580,14 @@ MNM2 net15 B0 VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
 MNM1 net19 A1 net15 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
 MNM0 net19 A0 net15 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
 MPM4 Y net19 VDD VNW pm1p2_hvt_lp W=2.36e-6 L=60e-9 MR=1
-MPM3 net25 B1 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
-MPM2 net19 B0 net25 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
-MPM1 net26 A1 VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
-MPM0 net19 A0 net26 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
+MPM3 net25 B1 VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM3_f1 net25_f1 B1 VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM2 net19 B0 net25 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM2_f1 net19 B0 net25_f1 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM1 net26 A1 VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM1_f1 net26_f1 A1 VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM0 net19 A0 net26 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM0_f1 net19 A0 net26_f1 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
 .ENDS
 .SUBCKT OA31X0P5_9THVT A0 A1 A2 B0 VDD VSS Y VNW VPW
 MNM4 Y net19 VSS VPW nm1p2_hvt_lp W=230e-9 L=60e-9 MR=1
@@ -9051,8 +9137,10 @@ MPM0 cknn CKN VDD VNW pm1p2_hvt_lp W=300e-9 L=60e-9 MR=1
 MNM11 Q net39 VSS VPW nm1p2_hvt_lp W=1.88e-6 L=60e-9 MR=1
 MNM9 net51 net39 VSS VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM10 net36 ckb net51 VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
-MNM_RN2 net53 RN VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM8 net39 net36 net53 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM_RN2 net53 RN VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM_RN2_f1 net53_f1 RN VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM8 net39 net36 net53 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM8_f1 net39 net36 net53_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MNM7 net36 cknn net33 VPW nm1p2_hvt_lp W=470e-9 L=60e-9 MR=1
 MNM_RN net54 RN VSS VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM5 net55 net33 net54 VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
@@ -9216,8 +9304,10 @@ MNM11 Q net40 VSS VPW nm1p2_hvt_lp W=1.88e-6 L=60e-9 MR=1
 MNM9 net56 net40 VSS VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM_SN2 net57 SN net56 VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM10 net37 ckb net57 VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
-MNM_RN2 net58 RN VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM8 net40 net37 net58 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM_RN2 net58 RN VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM_RN2_f1 net58_f1 RN VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM8 net40 net37 net58 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM8_f1 net40 net37 net58_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MNM7 net37 cknn net32 VPW nm1p2_hvt_lp W=290e-9 L=60e-9 MR=1
 MNM_RN net59 RN VSS VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM5 net60 net32 net59 VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
@@ -9659,8 +9749,10 @@ MPM0 ckn CK VDD VNW pm1p2_hvt_lp W=300e-9 L=60e-9 MR=1
 MNM11 Q net39 VSS VPW nm1p2_hvt_lp W=1.88e-6 L=60e-9 MR=1
 MNM9 net51 net39 VSS VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM10 net36 ckn net51 VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
-MNM_RN2 net53 RN VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM8 net39 net36 net53 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM_RN2 net53 RN VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM_RN2_f1 net53_f1 RN VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM8 net39 net36 net53 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM8_f1 net39 net36 net53_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MNM7 net36 ckb net33 VPW nm1p2_hvt_lp W=470e-9 L=60e-9 MR=1
 MNM_RN net54 RN VSS VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM5 net55 net33 net54 VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
@@ -9824,8 +9916,10 @@ MNM11 Q net40 VSS VPW nm1p2_hvt_lp W=1.88e-6 L=60e-9 MR=1
 MNM9 net56 net40 VSS VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM_SN2 net57 SN net56 VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM10 net37 ckn net57 VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
-MNM_RN2 net58 RN VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM8 net40 net37 net58 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM_RN2 net58 RN VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM_RN2_f1 net58_f1 RN VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM8 net40 net37 net58 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM8_f1 net40 net37 net58_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MNM7 net37 ckb net32 VPW nm1p2_hvt_lp W=290e-9 L=60e-9 MR=1
 MNM_RN net59 RN VSS VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
 MNM5 net60 net32 net59 VPW nm1p2_hvt_lp W=150e-9 L=60e-9 MR=1
@@ -10458,11 +10552,15 @@ MNM5 Y net18 VSS VPW nm1p2_hvt_lp W=2.82e-6 L=60e-9 MR=1
 MNM4 net18 A VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
 MNM3 net18 oen VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
 MNM2 oen OE VSS VPW nm1p2_hvt_lp W=470e-9 L=60e-9 MR=1
-MNM1 net30 A VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM0 net20 OE net30 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM1 net30 A VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM1_f1 net30_f1 A VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0 net20 OE net30 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0_f1 net20 OE net30_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MPM5 Y net20 VDD VNW pm1p2_hvt_lp W=3.54e-6 L=60e-9 MR=1
-MPM4 net29 A VDD VNW pm1p2_hvt_lp W=950e-9 L=60e-9 MR=1
-MPM3 net18 oen net29 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
+MPM4 net29 A VDD VNW pm1p2_hvt_lp W=360n L=60e-9 MR=1
+MPM4_f1 net29_f1 A VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM3 net18 oen net29 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM3_f1 net18 oen net29_f1 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
 MPM2 oen OE VDD VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
 MPM1 net20 A VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 MPM0 net20 OE VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
@@ -10472,11 +10570,15 @@ MNM5 Y net18 VSS VPW nm1p2_hvt_lp W=3.76e-6 L=60e-9 MR=1
 MNM4 net18 A VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
 MNM3 net18 oen VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
 MNM2 oen OE VSS VPW nm1p2_hvt_lp W=470e-9 L=60e-9 MR=1
-MNM1 net30 A VSS VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
-MNM0 net20 OE net30 VPW nm1p2_hvt_lp W=940e-9 L=60e-9 MR=1
+MNM1 net30 A VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM1_f1 net30_f1 A VSS VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0 net20 OE net30 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
+MNM0_f1 net20 OE net30_f1 VPW nm1p2_hvt_lp W=470n L=60e-9 MR=1
 MPM5 Y net20 VDD VNW pm1p2_hvt_lp W=4.72e-6 L=60e-9 MR=1
-MPM4 net29 A VDD VNW pm1p2_hvt_lp W=950e-9 L=60e-9 MR=1
-MPM3 net18 oen net29 VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
+MPM4 net29 A VDD VNW pm1p2_hvt_lp W=360n L=60e-9 MR=1
+MPM4_f1 net29_f1 A VDD VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM3 net18 oen net29 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
+MPM3_f1 net18 oen net29_f1 VNW pm1p2_hvt_lp W=590n L=60e-9 MR=1
 MPM2 oen OE VDD VNW pm1p2_hvt_lp W=590e-9 L=60e-9 MR=1
 MPM1 net20 A VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
 MPM0 net20 OE VDD VNW pm1p2_hvt_lp W=1.18e-6 L=60e-9 MR=1
