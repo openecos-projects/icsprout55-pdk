@@ -40,9 +40,9 @@ module ADDFCINX0P5_9TLVT (CO, S, A, B, CIN, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__CO, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
+	empyrean_power_down_LVT (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
 	or (__PWD_DWN_OUT__S, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (S, int_fwire_S, __PWD_DWN_OUT__S);
+	empyrean_power_down_LVT (S, int_fwire_S, __PWD_DWN_OUT__S);
 
 	// Timing
 	specify
@@ -127,9 +127,9 @@ module ADDFCINX1_9TLVT (CO, S, A, B, CIN, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__CO, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
+	empyrean_power_down_LVT (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
 	or (__PWD_DWN_OUT__S, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (S, int_fwire_S, __PWD_DWN_OUT__S);
+	empyrean_power_down_LVT (S, int_fwire_S, __PWD_DWN_OUT__S);
 
 	// Timing
 	specify
@@ -214,9 +214,9 @@ module ADDFCINX2_9TLVT (CO, S, A, B, CIN, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__CO, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
+	empyrean_power_down_LVT (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
 	or (__PWD_DWN_OUT__S, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (S, int_fwire_S, __PWD_DWN_OUT__S);
+	empyrean_power_down_LVT (S, int_fwire_S, __PWD_DWN_OUT__S);
 
 	// Timing
 	specify
@@ -301,9 +301,9 @@ module ADDFCINX4_9TLVT (CO, S, A, B, CIN, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__CO, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
+	empyrean_power_down_LVT (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
 	or (__PWD_DWN_OUT__S, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (S, int_fwire_S, __PWD_DWN_OUT__S);
+	empyrean_power_down_LVT (S, int_fwire_S, __PWD_DWN_OUT__S);
 
 	// Timing
 	specify
@@ -388,9 +388,9 @@ module ADDFX0P5_9TLVT (CO, S, A, B, CI, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__CO, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
+	empyrean_power_down_LVT (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
 	or (__PWD_DWN_OUT__S, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (S, int_fwire_S, __PWD_DWN_OUT__S);
+	empyrean_power_down_LVT (S, int_fwire_S, __PWD_DWN_OUT__S);
 
 	// Timing
 	specify
@@ -475,9 +475,9 @@ module ADDFX1_9TLVT (CO, S, A, B, CI, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__CO, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
+	empyrean_power_down_LVT (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
 	or (__PWD_DWN_OUT__S, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (S, int_fwire_S, __PWD_DWN_OUT__S);
+	empyrean_power_down_LVT (S, int_fwire_S, __PWD_DWN_OUT__S);
 
 	// Timing
 	specify
@@ -562,9 +562,9 @@ module ADDFX2_9TLVT (CO, S, A, B, CI, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__CO, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
+	empyrean_power_down_LVT (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
 	or (__PWD_DWN_OUT__S, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (S, int_fwire_S, __PWD_DWN_OUT__S);
+	empyrean_power_down_LVT (S, int_fwire_S, __PWD_DWN_OUT__S);
 
 	// Timing
 	specify
@@ -649,9 +649,9 @@ module ADDFX4_9TLVT (CO, S, A, B, CI, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__CO, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
+	empyrean_power_down_LVT (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
 	or (__PWD_DWN_OUT__S, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (S, int_fwire_S, __PWD_DWN_OUT__S);
+	empyrean_power_down_LVT (S, int_fwire_S, __PWD_DWN_OUT__S);
 
 	// Timing
 	specify
@@ -728,9 +728,9 @@ module ADDHCINX0P5_9TLVT (CO, S, A, CIN, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__CO, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
+	empyrean_power_down_LVT (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
 	or (__PWD_DWN_OUT__S, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (S, int_fwire_S, __PWD_DWN_OUT__S);
+	empyrean_power_down_LVT (S, int_fwire_S, __PWD_DWN_OUT__S);
 
 	// Timing
 	specify
@@ -781,9 +781,9 @@ module ADDHCINX1_9TLVT (CO, S, A, CIN, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__CO, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
+	empyrean_power_down_LVT (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
 	or (__PWD_DWN_OUT__S, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (S, int_fwire_S, __PWD_DWN_OUT__S);
+	empyrean_power_down_LVT (S, int_fwire_S, __PWD_DWN_OUT__S);
 
 	// Timing
 	specify
@@ -834,9 +834,9 @@ module ADDHCINX2_9TLVT (CO, S, A, CIN, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__CO, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
+	empyrean_power_down_LVT (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
 	or (__PWD_DWN_OUT__S, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (S, int_fwire_S, __PWD_DWN_OUT__S);
+	empyrean_power_down_LVT (S, int_fwire_S, __PWD_DWN_OUT__S);
 
 	// Timing
 	specify
@@ -887,9 +887,9 @@ module ADDHCINX4_9TLVT (CO, S, A, CIN, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__CO, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
+	empyrean_power_down_LVT (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
 	or (__PWD_DWN_OUT__S, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (S, int_fwire_S, __PWD_DWN_OUT__S);
+	empyrean_power_down_LVT (S, int_fwire_S, __PWD_DWN_OUT__S);
 
 	// Timing
 	specify
@@ -940,9 +940,9 @@ module ADDHX0P5_9TLVT (CO, S, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__CO, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
+	empyrean_power_down_LVT (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
 	or (__PWD_DWN_OUT__S, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (S, int_fwire_S, __PWD_DWN_OUT__S);
+	empyrean_power_down_LVT (S, int_fwire_S, __PWD_DWN_OUT__S);
 
 	// Timing
 	specify
@@ -993,9 +993,9 @@ module ADDHX1_9TLVT (CO, S, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__CO, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
+	empyrean_power_down_LVT (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
 	or (__PWD_DWN_OUT__S, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (S, int_fwire_S, __PWD_DWN_OUT__S);
+	empyrean_power_down_LVT (S, int_fwire_S, __PWD_DWN_OUT__S);
 
 	// Timing
 	specify
@@ -1046,9 +1046,9 @@ module ADDHX2_9TLVT (CO, S, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__CO, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
+	empyrean_power_down_LVT (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
 	or (__PWD_DWN_OUT__S, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (S, int_fwire_S, __PWD_DWN_OUT__S);
+	empyrean_power_down_LVT (S, int_fwire_S, __PWD_DWN_OUT__S);
 
 	// Timing
 	specify
@@ -1099,9 +1099,9 @@ module ADDHX4_9TLVT (CO, S, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__CO, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
+	empyrean_power_down_LVT (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
 	or (__PWD_DWN_OUT__S, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (S, int_fwire_S, __PWD_DWN_OUT__S);
+	empyrean_power_down_LVT (S, int_fwire_S, __PWD_DWN_OUT__S);
 
 	// Timing
 	specify
@@ -1145,7 +1145,7 @@ module AND2X0P5_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1181,7 +1181,7 @@ module AND2X1_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1217,7 +1217,7 @@ module AND2X2_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1253,7 +1253,7 @@ module AND2X3_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1289,7 +1289,7 @@ module AND2X4_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1325,7 +1325,7 @@ module AND2X6_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1361,7 +1361,7 @@ module AND2X8_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1397,7 +1397,7 @@ module AND3X0P5_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1434,7 +1434,7 @@ module AND3X1_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1471,7 +1471,7 @@ module AND3X2_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1508,7 +1508,7 @@ module AND3X3_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1545,7 +1545,7 @@ module AND3X4_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1582,7 +1582,7 @@ module AND3X6_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1619,7 +1619,7 @@ module AND3X8_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1656,7 +1656,7 @@ module AND4X0P5_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1694,7 +1694,7 @@ module AND4X1_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1732,7 +1732,7 @@ module AND4X2_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1770,7 +1770,7 @@ module AND4X3_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1808,7 +1808,7 @@ module AND4X4_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1846,7 +1846,7 @@ module AND4X6_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1884,7 +1884,7 @@ module AND4X8_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1935,7 +1935,7 @@ module AO211X0P5_9TLVT (Y, A0, A1, B0, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -1984,7 +1984,7 @@ module AO211X1_9TLVT (Y, A0, A1, B0, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -2033,7 +2033,7 @@ module AO211X2_9TLVT (Y, A0, A1, B0, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -2082,7 +2082,7 @@ module AO211X4_9TLVT (Y, A0, A1, B0, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -2131,7 +2131,7 @@ module AO21X0P5_9TLVT (Y, A0, A1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -2174,7 +2174,7 @@ module AO21X1_9TLVT (Y, A0, A1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -2217,7 +2217,7 @@ module AO21X2_9TLVT (Y, A0, A1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -2260,7 +2260,7 @@ module AO21X4_9TLVT (Y, A0, A1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -2304,7 +2304,7 @@ module AO221X0P5_9TLVT (Y, A0, A1, B0, B1, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -2382,7 +2382,7 @@ module AO221X1_9TLVT (Y, A0, A1, B0, B1, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -2460,7 +2460,7 @@ module AO221X2_9TLVT (Y, A0, A1, B0, B1, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -2538,7 +2538,7 @@ module AO221X4_9TLVT (Y, A0, A1, B0, B1, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -2618,7 +2618,7 @@ module AO222X0P5_9TLVT (Y, A0, A1, B0, B1, C0, C1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -2764,7 +2764,7 @@ module AO222X1_9TLVT (Y, A0, A1, B0, B1, C0, C1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -2910,7 +2910,7 @@ module AO222X2_9TLVT (Y, A0, A1, B0, B1, C0, C1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -3056,7 +3056,7 @@ module AO222X4_9TLVT (Y, A0, A1, B0, B1, C0, C1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -3200,7 +3200,7 @@ module AO22X0P5_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -3260,7 +3260,7 @@ module AO22X1_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -3320,7 +3320,7 @@ module AO22X2_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -3380,7 +3380,7 @@ module AO22X4_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -3439,7 +3439,7 @@ module AO31X0P5_9TLVT (Y, A0, A1, A2, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -3491,7 +3491,7 @@ module AO31X1_9TLVT (Y, A0, A1, A2, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -3543,7 +3543,7 @@ module AO31X2_9TLVT (Y, A0, A1, A2, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -3595,7 +3595,7 @@ module AO31X4_9TLVT (Y, A0, A1, A2, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -3648,7 +3648,7 @@ module AO32X0P5_9TLVT (Y, A0, A1, A2, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -3730,7 +3730,7 @@ module AO32X1_9TLVT (Y, A0, A1, A2, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -3812,7 +3812,7 @@ module AO32X2_9TLVT (Y, A0, A1, A2, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -3894,7 +3894,7 @@ module AO32X4_9TLVT (Y, A0, A1, A2, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -3976,7 +3976,7 @@ module AO33X0P5_9TLVT (Y, A0, A1, A2, B0, B1, B2, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -4096,7 +4096,7 @@ module AO33X1_9TLVT (Y, A0, A1, A2, B0, B1, B2, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -4216,7 +4216,7 @@ module AO33X2_9TLVT (Y, A0, A1, A2, B0, B1, B2, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -4336,7 +4336,7 @@ module AO33X4_9TLVT (Y, A0, A1, A2, B0, B1, B2, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -4462,7 +4462,7 @@ module AOI211X0P5_9TLVT (Y, A0, A1, B0, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -4518,7 +4518,7 @@ module AOI211X1_9TLVT (Y, A0, A1, B0, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -4574,7 +4574,7 @@ module AOI211X2_9TLVT (Y, A0, A1, B0, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -4630,7 +4630,7 @@ module AOI211X4_9TLVT (Y, A0, A1, B0, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -4682,7 +4682,7 @@ module AOI21BBX0P5_9TLVT (Y, AN0, AN1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -4728,7 +4728,7 @@ module AOI21BBX1_9TLVT (Y, AN0, AN1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -4774,7 +4774,7 @@ module AOI21BBX2_9TLVT (Y, AN0, AN1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -4820,7 +4820,7 @@ module AOI21BBX4_9TLVT (Y, AN0, AN1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -4868,7 +4868,7 @@ module AOI21X0P5_9TLVT (Y, A0, A1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -4916,7 +4916,7 @@ module AOI21X1_9TLVT (Y, A0, A1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -4964,7 +4964,7 @@ module AOI21X2_9TLVT (Y, A0, A1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -5012,7 +5012,7 @@ module AOI21X4_9TLVT (Y, A0, A1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -5066,7 +5066,7 @@ module AOI221X0P5_9TLVT (Y, A0, A1, B0, B1, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -5154,7 +5154,7 @@ module AOI221X1_9TLVT (Y, A0, A1, B0, B1, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -5242,7 +5242,7 @@ module AOI221X2_9TLVT (Y, A0, A1, B0, B1, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -5330,7 +5330,7 @@ module AOI221X4_9TLVT (Y, A0, A1, B0, B1, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -5424,7 +5424,7 @@ module AOI222X0P5_9TLVT (Y, A0, A1, B0, B1, C0, C1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -5584,7 +5584,7 @@ module AOI222X1_9TLVT (Y, A0, A1, B0, B1, C0, C1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -5744,7 +5744,7 @@ module AOI222X2_9TLVT (Y, A0, A1, B0, B1, C0, C1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -5904,7 +5904,7 @@ module AOI222X4_9TLVT (Y, A0, A1, B0, B1, C0, C1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -6054,7 +6054,7 @@ module AOI22BBX0P5_9TLVT (Y, AN0, AN1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -6120,7 +6120,7 @@ module AOI22BBX1_9TLVT (Y, AN0, AN1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -6186,7 +6186,7 @@ module AOI22BBX2_9TLVT (Y, AN0, AN1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -6252,7 +6252,7 @@ module AOI22BBX4_9TLVT (Y, AN0, AN1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -6320,7 +6320,7 @@ module AOI22X0P5_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -6388,7 +6388,7 @@ module AOI22X1_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -6456,7 +6456,7 @@ module AOI22X2_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -6524,7 +6524,7 @@ module AOI22X4_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -6591,7 +6591,7 @@ module AOI31X0P5_9TLVT (Y, A0, A1, A2, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -6651,7 +6651,7 @@ module AOI31X1_9TLVT (Y, A0, A1, A2, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -6711,7 +6711,7 @@ module AOI31X2_9TLVT (Y, A0, A1, A2, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -6771,7 +6771,7 @@ module AOI31X4_9TLVT (Y, A0, A1, A2, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -6836,7 +6836,7 @@ module AOI32X0P5_9TLVT (Y, A0, A1, A2, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -6930,7 +6930,7 @@ module AOI32X1_9TLVT (Y, A0, A1, A2, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -7024,7 +7024,7 @@ module AOI32X2_9TLVT (Y, A0, A1, A2, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -7118,7 +7118,7 @@ module AOI32X4_9TLVT (Y, A0, A1, A2, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -7218,7 +7218,7 @@ module AOI33X0P5_9TLVT (Y, A0, A1, A2, B0, B1, B2, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -7356,7 +7356,7 @@ module AOI33X1_9TLVT (Y, A0, A1, A2, B0, B1, B2, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -7494,7 +7494,7 @@ module AOI33X2_9TLVT (Y, A0, A1, A2, B0, B1, B2, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -7632,7 +7632,7 @@ module AOI33X4_9TLVT (Y, A0, A1, A2, B0, B1, B2, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -7760,11 +7760,11 @@ module BENCX0P5_9TLVT (A, S, X2, M0, M1, M2, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__A, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (A, int_fwire_A, __PWD_DWN_OUT__A);
+	empyrean_power_down_LVT (A, int_fwire_A, __PWD_DWN_OUT__A);
 	or (__PWD_DWN_OUT__S, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (S, int_fwire_S, __PWD_DWN_OUT__S);
+	empyrean_power_down_LVT (S, int_fwire_S, __PWD_DWN_OUT__S);
 	or (__PWD_DWN_OUT__X2, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (X2, int_fwire_X2, __PWD_DWN_OUT__X2);
+	empyrean_power_down_LVT (X2, int_fwire_X2, __PWD_DWN_OUT__X2);
 
 	// Timing
 	specify
@@ -7840,11 +7840,11 @@ module BENCX1_9TLVT (A, S, X2, M0, M1, M2, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__A, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (A, int_fwire_A, __PWD_DWN_OUT__A);
+	empyrean_power_down_LVT (A, int_fwire_A, __PWD_DWN_OUT__A);
 	or (__PWD_DWN_OUT__S, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (S, int_fwire_S, __PWD_DWN_OUT__S);
+	empyrean_power_down_LVT (S, int_fwire_S, __PWD_DWN_OUT__S);
 	or (__PWD_DWN_OUT__X2, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (X2, int_fwire_X2, __PWD_DWN_OUT__X2);
+	empyrean_power_down_LVT (X2, int_fwire_X2, __PWD_DWN_OUT__X2);
 
 	// Timing
 	specify
@@ -7920,11 +7920,11 @@ module BENCX2_9TLVT (A, S, X2, M0, M1, M2, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__A, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (A, int_fwire_A, __PWD_DWN_OUT__A);
+	empyrean_power_down_LVT (A, int_fwire_A, __PWD_DWN_OUT__A);
 	or (__PWD_DWN_OUT__S, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (S, int_fwire_S, __PWD_DWN_OUT__S);
+	empyrean_power_down_LVT (S, int_fwire_S, __PWD_DWN_OUT__S);
 	or (__PWD_DWN_OUT__X2, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (X2, int_fwire_X2, __PWD_DWN_OUT__X2);
+	empyrean_power_down_LVT (X2, int_fwire_X2, __PWD_DWN_OUT__X2);
 
 	// Timing
 	specify
@@ -8000,11 +8000,11 @@ module BENCX4_9TLVT (A, S, X2, M0, M1, M2, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__A, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (A, int_fwire_A, __PWD_DWN_OUT__A);
+	empyrean_power_down_LVT (A, int_fwire_A, __PWD_DWN_OUT__A);
 	or (__PWD_DWN_OUT__S, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (S, int_fwire_S, __PWD_DWN_OUT__S);
+	empyrean_power_down_LVT (S, int_fwire_S, __PWD_DWN_OUT__S);
 	or (__PWD_DWN_OUT__X2, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (X2, int_fwire_X2, __PWD_DWN_OUT__X2);
+	empyrean_power_down_LVT (X2, int_fwire_X2, __PWD_DWN_OUT__X2);
 
 	// Timing
 	specify
@@ -8083,7 +8083,7 @@ module BUFX0P5_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -8118,7 +8118,7 @@ module BUFX10_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -8153,7 +8153,7 @@ module BUFX12_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -8188,7 +8188,7 @@ module BUFX16_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -8223,7 +8223,7 @@ module BUFX1_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -8258,7 +8258,7 @@ module BUFX24_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -8293,7 +8293,7 @@ module BUFX2_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -8328,7 +8328,7 @@ module BUFX3_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -8363,7 +8363,7 @@ module BUFX4_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -8398,7 +8398,7 @@ module BUFX5_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -8433,7 +8433,7 @@ module BUFX6_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -8468,7 +8468,7 @@ module BUFX8_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -8504,14 +8504,14 @@ module CKGTNX0P5_9TLVT (QN, CKN, E, TE, VDD, VNW, VPW, VSS);
 
 	buf (int_fwire_clk, delayed_CKN);
 	or (int_fwire_test, delayed_E, delayed_TE);
-	empyrean_latch (int_fwire_PM, notifier, int_fwire_clk, int_fwire_test);
+	empyrean_latch_LVT (int_fwire_PM, notifier, int_fwire_clk, int_fwire_test);
 	not (delayed_CKN__bar, delayed_CKN);
 	and (int_fwire_0, int_fwire_PM, delayed_CKN__bar);
 	not (int_fwire_QN, int_fwire_0);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__QN, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (QN, int_fwire_QN, __PWD_DWN_OUT__QN);
+	empyrean_power_down_LVT (QN, int_fwire_QN, __PWD_DWN_OUT__QN);
 
 	// Timing
 
@@ -8569,14 +8569,14 @@ module CKGTNX1_9TLVT (QN, CKN, E, TE, VDD, VNW, VPW, VSS);
 
 	buf (int_fwire_clk, delayed_CKN);
 	or (int_fwire_test, delayed_E, delayed_TE);
-	empyrean_latch (int_fwire_PM, notifier, int_fwire_clk, int_fwire_test);
+	empyrean_latch_LVT (int_fwire_PM, notifier, int_fwire_clk, int_fwire_test);
 	not (delayed_CKN__bar, delayed_CKN);
 	and (int_fwire_0, int_fwire_PM, delayed_CKN__bar);
 	not (int_fwire_QN, int_fwire_0);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__QN, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (QN, int_fwire_QN, __PWD_DWN_OUT__QN);
+	empyrean_power_down_LVT (QN, int_fwire_QN, __PWD_DWN_OUT__QN);
 
 	// Timing
 
@@ -8634,14 +8634,14 @@ module CKGTNX2_9TLVT (QN, CKN, E, TE, VDD, VNW, VPW, VSS);
 
 	buf (int_fwire_clk, delayed_CKN);
 	or (int_fwire_test, delayed_E, delayed_TE);
-	empyrean_latch (int_fwire_PM, notifier, int_fwire_clk, int_fwire_test);
+	empyrean_latch_LVT (int_fwire_PM, notifier, int_fwire_clk, int_fwire_test);
 	not (delayed_CKN__bar, delayed_CKN);
 	and (int_fwire_0, int_fwire_PM, delayed_CKN__bar);
 	not (int_fwire_QN, int_fwire_0);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__QN, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (QN, int_fwire_QN, __PWD_DWN_OUT__QN);
+	empyrean_power_down_LVT (QN, int_fwire_QN, __PWD_DWN_OUT__QN);
 
 	// Timing
 
@@ -8699,14 +8699,14 @@ module CKGTNX4_9TLVT (QN, CKN, E, TE, VDD, VNW, VPW, VSS);
 
 	buf (int_fwire_clk, delayed_CKN);
 	or (int_fwire_test, delayed_E, delayed_TE);
-	empyrean_latch (int_fwire_PM, notifier, int_fwire_clk, int_fwire_test);
+	empyrean_latch_LVT (int_fwire_PM, notifier, int_fwire_clk, int_fwire_test);
 	not (delayed_CKN__bar, delayed_CKN);
 	and (int_fwire_0, int_fwire_PM, delayed_CKN__bar);
 	not (int_fwire_QN, int_fwire_0);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__QN, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (QN, int_fwire_QN, __PWD_DWN_OUT__QN);
+	empyrean_power_down_LVT (QN, int_fwire_QN, __PWD_DWN_OUT__QN);
 
 	// Timing
 
@@ -8764,14 +8764,14 @@ module CKGTNX8_9TLVT (QN, CKN, E, TE, VDD, VNW, VPW, VSS);
 
 	buf (int_fwire_clk, delayed_CKN);
 	or (int_fwire_test, delayed_E, delayed_TE);
-	empyrean_latch (int_fwire_PM, notifier, int_fwire_clk, int_fwire_test);
+	empyrean_latch_LVT (int_fwire_PM, notifier, int_fwire_clk, int_fwire_test);
 	not (delayed_CKN__bar, delayed_CKN);
 	and (int_fwire_0, int_fwire_PM, delayed_CKN__bar);
 	not (int_fwire_QN, int_fwire_0);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__QN, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (QN, int_fwire_QN, __PWD_DWN_OUT__QN);
+	empyrean_power_down_LVT (QN, int_fwire_QN, __PWD_DWN_OUT__QN);
 
 	// Timing
 
@@ -8829,12 +8829,12 @@ module CKGTX0P5_9TLVT (Q, CK, E, TE, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_clk, delayed_CK);
 	or (int_fwire_test, delayed_E, delayed_TE);
-	empyrean_latch (int_fwire_M, notifier, int_fwire_clk, int_fwire_test);
+	empyrean_latch_LVT (int_fwire_M, notifier, int_fwire_clk, int_fwire_test);
 	and (int_fwire_Q, int_fwire_M, delayed_CK);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -8892,12 +8892,12 @@ module CKGTX1_9TLVT (Q, CK, E, TE, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_clk, delayed_CK);
 	or (int_fwire_test, delayed_E, delayed_TE);
-	empyrean_latch (int_fwire_M, notifier, int_fwire_clk, int_fwire_test);
+	empyrean_latch_LVT (int_fwire_M, notifier, int_fwire_clk, int_fwire_test);
 	and (int_fwire_Q, int_fwire_M, delayed_CK);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -8955,12 +8955,12 @@ module CKGTX2_9TLVT (Q, CK, E, TE, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_clk, delayed_CK);
 	or (int_fwire_test, delayed_E, delayed_TE);
-	empyrean_latch (int_fwire_M, notifier, int_fwire_clk, int_fwire_test);
+	empyrean_latch_LVT (int_fwire_M, notifier, int_fwire_clk, int_fwire_test);
 	and (int_fwire_Q, int_fwire_M, delayed_CK);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -9018,12 +9018,12 @@ module CKGTX4_9TLVT (Q, CK, E, TE, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_clk, delayed_CK);
 	or (int_fwire_test, delayed_E, delayed_TE);
-	empyrean_latch (int_fwire_M, notifier, int_fwire_clk, int_fwire_test);
+	empyrean_latch_LVT (int_fwire_M, notifier, int_fwire_clk, int_fwire_test);
 	and (int_fwire_Q, int_fwire_M, delayed_CK);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -9081,12 +9081,12 @@ module CKGTX8_9TLVT (Q, CK, E, TE, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_clk, delayed_CK);
 	or (int_fwire_test, delayed_E, delayed_TE);
-	empyrean_latch (int_fwire_M, notifier, int_fwire_clk, int_fwire_test);
+	empyrean_latch_LVT (int_fwire_M, notifier, int_fwire_clk, int_fwire_test);
 	and (int_fwire_Q, int_fwire_M, delayed_CK);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -9143,7 +9143,7 @@ module CLKAND2X0P5_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9179,7 +9179,7 @@ module CLKAND2X1_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9215,7 +9215,7 @@ module CLKAND2X2_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9251,7 +9251,7 @@ module CLKAND2X3_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9287,7 +9287,7 @@ module CLKAND2X4_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9323,7 +9323,7 @@ module CLKAND2X6_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9359,7 +9359,7 @@ module CLKAND2X8_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9395,7 +9395,7 @@ module CLKBUFX0P5_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9430,7 +9430,7 @@ module CLKBUFX10_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9465,7 +9465,7 @@ module CLKBUFX12_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9500,7 +9500,7 @@ module CLKBUFX16_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9535,7 +9535,7 @@ module CLKBUFX1_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9570,7 +9570,7 @@ module CLKBUFX24_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9605,7 +9605,7 @@ module CLKBUFX2_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9640,7 +9640,7 @@ module CLKBUFX3_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9675,7 +9675,7 @@ module CLKBUFX4_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9710,7 +9710,7 @@ module CLKBUFX5_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9745,7 +9745,7 @@ module CLKBUFX6_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9780,7 +9780,7 @@ module CLKBUFX8_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9815,7 +9815,7 @@ module CLKINVX0P5_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9850,7 +9850,7 @@ module CLKINVX10_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9885,7 +9885,7 @@ module CLKINVX12_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9920,7 +9920,7 @@ module CLKINVX16_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9955,7 +9955,7 @@ module CLKINVX1_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -9990,7 +9990,7 @@ module CLKINVX24_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10025,7 +10025,7 @@ module CLKINVX2_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10060,7 +10060,7 @@ module CLKINVX3_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10095,7 +10095,7 @@ module CLKINVX4_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10130,7 +10130,7 @@ module CLKINVX5_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10165,7 +10165,7 @@ module CLKINVX6_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10200,7 +10200,7 @@ module CLKINVX8_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10239,7 +10239,7 @@ module CLKMX2X0P5_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10289,7 +10289,7 @@ module CLKMX2X1_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10339,7 +10339,7 @@ module CLKMX2X2_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10389,7 +10389,7 @@ module CLKMX2X3_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10439,7 +10439,7 @@ module CLKMX2X4_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10489,7 +10489,7 @@ module CLKMX2X6_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10539,7 +10539,7 @@ module CLKMX2X8_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10587,7 +10587,7 @@ module CLKNAND2X0P5_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10625,7 +10625,7 @@ module CLKNAND2X1_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10663,7 +10663,7 @@ module CLKNAND2X2_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10701,7 +10701,7 @@ module CLKNAND2X3_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10739,7 +10739,7 @@ module CLKNAND2X4_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10777,7 +10777,7 @@ module CLKNAND2X6_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10815,7 +10815,7 @@ module CLKNAND2X8_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10856,7 +10856,7 @@ module CLKXOR2X0P5_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10903,7 +10903,7 @@ module CLKXOR2X1_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10950,7 +10950,7 @@ module CLKXOR2X2_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -10997,7 +10997,7 @@ module CLKXOR2X4_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -11044,7 +11044,7 @@ module CLKXOR2X8_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -11133,11 +11133,11 @@ module CMPR42X1_9TLVT (CO, ICO, SUM, A, B, C, D, ICI, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__CO, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
+	empyrean_power_down_LVT (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
 	or (__PWD_DWN_OUT__ICO, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (ICO, int_fwire_ICO, __PWD_DWN_OUT__ICO);
+	empyrean_power_down_LVT (ICO, int_fwire_ICO, __PWD_DWN_OUT__ICO);
 	or (__PWD_DWN_OUT__SUM, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (SUM, int_fwire_SUM, __PWD_DWN_OUT__SUM);
+	empyrean_power_down_LVT (SUM, int_fwire_SUM, __PWD_DWN_OUT__SUM);
 
 	// Timing
 	specify
@@ -11506,11 +11506,11 @@ module CMPR42X2_9TLVT (CO, ICO, SUM, A, B, C, D, ICI, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__CO, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
+	empyrean_power_down_LVT (CO, int_fwire_CO, __PWD_DWN_OUT__CO);
 	or (__PWD_DWN_OUT__ICO, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (ICO, int_fwire_ICO, __PWD_DWN_OUT__ICO);
+	empyrean_power_down_LVT (ICO, int_fwire_ICO, __PWD_DWN_OUT__ICO);
 	or (__PWD_DWN_OUT__SUM, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (SUM, int_fwire_SUM, __PWD_DWN_OUT__SUM);
+	empyrean_power_down_LVT (SUM, int_fwire_SUM, __PWD_DWN_OUT__SUM);
 
 	// Timing
 	specify
@@ -11832,7 +11832,7 @@ module DEL2X0P5_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -11867,7 +11867,7 @@ module DEL2X1_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -11902,7 +11902,7 @@ module DEL2X2_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -11937,7 +11937,7 @@ module DEL2X4_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -11972,7 +11972,7 @@ module DEL4X0P5_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -12007,7 +12007,7 @@ module DEL4X1_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -12042,7 +12042,7 @@ module DEL4X2_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -12077,7 +12077,7 @@ module DEL4X4_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -12113,12 +12113,12 @@ module DFFKRNQX0P5_9TLVT (Q, CK, D, RN, VDD, VNW, VPW, VSS);
 
 	and (int_fwire_d, delayed_D, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -12169,12 +12169,12 @@ module DFFKRNQX1_9TLVT (Q, CK, D, RN, VDD, VNW, VPW, VSS);
 
 	and (int_fwire_d, delayed_D, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -12225,12 +12225,12 @@ module DFFKRNQX2_9TLVT (Q, CK, D, RN, VDD, VNW, VPW, VSS);
 
 	and (int_fwire_d, delayed_D, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -12281,12 +12281,12 @@ module DFFKRNQX4_9TLVT (Q, CK, D, RN, VDD, VNW, VPW, VSS);
 
 	and (int_fwire_d, delayed_D, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -12341,12 +12341,12 @@ module DFFKRSNQX0P5_9TLVT (Q, CK, D, RN, SN, VDD, VNW, VPW, VSS);
 	and (int_fwire_1, delayed_D, delayed_RN);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -12423,12 +12423,12 @@ module DFFKRSNQX1_9TLVT (Q, CK, D, RN, SN, VDD, VNW, VPW, VSS);
 	and (int_fwire_1, delayed_D, delayed_RN);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -12505,12 +12505,12 @@ module DFFKRSNQX2_9TLVT (Q, CK, D, RN, SN, VDD, VNW, VPW, VSS);
 	and (int_fwire_1, delayed_D, delayed_RN);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -12587,12 +12587,12 @@ module DFFKRSNQX4_9TLVT (Q, CK, D, RN, SN, VDD, VNW, VPW, VSS);
 	and (int_fwire_1, delayed_D, delayed_RN);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -12666,12 +12666,12 @@ module DFFKSNQX0P5_9TLVT (Q, CK, D, SN, VDD, VNW, VPW, VSS);
 	not (delayed_SN__bar, delayed_SN);
 	or (int_fwire_d, delayed_D, delayed_SN__bar);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -12728,12 +12728,12 @@ module DFFKSNQX1_9TLVT (Q, CK, D, SN, VDD, VNW, VPW, VSS);
 	not (delayed_SN__bar, delayed_SN);
 	or (int_fwire_d, delayed_D, delayed_SN__bar);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -12790,12 +12790,12 @@ module DFFKSNQX2_9TLVT (Q, CK, D, SN, VDD, VNW, VPW, VSS);
 	not (delayed_SN__bar, delayed_SN);
 	or (int_fwire_d, delayed_D, delayed_SN__bar);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -12852,12 +12852,12 @@ module DFFKSNQX4_9TLVT (Q, CK, D, SN, VDD, VNW, VPW, VSS);
 	not (delayed_SN__bar, delayed_SN);
 	or (int_fwire_d, delayed_D, delayed_SN__bar);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -12913,12 +12913,12 @@ module DFFNQX0P5_9TLVT (Q, CKN, D, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_clk, delayed_CKN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 	specify
@@ -12958,12 +12958,12 @@ module DFFNQX1_9TLVT (Q, CKN, D, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_clk, delayed_CKN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 	specify
@@ -13003,12 +13003,12 @@ module DFFNQX2_9TLVT (Q, CKN, D, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_clk, delayed_CKN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 	specify
@@ -13048,12 +13048,12 @@ module DFFNQX4_9TLVT (Q, CKN, D, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_clk, delayed_CKN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 	specify
@@ -13094,12 +13094,12 @@ module DFFNRNQX0P5_9TLVT (Q, CKN, D, RN, VDD, VNW, VPW, VSS);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r, xcr_0);
+	empyrean_dff_r_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -13159,12 +13159,12 @@ module DFFNRNQX1_9TLVT (Q, CKN, D, RN, VDD, VNW, VPW, VSS);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r, xcr_0);
+	empyrean_dff_r_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -13224,12 +13224,12 @@ module DFFNRNQX2_9TLVT (Q, CKN, D, RN, VDD, VNW, VPW, VSS);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r, xcr_0);
+	empyrean_dff_r_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -13289,12 +13289,12 @@ module DFFNRNQX4_9TLVT (Q, CKN, D, RN, VDD, VNW, VPW, VSS);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r, xcr_0);
+	empyrean_dff_r_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -13355,12 +13355,12 @@ module DFFNRSNQX0P5_9TLVT (Q, CKN, D, RN, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -13448,12 +13448,12 @@ module DFFNRSNQX1_9TLVT (Q, CKN, D, RN, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -13541,12 +13541,12 @@ module DFFNRSNQX2_9TLVT (Q, CKN, D, RN, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -13634,12 +13634,12 @@ module DFFNRSNQX4_9TLVT (Q, CKN, D, RN, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -13726,12 +13726,12 @@ module DFFNSNQX0P5_9TLVT (Q, CKN, D, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, xcr_0);
+	empyrean_dff_s_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -13791,12 +13791,12 @@ module DFFNSNQX1_9TLVT (Q, CKN, D, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, xcr_0);
+	empyrean_dff_s_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -13856,12 +13856,12 @@ module DFFNSNQX2_9TLVT (Q, CKN, D, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, xcr_0);
+	empyrean_dff_s_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -13921,12 +13921,12 @@ module DFFNSNQX4_9TLVT (Q, CKN, D, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, xcr_0);
+	empyrean_dff_s_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -13983,12 +13983,12 @@ module DFFQX0P5_9TLVT (Q, CK, D, VDD, VNW, VPW, VSS);
 	wire VDD__bar, VNW__bar, xcr_0;
 
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 	specify
@@ -14026,12 +14026,12 @@ module DFFQX1_9TLVT (Q, CK, D, VDD, VNW, VPW, VSS);
 	wire VDD__bar, VNW__bar, xcr_0;
 
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 	specify
@@ -14069,12 +14069,12 @@ module DFFQX2_9TLVT (Q, CK, D, VDD, VNW, VPW, VSS);
 	wire VDD__bar, VNW__bar, xcr_0;
 
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 	specify
@@ -14112,12 +14112,12 @@ module DFFQX4_9TLVT (Q, CK, D, VDD, VNW, VPW, VSS);
 	wire VDD__bar, VNW__bar, xcr_0;
 
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 	specify
@@ -14157,12 +14157,12 @@ module DFFRNQX0P5_9TLVT (Q, CK, D, RN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
+	empyrean_dff_r_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -14221,12 +14221,12 @@ module DFFRNQX1_9TLVT (Q, CK, D, RN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
+	empyrean_dff_r_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -14285,12 +14285,12 @@ module DFFRNQX2_9TLVT (Q, CK, D, RN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
+	empyrean_dff_r_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -14349,12 +14349,12 @@ module DFFRNQX4_9TLVT (Q, CK, D, RN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
+	empyrean_dff_r_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -14414,12 +14414,12 @@ module DFFRSNQX0P5_9TLVT (Q, CK, D, RN, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -14506,12 +14506,12 @@ module DFFRSNQX1_9TLVT (Q, CK, D, RN, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -14598,12 +14598,12 @@ module DFFRSNQX2_9TLVT (Q, CK, D, RN, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -14690,12 +14690,12 @@ module DFFRSNQX4_9TLVT (Q, CK, D, RN, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -14781,12 +14781,12 @@ module DFFSNQX0P5_9TLVT (Q, CK, D, SN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, xcr_0);
+	empyrean_dff_s_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -14845,12 +14845,12 @@ module DFFSNQX1_9TLVT (Q, CK, D, SN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, xcr_0);
+	empyrean_dff_s_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -14909,12 +14909,12 @@ module DFFSNQX2_9TLVT (Q, CK, D, SN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, xcr_0);
+	empyrean_dff_s_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -14973,12 +14973,12 @@ module DFFSNQX4_9TLVT (Q, CK, D, SN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, xcr_0);
+	empyrean_dff_s_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -15041,12 +15041,12 @@ module DFFXQX0P5_9TLVT (Q, CK, D0, D1, S, VDD, VNW, VPW, VSS);
 	and (int_fwire_1, delayed_D0, delayed_S);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -15118,12 +15118,12 @@ module DFFXQX1_9TLVT (Q, CK, D0, D1, S, VDD, VNW, VPW, VSS);
 	and (int_fwire_1, delayed_D0, delayed_S);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -15195,12 +15195,12 @@ module DFFXQX2_9TLVT (Q, CK, D0, D1, S, VDD, VNW, VPW, VSS);
 	and (int_fwire_1, delayed_D0, delayed_S);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -15272,12 +15272,12 @@ module DFFXQX4_9TLVT (Q, CK, D0, D1, S, VDD, VNW, VPW, VSS);
 	and (int_fwire_1, delayed_D0, delayed_S);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -15349,12 +15349,12 @@ module EDFFQX0P5_9TLVT (Q, CK, D, E, VDD, VNW, VPW, VSS);
 	and (int_fwire_1, delayed_D, delayed_E);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -15412,12 +15412,12 @@ module EDFFQX1_9TLVT (Q, CK, D, E, VDD, VNW, VPW, VSS);
 	and (int_fwire_1, delayed_D, delayed_E);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -15475,12 +15475,12 @@ module EDFFQX2_9TLVT (Q, CK, D, E, VDD, VNW, VPW, VSS);
 	and (int_fwire_1, delayed_D, delayed_E);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -15538,12 +15538,12 @@ module EDFFQX4_9TLVT (Q, CK, D, E, VDD, VNW, VPW, VSS);
 	and (int_fwire_1, delayed_D, delayed_E);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -15706,7 +15706,7 @@ module GAND2X1_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -15742,7 +15742,7 @@ module GAND2X2_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -15778,7 +15778,7 @@ module GAND2X4_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -15820,7 +15820,7 @@ module GAOI21X1_9TLVT (Y, A0, A1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -15868,7 +15868,7 @@ module GAOI21X2_9TLVT (Y, A0, A1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -15920,7 +15920,7 @@ module GAOI22X1_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -15988,7 +15988,7 @@ module GAOI22X2_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -16055,7 +16055,7 @@ module GAOI31X1_9TLVT (Y, A0, A1, A2, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -16115,7 +16115,7 @@ module GAOI31X2_9TLVT (Y, A0, A1, A2, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -16166,7 +16166,7 @@ module GBUFX1_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -16201,7 +16201,7 @@ module GBUFX2_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -16236,7 +16236,7 @@ module GBUFX4_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -16271,7 +16271,7 @@ module GBUFX8_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -16305,12 +16305,12 @@ module GDFFQX1_9TLVT (Q, CK, D, VDD, VNW, VPW, VSS);
 	wire VDD__bar, VNW__bar, xcr_0;
 
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 	specify
@@ -16350,12 +16350,12 @@ module GDFFRNQX1_9TLVT (Q, CK, D, RN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
+	empyrean_dff_r_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -16414,12 +16414,12 @@ module GDFFSNQX1_9TLVT (Q, CK, D, SN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, xcr_0);
+	empyrean_dff_s_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -16565,7 +16565,7 @@ module GINVX1_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -16600,7 +16600,7 @@ module GINVX2_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -16635,7 +16635,7 @@ module GINVX4_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -16670,7 +16670,7 @@ module GINVX8_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -16703,12 +16703,12 @@ module GLATQX1_9TLVT (Q, CK, D, VDD, VNW, VPW, VSS);
 	wire __PWD_DWN_OUT__Q, int_fwire_IQ, int_fwire_Q;
 	wire VDD__bar, VNW__bar;
 
-	empyrean_latch (int_fwire_IQ, notifier, delayed_CK, delayed_D);
+	empyrean_latch_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 	specify
@@ -16746,12 +16746,12 @@ module GLATRNQX1_9TLVT (Q, CK, D, RN, VDD, VNW, VPW, VSS);
 	wire int_fwire_r, VDD__bar, VNW__bar;
 
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r);
+	empyrean_latch_r_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -16806,12 +16806,12 @@ module GLATSNQX1_9TLVT (Q, CK, D, SN, VDD, VNW, VPW, VSS);
 	wire int_fwire_s, VDD__bar, VNW__bar;
 
 	not (int_fwire_s, delayed_SN);
-	empyrean_latch_s (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s);
+	empyrean_latch_s_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -16871,7 +16871,7 @@ module GMX2X1_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -16921,7 +16921,7 @@ module GMX2X2_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -16973,7 +16973,7 @@ module GMXI2X1_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17025,7 +17025,7 @@ module GMXI2X2_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17073,7 +17073,7 @@ module GNAND2X1_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17111,7 +17111,7 @@ module GNAND2X2_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17149,7 +17149,7 @@ module GNAND2X4_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17189,7 +17189,7 @@ module GNAND3X1_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17230,7 +17230,7 @@ module GNAND3X2_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17271,7 +17271,7 @@ module GNAND3X4_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17310,7 +17310,7 @@ module GNOR2X1_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17348,7 +17348,7 @@ module GNOR2X2_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17386,7 +17386,7 @@ module GNOR2X4_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17426,7 +17426,7 @@ module GNOR3X1_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17467,7 +17467,7 @@ module GNOR3X2_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17508,7 +17508,7 @@ module GNOR3X4_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17550,7 +17550,7 @@ module GOAI21X1_9TLVT (Y, A0, A1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17597,7 +17597,7 @@ module GOAI21X2_9TLVT (Y, A0, A1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17647,7 +17647,7 @@ module GOAI22X1_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17713,7 +17713,7 @@ module GOAI22X2_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17777,7 +17777,7 @@ module GOAI31X1_9TLVT (Y, A0, A1, A2, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17834,7 +17834,7 @@ module GOAI31X2_9TLVT (Y, A0, A1, A2, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17885,7 +17885,7 @@ module GOR2X1_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17921,7 +17921,7 @@ module GOR2X2_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17957,7 +17957,7 @@ module GOR2X4_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -17998,12 +17998,12 @@ module GSDFFQX1_9TLVT (Q, CK, D, SE, SI, VDD, VNW, VPW, VSS);
 	and (int_fwire_1, delayed_D, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -18075,12 +18075,12 @@ module GSDFFRNQX1_9TLVT (Q, CK, D, RN, SE, SI, VDD, VNW, VPW, VSS);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_r, xcr_0);
+	empyrean_dff_r_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -18196,12 +18196,12 @@ module GSDFFSNQX1_9TLVT (Q, CK, D, SE, SI, SN, VDD, VNW, VPW, VSS);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, xcr_0);
+	empyrean_dff_s_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -18348,7 +18348,7 @@ module GXNOR2X1_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -18395,7 +18395,7 @@ module GXNOR2X2_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -18442,7 +18442,7 @@ module GXOR2X1_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -18489,7 +18489,7 @@ module GXOR2X2_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -18531,7 +18531,7 @@ module INVX0P5_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -18566,7 +18566,7 @@ module INVX10_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -18601,7 +18601,7 @@ module INVX12_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -18636,7 +18636,7 @@ module INVX16_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -18671,7 +18671,7 @@ module INVX1_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -18706,7 +18706,7 @@ module INVX24_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -18741,7 +18741,7 @@ module INVX2_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -18776,7 +18776,7 @@ module INVX3_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -18811,7 +18811,7 @@ module INVX4_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -18846,7 +18846,7 @@ module INVX5_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -18881,7 +18881,7 @@ module INVX6_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -18916,7 +18916,7 @@ module INVX8_9TLVT (Y, A, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -18950,12 +18950,12 @@ module LATNQX0P5_9TLVT (Q, CKN, D, VDD, VNW, VPW, VSS);
 	wire int_fwire_Q, VDD__bar, VNW__bar;
 
 	not (int_fwire_clk, delayed_CKN);
-	empyrean_latch (int_fwire_IQ, notifier, int_fwire_clk, delayed_D);
+	empyrean_latch_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 	specify
@@ -18993,12 +18993,12 @@ module LATNQX1_9TLVT (Q, CKN, D, VDD, VNW, VPW, VSS);
 	wire int_fwire_Q, VDD__bar, VNW__bar;
 
 	not (int_fwire_clk, delayed_CKN);
-	empyrean_latch (int_fwire_IQ, notifier, int_fwire_clk, delayed_D);
+	empyrean_latch_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 	specify
@@ -19036,12 +19036,12 @@ module LATNQX2_9TLVT (Q, CKN, D, VDD, VNW, VPW, VSS);
 	wire int_fwire_Q, VDD__bar, VNW__bar;
 
 	not (int_fwire_clk, delayed_CKN);
-	empyrean_latch (int_fwire_IQ, notifier, int_fwire_clk, delayed_D);
+	empyrean_latch_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 	specify
@@ -19079,12 +19079,12 @@ module LATNQX4_9TLVT (Q, CKN, D, VDD, VNW, VPW, VSS);
 	wire int_fwire_Q, VDD__bar, VNW__bar;
 
 	not (int_fwire_clk, delayed_CKN);
-	empyrean_latch (int_fwire_IQ, notifier, int_fwire_clk, delayed_D);
+	empyrean_latch_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 	specify
@@ -19124,12 +19124,12 @@ module LATNRNQX0P5_9TLVT (Q, CKN, D, RN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_r (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r);
+	empyrean_latch_r_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -19186,12 +19186,12 @@ module LATNRNQX1_9TLVT (Q, CKN, D, RN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_r (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r);
+	empyrean_latch_r_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -19248,12 +19248,12 @@ module LATNRNQX2_9TLVT (Q, CKN, D, RN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_r (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r);
+	empyrean_latch_r_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -19310,12 +19310,12 @@ module LATNRNQX4_9TLVT (Q, CKN, D, RN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_r (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r);
+	empyrean_latch_r_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -19373,12 +19373,12 @@ module LATNRSNQX0P5_9TLVT (Q, CKN, D, RN, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_sr_1 (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r);
+	empyrean_latch_sr_1_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -19453,12 +19453,12 @@ module LATNRSNQX1_9TLVT (Q, CKN, D, RN, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_sr_1 (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r);
+	empyrean_latch_sr_1_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -19533,12 +19533,12 @@ module LATNRSNQX2_9TLVT (Q, CKN, D, RN, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_sr_1 (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r);
+	empyrean_latch_sr_1_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -19613,12 +19613,12 @@ module LATNRSNQX4_9TLVT (Q, CKN, D, RN, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_sr_1 (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r);
+	empyrean_latch_sr_1_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -19692,12 +19692,12 @@ module LATNSNQX0P5_9TLVT (Q, CKN, D, SN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
-	empyrean_latch_s (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s);
+	empyrean_latch_s_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -19754,12 +19754,12 @@ module LATNSNQX1_9TLVT (Q, CKN, D, SN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
-	empyrean_latch_s (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s);
+	empyrean_latch_s_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -19816,12 +19816,12 @@ module LATNSNQX2_9TLVT (Q, CKN, D, SN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
-	empyrean_latch_s (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s);
+	empyrean_latch_s_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -19878,12 +19878,12 @@ module LATNSNQX4_9TLVT (Q, CKN, D, SN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
-	empyrean_latch_s (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s);
+	empyrean_latch_s_LVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -19937,12 +19937,12 @@ module LATQX0P5_9TLVT (Q, CK, D, VDD, VNW, VPW, VSS);
 	wire __PWD_DWN_OUT__Q, int_fwire_IQ, int_fwire_Q;
 	wire VDD__bar, VNW__bar;
 
-	empyrean_latch (int_fwire_IQ, notifier, delayed_CK, delayed_D);
+	empyrean_latch_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 	specify
@@ -19979,12 +19979,12 @@ module LATQX1_9TLVT (Q, CK, D, VDD, VNW, VPW, VSS);
 	wire __PWD_DWN_OUT__Q, int_fwire_IQ, int_fwire_Q;
 	wire VDD__bar, VNW__bar;
 
-	empyrean_latch (int_fwire_IQ, notifier, delayed_CK, delayed_D);
+	empyrean_latch_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 	specify
@@ -20021,12 +20021,12 @@ module LATQX2_9TLVT (Q, CK, D, VDD, VNW, VPW, VSS);
 	wire __PWD_DWN_OUT__Q, int_fwire_IQ, int_fwire_Q;
 	wire VDD__bar, VNW__bar;
 
-	empyrean_latch (int_fwire_IQ, notifier, delayed_CK, delayed_D);
+	empyrean_latch_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 	specify
@@ -20063,12 +20063,12 @@ module LATQX4_9TLVT (Q, CK, D, VDD, VNW, VPW, VSS);
 	wire __PWD_DWN_OUT__Q, int_fwire_IQ, int_fwire_Q;
 	wire VDD__bar, VNW__bar;
 
-	empyrean_latch (int_fwire_IQ, notifier, delayed_CK, delayed_D);
+	empyrean_latch_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 	specify
@@ -20106,12 +20106,12 @@ module LATRNQX0P5_9TLVT (Q, CK, D, RN, VDD, VNW, VPW, VSS);
 	wire int_fwire_r, VDD__bar, VNW__bar;
 
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r);
+	empyrean_latch_r_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -20166,12 +20166,12 @@ module LATRNQX1_9TLVT (Q, CK, D, RN, VDD, VNW, VPW, VSS);
 	wire int_fwire_r, VDD__bar, VNW__bar;
 
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r);
+	empyrean_latch_r_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -20226,12 +20226,12 @@ module LATRNQX2_9TLVT (Q, CK, D, RN, VDD, VNW, VPW, VSS);
 	wire int_fwire_r, VDD__bar, VNW__bar;
 
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r);
+	empyrean_latch_r_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -20286,12 +20286,12 @@ module LATRNQX4_9TLVT (Q, CK, D, RN, VDD, VNW, VPW, VSS);
 	wire int_fwire_r, VDD__bar, VNW__bar;
 
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r);
+	empyrean_latch_r_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -20348,12 +20348,12 @@ module LATRSNQX0P5_9TLVT (Q, CK, D, RN, SN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_sr_1 (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r);
+	empyrean_latch_sr_1_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -20429,12 +20429,12 @@ module LATRSNQX1_9TLVT (Q, CK, D, RN, SN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_sr_1 (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r);
+	empyrean_latch_sr_1_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -20510,12 +20510,12 @@ module LATRSNQX2_9TLVT (Q, CK, D, RN, SN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_sr_1 (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r);
+	empyrean_latch_sr_1_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -20591,12 +20591,12 @@ module LATRSNQX4_9TLVT (Q, CK, D, RN, SN, VDD, VNW, VPW, VSS);
 
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_sr_1 (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r);
+	empyrean_latch_sr_1_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -20670,12 +20670,12 @@ module LATSNQX0P5_9TLVT (Q, CK, D, SN, VDD, VNW, VPW, VSS);
 	wire int_fwire_s, VDD__bar, VNW__bar;
 
 	not (int_fwire_s, delayed_SN);
-	empyrean_latch_s (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s);
+	empyrean_latch_s_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -20730,12 +20730,12 @@ module LATSNQX1_9TLVT (Q, CK, D, SN, VDD, VNW, VPW, VSS);
 	wire int_fwire_s, VDD__bar, VNW__bar;
 
 	not (int_fwire_s, delayed_SN);
-	empyrean_latch_s (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s);
+	empyrean_latch_s_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -20790,12 +20790,12 @@ module LATSNQX2_9TLVT (Q, CK, D, SN, VDD, VNW, VPW, VSS);
 	wire int_fwire_s, VDD__bar, VNW__bar;
 
 	not (int_fwire_s, delayed_SN);
-	empyrean_latch_s (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s);
+	empyrean_latch_s_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -20850,12 +20850,12 @@ module LATSNQX4_9TLVT (Q, CK, D, SN, VDD, VNW, VPW, VSS);
 	wire int_fwire_s, VDD__bar, VNW__bar;
 
 	not (int_fwire_s, delayed_SN);
-	empyrean_latch_s (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s);
+	empyrean_latch_s_LVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -20919,7 +20919,7 @@ module MAOI222X0P5_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -20973,7 +20973,7 @@ module MAOI222X1_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -21027,7 +21027,7 @@ module MAOI222X2_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -21081,7 +21081,7 @@ module MAOI222X4_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -21135,7 +21135,7 @@ module MAOI22X0P5_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -21201,7 +21201,7 @@ module MAOI22X1_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -21267,7 +21267,7 @@ module MAOI22X2_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -21333,7 +21333,7 @@ module MAOI22X4_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -21396,7 +21396,7 @@ module MOAI22X0P5_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -21459,7 +21459,7 @@ module MOAI22X1_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -21522,7 +21522,7 @@ module MOAI22X2_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -21585,7 +21585,7 @@ module MOAI22X4_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -21647,7 +21647,7 @@ module MX2X0P5_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -21697,7 +21697,7 @@ module MX2X1_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -21747,7 +21747,7 @@ module MX2X2_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -21797,7 +21797,7 @@ module MX2X3_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -21847,7 +21847,7 @@ module MX2X4_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -21897,7 +21897,7 @@ module MX2X6_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -21947,7 +21947,7 @@ module MX2X8_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -21999,7 +21999,7 @@ module MX3X0P5_9TLVT (Y, A, B, C, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -22095,7 +22095,7 @@ module MX3X1_9TLVT (Y, A, B, C, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -22191,7 +22191,7 @@ module MX3X2_9TLVT (Y, A, B, C, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -22287,7 +22287,7 @@ module MX3X3_9TLVT (Y, A, B, C, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -22383,7 +22383,7 @@ module MX3X4_9TLVT (Y, A, B, C, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -22479,7 +22479,7 @@ module MX3X6_9TLVT (Y, A, B, C, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -22575,7 +22575,7 @@ module MX3X8_9TLVT (Y, A, B, C, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -22673,7 +22673,7 @@ module MX4X0P5_9TLVT (Y, A, B, C, D, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -22843,7 +22843,7 @@ module MX4X1_9TLVT (Y, A, B, C, D, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -23013,7 +23013,7 @@ module MX4X2_9TLVT (Y, A, B, C, D, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -23183,7 +23183,7 @@ module MX4X3_9TLVT (Y, A, B, C, D, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -23353,7 +23353,7 @@ module MX4X4_9TLVT (Y, A, B, C, D, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -23523,7 +23523,7 @@ module MX4X6_9TLVT (Y, A, B, C, D, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -23693,7 +23693,7 @@ module MX4X8_9TLVT (Y, A, B, C, D, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -23861,7 +23861,7 @@ module MXI2X0P5_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -23913,7 +23913,7 @@ module MXI2X1_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -23965,7 +23965,7 @@ module MXI2X2_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -24017,7 +24017,7 @@ module MXI2X3_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -24069,7 +24069,7 @@ module MXI2X4_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -24121,7 +24121,7 @@ module MXI2X6_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -24173,7 +24173,7 @@ module MXI2X8_9TLVT (Y, A, B, S, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -24229,7 +24229,7 @@ module MXI3X0P5_9TLVT (Y, A, B, C, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -24329,7 +24329,7 @@ module MXI3X1_9TLVT (Y, A, B, C, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -24429,7 +24429,7 @@ module MXI3X2_9TLVT (Y, A, B, C, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -24529,7 +24529,7 @@ module MXI3X3_9TLVT (Y, A, B, C, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -24629,7 +24629,7 @@ module MXI3X4_9TLVT (Y, A, B, C, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -24729,7 +24729,7 @@ module MXI3X6_9TLVT (Y, A, B, C, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -24829,7 +24829,7 @@ module MXI3X8_9TLVT (Y, A, B, C, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -24932,7 +24932,7 @@ module MXI4X0P5_9TLVT (Y, A, B, C, D, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -25107,7 +25107,7 @@ module MXI4X1_9TLVT (Y, A, B, C, D, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -25282,7 +25282,7 @@ module MXI4X2_9TLVT (Y, A, B, C, D, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -25457,7 +25457,7 @@ module MXI4X3_9TLVT (Y, A, B, C, D, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -25632,7 +25632,7 @@ module MXI4X4_9TLVT (Y, A, B, C, D, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -25807,7 +25807,7 @@ module MXI4X6_9TLVT (Y, A, B, C, D, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -25982,7 +25982,7 @@ module MXI4X8_9TLVT (Y, A, B, C, D, S0, S1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26145,7 +26145,7 @@ module NAND2BX0P5_9TLVT (Y, AN, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26182,7 +26182,7 @@ module NAND2BX1_9TLVT (Y, AN, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26219,7 +26219,7 @@ module NAND2BX2_9TLVT (Y, AN, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26256,7 +26256,7 @@ module NAND2BX3_9TLVT (Y, AN, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26293,7 +26293,7 @@ module NAND2BX4_9TLVT (Y, AN, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26330,7 +26330,7 @@ module NAND2BX6_9TLVT (Y, AN, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26367,7 +26367,7 @@ module NAND2BX8_9TLVT (Y, AN, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26405,7 +26405,7 @@ module NAND2X0P5_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26443,7 +26443,7 @@ module NAND2X1_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26481,7 +26481,7 @@ module NAND2X2_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26519,7 +26519,7 @@ module NAND2X3_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26557,7 +26557,7 @@ module NAND2X4_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26595,7 +26595,7 @@ module NAND2X6_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26633,7 +26633,7 @@ module NAND2X8_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26670,7 +26670,7 @@ module NAND3BBX0P5_9TLVT (Y, AN, BN, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26708,7 +26708,7 @@ module NAND3BBX1_9TLVT (Y, AN, BN, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26746,7 +26746,7 @@ module NAND3BBX2_9TLVT (Y, AN, BN, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26784,7 +26784,7 @@ module NAND3BBX3_9TLVT (Y, AN, BN, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26822,7 +26822,7 @@ module NAND3BBX4_9TLVT (Y, AN, BN, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26860,7 +26860,7 @@ module NAND3BBX6_9TLVT (Y, AN, BN, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26898,7 +26898,7 @@ module NAND3BBX8_9TLVT (Y, AN, BN, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26937,7 +26937,7 @@ module NAND3BX0P5_9TLVT (Y, AN, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -26976,7 +26976,7 @@ module NAND3BX1_9TLVT (Y, AN, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27015,7 +27015,7 @@ module NAND3BX2_9TLVT (Y, AN, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27054,7 +27054,7 @@ module NAND3BX3_9TLVT (Y, AN, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27093,7 +27093,7 @@ module NAND3BX4_9TLVT (Y, AN, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27132,7 +27132,7 @@ module NAND3BX6_9TLVT (Y, AN, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27171,7 +27171,7 @@ module NAND3BX8_9TLVT (Y, AN, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27212,7 +27212,7 @@ module NAND3X0P5_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27253,7 +27253,7 @@ module NAND3X1_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27294,7 +27294,7 @@ module NAND3X2_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27335,7 +27335,7 @@ module NAND3X3_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27376,7 +27376,7 @@ module NAND3X4_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27417,7 +27417,7 @@ module NAND3X6_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27458,7 +27458,7 @@ module NAND3X8_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27497,7 +27497,7 @@ module NAND4BBX0P5_9TLVT (Y, AN, BN, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27537,7 +27537,7 @@ module NAND4BBX1_9TLVT (Y, AN, BN, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27577,7 +27577,7 @@ module NAND4BBX2_9TLVT (Y, AN, BN, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27617,7 +27617,7 @@ module NAND4BBX3_9TLVT (Y, AN, BN, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27657,7 +27657,7 @@ module NAND4BBX4_9TLVT (Y, AN, BN, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27697,7 +27697,7 @@ module NAND4BBX6_9TLVT (Y, AN, BN, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27737,7 +27737,7 @@ module NAND4BBX8_9TLVT (Y, AN, BN, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27779,7 +27779,7 @@ module NAND4BX0P5_9TLVT (Y, AN, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27821,7 +27821,7 @@ module NAND4BX1_9TLVT (Y, AN, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27863,7 +27863,7 @@ module NAND4BX2_9TLVT (Y, AN, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27905,7 +27905,7 @@ module NAND4BX3_9TLVT (Y, AN, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27947,7 +27947,7 @@ module NAND4BX4_9TLVT (Y, AN, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -27989,7 +27989,7 @@ module NAND4BX6_9TLVT (Y, AN, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28031,7 +28031,7 @@ module NAND4BX8_9TLVT (Y, AN, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28074,7 +28074,7 @@ module NAND4X0P5_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28117,7 +28117,7 @@ module NAND4X1_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28160,7 +28160,7 @@ module NAND4X2_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28203,7 +28203,7 @@ module NAND4X3_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28246,7 +28246,7 @@ module NAND4X4_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28289,7 +28289,7 @@ module NAND4X6_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28332,7 +28332,7 @@ module NAND4X8_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28371,7 +28371,7 @@ module NOR2BX0P5_9TLVT (Y, AN, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28408,7 +28408,7 @@ module NOR2BX1_9TLVT (Y, AN, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28445,7 +28445,7 @@ module NOR2BX2_9TLVT (Y, AN, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28482,7 +28482,7 @@ module NOR2BX3_9TLVT (Y, AN, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28519,7 +28519,7 @@ module NOR2BX4_9TLVT (Y, AN, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28556,7 +28556,7 @@ module NOR2BX6_9TLVT (Y, AN, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28593,7 +28593,7 @@ module NOR2BX8_9TLVT (Y, AN, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28631,7 +28631,7 @@ module NOR2X0P5_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28669,7 +28669,7 @@ module NOR2X1_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28707,7 +28707,7 @@ module NOR2X2_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28745,7 +28745,7 @@ module NOR2X3_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28783,7 +28783,7 @@ module NOR2X4_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28821,7 +28821,7 @@ module NOR2X6_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28859,7 +28859,7 @@ module NOR2X8_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28896,7 +28896,7 @@ module NOR3BBX0P5_9TLVT (Y, AN, BN, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28934,7 +28934,7 @@ module NOR3BBX1_9TLVT (Y, AN, BN, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -28972,7 +28972,7 @@ module NOR3BBX2_9TLVT (Y, AN, BN, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29010,7 +29010,7 @@ module NOR3BBX3_9TLVT (Y, AN, BN, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29048,7 +29048,7 @@ module NOR3BBX4_9TLVT (Y, AN, BN, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29086,7 +29086,7 @@ module NOR3BBX6_9TLVT (Y, AN, BN, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29124,7 +29124,7 @@ module NOR3BBX8_9TLVT (Y, AN, BN, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29163,7 +29163,7 @@ module NOR3BX0P5_9TLVT (Y, AN, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29202,7 +29202,7 @@ module NOR3BX1_9TLVT (Y, AN, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29241,7 +29241,7 @@ module NOR3BX2_9TLVT (Y, AN, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29280,7 +29280,7 @@ module NOR3BX3_9TLVT (Y, AN, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29319,7 +29319,7 @@ module NOR3BX4_9TLVT (Y, AN, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29358,7 +29358,7 @@ module NOR3BX6_9TLVT (Y, AN, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29397,7 +29397,7 @@ module NOR3BX8_9TLVT (Y, AN, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29438,7 +29438,7 @@ module NOR3X0P5_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29479,7 +29479,7 @@ module NOR3X1_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29520,7 +29520,7 @@ module NOR3X2_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29561,7 +29561,7 @@ module NOR3X3_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29602,7 +29602,7 @@ module NOR3X4_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29643,7 +29643,7 @@ module NOR3X6_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29684,7 +29684,7 @@ module NOR3X8_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29723,7 +29723,7 @@ module NOR4BBX0P5_9TLVT (Y, AN, BN, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29763,7 +29763,7 @@ module NOR4BBX1_9TLVT (Y, AN, BN, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29803,7 +29803,7 @@ module NOR4BBX2_9TLVT (Y, AN, BN, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29843,7 +29843,7 @@ module NOR4BBX3_9TLVT (Y, AN, BN, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29883,7 +29883,7 @@ module NOR4BBX4_9TLVT (Y, AN, BN, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29923,7 +29923,7 @@ module NOR4BBX6_9TLVT (Y, AN, BN, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -29963,7 +29963,7 @@ module NOR4BBX8_9TLVT (Y, AN, BN, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30005,7 +30005,7 @@ module NOR4BX0P5_9TLVT (Y, AN, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30047,7 +30047,7 @@ module NOR4BX1_9TLVT (Y, AN, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30089,7 +30089,7 @@ module NOR4BX2_9TLVT (Y, AN, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30131,7 +30131,7 @@ module NOR4BX3_9TLVT (Y, AN, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30173,7 +30173,7 @@ module NOR4BX4_9TLVT (Y, AN, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30215,7 +30215,7 @@ module NOR4BX6_9TLVT (Y, AN, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30257,7 +30257,7 @@ module NOR4BX8_9TLVT (Y, AN, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30300,7 +30300,7 @@ module NOR4X0P5_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30343,7 +30343,7 @@ module NOR4X1_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30386,7 +30386,7 @@ module NOR4X2_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30429,7 +30429,7 @@ module NOR4X3_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30472,7 +30472,7 @@ module NOR4X4_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30515,7 +30515,7 @@ module NOR4X6_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30558,7 +30558,7 @@ module NOR4X8_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30598,7 +30598,7 @@ module OA211X0P5_9TLVT (Y, A0, A1, B0, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30648,7 +30648,7 @@ module OA211X1_9TLVT (Y, A0, A1, B0, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30698,7 +30698,7 @@ module OA211X2_9TLVT (Y, A0, A1, B0, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30748,7 +30748,7 @@ module OA211X4_9TLVT (Y, A0, A1, B0, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30798,7 +30798,7 @@ module OA21X0P5_9TLVT (Y, A0, A1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30842,7 +30842,7 @@ module OA21X1_9TLVT (Y, A0, A1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30886,7 +30886,7 @@ module OA21X2_9TLVT (Y, A0, A1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30930,7 +30930,7 @@ module OA21X4_9TLVT (Y, A0, A1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -30977,7 +30977,7 @@ module OA221X0P5_9TLVT (Y, A0, A1, B0, B1, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -31058,7 +31058,7 @@ module OA221X1_9TLVT (Y, A0, A1, B0, B1, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -31139,7 +31139,7 @@ module OA221X2_9TLVT (Y, A0, A1, B0, B1, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -31220,7 +31220,7 @@ module OA221X4_9TLVT (Y, A0, A1, B0, B1, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -31306,7 +31306,7 @@ module OA222X0P5_9TLVT (Y, A0, A1, B0, B1, C0, C1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -31458,7 +31458,7 @@ module OA222X1_9TLVT (Y, A0, A1, B0, B1, C0, C1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -31610,7 +31610,7 @@ module OA222X2_9TLVT (Y, A0, A1, B0, B1, C0, C1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -31762,7 +31762,7 @@ module OA222X4_9TLVT (Y, A0, A1, B0, B1, C0, C1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -31909,7 +31909,7 @@ module OA22X0P5_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -31972,7 +31972,7 @@ module OA22X1_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -32035,7 +32035,7 @@ module OA22X2_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -32098,7 +32098,7 @@ module OA22X4_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -32160,7 +32160,7 @@ module OA31X0P5_9TLVT (Y, A0, A1, A2, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -32215,7 +32215,7 @@ module OA31X1_9TLVT (Y, A0, A1, A2, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -32270,7 +32270,7 @@ module OA31X2_9TLVT (Y, A0, A1, A2, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -32325,7 +32325,7 @@ module OA31X4_9TLVT (Y, A0, A1, A2, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -32384,7 +32384,7 @@ module OA32X0P5_9TLVT (Y, A0, A1, A2, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -32472,7 +32472,7 @@ module OA32X1_9TLVT (Y, A0, A1, A2, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -32560,7 +32560,7 @@ module OA32X2_9TLVT (Y, A0, A1, A2, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -32648,7 +32648,7 @@ module OA32X4_9TLVT (Y, A0, A1, A2, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -32740,7 +32740,7 @@ module OA33X0P5_9TLVT (Y, A0, A1, A2, B0, B1, B2, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -32870,7 +32870,7 @@ module OA33X1_9TLVT (Y, A0, A1, A2, B0, B1, B2, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -33000,7 +33000,7 @@ module OA33X2_9TLVT (Y, A0, A1, A2, B0, B1, B2, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -33130,7 +33130,7 @@ module OA33X4_9TLVT (Y, A0, A1, A2, B0, B1, B2, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -33254,7 +33254,7 @@ module OAI211X0P5_9TLVT (Y, A0, A1, B0, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -33308,7 +33308,7 @@ module OAI211X1_9TLVT (Y, A0, A1, B0, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -33362,7 +33362,7 @@ module OAI211X2_9TLVT (Y, A0, A1, B0, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -33416,7 +33416,7 @@ module OAI211X4_9TLVT (Y, A0, A1, B0, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -33466,7 +33466,7 @@ module OAI21BBX0P5_9TLVT (Y, AN0, AN1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -33510,7 +33510,7 @@ module OAI21BBX1_9TLVT (Y, AN0, AN1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -33554,7 +33554,7 @@ module OAI21BBX2_9TLVT (Y, AN0, AN1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -33598,7 +33598,7 @@ module OAI21BBX4_9TLVT (Y, AN0, AN1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -33645,7 +33645,7 @@ module OAI21X0P5_9TLVT (Y, A0, A1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -33692,7 +33692,7 @@ module OAI21X1_9TLVT (Y, A0, A1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -33739,7 +33739,7 @@ module OAI21X2_9TLVT (Y, A0, A1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -33786,7 +33786,7 @@ module OAI21X4_9TLVT (Y, A0, A1, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -33837,7 +33837,7 @@ module OAI221X0P5_9TLVT (Y, A0, A1, B0, B1, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -33922,7 +33922,7 @@ module OAI221X1_9TLVT (Y, A0, A1, B0, B1, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -34007,7 +34007,7 @@ module OAI221X2_9TLVT (Y, A0, A1, B0, B1, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -34092,7 +34092,7 @@ module OAI221X4_9TLVT (Y, A0, A1, B0, B1, C0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -34180,7 +34180,7 @@ module OAI222X0P5_9TLVT (Y, A0, A1, B0, B1, C0, C1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -34334,7 +34334,7 @@ module OAI222X1_9TLVT (Y, A0, A1, B0, B1, C0, C1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -34488,7 +34488,7 @@ module OAI222X2_9TLVT (Y, A0, A1, B0, B1, C0, C1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -34642,7 +34642,7 @@ module OAI222X4_9TLVT (Y, A0, A1, B0, B1, C0, C1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -34789,7 +34789,7 @@ module OAI22BBX0P5_9TLVT (Y, AN0, AN1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -34852,7 +34852,7 @@ module OAI22BBX1_9TLVT (Y, AN0, AN1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -34915,7 +34915,7 @@ module OAI22BBX2_9TLVT (Y, AN0, AN1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -34978,7 +34978,7 @@ module OAI22BBX4_9TLVT (Y, AN0, AN1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -35044,7 +35044,7 @@ module OAI22X0P5_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -35110,7 +35110,7 @@ module OAI22X1_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -35176,7 +35176,7 @@ module OAI22X2_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -35242,7 +35242,7 @@ module OAI22X4_9TLVT (Y, A0, A1, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -35306,7 +35306,7 @@ module OAI31X0P5_9TLVT (Y, A0, A1, A2, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -35363,7 +35363,7 @@ module OAI31X1_9TLVT (Y, A0, A1, A2, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -35420,7 +35420,7 @@ module OAI31X2_9TLVT (Y, A0, A1, A2, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -35477,7 +35477,7 @@ module OAI31X4_9TLVT (Y, A0, A1, A2, B0, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -35537,7 +35537,7 @@ module OAI32X0P5_9TLVT (Y, A0, A1, A2, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -35626,7 +35626,7 @@ module OAI32X1_9TLVT (Y, A0, A1, A2, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -35715,7 +35715,7 @@ module OAI32X2_9TLVT (Y, A0, A1, A2, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -35804,7 +35804,7 @@ module OAI32X4_9TLVT (Y, A0, A1, A2, B0, B1, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -35894,7 +35894,7 @@ module OAI33X0P5_9TLVT (Y, A0, A1, A2, B0, B1, B2, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -36022,7 +36022,7 @@ module OAI33X1_9TLVT (Y, A0, A1, A2, B0, B1, B2, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -36150,7 +36150,7 @@ module OAI33X2_9TLVT (Y, A0, A1, A2, B0, B1, B2, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -36278,7 +36278,7 @@ module OAI33X4_9TLVT (Y, A0, A1, A2, B0, B1, B2, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -36396,7 +36396,7 @@ module OR2X0P5_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -36432,7 +36432,7 @@ module OR2X1_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -36468,7 +36468,7 @@ module OR2X2_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -36504,7 +36504,7 @@ module OR2X3_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -36540,7 +36540,7 @@ module OR2X4_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -36576,7 +36576,7 @@ module OR2X6_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -36612,7 +36612,7 @@ module OR2X8_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -36648,7 +36648,7 @@ module OR3X0P5_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -36685,7 +36685,7 @@ module OR3X1_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -36722,7 +36722,7 @@ module OR3X2_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -36759,7 +36759,7 @@ module OR3X3_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -36796,7 +36796,7 @@ module OR3X4_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -36833,7 +36833,7 @@ module OR3X6_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -36870,7 +36870,7 @@ module OR3X8_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -36907,7 +36907,7 @@ module OR4X0P5_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -36945,7 +36945,7 @@ module OR4X1_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -36983,7 +36983,7 @@ module OR4X2_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -37021,7 +37021,7 @@ module OR4X3_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -37059,7 +37059,7 @@ module OR4X4_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -37097,7 +37097,7 @@ module OR4X6_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -37135,7 +37135,7 @@ module OR4X8_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -37178,12 +37178,12 @@ module SDFFKRNQX0P5_9TLVT (Q, CK, D, RN, SE, SI, VDD, VNW, VPW, VSS);
 	and (int_fwire_1, delayed_D, delayed_RN, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -37277,12 +37277,12 @@ module SDFFKRNQX1_9TLVT (Q, CK, D, RN, SE, SI, VDD, VNW, VPW, VSS);
 	and (int_fwire_1, delayed_D, delayed_RN, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -37376,12 +37376,12 @@ module SDFFKRNQX2_9TLVT (Q, CK, D, RN, SE, SI, VDD, VNW, VPW, VSS);
 	and (int_fwire_1, delayed_D, delayed_RN, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -37475,12 +37475,12 @@ module SDFFKRNQX4_9TLVT (Q, CK, D, RN, SE, SI, VDD, VNW, VPW, VSS);
 	and (int_fwire_1, delayed_D, delayed_RN, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -37576,12 +37576,12 @@ module SDFFKRSNQX0P5_9TLVT (Q, CK, D, RN, SE, SI, SN, VDD, VNW, VPW, VSS);
 	and (int_fwire_2, delayed_D, delayed_RN, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -37725,12 +37725,12 @@ module SDFFKRSNQX1_9TLVT (Q, CK, D, RN, SE, SI, SN, VDD, VNW, VPW, VSS);
 	and (int_fwire_2, delayed_D, delayed_RN, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -37874,12 +37874,12 @@ module SDFFKRSNQX2_9TLVT (Q, CK, D, RN, SE, SI, SN, VDD, VNW, VPW, VSS);
 	and (int_fwire_2, delayed_D, delayed_RN, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -38023,12 +38023,12 @@ module SDFFKRSNQX4_9TLVT (Q, CK, D, RN, SE, SI, SN, VDD, VNW, VPW, VSS);
 	and (int_fwire_2, delayed_D, delayed_RN, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -38172,12 +38172,12 @@ module SDFFKSNQX0P5_9TLVT (Q, CK, D, SE, SI, SN, VDD, VNW, VPW, VSS);
 	and (int_fwire_2, delayed_D, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -38273,12 +38273,12 @@ module SDFFKSNQX1_9TLVT (Q, CK, D, SE, SI, SN, VDD, VNW, VPW, VSS);
 	and (int_fwire_2, delayed_D, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -38374,12 +38374,12 @@ module SDFFKSNQX2_9TLVT (Q, CK, D, SE, SI, SN, VDD, VNW, VPW, VSS);
 	and (int_fwire_2, delayed_D, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -38475,12 +38475,12 @@ module SDFFKSNQX4_9TLVT (Q, CK, D, SE, SI, SN, VDD, VNW, VPW, VSS);
 	and (int_fwire_2, delayed_D, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -38575,12 +38575,12 @@ module SDFFNQX0P5_9TLVT (Q, CKN, D, SE, SI, VDD, VNW, VPW, VSS);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_clk, delayed_CKN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -38652,12 +38652,12 @@ module SDFFNQX1_9TLVT (Q, CKN, D, SE, SI, VDD, VNW, VPW, VSS);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_clk, delayed_CKN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -38729,12 +38729,12 @@ module SDFFNQX2_9TLVT (Q, CKN, D, SE, SI, VDD, VNW, VPW, VSS);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_clk, delayed_CKN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -38806,12 +38806,12 @@ module SDFFNQX4_9TLVT (Q, CKN, D, SE, SI, VDD, VNW, VPW, VSS);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_clk, delayed_CKN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -38884,12 +38884,12 @@ module SDFFNRNQX0P5_9TLVT (Q, CKN, D, RN, SE, SI, VDD, VNW, VPW, VSS);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_r, xcr_0);
+	empyrean_dff_r_LVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -39006,12 +39006,12 @@ module SDFFNRNQX1_9TLVT (Q, CKN, D, RN, SE, SI, VDD, VNW, VPW, VSS);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_r, xcr_0);
+	empyrean_dff_r_LVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -39128,12 +39128,12 @@ module SDFFNRNQX2_9TLVT (Q, CKN, D, RN, SE, SI, VDD, VNW, VPW, VSS);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_r, xcr_0);
+	empyrean_dff_r_LVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -39250,12 +39250,12 @@ module SDFFNRNQX4_9TLVT (Q, CKN, D, RN, SE, SI, VDD, VNW, VPW, VSS);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_r, xcr_0);
+	empyrean_dff_r_LVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -39374,12 +39374,12 @@ module SDFFNRSNQX0P5_9TLVT (Q, CKN, D, RN, SE, SI, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_LVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -39579,12 +39579,12 @@ module SDFFNRSNQX1_9TLVT (Q, CKN, D, RN, SE, SI, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_LVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -39784,12 +39784,12 @@ module SDFFNRSNQX2_9TLVT (Q, CKN, D, RN, SE, SI, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_LVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -39989,12 +39989,12 @@ module SDFFNRSNQX4_9TLVT (Q, CKN, D, RN, SE, SI, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_LVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -40192,12 +40192,12 @@ module SDFFNSNQX0P5_9TLVT (Q, CKN, D, SE, SI, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, xcr_0);
+	empyrean_dff_s_LVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -40314,12 +40314,12 @@ module SDFFNSNQX1_9TLVT (Q, CKN, D, SE, SI, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, xcr_0);
+	empyrean_dff_s_LVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -40436,12 +40436,12 @@ module SDFFNSNQX2_9TLVT (Q, CKN, D, SE, SI, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, xcr_0);
+	empyrean_dff_s_LVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -40558,12 +40558,12 @@ module SDFFNSNQX4_9TLVT (Q, CKN, D, SE, SI, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, xcr_0);
+	empyrean_dff_s_LVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -40678,12 +40678,12 @@ module SDFFQX0P5_9TLVT (Q, CK, D, SE, SI, VDD, VNW, VPW, VSS);
 	and (int_fwire_1, delayed_D, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -40755,12 +40755,12 @@ module SDFFQX1_9TLVT (Q, CK, D, SE, SI, VDD, VNW, VPW, VSS);
 	and (int_fwire_1, delayed_D, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -40832,12 +40832,12 @@ module SDFFQX2_9TLVT (Q, CK, D, SE, SI, VDD, VNW, VPW, VSS);
 	and (int_fwire_1, delayed_D, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -40909,12 +40909,12 @@ module SDFFQX4_9TLVT (Q, CK, D, SE, SI, VDD, VNW, VPW, VSS);
 	and (int_fwire_1, delayed_D, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -40987,12 +40987,12 @@ module SDFFRNQX0P5_9TLVT (Q, CK, D, RN, SE, SI, VDD, VNW, VPW, VSS);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_r, xcr_0);
+	empyrean_dff_r_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -41108,12 +41108,12 @@ module SDFFRNQX1_9TLVT (Q, CK, D, RN, SE, SI, VDD, VNW, VPW, VSS);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_r, xcr_0);
+	empyrean_dff_r_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -41229,12 +41229,12 @@ module SDFFRNQX2_9TLVT (Q, CK, D, RN, SE, SI, VDD, VNW, VPW, VSS);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_r, xcr_0);
+	empyrean_dff_r_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -41350,12 +41350,12 @@ module SDFFRNQX4_9TLVT (Q, CK, D, RN, SE, SI, VDD, VNW, VPW, VSS);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_r, xcr_0);
+	empyrean_dff_r_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -41472,12 +41472,12 @@ module SDFFRSNQX0P5_9TLVT (Q, CK, D, RN, SE, SI, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -41691,12 +41691,12 @@ module SDFFRSNQX1_9TLVT (Q, CK, D, RN, SE, SI, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -41910,12 +41910,12 @@ module SDFFRSNQX2_9TLVT (Q, CK, D, RN, SE, SI, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -42129,12 +42129,12 @@ module SDFFRSNQX4_9TLVT (Q, CK, D, RN, SE, SI, SN, VDD, VNW, VPW, VSS);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -42347,12 +42347,12 @@ module SDFFSNQX0P5_9TLVT (Q, CK, D, SE, SI, SN, VDD, VNW, VPW, VSS);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, xcr_0);
+	empyrean_dff_s_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -42468,12 +42468,12 @@ module SDFFSNQX1_9TLVT (Q, CK, D, SE, SI, SN, VDD, VNW, VPW, VSS);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, xcr_0);
+	empyrean_dff_s_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -42589,12 +42589,12 @@ module SDFFSNQX2_9TLVT (Q, CK, D, SE, SI, SN, VDD, VNW, VPW, VSS);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, xcr_0);
+	empyrean_dff_s_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -42710,12 +42710,12 @@ module SDFFSNQX4_9TLVT (Q, CK, D, SE, SI, SN, VDD, VNW, VPW, VSS);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, xcr_0);
+	empyrean_dff_s_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -42832,12 +42832,12 @@ module SDFFXQX0P5_9TLVT (Q, CK, D0, D1, S, SE, SI, VDD, VNW, VPW, VSS);
 	and (int_fwire_2, delayed_D0, delayed_S, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -42987,12 +42987,12 @@ module SDFFXQX1_9TLVT (Q, CK, D0, D1, S, SE, SI, VDD, VNW, VPW, VSS);
 	and (int_fwire_2, delayed_D0, delayed_S, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -43142,12 +43142,12 @@ module SDFFXQX2_9TLVT (Q, CK, D0, D1, S, SE, SI, VDD, VNW, VPW, VSS);
 	and (int_fwire_2, delayed_D0, delayed_S, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -43297,12 +43297,12 @@ module SDFFXQX4_9TLVT (Q, CK, D0, D1, S, SE, SI, VDD, VNW, VPW, VSS);
 	and (int_fwire_2, delayed_D0, delayed_S, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -43452,12 +43452,12 @@ module SEDFFQX0P5_9TLVT (Q, CK, D, E, SE, SI, VDD, VNW, VPW, VSS);
 	and (int_fwire_2, delayed_D, delayed_E, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -43566,12 +43566,12 @@ module SEDFFQX1_9TLVT (Q, CK, D, E, SE, SI, VDD, VNW, VPW, VSS);
 	and (int_fwire_2, delayed_D, delayed_E, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -43680,12 +43680,12 @@ module SEDFFQX2_9TLVT (Q, CK, D, E, SE, SI, VDD, VNW, VPW, VSS);
 	and (int_fwire_2, delayed_D, delayed_E, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -43794,12 +43794,12 @@ module SEDFFQX4_9TLVT (Q, CK, D, E, SE, SI, VDD, VNW, VPW, VSS);
 	and (int_fwire_2, delayed_D, delayed_E, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_LVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (int_fwire_Q, int_fwire_IQ);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Q, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
+	empyrean_power_down_LVT (Q, int_fwire_Q, __PWD_DWN_OUT__Q);
 
 	// Timing
 
@@ -43923,7 +43923,7 @@ module TBUFX0P5_9TLVT (Y, A, OE, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -43959,7 +43959,7 @@ module TBUFX1_9TLVT (Y, A, OE, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -43995,7 +43995,7 @@ module TBUFX2_9TLVT (Y, A, OE, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -44031,7 +44031,7 @@ module TBUFX3_9TLVT (Y, A, OE, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -44067,7 +44067,7 @@ module TBUFX4_9TLVT (Y, A, OE, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -44103,7 +44103,7 @@ module TBUFX5_9TLVT (Y, A, OE, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -44139,7 +44139,7 @@ module TBUFX6_9TLVT (Y, A, OE, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -44175,7 +44175,7 @@ module TBUFX8_9TLVT (Y, A, OE, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -44248,7 +44248,7 @@ module XNOR2X0P5_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -44295,7 +44295,7 @@ module XNOR2X1_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -44342,7 +44342,7 @@ module XNOR2X2_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -44389,7 +44389,7 @@ module XNOR2X4_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -44436,7 +44436,7 @@ module XNOR2X8_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -44487,7 +44487,7 @@ module XNOR3X0P5_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -44554,7 +44554,7 @@ module XNOR3X1_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -44621,7 +44621,7 @@ module XNOR3X2_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -44688,7 +44688,7 @@ module XNOR3X4_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -44755,7 +44755,7 @@ module XNOR3X8_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -44829,7 +44829,7 @@ module XNOR4X0P5_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -44943,7 +44943,7 @@ module XNOR4X1_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -45057,7 +45057,7 @@ module XNOR4X2_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -45171,7 +45171,7 @@ module XNOR4X4_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -45274,7 +45274,7 @@ module XOR2X0P5_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -45321,7 +45321,7 @@ module XOR2X1_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -45368,7 +45368,7 @@ module XOR2X2_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -45415,7 +45415,7 @@ module XOR2X4_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -45462,7 +45462,7 @@ module XOR2X8_9TLVT (Y, A, B, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -45513,7 +45513,7 @@ module XOR3X0P5_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -45580,7 +45580,7 @@ module XOR3X1_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -45647,7 +45647,7 @@ module XOR3X2_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -45714,7 +45714,7 @@ module XOR3X4_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -45781,7 +45781,7 @@ module XOR3X8_9TLVT (Y, A, B, C, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -45855,7 +45855,7 @@ module XOR4X0P5_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -45969,7 +45969,7 @@ module XOR4X1_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -46083,7 +46083,7 @@ module XOR4X2_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -46197,7 +46197,7 @@ module XOR4X4_9TLVT (Y, A, B, C, D, VDD, VNW, VPW, VSS);
 	not (VNW__bar, VNW);
 	not (VDD__bar, VDD);
 	or (__PWD_DWN_OUT__Y, VDD__bar, VSS, VNW__bar, VPW);
-	empyrean_power_down (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
+	empyrean_power_down_LVT (Y, int_fwire_Y, __PWD_DWN_OUT__Y);
 
 	// Timing
 	specify
@@ -46270,7 +46270,7 @@ endmodule
 `endcelldefine
 
 
-primitive empyrean_power_down (o, o_in, pwr_dn);
+primitive empyrean_power_down_LVT (o, o_in, pwr_dn);
 	output o;
 	input o_in, pwr_dn;
 
@@ -46282,7 +46282,7 @@ primitive empyrean_power_down (o, o_in, pwr_dn);
 		? x : x;
 	endtable
 endprimitive
-primitive empyrean_latch (q, v, clk, d);
+primitive empyrean_latch_LVT (q, v, clk, d);
 	output q;
 	reg q;
 	input v, clk, d;
@@ -46298,7 +46298,7 @@ primitive empyrean_latch (q, v, clk, d);
 endprimitive
 
 
-primitive empyrean_dff (q, v, clk, d, xcr);
+primitive empyrean_dff_LVT (q, v, clk, d, xcr);
 	output q;
 	reg q;
 	input v, clk, d, xcr;
@@ -46323,7 +46323,7 @@ primitive empyrean_dff (q, v, clk, d, xcr);
 endprimitive
 
 
-primitive empyrean_dff_r (q, v, clk, d, r, xcr);
+primitive empyrean_dff_r_LVT (q, v, clk, d, r, xcr);
 	output q;
 	reg q;
 	input v, clk, d, r, xcr;
@@ -46355,7 +46355,7 @@ primitive empyrean_dff_r (q, v, clk, d, r, xcr);
 endprimitive
 
 
-primitive empyrean_dff_s (q, v, clk, d, s, xcr);
+primitive empyrean_dff_s_LVT (q, v, clk, d, s, xcr);
 	output q;
 	reg q;
 	input v, clk, d, s, xcr;
@@ -46387,7 +46387,7 @@ primitive empyrean_dff_s (q, v, clk, d, s, xcr);
 endprimitive
 
 
-primitive empyrean_dff_sr_0 (q, v, clk, d, s, r, xcr);
+primitive empyrean_dff_sr_0_LVT (q, v, clk, d, s, r, xcr);
 	output q;
 	reg q;
 	input v, clk, d, s, r, xcr;
@@ -46431,7 +46431,7 @@ primitive empyrean_dff_sr_0 (q, v, clk, d, s, r, xcr);
 	endtable
 endprimitive
 
-primitive empyrean_dff_sr_1 (q, v, clk, d, s, r, xcr);
+primitive empyrean_dff_sr_1_LVT (q, v, clk, d, s, r, xcr);
 	output q;
 	reg q;
 	input v, clk, d, s, r, xcr;
@@ -46475,7 +46475,7 @@ primitive empyrean_dff_sr_1 (q, v, clk, d, s, r, xcr);
 	endtable
 endprimitive
 
-primitive empyrean_latch_r (q, v, clk, d, r);
+primitive empyrean_latch_r_LVT (q, v, clk, d, r);
 	output q;
 	reg q;
 	input v, clk, d, r;
@@ -46494,7 +46494,7 @@ primitive empyrean_latch_r (q, v, clk, d, r);
 	endtable
 endprimitive
 
-primitive empyrean_latch_s (q, v, clk, d, s);
+primitive empyrean_latch_s_LVT (q, v, clk, d, s);
 	output q;
 	reg q;
 	input v, clk, d, s;
@@ -46513,7 +46513,7 @@ primitive empyrean_latch_s (q, v, clk, d, s);
 	endtable
 endprimitive
 
-primitive empyrean_latch_sr_0 (q, v, clk, d, s, r);
+primitive empyrean_latch_sr_0_LVT (q, v, clk, d, s, r);
 	output q;
 	reg q;
 	input v, clk, d, s, r;
@@ -46534,7 +46534,7 @@ primitive empyrean_latch_sr_0 (q, v, clk, d, s, r);
 	endtable
 endprimitive
 
-primitive empyrean_latch_sr_1 (q, v, clk, d, s, r);
+primitive empyrean_latch_sr_1_LVT (q, v, clk, d, s, r);
 	output q;
 	reg q;
 	input v, clk, d, s, r;

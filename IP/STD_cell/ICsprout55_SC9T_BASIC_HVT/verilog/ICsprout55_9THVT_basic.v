@@ -6328,7 +6328,7 @@ module CKGTNX0P5_9THVT (QN, CKN, E, TE);
 
 	buf (int_fwire_clk, delayed_CKN);
 	or (int_fwire_test, delayed_E, delayed_TE);
-	empyrean_latch (int_fwire_PM, notifier, int_fwire_clk, int_fwire_test);
+	empyrean_latch_HVT (int_fwire_PM, notifier, int_fwire_clk, int_fwire_test);
 	not (delayed_CKN__bar, delayed_CKN);
 	and (int_fwire_0, int_fwire_PM, delayed_CKN__bar);
 	not (QN, int_fwire_0);
@@ -6377,7 +6377,7 @@ module CKGTNX1_9THVT (QN, CKN, E, TE);
 
 	buf (int_fwire_clk, delayed_CKN);
 	or (int_fwire_test, delayed_E, delayed_TE);
-	empyrean_latch (int_fwire_PM, notifier, int_fwire_clk, int_fwire_test);
+	empyrean_latch_HVT (int_fwire_PM, notifier, int_fwire_clk, int_fwire_test);
 	not (delayed_CKN__bar, delayed_CKN);
 	and (int_fwire_0, int_fwire_PM, delayed_CKN__bar);
 	not (QN, int_fwire_0);
@@ -6426,7 +6426,7 @@ module CKGTNX2_9THVT (QN, CKN, E, TE);
 
 	buf (int_fwire_clk, delayed_CKN);
 	or (int_fwire_test, delayed_E, delayed_TE);
-	empyrean_latch (int_fwire_PM, notifier, int_fwire_clk, int_fwire_test);
+	empyrean_latch_HVT (int_fwire_PM, notifier, int_fwire_clk, int_fwire_test);
 	not (delayed_CKN__bar, delayed_CKN);
 	and (int_fwire_0, int_fwire_PM, delayed_CKN__bar);
 	not (QN, int_fwire_0);
@@ -6475,7 +6475,7 @@ module CKGTNX4_9THVT (QN, CKN, E, TE);
 
 	buf (int_fwire_clk, delayed_CKN);
 	or (int_fwire_test, delayed_E, delayed_TE);
-	empyrean_latch (int_fwire_PM, notifier, int_fwire_clk, int_fwire_test);
+	empyrean_latch_HVT (int_fwire_PM, notifier, int_fwire_clk, int_fwire_test);
 	not (delayed_CKN__bar, delayed_CKN);
 	and (int_fwire_0, int_fwire_PM, delayed_CKN__bar);
 	not (QN, int_fwire_0);
@@ -6524,7 +6524,7 @@ module CKGTNX8_9THVT (QN, CKN, E, TE);
 
 	buf (int_fwire_clk, delayed_CKN);
 	or (int_fwire_test, delayed_E, delayed_TE);
-	empyrean_latch (int_fwire_PM, notifier, int_fwire_clk, int_fwire_test);
+	empyrean_latch_HVT (int_fwire_PM, notifier, int_fwire_clk, int_fwire_test);
 	not (delayed_CKN__bar, delayed_CKN);
 	and (int_fwire_0, int_fwire_PM, delayed_CKN__bar);
 	not (QN, int_fwire_0);
@@ -6572,7 +6572,7 @@ module CKGTX0P5_9THVT (Q, CK, E, TE);
 
 	not (int_fwire_clk, delayed_CK);
 	or (int_fwire_test, delayed_E, delayed_TE);
-	empyrean_latch (int_fwire_M, notifier, int_fwire_clk, int_fwire_test);
+	empyrean_latch_HVT (int_fwire_M, notifier, int_fwire_clk, int_fwire_test);
 	and (Q, int_fwire_M, delayed_CK);
 
 	// Timing
@@ -6618,7 +6618,7 @@ module CKGTX1_9THVT (Q, CK, E, TE);
 
 	not (int_fwire_clk, delayed_CK);
 	or (int_fwire_test, delayed_E, delayed_TE);
-	empyrean_latch (int_fwire_M, notifier, int_fwire_clk, int_fwire_test);
+	empyrean_latch_HVT (int_fwire_M, notifier, int_fwire_clk, int_fwire_test);
 	and (Q, int_fwire_M, delayed_CK);
 
 	// Timing
@@ -6664,7 +6664,7 @@ module CKGTX2_9THVT (Q, CK, E, TE);
 
 	not (int_fwire_clk, delayed_CK);
 	or (int_fwire_test, delayed_E, delayed_TE);
-	empyrean_latch (int_fwire_M, notifier, int_fwire_clk, int_fwire_test);
+	empyrean_latch_HVT (int_fwire_M, notifier, int_fwire_clk, int_fwire_test);
 	and (Q, int_fwire_M, delayed_CK);
 
 	// Timing
@@ -6710,7 +6710,7 @@ module CKGTX4_9THVT (Q, CK, E, TE);
 
 	not (int_fwire_clk, delayed_CK);
 	or (int_fwire_test, delayed_E, delayed_TE);
-	empyrean_latch (int_fwire_M, notifier, int_fwire_clk, int_fwire_test);
+	empyrean_latch_HVT (int_fwire_M, notifier, int_fwire_clk, int_fwire_test);
 	and (Q, int_fwire_M, delayed_CK);
 
 	// Timing
@@ -6756,7 +6756,7 @@ module CKGTX8_9THVT (Q, CK, E, TE);
 
 	not (int_fwire_clk, delayed_CK);
 	or (int_fwire_test, delayed_E, delayed_TE);
-	empyrean_latch (int_fwire_M, notifier, int_fwire_clk, int_fwire_test);
+	empyrean_latch_HVT (int_fwire_M, notifier, int_fwire_clk, int_fwire_test);
 	and (Q, int_fwire_M, delayed_CK);
 
 	// Timing
@@ -8714,7 +8714,7 @@ module DFFKRNQX0P5_9THVT (Q, CK, D, RN);
 
 	and (int_fwire_d, delayed_D, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -8753,7 +8753,7 @@ module DFFKRNQX1_9THVT (Q, CK, D, RN);
 
 	and (int_fwire_d, delayed_D, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -8792,7 +8792,7 @@ module DFFKRNQX2_9THVT (Q, CK, D, RN);
 
 	and (int_fwire_d, delayed_D, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -8831,7 +8831,7 @@ module DFFKRNQX4_9THVT (Q, CK, D, RN);
 
 	and (int_fwire_d, delayed_D, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -8874,7 +8874,7 @@ module DFFKRSNQX0P5_9THVT (Q, CK, D, RN, SN);
 	and (int_fwire_1, delayed_D, delayed_RN);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -8939,7 +8939,7 @@ module DFFKRSNQX1_9THVT (Q, CK, D, RN, SN);
 	and (int_fwire_1, delayed_D, delayed_RN);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -9004,7 +9004,7 @@ module DFFKRSNQX2_9THVT (Q, CK, D, RN, SN);
 	and (int_fwire_1, delayed_D, delayed_RN);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -9069,7 +9069,7 @@ module DFFKRSNQX4_9THVT (Q, CK, D, RN, SN);
 	and (int_fwire_1, delayed_D, delayed_RN);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -9132,7 +9132,7 @@ module DFFKSNQX0P5_9THVT (Q, CK, D, SN);
 	not (delayed_SN__bar, delayed_SN);
 	or (int_fwire_d, delayed_D, delayed_SN__bar);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -9178,7 +9178,7 @@ module DFFKSNQX1_9THVT (Q, CK, D, SN);
 	not (delayed_SN__bar, delayed_SN);
 	or (int_fwire_d, delayed_D, delayed_SN__bar);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -9224,7 +9224,7 @@ module DFFKSNQX2_9THVT (Q, CK, D, SN);
 	not (delayed_SN__bar, delayed_SN);
 	or (int_fwire_d, delayed_D, delayed_SN__bar);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -9270,7 +9270,7 @@ module DFFKSNQX4_9THVT (Q, CK, D, SN);
 	not (delayed_SN__bar, delayed_SN);
 	or (int_fwire_d, delayed_D, delayed_SN__bar);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -9314,7 +9314,7 @@ module DFFNQX0P5_9THVT (Q, CKN, D);
 
 	not (int_fwire_clk, delayed_CKN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -9342,7 +9342,7 @@ module DFFNQX1_9THVT (Q, CKN, D);
 
 	not (int_fwire_clk, delayed_CKN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -9370,7 +9370,7 @@ module DFFNQX2_9THVT (Q, CKN, D);
 
 	not (int_fwire_clk, delayed_CKN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -9398,7 +9398,7 @@ module DFFNQX4_9THVT (Q, CKN, D);
 
 	not (int_fwire_clk, delayed_CKN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -9428,7 +9428,7 @@ module DFFNRNQX0P5_9THVT (Q, CKN, D, RN);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r, xcr_0);
+	empyrean_dff_r_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -9477,7 +9477,7 @@ module DFFNRNQX1_9THVT (Q, CKN, D, RN);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r, xcr_0);
+	empyrean_dff_r_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -9526,7 +9526,7 @@ module DFFNRNQX2_9THVT (Q, CKN, D, RN);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r, xcr_0);
+	empyrean_dff_r_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -9575,7 +9575,7 @@ module DFFNRNQX4_9THVT (Q, CKN, D, RN);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r, xcr_0);
+	empyrean_dff_r_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -9625,7 +9625,7 @@ module DFFNRSNQX0P5_9THVT (Q, CKN, D, RN, SN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -9702,7 +9702,7 @@ module DFFNRSNQX1_9THVT (Q, CKN, D, RN, SN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -9779,7 +9779,7 @@ module DFFNRSNQX2_9THVT (Q, CKN, D, RN, SN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -9856,7 +9856,7 @@ module DFFNRSNQX4_9THVT (Q, CKN, D, RN, SN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -9932,7 +9932,7 @@ module DFFNSNQX0P5_9THVT (Q, CKN, D, SN);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, xcr_0);
+	empyrean_dff_s_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -9981,7 +9981,7 @@ module DFFNSNQX1_9THVT (Q, CKN, D, SN);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, xcr_0);
+	empyrean_dff_s_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -10030,7 +10030,7 @@ module DFFNSNQX2_9THVT (Q, CKN, D, SN);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, xcr_0);
+	empyrean_dff_s_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -10079,7 +10079,7 @@ module DFFNSNQX4_9THVT (Q, CKN, D, SN);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, xcr_0);
+	empyrean_dff_s_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -10125,7 +10125,7 @@ module DFFQX0P5_9THVT (Q, CK, D);
 	wire int_fwire_IQ, xcr_0;
 
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -10152,7 +10152,7 @@ module DFFQX1_9THVT (Q, CK, D);
 	wire int_fwire_IQ, xcr_0;
 
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -10179,7 +10179,7 @@ module DFFQX2_9THVT (Q, CK, D);
 	wire int_fwire_IQ, xcr_0;
 
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -10206,7 +10206,7 @@ module DFFQX4_9THVT (Q, CK, D);
 	wire int_fwire_IQ, xcr_0;
 
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -10234,7 +10234,7 @@ module DFFRNQX0P5_9THVT (Q, CK, D, RN);
 
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
+	empyrean_dff_r_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -10281,7 +10281,7 @@ module DFFRNQX1_9THVT (Q, CK, D, RN);
 
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
+	empyrean_dff_r_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -10328,7 +10328,7 @@ module DFFRNQX2_9THVT (Q, CK, D, RN);
 
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
+	empyrean_dff_r_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -10375,7 +10375,7 @@ module DFFRNQX4_9THVT (Q, CK, D, RN);
 
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
+	empyrean_dff_r_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -10424,7 +10424,7 @@ module DFFRSNQX0P5_9THVT (Q, CK, D, RN, SN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -10500,7 +10500,7 @@ module DFFRSNQX1_9THVT (Q, CK, D, RN, SN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -10576,7 +10576,7 @@ module DFFRSNQX2_9THVT (Q, CK, D, RN, SN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -10652,7 +10652,7 @@ module DFFRSNQX4_9THVT (Q, CK, D, RN, SN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -10726,7 +10726,7 @@ module DFFSNQX0P5_9THVT (Q, CK, D, SN);
 
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, xcr_0);
+	empyrean_dff_s_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -10773,7 +10773,7 @@ module DFFSNQX1_9THVT (Q, CK, D, SN);
 
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, xcr_0);
+	empyrean_dff_s_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -10820,7 +10820,7 @@ module DFFSNQX2_9THVT (Q, CK, D, SN);
 
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, xcr_0);
+	empyrean_dff_s_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -10867,7 +10867,7 @@ module DFFSNQX4_9THVT (Q, CK, D, SN);
 
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, xcr_0);
+	empyrean_dff_s_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -10918,7 +10918,7 @@ module DFFXQX0P5_9THVT (Q, CK, D0, D1, S);
 	and (int_fwire_1, delayed_D0, delayed_S);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -10978,7 +10978,7 @@ module DFFXQX1_9THVT (Q, CK, D0, D1, S);
 	and (int_fwire_1, delayed_D0, delayed_S);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -11038,7 +11038,7 @@ module DFFXQX2_9THVT (Q, CK, D0, D1, S);
 	and (int_fwire_1, delayed_D0, delayed_S);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -11098,7 +11098,7 @@ module DFFXQX4_9THVT (Q, CK, D0, D1, S);
 	and (int_fwire_1, delayed_D0, delayed_S);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -11158,7 +11158,7 @@ module EDFFQX0P5_9THVT (Q, CK, D, E);
 	and (int_fwire_1, delayed_D, delayed_E);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -11204,7 +11204,7 @@ module EDFFQX1_9THVT (Q, CK, D, E);
 	and (int_fwire_1, delayed_D, delayed_E);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -11250,7 +11250,7 @@ module EDFFQX2_9THVT (Q, CK, D, E);
 	and (int_fwire_1, delayed_D, delayed_E);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -11296,7 +11296,7 @@ module EDFFQX4_9THVT (Q, CK, D, E);
 	and (int_fwire_1, delayed_D, delayed_E);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -11815,7 +11815,7 @@ module GDFFQX1_9THVT (Q, CK, D);
 	wire int_fwire_IQ, xcr_0;
 
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -11843,7 +11843,7 @@ module GDFFRNQX1_9THVT (Q, CK, D, RN);
 
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
+	empyrean_dff_r_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -11890,7 +11890,7 @@ module GDFFSNQX1_9THVT (Q, CK, D, SN);
 
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, xcr_0);
+	empyrean_dff_s_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -12083,7 +12083,7 @@ module GLATQX1_9THVT (Q, CK, D);
 	// Function
 	wire int_fwire_IQ;
 
-	empyrean_latch (int_fwire_IQ, notifier, delayed_CK, delayed_D);
+	empyrean_latch_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -12110,7 +12110,7 @@ module GLATRNQX1_9THVT (Q, CK, D, RN);
 	wire int_fwire_IQ, int_fwire_r;
 
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r);
+	empyrean_latch_r_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -12154,7 +12154,7 @@ module GLATSNQX1_9THVT (Q, CK, D, SN);
 	wire int_fwire_IQ, int_fwire_s;
 
 	not (int_fwire_s, delayed_SN);
-	empyrean_latch_s (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s);
+	empyrean_latch_s_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -12913,7 +12913,7 @@ module GSDFFQX1_9THVT (Q, CK, D, SE, SI);
 	and (int_fwire_1, delayed_D, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -12974,7 +12974,7 @@ module GSDFFRNQX1_9THVT (Q, CK, D, RN, SE, SI);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_r, xcr_0);
+	empyrean_dff_r_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -13079,7 +13079,7 @@ module GSDFFSNQX1_9THVT (Q, CK, D, SE, SI, SN);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, xcr_0);
+	empyrean_dff_s_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -13535,7 +13535,7 @@ module LATNQX0P5_9THVT (Q, CKN, D);
 	wire int_fwire_clk, int_fwire_IQ;
 
 	not (int_fwire_clk, delayed_CKN);
-	empyrean_latch (int_fwire_IQ, notifier, int_fwire_clk, delayed_D);
+	empyrean_latch_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -13562,7 +13562,7 @@ module LATNQX1_9THVT (Q, CKN, D);
 	wire int_fwire_clk, int_fwire_IQ;
 
 	not (int_fwire_clk, delayed_CKN);
-	empyrean_latch (int_fwire_IQ, notifier, int_fwire_clk, delayed_D);
+	empyrean_latch_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -13589,7 +13589,7 @@ module LATNQX2_9THVT (Q, CKN, D);
 	wire int_fwire_clk, int_fwire_IQ;
 
 	not (int_fwire_clk, delayed_CKN);
-	empyrean_latch (int_fwire_IQ, notifier, int_fwire_clk, delayed_D);
+	empyrean_latch_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -13616,7 +13616,7 @@ module LATNQX4_9THVT (Q, CKN, D);
 	wire int_fwire_clk, int_fwire_IQ;
 
 	not (int_fwire_clk, delayed_CKN);
-	empyrean_latch (int_fwire_IQ, notifier, int_fwire_clk, delayed_D);
+	empyrean_latch_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -13644,7 +13644,7 @@ module LATNRNQX0P5_9THVT (Q, CKN, D, RN);
 
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_r (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r);
+	empyrean_latch_r_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -13689,7 +13689,7 @@ module LATNRNQX1_9THVT (Q, CKN, D, RN);
 
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_r (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r);
+	empyrean_latch_r_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -13734,7 +13734,7 @@ module LATNRNQX2_9THVT (Q, CKN, D, RN);
 
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_r (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r);
+	empyrean_latch_r_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -13779,7 +13779,7 @@ module LATNRNQX4_9THVT (Q, CKN, D, RN);
 
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_r (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r);
+	empyrean_latch_r_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -13826,7 +13826,7 @@ module LATNRSNQX0P5_9THVT (Q, CKN, D, RN, SN);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_sr_1 (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r);
+	empyrean_latch_sr_1_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -13890,7 +13890,7 @@ module LATNRSNQX1_9THVT (Q, CKN, D, RN, SN);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_sr_1 (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r);
+	empyrean_latch_sr_1_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -13954,7 +13954,7 @@ module LATNRSNQX2_9THVT (Q, CKN, D, RN, SN);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_sr_1 (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r);
+	empyrean_latch_sr_1_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -14018,7 +14018,7 @@ module LATNRSNQX4_9THVT (Q, CKN, D, RN, SN);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_sr_1 (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r);
+	empyrean_latch_sr_1_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s, int_fwire_r);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -14080,7 +14080,7 @@ module LATNSNQX0P5_9THVT (Q, CKN, D, SN);
 
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
-	empyrean_latch_s (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s);
+	empyrean_latch_s_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -14125,7 +14125,7 @@ module LATNSNQX1_9THVT (Q, CKN, D, SN);
 
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
-	empyrean_latch_s (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s);
+	empyrean_latch_s_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -14170,7 +14170,7 @@ module LATNSNQX2_9THVT (Q, CKN, D, SN);
 
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
-	empyrean_latch_s (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s);
+	empyrean_latch_s_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -14215,7 +14215,7 @@ module LATNSNQX4_9THVT (Q, CKN, D, SN);
 
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
-	empyrean_latch_s (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s);
+	empyrean_latch_s_HVT (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_s);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -14258,7 +14258,7 @@ module LATQX0P5_9THVT (Q, CK, D);
 	// Function
 	wire int_fwire_IQ;
 
-	empyrean_latch (int_fwire_IQ, notifier, delayed_CK, delayed_D);
+	empyrean_latch_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -14284,7 +14284,7 @@ module LATQX1_9THVT (Q, CK, D);
 	// Function
 	wire int_fwire_IQ;
 
-	empyrean_latch (int_fwire_IQ, notifier, delayed_CK, delayed_D);
+	empyrean_latch_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -14310,7 +14310,7 @@ module LATQX2_9THVT (Q, CK, D);
 	// Function
 	wire int_fwire_IQ;
 
-	empyrean_latch (int_fwire_IQ, notifier, delayed_CK, delayed_D);
+	empyrean_latch_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -14336,7 +14336,7 @@ module LATQX4_9THVT (Q, CK, D);
 	// Function
 	wire int_fwire_IQ;
 
-	empyrean_latch (int_fwire_IQ, notifier, delayed_CK, delayed_D);
+	empyrean_latch_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -14363,7 +14363,7 @@ module LATRNQX0P5_9THVT (Q, CK, D, RN);
 	wire int_fwire_IQ, int_fwire_r;
 
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r);
+	empyrean_latch_r_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -14407,7 +14407,7 @@ module LATRNQX1_9THVT (Q, CK, D, RN);
 	wire int_fwire_IQ, int_fwire_r;
 
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r);
+	empyrean_latch_r_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -14451,7 +14451,7 @@ module LATRNQX2_9THVT (Q, CK, D, RN);
 	wire int_fwire_IQ, int_fwire_r;
 
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r);
+	empyrean_latch_r_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -14495,7 +14495,7 @@ module LATRNQX4_9THVT (Q, CK, D, RN);
 	wire int_fwire_IQ, int_fwire_r;
 
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_r (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r);
+	empyrean_latch_r_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_r);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -14540,7 +14540,7 @@ module LATRSNQX0P5_9THVT (Q, CK, D, RN, SN);
 
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_sr_1 (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r);
+	empyrean_latch_sr_1_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -14604,7 +14604,7 @@ module LATRSNQX1_9THVT (Q, CK, D, RN, SN);
 
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_sr_1 (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r);
+	empyrean_latch_sr_1_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -14668,7 +14668,7 @@ module LATRSNQX2_9THVT (Q, CK, D, RN, SN);
 
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_sr_1 (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r);
+	empyrean_latch_sr_1_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -14732,7 +14732,7 @@ module LATRSNQX4_9THVT (Q, CK, D, RN, SN);
 
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
-	empyrean_latch_sr_1 (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r);
+	empyrean_latch_sr_1_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s, int_fwire_r);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -14795,7 +14795,7 @@ module LATSNQX0P5_9THVT (Q, CK, D, SN);
 	wire int_fwire_IQ, int_fwire_s;
 
 	not (int_fwire_s, delayed_SN);
-	empyrean_latch_s (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s);
+	empyrean_latch_s_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -14839,7 +14839,7 @@ module LATSNQX1_9THVT (Q, CK, D, SN);
 	wire int_fwire_IQ, int_fwire_s;
 
 	not (int_fwire_s, delayed_SN);
-	empyrean_latch_s (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s);
+	empyrean_latch_s_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -14883,7 +14883,7 @@ module LATSNQX2_9THVT (Q, CK, D, SN);
 	wire int_fwire_IQ, int_fwire_s;
 
 	not (int_fwire_s, delayed_SN);
-	empyrean_latch_s (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s);
+	empyrean_latch_s_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -14927,7 +14927,7 @@ module LATSNQX4_9THVT (Q, CK, D, SN);
 	wire int_fwire_IQ, int_fwire_s;
 
 	not (int_fwire_s, delayed_SN);
-	empyrean_latch_s (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s);
+	empyrean_latch_s_HVT (int_fwire_IQ, notifier, delayed_CK, delayed_D, int_fwire_s);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -26982,7 +26982,7 @@ module SDFFKRNQX0P5_9THVT (Q, CK, D, RN, SE, SI);
 	and (int_fwire_1, delayed_D, delayed_RN, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -27064,7 +27064,7 @@ module SDFFKRNQX1_9THVT (Q, CK, D, RN, SE, SI);
 	and (int_fwire_1, delayed_D, delayed_RN, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -27146,7 +27146,7 @@ module SDFFKRNQX2_9THVT (Q, CK, D, RN, SE, SI);
 	and (int_fwire_1, delayed_D, delayed_RN, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -27228,7 +27228,7 @@ module SDFFKRNQX4_9THVT (Q, CK, D, RN, SE, SI);
 	and (int_fwire_1, delayed_D, delayed_RN, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -27313,7 +27313,7 @@ module SDFFKRSNQX0P5_9THVT (Q, CK, D, RN, SE, SI, SN);
 	and (int_fwire_2, delayed_D, delayed_RN, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -27446,7 +27446,7 @@ module SDFFKRSNQX1_9THVT (Q, CK, D, RN, SE, SI, SN);
 	and (int_fwire_2, delayed_D, delayed_RN, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -27579,7 +27579,7 @@ module SDFFKRSNQX2_9THVT (Q, CK, D, RN, SE, SI, SN);
 	and (int_fwire_2, delayed_D, delayed_RN, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -27712,7 +27712,7 @@ module SDFFKRSNQX4_9THVT (Q, CK, D, RN, SE, SI, SN);
 	and (int_fwire_2, delayed_D, delayed_RN, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -27845,7 +27845,7 @@ module SDFFKSNQX0P5_9THVT (Q, CK, D, SE, SI, SN);
 	and (int_fwire_2, delayed_D, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -27930,7 +27930,7 @@ module SDFFKSNQX1_9THVT (Q, CK, D, SE, SI, SN);
 	and (int_fwire_2, delayed_D, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -28015,7 +28015,7 @@ module SDFFKSNQX2_9THVT (Q, CK, D, SE, SI, SN);
 	and (int_fwire_2, delayed_D, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -28100,7 +28100,7 @@ module SDFFKSNQX4_9THVT (Q, CK, D, SE, SI, SN);
 	and (int_fwire_2, delayed_D, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -28184,7 +28184,7 @@ module SDFFNQX0P5_9THVT (Q, CKN, D, SE, SI);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_clk, delayed_CKN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -28245,7 +28245,7 @@ module SDFFNQX1_9THVT (Q, CKN, D, SE, SI);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_clk, delayed_CKN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -28306,7 +28306,7 @@ module SDFFNQX2_9THVT (Q, CKN, D, SE, SI);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_clk, delayed_CKN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -28367,7 +28367,7 @@ module SDFFNQX4_9THVT (Q, CKN, D, SE, SI);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_clk, delayed_CKN);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -28429,7 +28429,7 @@ module SDFFNRNQX0P5_9THVT (Q, CKN, D, RN, SE, SI);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_r, xcr_0);
+	empyrean_dff_r_HVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -28535,7 +28535,7 @@ module SDFFNRNQX1_9THVT (Q, CKN, D, RN, SE, SI);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_r, xcr_0);
+	empyrean_dff_r_HVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -28641,7 +28641,7 @@ module SDFFNRNQX2_9THVT (Q, CKN, D, RN, SE, SI);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_r, xcr_0);
+	empyrean_dff_r_HVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -28747,7 +28747,7 @@ module SDFFNRNQX4_9THVT (Q, CKN, D, RN, SE, SI);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_r, xcr_0);
+	empyrean_dff_r_HVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -28854,7 +28854,7 @@ module SDFFNRSNQX0P5_9THVT (Q, CKN, D, RN, SE, SI, SN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_HVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -29042,7 +29042,7 @@ module SDFFNRSNQX1_9THVT (Q, CKN, D, RN, SE, SI, SN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_HVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -29230,7 +29230,7 @@ module SDFFNRSNQX2_9THVT (Q, CKN, D, RN, SE, SI, SN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_HVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -29418,7 +29418,7 @@ module SDFFNRSNQX4_9THVT (Q, CKN, D, RN, SE, SI, SN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_HVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -29605,7 +29605,7 @@ module SDFFNSNQX0P5_9THVT (Q, CKN, D, SE, SI, SN);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, xcr_0);
+	empyrean_dff_s_HVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -29711,7 +29711,7 @@ module SDFFNSNQX1_9THVT (Q, CKN, D, SE, SI, SN);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, xcr_0);
+	empyrean_dff_s_HVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -29817,7 +29817,7 @@ module SDFFNSNQX2_9THVT (Q, CKN, D, SE, SI, SN);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, xcr_0);
+	empyrean_dff_s_HVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -29923,7 +29923,7 @@ module SDFFNSNQX4_9THVT (Q, CKN, D, SE, SI, SN);
 	not (int_fwire_clk, delayed_CKN);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, xcr_0);
+	empyrean_dff_s_HVT (int_fwire_IQ, notifier, int_fwire_clk, int_fwire_d, int_fwire_s, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -30026,7 +30026,7 @@ module SDFFQX0P5_9THVT (Q, CK, D, SE, SI);
 	and (int_fwire_1, delayed_D, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -30086,7 +30086,7 @@ module SDFFQX1_9THVT (Q, CK, D, SE, SI);
 	and (int_fwire_1, delayed_D, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -30146,7 +30146,7 @@ module SDFFQX2_9THVT (Q, CK, D, SE, SI);
 	and (int_fwire_1, delayed_D, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -30206,7 +30206,7 @@ module SDFFQX4_9THVT (Q, CK, D, SE, SI);
 	and (int_fwire_1, delayed_D, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -30268,7 +30268,7 @@ module SDFFRNQX0P5_9THVT (Q, CK, D, RN, SE, SI);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_r, xcr_0);
+	empyrean_dff_r_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -30373,7 +30373,7 @@ module SDFFRNQX1_9THVT (Q, CK, D, RN, SE, SI);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_r, xcr_0);
+	empyrean_dff_r_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -30478,7 +30478,7 @@ module SDFFRNQX2_9THVT (Q, CK, D, RN, SE, SI);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_r, xcr_0);
+	empyrean_dff_r_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -30583,7 +30583,7 @@ module SDFFRNQX4_9THVT (Q, CK, D, RN, SE, SI);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_r (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_r, xcr_0);
+	empyrean_dff_r_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -30689,7 +30689,7 @@ module SDFFRSNQX0P5_9THVT (Q, CK, D, RN, SE, SI, SN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -30892,7 +30892,7 @@ module SDFFRSNQX1_9THVT (Q, CK, D, RN, SE, SI, SN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -31095,7 +31095,7 @@ module SDFFRSNQX2_9THVT (Q, CK, D, RN, SE, SI, SN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -31298,7 +31298,7 @@ module SDFFRSNQX4_9THVT (Q, CK, D, RN, SE, SI, SN);
 	not (int_fwire_s, delayed_SN);
 	not (int_fwire_r, delayed_RN);
 	buf (xcr_0, 0);
-	empyrean_dff_sr_0 (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
+	empyrean_dff_sr_0_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -31500,7 +31500,7 @@ module SDFFSNQX0P5_9THVT (Q, CK, D, SE, SI, SN);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, xcr_0);
+	empyrean_dff_s_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -31605,7 +31605,7 @@ module SDFFSNQX1_9THVT (Q, CK, D, SE, SI, SN);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, xcr_0);
+	empyrean_dff_s_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -31710,7 +31710,7 @@ module SDFFSNQX2_9THVT (Q, CK, D, SE, SI, SN);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, xcr_0);
+	empyrean_dff_s_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -31815,7 +31815,7 @@ module SDFFSNQX4_9THVT (Q, CK, D, SE, SI, SN);
 	or (int_fwire_d, int_fwire_1, int_fwire_0);
 	not (int_fwire_s, delayed_SN);
 	buf (xcr_0, 0);
-	empyrean_dff_s (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, xcr_0);
+	empyrean_dff_s_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, int_fwire_s, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -31921,7 +31921,7 @@ module SDFFXQX0P5_9THVT (Q, CK, D0, D1, S, SE, SI);
 	and (int_fwire_2, delayed_D0, delayed_S, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -32060,7 +32060,7 @@ module SDFFXQX1_9THVT (Q, CK, D0, D1, S, SE, SI);
 	and (int_fwire_2, delayed_D0, delayed_S, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -32199,7 +32199,7 @@ module SDFFXQX2_9THVT (Q, CK, D0, D1, S, SE, SI);
 	and (int_fwire_2, delayed_D0, delayed_S, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -32338,7 +32338,7 @@ module SDFFXQX4_9THVT (Q, CK, D0, D1, S, SE, SI);
 	and (int_fwire_2, delayed_D0, delayed_S, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -32477,7 +32477,7 @@ module SEDFFQX0P5_9THVT (Q, CK, D, E, SE, SI);
 	and (int_fwire_2, delayed_D, delayed_E, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -32575,7 +32575,7 @@ module SEDFFQX1_9THVT (Q, CK, D, E, SE, SI);
 	and (int_fwire_2, delayed_D, delayed_E, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -32673,7 +32673,7 @@ module SEDFFQX2_9THVT (Q, CK, D, E, SE, SI);
 	and (int_fwire_2, delayed_D, delayed_E, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -32771,7 +32771,7 @@ module SEDFFQX4_9THVT (Q, CK, D, E, SE, SI);
 	and (int_fwire_2, delayed_D, delayed_E, delayed_SE__bar);
 	or (int_fwire_d, int_fwire_2, int_fwire_1, int_fwire_0);
 	buf (xcr_0, 0);
-	empyrean_dff (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
+	empyrean_dff_HVT (int_fwire_IQ, notifier, delayed_CK, int_fwire_d, xcr_0);
 	buf (Q, int_fwire_IQ);
 
 	// Timing
@@ -34639,7 +34639,7 @@ endmodule
 `endcelldefine
 
 
-primitive empyrean_latch (q, v, clk, d);
+primitive empyrean_latch_HVT (q, v, clk, d);
 	output q;
 	reg q;
 	input v, clk, d;
@@ -34655,7 +34655,7 @@ primitive empyrean_latch (q, v, clk, d);
 endprimitive
 
 
-primitive empyrean_dff (q, v, clk, d, xcr);
+primitive empyrean_dff_HVT (q, v, clk, d, xcr);
 	output q;
 	reg q;
 	input v, clk, d, xcr;
@@ -34680,7 +34680,7 @@ primitive empyrean_dff (q, v, clk, d, xcr);
 endprimitive
 
 
-primitive empyrean_dff_r (q, v, clk, d, r, xcr);
+primitive empyrean_dff_r_HVT (q, v, clk, d, r, xcr);
 	output q;
 	reg q;
 	input v, clk, d, r, xcr;
@@ -34712,7 +34712,7 @@ primitive empyrean_dff_r (q, v, clk, d, r, xcr);
 endprimitive
 
 
-primitive empyrean_dff_s (q, v, clk, d, s, xcr);
+primitive empyrean_dff_s_HVT (q, v, clk, d, s, xcr);
 	output q;
 	reg q;
 	input v, clk, d, s, xcr;
@@ -34744,7 +34744,7 @@ primitive empyrean_dff_s (q, v, clk, d, s, xcr);
 endprimitive
 
 
-primitive empyrean_dff_sr_0 (q, v, clk, d, s, r, xcr);
+primitive empyrean_dff_sr_0_HVT (q, v, clk, d, s, r, xcr);
 	output q;
 	reg q;
 	input v, clk, d, s, r, xcr;
@@ -34788,7 +34788,7 @@ primitive empyrean_dff_sr_0 (q, v, clk, d, s, r, xcr);
 	endtable
 endprimitive
 
-primitive empyrean_dff_sr_1 (q, v, clk, d, s, r, xcr);
+primitive empyrean_dff_sr_1_HVT (q, v, clk, d, s, r, xcr);
 	output q;
 	reg q;
 	input v, clk, d, s, r, xcr;
@@ -34832,7 +34832,7 @@ primitive empyrean_dff_sr_1 (q, v, clk, d, s, r, xcr);
 	endtable
 endprimitive
 
-primitive empyrean_latch_r (q, v, clk, d, r);
+primitive empyrean_latch_r_HVT (q, v, clk, d, r);
 	output q;
 	reg q;
 	input v, clk, d, r;
@@ -34851,7 +34851,7 @@ primitive empyrean_latch_r (q, v, clk, d, r);
 	endtable
 endprimitive
 
-primitive empyrean_latch_s (q, v, clk, d, s);
+primitive empyrean_latch_s_HVT (q, v, clk, d, s);
 	output q;
 	reg q;
 	input v, clk, d, s;
@@ -34870,7 +34870,7 @@ primitive empyrean_latch_s (q, v, clk, d, s);
 	endtable
 endprimitive
 
-primitive empyrean_latch_sr_0 (q, v, clk, d, s, r);
+primitive empyrean_latch_sr_0_HVT (q, v, clk, d, s, r);
 	output q;
 	reg q;
 	input v, clk, d, s, r;
@@ -34891,7 +34891,7 @@ primitive empyrean_latch_sr_0 (q, v, clk, d, s, r);
 	endtable
 endprimitive
 
-primitive empyrean_latch_sr_1 (q, v, clk, d, s, r);
+primitive empyrean_latch_sr_1_HVT (q, v, clk, d, s, r);
 	output q;
 	reg q;
 	input v, clk, d, s, r;
