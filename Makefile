@@ -26,6 +26,8 @@ CCS_LIB_ARCHIVE := $(foreach lib,$(STD_LIBRARIES),$(foreach part,$(CCS_LIB_PARTS
 DOC_ARCHIVE := v2-docs.tar.bz2
 MANAGED_DIRS := $(foreach lib,$(STD_LIBRARIES),IP/STD_cell/$(lib)/liberty IP/STD_cell/$(lib)/gds) IP/IO/gds
 
+SHA256_DIR := sha256
+
 .DEFAULT_GOAL := unzip
 .PHONY: download verify unzip download-docs verify-docs docs download-ccs-libs verify-ccs-libs ccs-libs clean-bz2 clean-dir
 
@@ -44,7 +46,7 @@ $(RELEASE_FILE) $(DOC_ARCHIVE) $(CCS_LIB_ARCHIVE):
 download: $(RELEASE_FILE)
 
 verify: download
-	@sha256sum --check release-assets.sha256
+	@sha256sum --check $(SHA256_DIR)/release-assets.sha256
 
 # Extract and verify every archive before replacing the installed views.
 unzip: verify
@@ -63,7 +65,7 @@ unzip: verify
 	done; \
 	mkdir -p "$$stage/IP/IO"; \
 	tar --use-compress-program="$(BZIP2_TOOL)" -xf "$(RELEASE_FILE_GDS_IO)" -C "$$stage/IP/IO"; \
-	(cd "$$stage" && sha256sum --check "$(CURDIR)/release-files.sha256"); \
+	(cd "$$stage" && sha256sum --check "$(CURDIR)/$(SHA256_DIR)/release-files.sha256"); \
 	for target in $(MANAGED_DIRS); do \
 		mkdir -p "$$(dirname "$$target")"; \
 		rm -rf "$$target"; \
@@ -76,7 +78,7 @@ unzip: verify
 download-ccs-libs: $(CCS_LIB_ARCHIVE)
 
 verify-ccs-libs: download-ccs-libs
-	@sha256sum --check release-ccs-lib-archives.sha256
+	@sha256sum --check $(SHA256_DIR)/release-ccs-lib-archives.sha256
 
 ccs-libs: verify-ccs-libs
 	@set -eu; \
@@ -93,11 +95,11 @@ ccs-libs: verify-ccs-libs
 			tar --use-compress-program="$(BZIP2_TOOL)" -xf "$$archive" -C "$$target"; \
 		done; \
 	done; \
-	(cd "$$stage" && sha256sum --check "$(CURDIR)/release-ccs-lib-files.sha256"); \
+	(cd "$$stage" && sha256sum --check "$(CURDIR)/$(SHA256_DIR)/release-ccs-lib-files.sha256"); \
 	while read -r checksum path; do \
 		mkdir -p "$$(dirname "$$path")"; \
 		mv -- "$$stage/$$path" "$$path"; \
-	done < release-ccs-lib-files.sha256
+	done < $(SHA256_DIR)/release-ccs-lib-files.sha256
 	@rm -f -- $(CCS_LIB_ARCHIVE) $(addsuffix .part,$(CCS_LIB_ARCHIVE))
 	@echo "[ccs-lib] complete: $(RELEASE_TAG)"
 
@@ -105,7 +107,7 @@ ccs-libs: verify-ccs-libs
 download-docs: $(DOC_ARCHIVE)
 
 verify-docs: download-docs
-	@sha256sum --check release-docs.sha256
+	@sha256sum --check $(SHA256_DIR)/release-docs.sha256
 
 docs: verify-docs
 	@set -eu; \
@@ -113,11 +115,11 @@ docs: verify-docs
 	trap 'rm -rf "$$stage"' 0; \
 	trap 'exit 1' 1 2 15; \
 	tar --use-compress-program="$(BZIP2_TOOL)" -xf "$(DOC_ARCHIVE)" -C "$$stage"; \
-	(cd "$$stage" && sha256sum --check "$(CURDIR)/release-doc-files.sha256"); \
+	(cd "$$stage" && sha256sum --check "$(CURDIR)/$(SHA256_DIR)/release-doc-files.sha256"); \
 	while read -r checksum path; do \
 		mkdir -p "$$(dirname "$$path")"; \
 		mv -- "$$stage/$$path" "$$path"; \
-	done < release-doc-files.sha256
+	done < $(SHA256_DIR)/release-doc-files.sha256
 	@rm -f -- "$(DOC_ARCHIVE)" "$(DOC_ARCHIVE).part"
 	@echo "[docs] complete: $(RELEASE_TAG)"
 
