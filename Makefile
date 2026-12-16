@@ -16,19 +16,20 @@ RELEASE_BASE_URL ?= https://github.com/$(ORGS_NAME)/$(REPO_NAME)/releases/downlo
 endif
 
 STD_VARIANTS := HVT LVT SVT
-LIB_PARTS := nldm ccs_ff ccs_ss ccs_tt
 STD_LIBRARIES := $(addprefix ICsprout55_SC9T_BASIC_,$(STD_VARIANTS))
-RELEASE_FILE_LIB := $(foreach lib,$(STD_LIBRARIES),$(foreach part,$(LIB_PARTS),$(lib)_liberty_$(part).tar.bz2))
+RELEASE_FILE_LIB := $(foreach lib,$(STD_LIBRARIES),$(lib)_liberty_nldm.tar.bz2)
 RELEASE_FILE_GDS_STD := $(addsuffix _gds.tar.bz2,$(STD_LIBRARIES))
 RELEASE_FILE_GDS_IO := ICsprout_55LLULP1225_IO_0901_gds.tar.bz2
 RELEASE_FILE := $(RELEASE_FILE_LIB) $(RELEASE_FILE_GDS_STD) $(RELEASE_FILE_GDS_IO)
+CCS_LIB_PARTS := ccs_ff ccs_ss ccs_tt
+CCS_LIB_ARCHIVE := $(foreach lib,$(STD_LIBRARIES),$(foreach part,$(CCS_LIB_PARTS),$(lib)_liberty_$(part).tar.bz2))
 DOC_ARCHIVE := v2-docs.tar.bz2
 MANAGED_DIRS := $(foreach lib,$(STD_LIBRARIES),IP/STD_cell/$(lib)/liberty IP/STD_cell/$(lib)/gds) IP/IO/gds
 
 .DEFAULT_GOAL := unzip
-.PHONY: download verify unzip download-docs verify-docs docs clean-bz2 clean-dir
+.PHONY: download verify unzip download-docs verify-docs docs download-ccs-libs verify-ccs-libs ccs-libs clean-bz2 clean-dir
 
-$(RELEASE_FILE) $(DOC_ARCHIVE):
+$(RELEASE_FILE) $(DOC_ARCHIVE) $(CCS_LIB_ARCHIVE):
 	@echo "[download] $(RELEASE_TAG): $@"
 	@set -eu; \
 	url="$(RELEASE_BASE_URL)/$@"; \
@@ -55,11 +56,9 @@ unzip: verify
 		base="ICsprout55_SC9T_BASIC_$$vt"; \
 		target="$$stage/IP/STD_cell/$$base"; \
 		mkdir -p "$$target"; \
-		for part in $(LIB_PARTS); do \
-			archive=$$(printf '%s_liberty_%s.tar.bz2' "$$base" "$$part"); \
-			echo "[unzip] $$archive"; \
-			tar --use-compress-program="$(BZIP2_TOOL)" -xf "$$archive" -C "$$target"; \
-		done; \
+		archive=$$(printf '%s_liberty_nldm.tar.bz2' "$$base"); \
+		echo "[unzip] $$archive"; \
+		tar --use-compress-program="$(BZIP2_TOOL)" -xf "$$archive" -C "$$target"; \
 		tar --use-compress-program="$(BZIP2_TOOL)" -xf "$$base"_gds.tar.bz2 -C "$$target"; \
 	done; \
 	mkdir -p "$$stage/IP/IO"; \
@@ -72,6 +71,35 @@ unzip: verify
 	done
 	@$(MAKE) --no-print-directory clean-bz2
 	@echo "[unzip] complete: $(RELEASE_TAG)"
+
+# CCS liberty files are optional and are not dependencies of download or unzip.
+download-ccs-libs: $(CCS_LIB_ARCHIVE)
+
+verify-ccs-libs: download-ccs-libs
+	@sha256sum --check release-ccs-lib-archives.sha256
+
+ccs-libs: verify-ccs-libs
+	@set -eu; \
+	stage=$$(mktemp -d .release-ccs-libs.XXXXXX); \
+	trap 'rm -rf "$$stage"' 0; \
+	trap 'exit 1' 1 2 15; \
+	for vt in $(STD_VARIANTS); do \
+		base="ICsprout55_SC9T_BASIC_$$vt"; \
+		target="$$stage/IP/STD_cell/$$base"; \
+		mkdir -p "$$target"; \
+		for part in $(CCS_LIB_PARTS); do \
+			archive=$$(printf '%s_liberty_%s.tar.bz2' "$$base" "$$part"); \
+			echo "[unzip] $$archive"; \
+			tar --use-compress-program="$(BZIP2_TOOL)" -xf "$$archive" -C "$$target"; \
+		done; \
+	done; \
+	(cd "$$stage" && sha256sum --check "$(CURDIR)/release-ccs-lib-files.sha256"); \
+	while read -r checksum path; do \
+		mkdir -p "$$(dirname "$$path")"; \
+		mv -- "$$stage/$$path" "$$path"; \
+	done < release-ccs-lib-files.sha256
+	@rm -f -- $(CCS_LIB_ARCHIVE) $(addsuffix .part,$(CCS_LIB_ARCHIVE))
+	@echo "[ccs-lib] complete: $(RELEASE_TAG)"
 
 # PDF manuals are optional and are not dependencies of download or unzip.
 download-docs: $(DOC_ARCHIVE)
