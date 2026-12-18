@@ -1,0 +1,22 @@
+conducting_layers
+  M1s	M1
+  M2s	M2
+  M3s	M3
+  M4s	M4
+  M5s	M5
+  M6s	TM
+  APs	RDL
+
+via_layers
+  VA1	V1
+  VA2	V2
+  VA3	V3
+  VA4	V4
+  VA5	TV
+  PAS	RV
+
+marker_layers
+
+remove_layers
+  PO
+  CT
