@@ -1,0 +1,394 @@
+if $input
+  if $topcell
+    source($input, $topcell)
+  elsif $top_cell
+    source($input, $top_cell)
+  else
+    source($input)
+  end
+end
+if $report
+  report_lvs($report)
+else
+  report_lvs("ics55_lvs.lvsdb")
+end
+if $schematic
+  schematic($schematic)
+end
+deep
+
+act     = input(2, 1)
+actres  = input(2, 4)
+dnw     = input(7, 1)
+nw      = input(9, 1)
+nwres   = input(9, 4)
+nvt1    = input(17, 1)
+pvt1    = input(18, 1)
+nvt3    = input(21, 1)
+pvt3    = input(22, 1)
+dgox    = input(27, 1)
+tgox    = input(28, 1)
+poly    = input(41, 1)
+polyres = input(41, 4)
+poly_lb = labels(41, 6) + labels(41, 1)
+np      = input(52, 1)
+pp      = input(53, 1)
+hrp     = input(54, 1)
+sab     = input(71, 1)
+ct      = input(72, 1)
+m1      = input(81, 1)
+m1_res  = input(81, 4)
+m1_lb   = labels(81, 6) + labels(81, 1)
+m1_mom  = input(81, 10)
+m2      = input(82, 1)
+m2_res  = input(82, 4)
+m2_lb   = labels(82, 6) + labels(82, 1)
+m2_mom  = input(82, 10)
+m3      = input(83, 1)
+m3_res  = input(83, 4)
+m3_lb   = labels(83, 6) + labels(83, 1)
+m3_mom  = input(83, 10)
+m4      = input(84, 1)
+m4_res  = input(84, 4)
+m4_lb   = labels(84, 6) + labels(84, 1)
+m4_mom  = input(84, 10)
+m5      = input(85, 1)
+m5_res  = input(85, 4)
+m5_lb   = labels(85, 6) + labels(85, 1)
+m5_mom  = input(85, 10)
+v1      = input(91, 1)
+v2      = input(92, 1)
+v3      = input(93, 1)
+v4      = input(94, 1)
+t4m2    = input(103, 1)
+t4m2_res = input(103, 4)
+t4m2_lb = labels(103, 6) + labels(103, 1)
+t4v2    = input(113, 1)
+rv      = input(120, 1)
+rdl     = input(123, 1)
+rdl_lb  = labels(123, 6) + labels(123, 1)
+od      = input(154, 12)
+diode   = input(191, 12)
+vara    = input(192, 12)
+varam   = input(193, 12)
+bjt     = input(195, 12)
+psub_mk = input(261, 12)
+momcap  = input(281, 12)
+res3t   = input(329, 12)
+hrpblk  = input(385, 12)
+
+bulk     = extent.sized(5.0.um)
+pwell    = (bulk - nw)
+bpwell   = dnw - nw
+nwell    = nw - nwres
+
+res_poly_body    = poly & (polyres | hrpblk)
+poly_conn        = poly - res_poly_body
+r_hrpo_all       = poly & (hrpblk | (hrp & sab & polyres))
+r_npo_sab_all    = (poly & polyres & np & sab) - r_hrpo_all
+r_ppo_sab_all    = (poly & polyres & pp & sab) - r_hrpo_all
+r_npo_all        = (poly & polyres & np) - sab - r_hrpo_all
+r_ppo_all        = (poly & polyres & pp) - sab - r_hrpo_all
+r_hrpo           = r_hrpo_all - res3t
+r_npo_sab        = r_npo_sab_all - res3t
+r_ppo_sab        = r_ppo_sab_all - res3t
+r_npo            = r_npo_all - res3t
+r_ppo            = r_ppo_all - res3t
+r_hrpo_3t_nw     = (r_hrpo_all & res3t) & nwell
+r_hrpo_3t_pw     = (r_hrpo_all & res3t) - nwell
+r_npo_sab_3t_nw  = (r_npo_sab_all & res3t) & nwell
+r_npo_sab_3t_pw  = (r_npo_sab_all & res3t) - nwell
+r_ppo_sab_3t_nw  = (r_ppo_sab_all & res3t) & nwell
+r_ppo_sab_3t_pw  = (r_ppo_sab_all & res3t) - nwell
+r_npo_3t_nw      = (r_npo_all & res3t) & nwell
+r_npo_3t_pw      = (r_npo_all & res3t) - nwell
+r_ppo_3t_nw      = (r_ppo_all & res3t) & nwell
+r_ppo_3t_pw      = (r_ppo_all & res3t) - nwell
+
+res_act_body     = act & actres
+act_clean        = act - res_act_body
+r_ndif_sab_all   = (res_act_body & np & sab) - nw
+r_pdif_sab_all   = (res_act_body & pp & sab) & nw
+r_ndif_all       = (res_act_body & np) - sab - nw
+r_pdif_all       = (res_act_body & pp & nw) - sab
+r_nwaa_all       = nw & nwres & act & sab
+r_nwsti_all      = (nw & nwres) - r_nwaa_all
+r_ndif_sab       = r_ndif_sab_all - res3t
+r_pdif_sab       = r_pdif_sab_all - res3t
+r_ndif           = r_ndif_all - res3t
+r_pdif           = r_pdif_all - res3t
+r_nwaa           = r_nwaa_all - res3t
+r_nwsti          = r_nwsti_all - res3t
+r_ndif_sab_3t    = r_ndif_sab_all & res3t
+r_pdif_sab_3t    = r_pdif_sab_all & res3t
+r_ndif_3t        = r_ndif_all & res3t
+r_pdif_3t        = r_pdif_all & res3t
+r_nwaa_3t        = r_nwaa_all & res3t
+r_nwsti_3t       = r_nwsti_all & res3t
+
+var_mark         = vara | varam
+gate_raw         = act_clean & poly_conn
+var_core         = (gate_raw & nw & np & var_mark) - dgox - tgox
+var_2p5          = (gate_raw & nw & np & var_mark & dgox) - tgox
+var_3p3          = (gate_raw & nw & np & var_mark & tgox) - dgox
+gate_mos         = gate_raw - var_core - var_2p5 - var_3p3
+
+ngate_all        = (gate_mos & np) - nw
+pgate_all        = gate_mos & pp & nw
+
+non_svt_n        = nvt1 | nvt3 | psub_mk
+non_svt_p        = pvt1 | pvt3 | psub_mk
+
+ngate_core       = ngate_all - dgox - tgox
+pgate_core       = pgate_all - dgox - tgox
+ngate_svt        = ngate_core - non_svt_n
+pgate_svt        = pgate_core - non_svt_p
+ngate_hvt        = (ngate_core & nvt3) - psub_mk
+pgate_hvt        = (pgate_core & pvt3) - psub_mk
+ngate_lvt        = (ngate_core & nvt1) - psub_mk
+pgate_lvt        = (pgate_core & pvt1) - psub_mk
+ngate_nat        = ngate_core & psub_mk
+
+ngate_2p5        = (ngate_all & dgox) - tgox - psub_mk - od
+pgate_2p5        = (pgate_all & dgox) - tgox - psub_mk - od
+ngate_nat2p5     = (ngate_all & dgox & psub_mk) - tgox - od
+ngate_od3p3      = (ngate_all & dgox & od) - tgox - psub_mk
+pgate_od3p3      = (pgate_all & dgox & od) - tgox - psub_mk
+ngate_natod3p3   = (ngate_all & dgox & od & psub_mk) - tgox
+ngate_3p3        = (ngate_all & tgox) - dgox - psub_mk - od
+pgate_3p3        = (pgate_all & tgox) - dgox - psub_mk - od
+ngate_nat3p3     = (ngate_all & tgox & psub_mk) - dgox - od
+
+active_diff      = act_clean - poly_conn
+nsd              = ((active_diff & np) - nw) - diode - bjt
+psd              = ((active_diff & pp) & nw) - diode - bjt
+ntap             = (active_diff & np) & nw
+ptap             = (active_diff & pp) - nw
+
+ndio_base        = ((active_diff & np) - nw) & diode
+pdio_base        = ((active_diff & pp) & nw) & diode
+ndio_dnw_1p2     = ((ndio_base & bpwell) - dgox - tgox) - non_svt_n
+ndio_svt         = (ndio_base - bpwell) - dgox - tgox - non_svt_n
+pdio_svt         = pdio_base - dgox - tgox - non_svt_p
+ndio_hvt         = (ndio_base - dgox - tgox) & nvt3
+pdio_hvt         = (pdio_base - dgox - tgox) & pvt3
+ndio_lvt         = (ndio_base - dgox - tgox) & nvt1
+pdio_lvt         = (pdio_base - dgox - tgox) & pvt1
+ndio_nt_1p2      = (ndio_base - dgox - tgox) & psub_mk
+ndio_2p5         = (ndio_base & dgox) - tgox - psub_mk
+pdio_2p5         = (pdio_base & dgox) - tgox
+ndio_nt_2p5      = (ndio_base & dgox & psub_mk) - tgox
+ndio_3p3         = (ndio_base & tgox) - dgox - psub_mk
+pdio_3p3         = (pdio_base & tgox) - dgox
+ndio_nt_3p3      = (ndio_base & tgox & psub_mk) - dgox
+nwdio_base       = (nwell & diode) - ndio_base - pdio_base
+nwdio_1p2        = nwdio_base - dgox - tgox
+nwdio_2p5        = (nwdio_base & dgox) - tgox
+nwdio_3p3        = (nwdio_base & tgox) - dgox
+bpwdio_1p2       = (bpwell & diode) - ndio_base - pdio_base
+dnwdio_1p2       = (dnw & diode) - nwell - bpwell
+
+pnp_emit_core    = (((active_diff & pp) & nw) & bjt) - dgox - tgox
+npn_emit_core    = (((active_diff & np) - nw) & bjt & dnw) - dgox - tgox
+pnp_emit_2p5     = (((active_diff & pp) & nw) & bjt & dgox) - tgox
+npn_emit_2p5     = (((active_diff & np) - nw) & bjt & dnw & dgox) - tgox
+pnp_emit_3p3     = (((active_diff & pp) & nw) & bjt & tgox) - dgox
+npn_emit_3p3     = (((active_diff & np) - nw) & bjt & dnw & tgox) - dgox
+
+pnp_1p2_2x       = pnp_emit_core.with_area(3.5.um2, 5.0.um2)
+pnp_1p2_5x       = pnp_emit_core.with_area(22.0.um2, 28.0.um2)
+pnp_1p2_10x      = pnp_emit_core.with_area(90.0.um2, 110.0.um2)
+npn_1p2_2x       = npn_emit_core.with_area(3.5.um2, 5.0.um2)
+npn_1p2_5x       = npn_emit_core.with_area(22.0.um2, 28.0.um2)
+npn_1p2_10x      = npn_emit_core.with_area(90.0.um2, 110.0.um2)
+pnp_2p5_2x       = pnp_emit_2p5.with_area(3.5.um2, 5.0.um2)
+pnp_2p5_5x       = pnp_emit_2p5.with_area(22.0.um2, 28.0.um2)
+pnp_2p5_10x      = pnp_emit_2p5.with_area(90.0.um2, 110.0.um2)
+npn_2p5_2x       = npn_emit_2p5.with_area(3.5.um2, 5.0.um2)
+npn_2p5_5x       = npn_emit_2p5.with_area(22.0.um2, 28.0.um2)
+npn_2p5_10x      = npn_emit_2p5.with_area(90.0.um2, 110.0.um2)
+pnp_3p3_2x       = pnp_emit_3p3.with_area(3.5.um2, 5.0.um2)
+pnp_3p3_5x       = pnp_emit_3p3.with_area(22.0.um2, 28.0.um2)
+pnp_3p3_10x      = pnp_emit_3p3.with_area(90.0.um2, 110.0.um2)
+npn_3p3_2x       = npn_emit_3p3.with_area(3.5.um2, 5.0.um2)
+npn_3p3_5x       = npn_emit_3p3.with_area(22.0.um2, 28.0.um2)
+npn_3p3_10x      = npn_emit_3p3.with_area(90.0.um2, 110.0.um2)
+
+r_m1             = m1 & m1_res
+r_m2             = m2 & m2_res
+r_m3             = m3 & m3_res
+r_m4             = m4 & m4_res
+r_m5             = m5 & m5_res
+r_t4m2           = t4m2 & t4m2_res
+
+m1_net           = m1 - (m1 & momcap & m1_mom) - r_m1
+m2_net           = m2 - (m2 & momcap & m2_mom) - r_m2
+m3_net           = m3 - (m3 & momcap & m3_mom) - r_m3
+m4_net           = m4 - (m4 & momcap & m4_mom) - r_m4
+m5_net           = m5 - (m5 & momcap & m5_mom) - r_m5
+t4m2_net         = t4m2 - r_t4m2
+
+connect(nsd, ct)
+connect(psd, ct)
+connect(ntap, ct)
+connect(ptap, ct)
+connect(ndio_svt, ct)
+connect(pdio_svt, ct)
+connect(ndio_hvt, ct)
+connect(pdio_hvt, ct)
+connect(ndio_lvt, ct)
+connect(pdio_lvt, ct)
+connect(ndio_nt_1p2, ct)
+connect(ndio_dnw_1p2, ct)
+connect(ndio_2p5, ct)
+connect(pdio_2p5, ct)
+connect(ndio_nt_2p5, ct)
+connect(ndio_3p3, ct)
+connect(pdio_3p3, ct)
+connect(ndio_nt_3p3, ct)
+connect(pnp_emit_core, ct)
+connect(npn_emit_core, ct)
+connect(pnp_emit_2p5, ct)
+connect(npn_emit_2p5, ct)
+connect(pnp_emit_3p3, ct)
+connect(npn_emit_3p3, ct)
+connect(poly_conn, ct)
+connect(ct, m1_net)
+connect(m1_net, v1)
+connect(v1, m2_net)
+connect(m2_net, v2)
+connect(v2, m3_net)
+connect(m3_net, v3)
+connect(v3, m4_net)
+connect(m4_net, v4)
+connect(v4, m5_net)
+connect(m5_net, t4v2)
+connect(t4v2, t4m2_net)
+connect(t4m2_net, rv)
+connect(rv, rdl)
+connect(ntap, nwell)
+connect(ptap, pwell)
+connect(ptap, bpwell)
+connect(dnw, nwell)
+connect(ntap, dnw)
+connect_global(pwell, "SUB")
+connect(poly_conn, poly_lb)
+connect(m1_net, m1_lb)
+connect(m2_net, m2_lb)
+connect(m3_net, m3_lb)
+connect(m4_net, m4_lb)
+connect(m5_net, m5_lb)
+connect(t4m2_net, t4m2_lb)
+connect(rdl, rdl_lb)
+
+extract_devices(mos4("nm1p2_svt_lp"), { "SD" => nsd, "G" => ngate_svt, "tG" => poly_conn, "W" => pwell })
+extract_devices(mos4("pm1p2_svt_lp"), { "SD" => psd, "G" => pgate_svt, "tG" => poly_conn, "W" => nwell })
+extract_devices(mos4("nm1p2_hvt_lp"), { "SD" => nsd, "G" => ngate_hvt, "tG" => poly_conn, "W" => pwell })
+extract_devices(mos4("pm1p2_hvt_lp"), { "SD" => psd, "G" => pgate_hvt, "tG" => poly_conn, "W" => nwell })
+extract_devices(mos4("nm1p2_lvt_lp"), { "SD" => nsd, "G" => ngate_lvt, "tG" => poly_conn, "W" => pwell })
+extract_devices(mos4("pm1p2_lvt_lp"), { "SD" => psd, "G" => pgate_lvt, "tG" => poly_conn, "W" => nwell })
+extract_devices(mos4("nnat1p2_lp"),   { "SD" => nsd, "G" => ngate_nat, "tG" => poly_conn, "W" => pwell })
+extract_devices(mos4("nm2p5_lp"),     { "SD" => nsd, "G" => ngate_2p5, "tG" => poly_conn, "W" => pwell })
+extract_devices(mos4("pm2p5_lp"),     { "SD" => psd, "G" => pgate_2p5, "tG" => poly_conn, "W" => nwell })
+extract_devices(mos4("nnat2p5_lp"),   { "SD" => nsd, "G" => ngate_nat2p5, "tG" => poly_conn, "W" => pwell })
+extract_devices(mos4("nmod3p3_lp"),   { "SD" => nsd, "G" => ngate_od3p3, "tG" => poly_conn, "W" => pwell })
+extract_devices(mos4("pmod3p3_lp"),   { "SD" => psd, "G" => pgate_od3p3, "tG" => poly_conn, "W" => nwell })
+extract_devices(mos4("nnatod3p3_lp"), { "SD" => nsd, "G" => ngate_natod3p3, "tG" => poly_conn, "W" => pwell })
+extract_devices(mos4("nm3p3_lp"),     { "SD" => nsd, "G" => ngate_3p3, "tG" => poly_conn, "W" => pwell })
+extract_devices(mos4("pm3p3_lp"),     { "SD" => psd, "G" => pgate_3p3, "tG" => poly_conn, "W" => nwell })
+extract_devices(mos4("nnat3p3_lp"),   { "SD" => nsd, "G" => ngate_nat3p3, "tG" => poly_conn, "W" => pwell })
+
+extract_devices(resistor("re_npo_2t", 11.1),      { "R" => r_npo,      "C" => poly_conn })
+extract_devices(resistor("re_ppo_2t", 10.252),    { "R" => r_ppo,      "C" => poly_conn })
+extract_devices(resistor("re_npo_sab_2t", 269.0), { "R" => r_npo_sab,  "C" => poly_conn })
+extract_devices(resistor("re_ppo_sab_2t", 725.7), { "R" => r_ppo_sab,  "C" => poly_conn })
+extract_devices(resistor("re_hrpo_2t", 962.13),   { "R" => r_hrpo,     "C" => poly_conn })
+extract_devices(resistor("re_ndif_2t", 11.5),     { "R" => r_ndif,     "C" => nsd })
+extract_devices(resistor("re_pdif_2t", 10.22),    { "R" => r_pdif,     "C" => psd })
+extract_devices(resistor("re_ndif_sab_2t", 118.0),{ "R" => r_ndif_sab, "C" => nsd })
+extract_devices(resistor("re_pdif_sab_2t", 249.1),{ "R" => r_pdif_sab, "C" => psd })
+extract_devices(resistor("re_nwaa_2t", 363.0),    { "R" => r_nwaa,     "C" => nwell })
+extract_devices(resistor("re_nwsti_2t", 550.0),   { "R" => r_nwsti,    "C" => nwell })
+extract_devices(resistor_with_bulk("re_npo_3t", 11.1),      { "R" => r_npo_3t_pw,     "C" => poly_conn, "W" => pwell })
+extract_devices(resistor_with_bulk("re_npo_3t", 11.1),      { "R" => r_npo_3t_nw,     "C" => poly_conn, "W" => nwell })
+extract_devices(resistor_with_bulk("re_ppo_3t", 10.252),    { "R" => r_ppo_3t_pw,     "C" => poly_conn, "W" => pwell })
+extract_devices(resistor_with_bulk("re_ppo_3t", 10.252),    { "R" => r_ppo_3t_nw,     "C" => poly_conn, "W" => nwell })
+extract_devices(resistor_with_bulk("re_npo_sab_3t", 269.0), { "R" => r_npo_sab_3t_pw, "C" => poly_conn, "W" => pwell })
+extract_devices(resistor_with_bulk("re_npo_sab_3t", 269.0), { "R" => r_npo_sab_3t_nw, "C" => poly_conn, "W" => nwell })
+extract_devices(resistor_with_bulk("re_ppo_sab_3t", 725.7), { "R" => r_ppo_sab_3t_pw, "C" => poly_conn, "W" => pwell })
+extract_devices(resistor_with_bulk("re_ppo_sab_3t", 725.7), { "R" => r_ppo_sab_3t_nw, "C" => poly_conn, "W" => nwell })
+extract_devices(resistor_with_bulk("re_hrpo_3t", 962.13),   { "R" => r_hrpo_3t_pw,    "C" => poly_conn, "W" => pwell })
+extract_devices(resistor_with_bulk("re_hrpo_3t", 962.13),   { "R" => r_hrpo_3t_nw,    "C" => poly_conn, "W" => nwell })
+extract_devices(resistor_with_bulk("re_ndif_3t", 11.5),     { "R" => r_ndif_3t,       "C" => nsd,       "W" => pwell })
+extract_devices(resistor_with_bulk("re_pdif_3t", 10.22),    { "R" => r_pdif_3t,       "C" => psd,       "W" => nwell })
+extract_devices(resistor_with_bulk("re_ndif_sab_3t", 118.0),{ "R" => r_ndif_sab_3t,   "C" => nsd,       "W" => pwell })
+extract_devices(resistor_with_bulk("re_pdif_sab_3t", 249.1),{ "R" => r_pdif_sab_3t,   "C" => psd,       "W" => nwell })
+extract_devices(resistor_with_bulk("re_nwaa_3t", 363.0),    { "R" => r_nwaa_3t,       "C" => nwell,     "W" => pwell })
+extract_devices(resistor_with_bulk("re_nwsti_3t", 550.0),   { "R" => r_nwsti_3t,      "C" => nwell,     "W" => pwell })
+extract_devices(resistor("re_m1_2t", 0.1122),     { "R" => r_m1,       "C" => m1_net })
+extract_devices(resistor("re_m2_2t", 0.0914),     { "R" => r_m2,       "C" => m2_net })
+extract_devices(resistor("re_m3_2t", 0.0914),     { "R" => r_m3,       "C" => m3_net })
+extract_devices(resistor("re_m4_2t", 0.0914),     { "R" => r_m4,       "C" => m4_net })
+extract_devices(resistor("re_m5_2t", 0.0914),     { "R" => r_m5,       "C" => m5_net })
+extract_devices(resistor("re_tm2_2t", 0.025),     { "R" => r_t4m2,     "C" => t4m2_net })
+
+extract_devices(diode("dio_1p2_np_pw_lp"),      { "P" => pwell,  "N" => ndio_svt })
+extract_devices(diode("dio_1p2_pp_nw_lp"),      { "P" => pdio_svt, "N" => nwell })
+extract_devices(diode("dio_1p2_np_pw_hvt_lp"),  { "P" => pwell,  "N" => ndio_hvt })
+extract_devices(diode("dio_1p2_pp_nw_hvt_lp"),  { "P" => pdio_hvt, "N" => nwell })
+extract_devices(diode("dio_1p2_np_pw_lvt_lp"),  { "P" => pwell,  "N" => ndio_lvt })
+extract_devices(diode("dio_1p2_pp_nw_lvt_lp"),  { "P" => pdio_lvt, "N" => nwell })
+extract_devices(diode("dio_1p2_np_psub_nt_lp"), { "P" => pwell,  "N" => ndio_nt_1p2 })
+extract_devices(diode("dio_1p2_np_pw_dnw_lp"),  { "P" => bpwell, "N" => ndio_dnw_1p2 })
+extract_devices(diode("dio_1p2_pw_dnw_lp"),     { "P" => bpwell, "N" => dnw })
+extract_devices(diode("dio_1p2_dnw_psub_lp"),   { "P" => pwell,  "N" => dnw })
+extract_devices(diode("dio_2p5_np_pw_lp"),      { "P" => pwell,  "N" => ndio_2p5 })
+extract_devices(diode("dio_2p5_pp_nw_lp"),      { "P" => pdio_2p5, "N" => nwell })
+extract_devices(diode("dio_2p5_np_psub_nt_lp"), { "P" => pwell,  "N" => ndio_nt_2p5 })
+extract_devices(diode("dio_3p3_np_pw_lp"),      { "P" => pwell,  "N" => ndio_3p3 })
+extract_devices(diode("dio_3p3_pp_nw_lp"),      { "P" => pdio_3p3, "N" => nwell })
+extract_devices(diode("dio_3p3_np_psub_nt_lp"), { "P" => pwell,  "N" => ndio_nt_3p3 })
+extract_devices(diode("dio_1p2_nw_psub_lp"),    { "P" => pwell,  "N" => nwdio_1p2 })
+extract_devices(diode("dio_2p5_nw_psub_lp"),    { "P" => pwell,  "N" => nwdio_2p5 })
+extract_devices(diode("dio_3p3_nw_psub_lp"),    { "P" => pwell,  "N" => nwdio_3p3 })
+
+extract_devices(bjt3("vpnp1p2_2x_lp"),  { "C" => pwell, "B" => nwell,  "E" => pnp_1p2_2x,  "tE" => pnp_emit_core })
+extract_devices(bjt3("vpnp1p2_5x_lp"),  { "C" => pwell, "B" => nwell,  "E" => pnp_1p2_5x,  "tE" => pnp_emit_core })
+extract_devices(bjt3("vpnp1p2_10x_lp"), { "C" => pwell, "B" => nwell,  "E" => pnp_1p2_10x, "tE" => pnp_emit_core })
+extract_devices(bjt3("vnpn1p2_2x_lp"),  { "C" => dnw,   "B" => bpwell, "E" => npn_1p2_2x,  "tE" => npn_emit_core })
+extract_devices(bjt3("vnpn1p2_5x_lp"),  { "C" => dnw,   "B" => bpwell, "E" => npn_1p2_5x,  "tE" => npn_emit_core })
+extract_devices(bjt3("vnpn1p2_10x_lp"), { "C" => dnw,   "B" => bpwell, "E" => npn_1p2_10x, "tE" => npn_emit_core })
+extract_devices(bjt3("vpnp2p5_2x_lp"),  { "C" => pwell, "B" => nwell,  "E" => pnp_2p5_2x,  "tE" => pnp_emit_2p5 })
+extract_devices(bjt3("vpnp2p5_5x_lp"),  { "C" => pwell, "B" => nwell,  "E" => pnp_2p5_5x,  "tE" => pnp_emit_2p5 })
+extract_devices(bjt3("vpnp2p5_10x_lp"), { "C" => pwell, "B" => nwell,  "E" => pnp_2p5_10x, "tE" => pnp_emit_2p5 })
+extract_devices(bjt3("vnpn2p5_2x_lp"),  { "C" => dnw,   "B" => bpwell, "E" => npn_2p5_2x,  "tE" => npn_emit_2p5 })
+extract_devices(bjt3("vnpn2p5_5x_lp"),  { "C" => dnw,   "B" => bpwell, "E" => npn_2p5_5x,  "tE" => npn_emit_2p5 })
+extract_devices(bjt3("vnpn2p5_10x_lp"), { "C" => dnw,   "B" => bpwell, "E" => npn_2p5_10x, "tE" => npn_emit_2p5 })
+extract_devices(bjt3("vpnp3p3_2x_lp"),  { "C" => pwell, "B" => nwell,  "E" => pnp_3p3_2x,  "tE" => pnp_emit_3p3 })
+extract_devices(bjt3("vpnp3p3_5x_lp"),  { "C" => pwell, "B" => nwell,  "E" => pnp_3p3_5x,  "tE" => pnp_emit_3p3 })
+extract_devices(bjt3("vpnp3p3_10x_lp"), { "C" => pwell, "B" => nwell,  "E" => pnp_3p3_10x, "tE" => pnp_emit_3p3 })
+extract_devices(bjt3("vnpn3p3_2x_lp"),  { "C" => dnw,   "B" => bpwell, "E" => npn_3p3_2x,  "tE" => npn_emit_3p3 })
+extract_devices(bjt3("vnpn3p3_5x_lp"),  { "C" => dnw,   "B" => bpwell, "E" => npn_3p3_5x,  "tE" => npn_emit_3p3 })
+extract_devices(bjt3("vnpn3p3_10x_lp"), { "C" => dnw,   "B" => bpwell, "E" => npn_3p3_10x, "tE" => npn_emit_3p3 })
+
+extract_devices(capacitor("var1p2_npd_nw_lp", 5.0e-15), { "P1" => var_core, "tA" => poly_conn, "P2" => nwell })
+extract_devices(capacitor("var2p5_npd_nw_lp", 2.8e-15), { "P1" => var_2p5,  "tA" => poly_conn, "P2" => nwell })
+extract_devices(capacitor("var3p3_npd_nw_lp", 2.2e-15), { "P1" => var_3p3,  "tA" => poly_conn, "P2" => nwell })
+
+netlist
+out_netlist = $target_netlist || $output_netlist
+if out_netlist
+  target_netlist(out_netlist, write_spice, "ics55")
+end
+if $schematic
+  # -rd blackbox_cells=A,B,...: compare these circuits by their pins only
+  # (abstract LVS). Use it for library cells that are verified on their own,
+  # so the run checks the wiring between them.
+  if $blackbox_cells
+    $blackbox_cells.split(",").map(&:strip).reject(&:empty?).each { |name| blank_circuit(name) }
+  end
+  netlist.simplify
+  schematic.simplify
+  align
+  compare
+end
