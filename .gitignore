@@ -3,3 +3,11 @@
 /IP/**/doc/*.pdf
 *.tar.bz2
 *.mk
+ics55/*
+icsprout55/*
+.DS_Store
+# generated standard cells and IO cells (gzipped GDS and liberty, shipped with the repository)
+!/IP/STD_cell/ics55t*/gds/
+!/IP/STD_cell/ics55t*/liberty/
+!/IP/IO/ics55io/gds/
+__pycache__/
