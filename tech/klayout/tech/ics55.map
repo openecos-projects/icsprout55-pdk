@@ -58,9 +58,10 @@ NP               ALL                          52                 1
 PP               ALL                          53                 1
 
 # Assumed 6 for pins. Datatype 2 is used with labels, but no idea
+NAME             POLY/PIN                     41                 6
 MET1             NET,SPNET,PIN,LEFPIN,VIA     81                 1
 MET1             PIN,LEFPIN                   81                 6
-MET1             FILL                         81                 1
+MET1             FILL                         81                 2
 MET1             LEFOBS                       81                 1
 NAME             MET1/PIN                     81                 6
 
@@ -70,7 +71,7 @@ VIA1             LEFPIN                       91                 1
 
 MET2             NET,SPNET,PIN,LEFPIN,VIA     82                 1
 MET2             PIN,LEFPIN                   82                 6
-MET2             FILL                         82                 1
+MET2             FILL                         82                 2
 MET2             LEFOBS                       82                 1
 NAME             MET2/PIN                     82                 6
 
@@ -80,7 +81,7 @@ VIA2             LEFPIN                       92                 1
 
 MET3             NET,SPNET,PIN,LEFPIN,VIA     83                 1
 MET3             PIN,LEFPIN                   83                 6
-MET3             FILL                         83                 1
+MET3             FILL                         83                 2
 MET3             LEFOBS                       83                 1
 NAME             MET3/PIN                     83                 6
 
@@ -90,7 +91,7 @@ VIA3             LEFPIN                       93                 1
 
 MET4             NET,SPNET,PIN,LEFPIN,VIA     84                 1
 MET4             PIN,LEFPIN                   84                 6
-MET4             FILL                         84                 1
+MET4             FILL                         84                 2
 MET4             LEFOBS                       84                 1
 NAME             MET4/PIN                     84                 6
 
@@ -100,7 +101,7 @@ VIA4             LEFPIN                       94                 1
 
 MET5             NET,SPNET,PIN,LEFPIN,VIA     85                 1
 MET5             PIN,LEFPIN                   85                 6
-MET5             FILL                         85                 1
+MET5             FILL                         85                 2
 MET5             LEFOBS                       85                 1
 NAME             MET5/PIN                     85                 6
 
@@ -110,7 +111,7 @@ T4V2             LEFPIN                       113                1
 
 T4M2             NET,SPNET,PIN,LEFPIN,VIA     103                1
 T4M2             PIN,LEFPIN                   103                6
-T4M2             FILL                         103                1
+T4M2             FILL                         103                2
 T4M2             LEFOBS                       103                1
 NAME             T4M2/PIN                     103                6
 
