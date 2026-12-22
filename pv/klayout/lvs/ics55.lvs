@@ -381,6 +381,12 @@ if out_netlist
   target_netlist(out_netlist, write_spice, "ics55")
 end
 if $schematic
+  # -rd blackbox_cells=A,B,...: compare these circuits by their pins only
+  # (abstract LVS). Use it for library cells that are verified on their own,
+  # so the run checks the wiring between them.
+  if $blackbox_cells
+    $blackbox_cells.split(",").map(&:strip).reject(&:empty?).each { |name| blank_circuit(name) }
+  end
   # Calibre reduces split gates (LVS REDUCE SPLIT GATES YES). Some cells draw a
   # series stack as two parallel stacks with separate internal nodes; joining
   # those nodes lets the stacks combine into the single stack of the CDL. Pins
