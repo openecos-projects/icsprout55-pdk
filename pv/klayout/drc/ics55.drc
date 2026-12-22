@@ -1,0 +1,27 @@
+# ECC entry point for the full-mask DRC (see ../README.md): maps -rd feol / beol / offgrid / rules / thr to the options of
+# tech/klayout/tech/ics55.drc and runs it.
+#   klayout -b -r ics55.drc -rd input=<gds> [-rd topcell=<cell>] -rd report=<lyrdb>
+#           [-rd feol=false] [-rd beol=false] [-rd offgrid=false] [-rd rules=A,B] [-rd thr=4]
+load File.join(File.dirname(File.expand_path(__FILE__)), "_wrap.rb")
+dir = Ics55Wrap.deck_dir(File.expand_path(__FILE__))
+$top_cell ||= $topcell
+$threads ||= $thr
+$flat ||= "1"
+$chip_level ||= "auto"
+unsel = []
+unsel << "^" + Ics55Wrap::BEOL unless Ics55Wrap.on($beol)
+unsel << "^(?!#{Ics55Wrap::BEOL}|OFFGRID)" unless Ics55Wrap.on($feol)
+# the density rules are checked by ics55_density.drc (ECC runs both): not in the full-mask DRC unless asked for with rules=
+unsel << "_D_[0-9]" if $rules.nil? || $rules.strip.empty?
+unsel << $unselect if $unselect && !$unselect.empty?
+$unselect = unsel.map { |r| "(?:#{r})" }.join("|") unless unsel.empty?
+if $rules && !$rules.strip.empty?
+  $select = "^(?:" + $rules.split(",").map { |r| Regexp.escape(r.strip) }.reject(&:empty?).join("|") + ")$"
+end
+eval(File.read(File.join(dir, "ics55.drc")), binding, File.join(dir, "ics55.drc"))
+if Ics55Wrap.on($offgrid) && ($rules.nil? || $rules.split(",").map(&:strip).include?("OFFGRID"))
+  # Calibre FLAG OFFGRID: a vertex off the 1 nm grid, on every layer (the generated deck does not translate it)
+  layout.layout.layer_infos.each do |li|
+    input(li.layer, li.datatype).ongrid(0.001).output("OFFGRID", "Vertex off the 1 nm grid (FLAG OFFGRID)")
+  end
+end
