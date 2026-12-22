@@ -5256,6 +5256,8 @@ end
 #    connects nothing else, sv_lvs_open_dangling); a layout text that is no pin of the schematic
 #    subcircuit fails the compare. The comparer pairs the devices by class and terminal nets: a chip level
 #    net on the wrong pin or a missing connection is a mismatch; the content is not compared.
+#  * before the compare the devices become instances of an empty circuit <CELL> in both netlists
+#    (sv_lvs_bb_to_subcircuits), so the report shows them as sub circuits.
 #  * a matching cell without a schematic subcircuit of that name (schematic given): no device,
 #    only its devices are removed (its metal stays).
 $sv_bb_lvs_fail = []
@@ -5345,6 +5347,27 @@ def sv_lvs_blackbox_strip_layout
     ly.cell(ci).each_child_cell { |cc| stack << cc }
   end
   shared = under.keys.select { |ci| free[ci] }
+  # a black box with pin texts on another conductor (the well pins VNW / VPW of the standard
+  # cells): the pin's net needs the wells and taps as drawn, so it and its sub cells stay whole
+  whole = {}
+  other = {}
+  stack = bb.keys.select do |ci|
+    t = sv_lvs_bb_texts(ly, ly.cell(ci)).collect { |x| x[0] }.uniq.reject { |n| $sv_bb_keep_seeds.include?(n.upcase) }
+    t.each { |n| other[n] = true }
+    !t.empty?
+  end
+  until stack.empty?
+    ci = stack.pop
+    next if whole[ci]
+    whole[ci] = true
+    ly.cell(ci).each_child_cell { |cc| stack << cc }
+  end
+  unless whole.empty?
+    log("SVRF LVS: blackbox_cells: #{whole.size} black-box cell(s) with pin texts on #{other.keys.sort.join(' ')} " +
+        "(sub cells included) kept whole for the connectivity")
+    under.delete_if { |ci, _| whole[ci] }
+    shared.reject! { |ci| whole[ci] }
+  end
   drop = ly.layer_indexes.reject { |li| i = ly.get_info(li); keep[[i.layer, i.datatype]] }
   nsh = 0
   under.each_key do |ci|
@@ -5480,7 +5503,11 @@ def sv_lvs_strip_devices(c)
     scs.each { |sc| c.flatten_subcircuit(sc) }
   end
   n = 0
-  c.each_device.to_a.each { |d| c.remove_device(d); n += 1 }
+  c.each_device.to_a.each do |d|
+    next if d.device_class.name == "SOFT"   # soft connection (well tap): connectivity, resolved later
+    c.remove_device(d)
+    n += 1
+  end
   c.each_net { |x| x.name = "" }
   n
 end
@@ -5625,7 +5652,7 @@ def sv_lvs_blackbox_prepare(nl, sch, top_name)
     if $sv_flat
       tc.each_device.to_a.each do |d|
         next if bb.values.any? { |n| n.upcase == d.device_class.name }
-        next if %w[BLACKBOX_TEXT_NOT_A_PIN SOFTCHK_SEPARATE_NET].include?(d.device_class.name)
+        next if %w[BLACKBOX_TEXT_NOT_A_PIN SOFTCHK_SEPARATE_NET SOFT].include?(d.device_class.name)
         p = RBA::Point::new((d.trans.disp.x / ly.dbu).round, (d.trans.disp.y / ly.dbu).round)
         if boxes.any? { |b| b.contains?(p) }
           tc.remove_device(d)
@@ -5676,6 +5703,45 @@ def sv_lvs_blackbox_prepare(nl, sch, top_name)
   end
   $sv_bb_lvs_fail.each { |m| log("ERROR : blackbox #{m}") }
   {}
+end
+
+# The black-box devices of both top circuits as instances of an empty circuit <CELL> with the
+# terminals as named pins: the comparer pairs the pins of empty circuits by name, and the report
+# (lvsdb) shows the black boxes as sub circuits, not as devices. Called after align (which would
+# flatten a circuit that one netlist does not have) and not with hier=1 (the circuits exist there).
+def sv_lvs_bb_to_subcircuits(nls, top_name)
+  tops = nls.collect { |nl| nl.circuit_by_name(top_name) }
+  return if $sv_bb_classes.empty? || tops.any?(&:nil?)
+  used = {}
+  tops.each { |t| t.each_device { |d| used[d.device_class.name] = true if $sv_bb_classes[d.device_class.name] } }
+  return if used.empty?
+  n = nls.zip(tops).collect do |nl, t|
+    circ = {}
+    used.keys.sort.each do |k|
+      dc = nl.device_class_by_name(k)
+      # a class one netlist does not have: the pins of the other one, no instance
+      dc ||= nls.collect { |x| x.device_class_by_name(k) }.compact.first
+      c = RBA::Circuit::new
+      c.name = k
+      nl.add(c)
+      pins = {}
+      dc.terminal_definitions.each { |td| pins[td.name] = c.create_pin(td.name) }
+      circ[k] = [c, pins]
+    end
+    devs = t.each_device.select { |d| circ[d.device_class.name] }
+    devs.each do |d|
+      c, pins = circ[d.device_class.name]
+      sc = t.create_subcircuit(c, d.name)
+      sc.trans = d.trans
+      d.device_class.terminal_definitions.each do |td|
+        net = d.net_for_terminal(td.id)
+        sc.connect_pin(pins[td.name], net) if net
+      end
+      t.remove_device(d)
+    end
+    devs.size
+  end
+  log("SVRF LVS: blackbox_cells: compared as sub circuits: #{n[0]} in the layout, #{n[1]} in the schematic")
 end
 
 # A labelled net of a cell is a port even if the parent does not connect it
@@ -14316,6 +14382,7 @@ if $schematic && $no_compare.to_s != "1"
                      "the layout circuit #{$sv_top_name} is empty (no devices, nothing to compare)"
   end
   align
+  sv_lvs_bb_to_subcircuits([netlist, schematic], $sv_top_name) unless $sv_hier
   # TRACE PROPERTY of the Calibre deck: the traced properties with their tolerance (percent),
   # every other parameter is ignored
   ntr = sv_apply_traces(netlist)
@@ -14342,6 +14409,7 @@ if $schematic && $no_compare.to_s != "1"
     next unless tcx
     cnt = Hash.new(0)
     tcx.each_device { |d| cnt[d.device_class.name.downcase] += 1 }
+    tcx.each_subcircuit { |x| cnt[x.circuit_ref.name.downcase] += 1 } unless $sv_bb_classes.empty?
     log("SVRF LVS: #{what} #{tcn}: #{tcx.each_net.count} nets, devices " +
         cnt.sort.collect { |k, v| "#{k}=#{v}" }.join(" "))
   end
