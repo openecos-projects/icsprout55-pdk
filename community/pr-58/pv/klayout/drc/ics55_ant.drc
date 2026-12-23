@@ -1,0 +1,8 @@
+# ECC entry point for the antenna check (see ../README.md): tech/klayout/tech/ics55_antenna.drc.
+#   klayout -b -r ics55_ant.drc -rd input=<gds> [-rd topcell=<cell>] -rd report=<lyrdb> [-rd thr=4]
+load File.join(File.dirname(File.expand_path(__FILE__)), "_wrap.rb")
+dir = Ics55Wrap.deck_dir(File.expand_path(__FILE__))
+$top_cell ||= $topcell
+$threads ||= $thr
+$flat ||= "1"
+eval(File.read(File.join(dir, "ics55_antenna.drc")), binding, File.join(dir, "ics55_antenna.drc"))

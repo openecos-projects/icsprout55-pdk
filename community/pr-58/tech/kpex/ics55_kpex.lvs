@@ -1,0 +1,83 @@
+# frozen_string_literal: false
+# ============================================================================
+# kpex LVS wrapper for ICS55
+#
+# Runs the generated ICS55 LVS deck (../klayout/tech/ics55.lvs, unchanged) for kpex. kpex finds the
+# conductors in the LVS database by layer name (ics55_tech.pb.json, lvs_computed_layers), but the
+# deck keeps its layers in an SVRF scope and registers them unnamed. This wrapper names every layer
+# by its SVRF layer name (upper case, e.g. M1s, V1, PO1s) right before its first connect / soft_connect,
+# like kpex's auto_name_layers.rb does for the bundled PDKs.
+#
+# kpex runs it as:  klayout -b -r ics55_kpex.lvs -rd input=... -rd report=... -rd schematic=...
+#                   -rd target_netlist=... -rd run_mode=deep ...
+# Without --schematic kpex passes a dummy schematic (an empty top circuit), which the deck's schematic
+# purge would remove: the deck then runs without its comparison (no_compare=1) and the wrapper compares
+# against the unpurged dummy afterwards, as KLayout writes the LVS database (with the extracted
+# layout netlist kpex takes) only after a comparison. That comparison fails; kpex does not use it.
+# ============================================================================
+
+$kpex_named = {}       # object_id of the layer data -> name
+$kpex_used_names = {}
+
+# the SVRF layer name of a layer object: reverse lookup in the cache of the global scope
+def kpex_layer_name(l)
+  return nil unless defined?($sv_G) && $sv_G
+  cache = $sv_G.instance_variable_get(:@cache) || {}
+  cache.each do |k, v|
+    next unless v.is_a?(DRC::DRCLayer)
+    return k if v.equal?(l) || v.data.equal?(l.data)
+  end
+  nil
+end
+
+def kpex_name!(l)
+  return unless l.is_a?(DRC::DRCLayer)
+  id = l.data.object_id
+  return if $kpex_named.has_key?(id)
+  n = kpex_layer_name(l)
+  $kpex_named[id] = n
+  return if n.nil? || $kpex_used_names[n]
+  begin
+    name(l, n)
+    $kpex_used_names[n] = true
+  rescue => ex
+    log("kpex wrapper: cannot name layer #{n}: #{ex}")
+  end
+end
+
+def connect(a, b)
+  kpex_name!(a)
+  kpex_name!(b)
+  super(a, b)
+end
+
+def soft_connect(a, b)
+  kpex_name!(a)
+  kpex_name!(b)
+  super(a, b)
+end
+
+# kpex passes -rd purge=false -rd purge_nets=false: it needs every net (also floating ones) and the
+# circuits without devices (a routing-only layout), which the deck's netlist.purge / purge_nets
+# would remove. The deck does not read these options: honour them on the layout netlist.
+$kpex_keep_nets = ($purge.to_s == "false" || $purge_nets.to_s == "false")
+def netlist
+  n = super
+  if $kpex_keep_nets && n && !n.instance_variable_get(:@kpex_patched)
+    n.instance_variable_set(:@kpex_patched, true)
+    def n.purge; self; end if $purge.to_s == "false"
+    def n.purge_nets; self; end if $purge_nets.to_s == "false"
+  end
+  n
+end
+
+$kpex_dummy = $schematic && File.basename($schematic.to_s) =~ /_dummy_schematic\.spice$/
+$no_compare = "1" if $kpex_dummy
+
+# %include ../klayout/tech/ics55.lvs
+
+if $kpex_dummy
+  align
+  compare
+  log("kpex wrapper: compared with kpex's dummy schematic (a mismatch is expected)")
+end

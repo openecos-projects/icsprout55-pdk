@@ -1,0 +1,12 @@
+# ECC entry point for the LVS (see ../README.md): tech/klayout/tech/ics55.lvs.
+#   klayout -b -r ics55.lvs -rd input=<gds> -rd topcell=<cell> -rd schematic=<spice or cdl> -rd report=<lvsdb>
+#           [-rd target_netlist=<extracted netlist>] [-rd blackbox_cells=CELL1,CELL2]
+load File.join(File.dirname(File.expand_path(__FILE__)), "..", "drc", "_wrap.rb")
+dir = Ics55Wrap.deck_dir(File.expand_path(__FILE__))
+$top_cell ||= $topcell
+$run_mode ||= "deep"        # compare cell by cell (ECC names the failing library cell)
+if $blackbox_cells && !$blackbox_cells.strip.empty?
+  # comma separated cell names -> blank separated whole-name patterns of the deck
+  $blackbox_cells = $blackbox_cells.split(",").map { |c| Regexp.escape(c.strip) }.reject(&:empty?).join(" ")
+end
+eval(File.read(File.join(dir, "ics55.lvs")), binding, File.join(dir, "ics55.lvs"))
