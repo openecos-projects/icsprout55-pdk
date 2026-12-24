@@ -25,7 +25,7 @@ from svrf.emit import render, translate  # noqa: E402
 from svrf.layers import read_layers  # noqa: E402
 from svrf.source import CALIBRE_ANT, CALIBRE_DRC, PDK_ROOT, TOOLS, load  # noqa: E402
 
-DRC_DIR = PDK_ROOT / "pv/klayout/drc"
+DRC_DIR = TOOLS.parent / "drc"
 PRELUDE = TOOLS / "svrf/prelude.rb"
 
 

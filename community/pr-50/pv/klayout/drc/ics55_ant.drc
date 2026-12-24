@@ -125,9 +125,11 @@ def s_flat(x)
   r.merged
 end
 
+# x as polygons. Calibre keeps polygons that touch at a single point apart.
 def s_poly(x)
-  return x.polygons if x.edge_pairs?
-  return x.extended(0, 0, SVRF_DBU, SVRF_DBU) if x.edges?
+  return s_poly(x.polygons) if x.edge_pairs?
+  return s_poly(x.extended(0, 0, SVRF_DBU, SVRF_DBU)) if x.edges?
+  x.data.min_coherence = true unless x.data.min_coherence?
   x
 end
 
@@ -327,9 +329,12 @@ def s_length(e, lo, hi, neg)
   neg ? ee.without_length(lo, hi) : ee.with_length(lo, hi)
 end
 
+# ANGLE: edges by their angle to the x axis, 0 to 90 degrees to either side.
+# KLayout finds nothing in the narrow range that stands for ==.
 def s_angle(e, lo, hi, neg)
-  ee = s_edges(e)
-  neg ? ee.without_angle(lo || 0.0, hi || 180.0) : ee.with_angle(lo || 0.0, hi || 180.0)
+  ee = s_edges(e).data
+  return s_layer(ee.with_abs_angle(lo, neg)) if lo && hi && hi - lo < 1e-5
+  s_layer(ee.with_abs_angle(lo || 0.0, hi || 90.0, neg, true, hi.nil?))
 end
 
 # Corner marks at vertices with an interior angle in [lo, hi]: 2 dbu boxes, or
@@ -618,7 +623,8 @@ end
 # kind :int, :ext or :enc. o carries: metric (:projection, :square), angle
 # (ABUT < angle), singular, region, measure_all, notch, bracket (:first or
 # :second edges out), outside_also, inside_also, overlap, para, ortho_only,
-# net (:eq or :ne, operands already netted), corner_to_edge.
+# net (:eq or :ne, operands already netted), corner_to_edge, abut (edges
+# that meet at an angle are a pair), abut_0 (so are coincident edges).
 #
 # Of two layers Calibre measures, for INT, the edges of each layer inside the
 # other one, for EXT, those not inside it and, for ENC, the edges of a inside b
@@ -668,15 +674,37 @@ def s_check(kind, a, b, lo, hi, o)
   # SINGULAR: shapes that touch at a corner only. KLayout reports that zero
   # distance as degenerate pairs; 1 dbu smaller copies give a real pair there.
   sing = nil
-  if o[:singular] && kind == :ext && !edges_in
+  if o[:singular] && !edges_in && (kind == :ext || (kind == :int && !pb))
     d = SVRF_DBU
-    sing = pb ? pa.sized(-d).separation(pb.sized(-d), 3 * d) : pa.sized(-d).space(3 * d)
+    sing = if pb
+      pa.sized(-d).separation(pb.sized(-d), 3 * d)
+    elsif kind == :int
+      pa.sized(-d).isolated(3 * d)
+    else
+      pa.sized(-d).space(3 * d)
+    end
+    sing = sing.with_length(nil, 4 * d, both) unless o[:abut_0]
+    # The smaller copies carry no nets: keep the contacts found with them.
+    sing = sing.interacting(ep.with_distance(nil, d / 2).polygons(2 * d)) if o[:net]
   end
-  # Calibre reports corner-only (zero length) contacts only with SINGULAR.
-  ep = ep.with_distance(SVRF_DBU / 2.0, nil) unless o[:singular]
+  # Edges that coincide over a length, unless EXT SINGULAR has them already.
+  flush = nil
+  if pb && o[:abut_0] && lo.nil? && kind != :int && !(sing && o[:region])
+    zero = ep.with_distance(nil, SVRF_DBU / 2.0).with_internal_angle(0)
+    flush = zero.first_edges & zero.second_edges unless s_none?(zero)
+    flush = nil if flush && s_none?(flush)
+  end
+  # Calibre reports corner-only (zero length) contacts only with SINGULAR,
+  # but with ABUT edges that meet at an acute angle.
+  unless o[:singular]
+    acute = ep.with_distance(nil, SVRF_DBU / 2.0).with_internal_angle(0.001, 90.0) if o[:abut]
+    ep = ep.with_distance(SVRF_DBU / 2.0, nil)
+    ep += acute if acute && !s_none?(acute)
+  end
   ep = ep.with_distance(lo, nil) if lo
   ep = ep.with_internal_angle(0) if o[:para]
   ep = ep.with_angle(ortho, both) if o[:ortho_only]
+  ep += s_flush_pairs(flush) if flush && !o[:region]
   return s_edges(a) - ep.first_edges if o[:negative]
   extra = s_check_extra(kind, pa, pb, lo, o) unless edges_in
   out = if o[:bracket] == :first && kind == :enc && o[:metric] == :projection && !edges_in
@@ -694,7 +722,18 @@ def s_check(kind, a, b, lo, hi, o)
     face = run.call(pa, pb, [projection]).polygons.sized(SVRF_DBU)
     out = s_poly(out) - face
   end
+  if flush && o[:region]
+    w = 2 * SVRF_DBU
+    out += (kind == :enc ? flush.extended(0, 0, 0, 2 * w) : flush.extended(0, 0, w, w)).merged
+  end
   extra ? s_poly(out) + extra : out
+end
+
+# Edges as pairs with themselves.
+def s_flush_pairs(edges)
+  pairs = RBA::EdgePairs.new
+  edges.data.each { |e| pairs.insert(RBA::EdgePair.new(e, e)) }
+  s_layer(pairs)
 end
 
 # ENC [a] b < d OPPOSITE: near edges of b that are not orthogonal, KLayout
@@ -740,7 +779,7 @@ def s_check_extra(kind, pa, pb, lo, o)
     parts << s_poly(pa.edges & pb.edges) if o[:overlap]
   elsif kind == :ext && o[:inside_also]
     parts << (pa & pb).edges.extended(0, 0, 0, 2 * d)
-  elsif kind == :int && lo.nil? && !o[:abut_above_0]
+  elsif kind == :int && lo.nil? && o[:abut_0]
     # Shapes that abut from outside overlap by 0.
     abut = (pa.edges & pb.edges) - (pa & pb).edges
     parts << abut.extended(0, 0, d, d)
@@ -824,6 +863,16 @@ def s_window_runs(starts, s)
   runs
 end
 
+# The window at x0, y0 if its density is within lo..hi.
+def s_density_window(pa, bnd, lo, hi, window, x0, y0)
+  box = RBA::Region.new(RBA::Box.new((x0 / SVRF_DBU).round, (y0 / SVRF_DBU).round,
+                                     ((x0 + window) / SVRF_DBU).round, ((y0 + window) / SVRF_DBU).round))
+  tot = (bnd.data & box).area
+  return s_empty if tot <= 0
+  d = (pa.data & box).area.to_f / tot
+  (lo.nil? || d >= lo) && (hi.nil? || d < hi) ? s_layer(box) : s_empty
+end
+
 # DENSITY a lo..hi [WINDOW w [STEP s]] [BACKUP] [INSIDE OF LAYER x]. Without a
 # window the whole boundary is one window; the output is the failing windows.
 # Parts of windows outside the boundary do not count.
@@ -845,9 +894,14 @@ def s_density(a, lo, hi, window, step, within, backup)
   res = nil
   s_window_runs(s_window_starts(b.left, b.right, window, st, backup), st).each do |x0, nx|
     s_window_runs(s_window_starts(b.bottom, b.top, window, st, backup), st).each do |y0, ny|
-      part = pa.with_density(lo || 0.0, hi || 1.000001, tile_size(window), tile_step(st),
-                             tile_origin(x0 + off, y0 + off), tile_count(nx, ny),
-                             tile_boundary(bnd), padding_ignore)
+      # with_density selects nothing when its grid is a single window.
+      part = if nx * ny == 1
+               s_density_window(pa, bnd, lo, hi, window, x0, y0)
+             else
+               pa.with_density(lo || 0.0, hi || 1.000001, tile_size(window), tile_step(st),
+                               tile_origin(x0 + off, y0 + off), tile_count(nx, ny),
+                               tile_boundary(bnd), padding_ignore)
+             end
       res = res ? res + part : part
     end
   end
