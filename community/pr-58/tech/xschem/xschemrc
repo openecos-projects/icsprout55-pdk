@@ -1,0 +1,90 @@
+#### xschemrc of the icsprout55 OpenPDK (ICsprout 55LLULP 1P6M)
+#
+# Use it from a project directory:
+#   cp $PDK_ROOT/icsprout55/libs.tech/xschem/xschemrc .    (or: xschem --rcfile <this file>)
+#   xschem
+# PDK_ROOT / PDK come from the environment; without them the PDK is the directory two
+# levels above this file (libs.tech/xschem/xschemrc), so the file also works in place.
+# See libs.tech/xschem/README.md.
+
+#### library search path: xschem devices, the ICS55 device symbols (ics55_pr/*.sym,
+#### referenced as ics55_pr/<device>.sym), the test benches and the cell libraries of
+#### libs.ref (referenced as <lib>/xschem/<cell>.sym, made by install.sh)
+set XSCHEM_LIBRARY_PATH {}
+append XSCHEM_LIBRARY_PATH :${XSCHEM_SHAREDIR}/xschem_library/devices
+append XSCHEM_LIBRARY_PATH :${XSCHEM_SHAREDIR}/xschem_library
+if {[info exists USER_CONF_DIR]} {
+  append XSCHEM_LIBRARY_PATH :$USER_CONF_DIR/xschem_library
+}
+
+#### locate the PDK
+if {[info exists env(PDK_ROOT)] && $env(PDK_ROOT) ne {} && [file isdir $env(PDK_ROOT)]} {
+  set PDK_ROOT $env(PDK_ROOT)
+  if {[info exists env(PDK)] && $env(PDK) ne {}} {set PDK $env(PDK)} else {set PDK icsprout55}
+  if {![file isdir $PDK_ROOT/$PDK/libs.tech/xschem]} {
+    puts stderr "xschemrc: $PDK_ROOT/$PDK has no libs.tech/xschem, using the PDK of this xschemrc"
+    unset PDK_ROOT
+  }
+}
+if {![info exists PDK_ROOT]} {
+  set _ics55_dir [file dirname [file dirname [file dirname [file normalize [info script]]]]]
+  set PDK_ROOT [file dirname $_ics55_dir]
+  set PDK [file tail $_ics55_dir]
+  unset _ics55_dir
+}
+set ICS55_PDK ${PDK_ROOT}/${PDK}
+set ICS55_MODELS ${ICS55_PDK}/libs.tech/ngspice
+set ICS55_LIBS_REF ${ICS55_PDK}/libs.ref
+
+append XSCHEM_LIBRARY_PATH :${ICS55_PDK}/libs.tech/xschem
+append XSCHEM_LIBRARY_PATH :${ICS55_PDK}/libs.ref
+if {[info exists ::env(XSCHEM_USER_LIBRARY_PATH)]} {
+  append XSCHEM_LIBRARY_PATH :$env(XSCHEM_USER_LIBRARY_PATH)
+}
+
+array unset dircolor
+set dircolor(ics55_pr$) blue
+set dircolor(ics55_tests$) blue
+set dircolor(xschem$) blue
+set dircolor(xschem_library$) red
+set dircolor(devices$) red
+
+#### symbol helpers (.lib lines of ics55_pr/corner.sym, diode area / perimeter, R / C labels)
+source ${ICS55_PDK}/libs.tech/xschem/ics55_xschem.tcl
+
+#### netlists and simulations in ./simulations of the directory xschem is started in
+set netlist_dir $env(PWD)/simulations
+set netlist_type spice
+set spiceprefix 1
+
+#### ngspice reads the HSPICE syntax of the ICS55 models (.lib sections, .option scale,
+#### parameter functions) only with ngbehavior=hsa: .spiceinit of the netlist directory,
+#### which is where xschem starts the simulator
+if {![file exists $netlist_dir/.spiceinit]} {
+  if {![catch {file mkdir $netlist_dir}]} {
+    catch {
+      set _f [open $netlist_dir/.spiceinit w]
+      puts $_f "* written by the icsprout55 xschemrc: the ICS55 models need the HSPICE compatibility mode"
+      puts $_f "set ngbehavior=hsa"
+      puts $_f "set ng_nomodcheck"
+      puts $_f "set num_threads=4"
+      close $_f
+      unset _f
+    }
+  }
+}
+
+set zoom_full_center 1
+set autotrim_wires 1
+set to_pdf {ps2pdf -dAutoRotatePages=/None}
+set tcl_files {}
+lappend tcl_files ${XSCHEM_SHAREDIR}/ngspice_backannotate.tcl
+set toolbar_visible 1
+set tabbed_interface 1
+set live_cursor2_backannotate 1
+
+#### The corner symbol (ics55_pr/corner.sym), the diode lvs_format and the R / C labels are
+#### Tcl (tcleval). With the default 'ask' the xschem GUI asks once per session before it
+#### runs such scripts (answer yes; batch netlisting without X runs them); to allow them
+#### permanently, for schematics you trust:
+# set xschem_execute_scripts yes

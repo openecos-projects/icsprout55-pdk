@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<klayout-macro>
+ <description>ICS55 PCell library (autorun)</description>
+ <version/>
+ <category>pymacros</category>
+ <prolog/>
+ <epilog/>
+ <doc/>
+ <autorun>true</autorun>
+ <autorun-early>false</autorun-early>
+ <shortcut/>
+ <show-in-menu>false</show-in-menu>
+ <group-name/>
+ <menu-path/>
+ <interpreter>python</interpreter>
+ <dsl-interpreter-name/>
+ <text># Registers the ICS55 PCell library (libs.tech/klayout/python/ics55_pycell_lib) as
+# library "ICS55" for the technology "ics55". KLayout runs this macro when the technology
+# folder libs.tech/klayout/tech is loaded, e.g. with
+#   KLAYOUT_PATH=$PDK_ROOT/$PDK/libs.tech/klayout klayout -e
+import os
+import sys
+
+_pydir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'python'))
+if os.path.isdir(_pydir) and _pydir not in sys.path:
+    sys.path.insert(0, _pydir)
+
+try:
+    import ics55_pycell_lib
+    ics55_pycell_lib.register()
+except Exception as e:  # never break KLayout start-up
+    import traceback
+    print('## ICS55 PCells failed to load: %s' % e)
+    traceback.print_exc()
+</text>
+</klayout-macro>
