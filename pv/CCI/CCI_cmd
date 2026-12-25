@@ -1,0 +1,34 @@
+* Grid and mapping filenames follow the repository layout.
+* TechReport
+MAGNIFY_DEVICE_PARAMS: NO
+BLOCK: pcell_name
+CALIBRE_RUNSET: ICsprout_CalLVS.lvs
+CALIBRE_QUERY_FILE: query_cmd
+CALIBRE_STRIP_LVS_REPLICATES:YES
+TCAD_GRD_FILE: ICsprout55_TYP.nxtgrd
+MAPPING_FILE: ICsprout55_tran.map
+OPERATING_TEMPERATURE: 25.0
+SKIP_CELLS: !*
+NETS: *
+CELL_TYPE: SCHEMATIC
+NET_TYPE:  SCHEMATIC
+XREF: YES
+HIERARCHICAL_SEPARATOR: .
+CASE_SENSITIVE: NO
+TRANSLATE_RETAIN_BULK_LAYERS: NO
+EXTRACTION: RC
+COUPLE_TO_GROUND: NO 
+POWER_EXTRACT: NO
+POWER_NETS: VDD VSS
+EXTRACT_VIA_CAPS: YES 
+EXTRACT_RES_BODY_COUPLING: YES
+MODE: 400
+IGNORE_CAPACITANCE: ALL
+SKIP_PCELLS: var1p2_npd_nw_lp* var2p5_npd_nw_lp* var3p3_npd_nw_lp* mom_2t* mom_3t*
+*CALIBRE_LVS_DEVICE_TYPE_MOS:
+CALIBRE_LVS_DEVICE_TYPE_RES: re_ndif_2t re_pdif_2t re_ndif_3t re_pdif_3t re_ndif_sab_2t re_pdif_sab_2t re_ndif_sab_3t re_pdif_sab_3t re_nwaa_2t re_nwsti_2t re_nwaa_3t re_nwsti_3t re_npo_2t re_ppo_2t re_npo_sab_2t re_ppo_sab_2t re_hrpo_2t re_npo_3t re_ppo_3t re_npo_sab_3t re_ppo_sab_3t re_hrpo_3t re_m1_2t re_m2_2t re_m3_2t re_m4_2t re_m1_3t re_m2_3t re_m3_3t re_m4_3t re_m5_2t re_m5_3t re_m6_2t re_m6_3t re_tm2_2t re_tm2_3t re_alpa_2t re_alpa_3t
+CALIBRE_LVS_DEVICE_TYPE_CAP:var1p2_npd_nw_lp var2p5_npd_nw_lp var3p3_npd_nw_lp
+NETLIST_FORMAT: SPF
+NETLIST_GROUND_NODE_NAME: VSS
+NETLIST_PASSIVE_PARAMS: YES
+NETLIST_FILE: pcell_name.spf

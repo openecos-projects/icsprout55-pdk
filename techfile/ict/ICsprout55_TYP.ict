@@ -1,0 +1,438 @@
+#Converted from ../../StarRC/ITF/ICsprout_55LLULP_StarRC_1P6M_5lc_V1p1_TYP.itf by using itf_to_ict.pl, version 4.98
+# 
+process ICsprout_55LLULP_StarRC_1P6M_5lc_V1p1_TYP { 
+   background_dielectric_constant 1.0
+   temp_reference 25.0 
+} 
+# Well declarations 
+well NWELL {} 
+well PWELL {} 
+ 
+# Diffusion Layers 
+diffusion PDIFF {
+   thickness    	 0.15 
+   resistivity  	 10.22 
+} 
+ 
+diffusion NDIFF {
+   thickness    	 0.15 
+   resistivity  	 11.5 
+} 
+ 
+diffusion P_SOURCE_DRAIN {
+   thickness    	 0.15 
+   resistivity  	 11.5 
+} 
+ 
+diffusion N_SOURCE_DRAIN {
+   thickness    	 0.15 
+   resistivity  	 11.5 
+} 
+ 
+# Conducting Layers 
+conductor POLY {
+   min_spacing  	 0.108 
+   min_width    	 0.054 
+   height       	 0.32 
+   thickness    	 0.1 
+   resistivity  	 10.252 
+   temp_tc1     	 2.496E-03 
+   temp_tc2     	 -1.366E-6 
+   gate_forming_layer  	 true 
+} 
+ 
+
+ 
+conductor M1 {
+   min_spacing  	 0.081 
+   min_width    	 0.081 
+   height       	 0.63 
+   thickness    	 0.18 
+   resistivity  	 0.1122 
+   temp_tc1     	 3.242E-03 
+   temp_tc2     	 6.79E-06 
+   gate_forming_layer  	 false 
+} 
+ 
+conductor M2 {
+   min_spacing  	 0.09 
+   min_width    	 0.09 
+   height       	 0.93 
+   thickness    	 0.21 
+   resistivity  	 0.0914 
+   temp_tc1     	 3.126E-03 
+   temp_tc2     	 2.349E-6 
+   gate_forming_layer  	 false 
+} 
+ 
+conductor M3 {
+   min_spacing  	 0.09 
+   min_width    	 0.09 
+   height       	 1.26 
+   thickness    	 0.21 
+   resistivity  	 0.0914 
+   temp_tc1     	 3.126E-03 
+   temp_tc2     	 2.349E-6 
+   gate_forming_layer  	 false 
+} 
+ 
+conductor M4 {
+   min_spacing  	 0.09 
+   min_width    	 0.09 
+   height       	 1.59 
+   thickness    	 0.21 
+   resistivity  	 0.0914 
+   temp_tc1     	 3.126E-03 
+   temp_tc2     	 2.349E-6 
+   gate_forming_layer  	 false 
+} 
+ 
+conductor M5 {
+   min_spacing  	 0.09 
+   min_width    	 0.09 
+   height       	 1.92 
+   thickness    	 0.21 
+   resistivity  	 0.0914 
+   temp_tc1     	 3.126E-03 
+   temp_tc2     	 2.349E-6 
+   gate_forming_layer  	 false 
+} 
+ 
+conductor TM {
+   min_spacing  	 0.36 
+   min_width    	 0.36 
+   height       	 2.905 
+   thickness    	 0.9 
+   resistivity  	 0.0239 
+   temp_tc1     	 3.73E-03 
+   temp_tc2     	 3.96E-06 
+   gate_forming_layer  	 false 
+} 
+ 
+conductor RDL {
+   min_spacing  	 1.8 
+   min_width    	 2.7 
+   height       	 4.555 
+   thickness    	 1.45 
+   resistivity  	 0.0151 
+   temp_tc1     	 3.93E-03 
+   temp_tc2     	 5.49E-06 
+   gate_forming_layer  	 false 
+} 
+ 
+# dielectric Layers 
+dielectric   FOXA {
+   conformal 		   FALSE 
+   height    		   0.0000 
+   thickness 		   0.1682 
+   dielectric_constant 	   4 
+} 
+ 
+dielectric   FOXB {
+   conformal 		   FALSE 
+   height    		   0.1682 
+   thickness 		   0.1500 
+   dielectric_constant 	   4 
+} 
+ 
+dielectric   GOX {
+   conformal 		   FALSE 
+   height    		   0.3182 
+   thickness 		   0.0018 
+   dielectric_constant 	   4 
+} 
+ 
+dielectric   PO_SP1 {
+   conformal 		   TRUE 
+   expandedFrom 	   POLY
+   height    		   0.3200 
+   thickness 		   0.0000 
+   topThickness 	   0.0000 
+   sideExpand 		   0.0040 
+   dielectric_constant 	   4 
+} 
+ 
+dielectric   PO_SP2 {
+   conformal 		   TRUE 
+   expandedFrom 	   PO_SP1
+   height    		   0.3200 
+   thickness 		   0.0000 
+   topThickness 	   0.0000 
+   sideExpand 		   0.0090 
+   dielectric_constant 	   7 
+} 
+ 
+dielectric   PO_SP3 {
+   conformal 		   TRUE 
+   expandedFrom 	   PO_SP2
+   height    		   0.3200 
+   thickness 		   0.0000 
+   topThickness 	   0.0000 
+   sideExpand 		   0.0270 
+   dielectric_constant 	   7 
+} 
+ 
+dielectric   ILD1a {
+   conformal 		   TRUE 
+   expandedFrom 	   PO_SP3
+   height    		   0.3200 
+   thickness 		   0.0350 
+   topThickness 	   0.0350 
+   sideExpand 		   0.0210 
+   dielectric_constant 	   7 
+} 
+ 
+dielectric   ILD1b1 {
+   conformal 		   FALSE 
+   height    		   0.3550 
+   thickness 		   0.2750 
+   dielectric_constant 	   4 
+} 
+ 
+dielectric   ILD1b2 {
+   conformal 		   FALSE 
+   height    		   0.6300 
+   thickness 		   0.0100 
+   dielectric_constant 	   4 
+} 
+ 
+dielectric   IMD1a {
+   conformal 		   FALSE 
+   height    		   0.6400 
+   thickness 		   0.0300 
+   dielectric_constant 	   5 
+} 
+ 
+dielectric   IMD1b {
+   conformal 		   FALSE 
+   height    		   0.6700 
+   thickness 		   0.1400 
+   dielectric_constant 	   3 
+} 
+ 
+dielectric   IMD2a {
+   conformal 		   FALSE 
+   height    		   0.8100 
+   thickness 		   0.0500 
+   dielectric_constant 	   5 
+} 
+ 
+dielectric   IMD2b1 {
+   conformal 		   FALSE 
+   height    		   0.8600 
+   thickness 		   0.0700 
+   dielectric_constant 	   3 
+} 
+ 
+dielectric   IMD2b2 {
+   conformal 		   FALSE 
+   height    		   0.9300 
+   thickness 		   0.2100 
+   dielectric_constant 	   3 
+} 
+ 
+dielectric   IMD3a {
+   conformal 		   FALSE 
+   height    		   1.1400 
+   thickness 		   0.0500 
+   dielectric_constant 	   5 
+} 
+ 
+dielectric   IMD3b1 {
+   conformal 		   FALSE 
+   height    		   1.1900 
+   thickness 		   0.0700 
+   dielectric_constant 	   3 
+} 
+ 
+dielectric   IMD3b2 {
+   conformal 		   FALSE 
+   height    		   1.2600 
+   thickness 		   0.2100 
+   dielectric_constant 	   3 
+} 
+ 
+dielectric   IMD4a {
+   conformal 		   FALSE 
+   height    		   1.4700 
+   thickness 		   0.0500 
+   dielectric_constant 	   5 
+} 
+ 
+dielectric   IMD4b1 {
+   conformal 		   FALSE 
+   height    		   1.5200 
+   thickness 		   0.0700 
+   dielectric_constant 	   3 
+} 
+ 
+dielectric   IMD4b2 {
+   conformal 		   FALSE 
+   height    		   1.5900 
+   thickness 		   0.2100 
+   dielectric_constant 	   3 
+} 
+ 
+dielectric   IMD5a {
+   conformal 		   FALSE 
+   height    		   1.8000 
+   thickness 		   0.0500 
+   dielectric_constant 	   5 
+} 
+ 
+dielectric   IMD5b1 {
+   conformal 		   FALSE 
+   height    		   1.8500 
+   thickness 		   0.0700 
+   dielectric_constant 	   3 
+} 
+ 
+dielectric   IMD5b2 {
+   conformal 		   FALSE 
+   height    		   1.9200 
+   thickness 		   0.2100 
+   dielectric_constant 	   3 
+} 
+ 
+dielectric   IMD7a {
+   conformal 		   FALSE 
+   height    		   2.1300 
+   thickness 		   0.0750 
+   dielectric_constant 	   7 
+} 
+ 
+dielectric   IMD7b2 {
+   conformal 		   FALSE 
+   height    		   2.2050 
+   thickness 		   0.7000 
+   dielectric_constant 	   4 
+} 
+ 
+dielectric   IMD7b1 {
+   conformal 		   FALSE 
+   height    		   2.9050 
+   thickness 		   0.9000 
+   dielectric_constant 	   4 
+} 
+ 
+dielectric   PASS1 {
+   conformal 		   FALSE 
+   height    		   3.8050 
+   thickness 		   0.0750 
+   dielectric_constant 	   7 
+} 
+ 
+dielectric   PASS2 {
+   conformal 		   FALSE 
+   height    		   3.8800 
+   thickness 		   0.4000 
+   dielectric_constant 	   4 
+} 
+ 
+dielectric   PASS3 {
+   conformal 		   FALSE 
+   height    		   4.2800 
+   thickness 		   0.0750 
+   dielectric_constant 	   7 
+} 
+ 
+dielectric   PASS4 {
+   conformal 		   FALSE 
+   height    		   4.3550 
+   thickness 		   0.2000 
+   dielectric_constant 	   4 
+} 
+ 
+dielectric   PASS5 {
+   conformal 		   TRUE 
+   expandedFrom 	   RDL
+   height    		   4.5550 
+   thickness 		   0.4000 
+   topThickness 	   0.4000 
+   sideExpand 		   0.4000 
+   dielectric_constant 	   4 
+} 
+ 
+dielectric   PASS6 {
+   conformal 		   TRUE 
+   expandedFrom 	   PASS5
+   height    		   4.9550 
+   thickness 		   0.6000 
+   topThickness 	   0.6000 
+   sideExpand 		   0.6000 
+   dielectric_constant 	   7 
+} 
+ 
+# Connect Layers 
+via   CT_ND {
+   bottom_layer  	 P_SOURCE_DRAIN 
+   top_layer     	 POLY 
+   contact_resistance  	 37 
+} 
+ 
+via   CT_ND {
+   bottom_layer  	 N_SOURCE_DRAIN 
+   top_layer     	 POLY 
+   contact_resistance  	 37 
+} 
+ 
+via   CT_PD {
+   bottom_layer   	 PDIFF 
+   top_layer      	 M1 
+   contact_resistance 36 
+} 
+ 
+via   CT_ND {
+   bottom_layer   	 NDIFF 
+   top_layer      	 M1 
+   contact_resistance 37 
+} 
+ 
+via   CT_PP {
+   bottom_layer   	 POLY 
+   top_layer      	 M1 
+   contact_resistance 29 
+} 
+ 
+via   CT_NP {
+   bottom_layer   	 POLY 
+   top_layer      	 M1 
+   contact_resistance 30 
+} 
+ 
+via   V1 {
+   bottom_layer   	 M1 
+   top_layer      	 M2 
+   contact_resistance 2 
+} 
+ 
+via   V2 {
+   bottom_layer   	 M2 
+   top_layer      	 M3 
+   contact_resistance 2 
+} 
+ 
+via   V3 {
+   bottom_layer   	 M3 
+   top_layer      	 M4 
+   contact_resistance 2 
+} 
+ 
+via   V4 {
+   bottom_layer   	 M4 
+   top_layer      	 M5 
+   contact_resistance 2 
+} 
+ 
+via   TV {
+   bottom_layer   	 M5 
+   top_layer      	 TM 
+   contact_resistance 0.25 
+} 
+ 
+via   RV {
+   bottom_layer   	 TM 
+   top_layer      	 RDL 
+   contact_resistance 0.08 
+} 
+ 

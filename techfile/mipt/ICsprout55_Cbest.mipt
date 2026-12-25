@@ -1,0 +1,629 @@
+mipt_source = itf2mipt2
+mipt_version = 2.0 
+calibration_type = all 
+tag = { "itfname,ICsprout_55LLULP_StarRC_1P6M_5Ic_V1p1_Cbest.itf" "TECHNOLOGY,ICsprout_55LLULP_StarRC_1P6M_5Ic_V1p1_Cbest"  }
+process = ICsprout_55LLULP_XRC_1P6M_5Ic_V1p1_Cbest
+date = "Mon Jul 29 09:42:46 2024"
+author = chenqi
+cap_unit = ff
+version = "v2020.2_14.12"
+temperature = 25
+half_node_scale_factor = 0.9
+plate_loading = true
+corner = typical
+
+
+base = SUBSTRATE {
+zbottom = -1 
+thickness = 1 
+}
+
+
+dielectric = FOXA {
+diel_type = planar
+eps = 4
+thickness = 0.21502
+}
+
+
+diffusion = PDIFF {
+src_drn_layers = {psd}
+devices = {PMOS}
+thickness = 0.135
+min_width = 0.072
+min_spacing = 0.09
+resistivity = 1.87777
+tc1 = 0.002543
+tc2 = -9.401e-07
+
+CAPACITIVE_ONLY_ETCH = 0
+}
+
+
+contact = CT_PD {
+gate_to_cont_spacing_min = 0.0495
+measured_from = PDIFF
+measured_to = M1
+min_width = 0.081
+min_spacing = 0.081
+resistance = 36
+enclosure_up = 0 
+enclosure_down = 0 
+
+
+
+}
+
+
+diffusion = NDIFF {
+src_drn_layers = {nsd}
+devices = {NMOS}
+thickness = 0.135
+min_width = 0.072
+min_spacing = 0.09
+resistivity = 2.05605
+tc1 = 0.00208
+tc2 = 1.77e-06
+
+CAPACITIVE_ONLY_ETCH = 0
+}
+
+
+contact = CT_ND {
+gate_to_cont_spacing_min = 0.0495
+measured_from = NDIFF
+measured_to = M1
+min_width = 0.081
+min_spacing = 0.081
+resistance = 37
+enclosure_up = 0 
+enclosure_down = 0 
+
+
+
+}
+
+
+dielectric = FOXB {
+diel_type = planar
+eps = 4
+thickness = 0.135
+}
+
+
+dielectric = GOX {
+diel_type = planar
+eps = 4
+thickness = 0.00198
+}
+
+
+poly = PPOLY {
+thickness = 0.09
+min_width = 0.054
+min_spacing = 0.108
+extension = 0.126
+gate_to_cont_min_spacing = 0.0495
+resistivity = 1.25392
+tc1 = 0.002496
+tc2 = -1.366e-06
+CAPACITIVE_ONLY_ETCH = 0.0054
+seed_layers = {pgate}
+}
+
+seed = pgate {
+thickness = 0.09
+min_width = 0.054
+min_spacing = 0.108
+extension = 0.126
+gate_to_cont_min_spacing = 0.0495
+resistivity = 1.25392
+tc1 = 0.002496
+tc2 = -1.366e-06
+CAPACITIVE_ONLY_ETCH = 0.0054
+devices = {PMOS}
+ignore_diff_intrinsic = yes
+ignore_diff_to_diff_under_poly = yes
+ignore_gate_intrinsic = yes
+ignore_gate_to_diff = yes
+}
+
+contact = CT_PP {
+measured_from = PPOLY
+measured_to = M1
+min_width = 0.081
+min_spacing = 0.081
+resistance = 29
+gate_to_cont_spacing_min = 0.0495
+enclosure_up = 0 
+enclosure_down = 0 
+
+
+
+}
+
+
+poly = NPOLY {
+thickness = 0.09
+min_width = 0.054
+min_spacing = 0.108
+extension = 0.126
+gate_to_cont_min_spacing = 0.0495
+resistivity = 1.3383
+tc1 = 0.00219
+tc2 = -1.29e-07
+CAPACITIVE_ONLY_ETCH = 0.0054
+seed_layers = {ngate}
+}
+
+seed = ngate {
+thickness = 0.09
+min_width = 0.054
+min_spacing = 0.108
+extension = 0.126
+gate_to_cont_min_spacing = 0.0495
+resistivity = 1.3383
+tc1 = 0.00219
+tc2 = -1.29e-07
+CAPACITIVE_ONLY_ETCH = 0.0054
+devices = {NMOS}
+ignore_diff_intrinsic = yes
+ignore_diff_to_diff_under_poly = yes
+ignore_gate_intrinsic = yes
+ignore_gate_to_diff = yes
+}
+
+contact = CT_NP {
+measured_from = NPOLY
+measured_to = M1
+min_width = 0.081
+min_spacing = 0.081
+resistance = 30
+gate_to_cont_spacing_min = 0.0495
+enclosure_up = 0 
+enclosure_down = 0 
+
+
+
+}
+
+
+dielectric = PO_SP1_created_NPOLY {
+diel_type = conformal
+eps = 4
+thickness = 0
+swthk = 0.0044
+topthk = 0
+ref_layer = NPOLY
+}
+
+
+dielectric = PO_SP2_created_PO_SP1_created_NPOLY {
+diel_type = conformal
+eps = 7
+thickness = 0
+swthk = 0.0099
+topthk = 0
+ref_layer = PO_SP1_created_NPOLY
+}
+
+
+dielectric = PO_SP1 {
+diel_type = conformal
+eps = 4
+thickness = 0
+swthk = 0.0044
+topthk = 0
+ref_layer = PPOLY
+}
+
+
+dielectric = PO_SP2 {
+diel_type = conformal
+eps = 7
+thickness = 0
+swthk = 0.0099
+topthk = 0
+ref_layer = PO_SP1
+}
+
+
+dielectric = PO_SP3 {
+diel_type = conformal
+eps = 7
+thickness = 0
+swthk = 0.0297
+topthk = 0
+ref_layer = PO_SP2
+}
+
+
+dielectric = ILD1a {
+diel_type = conformal
+eps = 7
+thickness = 0.0385
+swthk = 0.0231
+topthk = 0.0297
+ref_layer = PO_SP3
+}
+
+
+dielectric = ILD1b1 {
+measured_from = GOX
+thickness_type = relative
+diel_type = planar
+eps = 4
+thickness = 0.341
+}
+
+
+conductor = M1 {
+thickness = 0.162
+min_width = 0.081
+min_spacing = 0.081
+resistivity = 0.0229554
+tc1 = 0.003242
+tc2 = 6.79e-06
+
+CAPACITIVE_ONLY_ETCH = 0.0081
+}
+
+
+via = V1 {
+measured_from = M1
+measured_to = M2
+min_width = 0.081
+min_spacing = 0.081
+resistance = 2
+enclosure_up = 0 
+enclosure_down = 0 
+
+
+
+}
+
+
+dielectric = ILD1b2 {
+diel_type = planar
+eps = 4
+thickness = 0.011
+}
+
+
+dielectric = IMD1a {
+diel_type = planar
+eps = 5
+thickness = 0.033
+}
+
+
+dielectric = IMD1b {
+diel_type = planar
+eps = 3
+thickness = 0.118
+}
+
+
+dielectric = IMD2a {
+diel_type = planar
+eps = 5
+thickness = 0.055
+}
+
+
+dielectric = IMD2b1 {
+diel_type = planar
+eps = 3
+thickness = 0.119
+}
+
+
+conductor = M2 {
+thickness = 0.189
+min_width = 0.09
+min_spacing = 0.09
+resistivity = 0.0222075
+tc1 = 0.003126
+tc2 = 2.349e-06
+
+CAPACITIVE_ONLY_ETCH = 0.009
+}
+
+
+via = V2 {
+measured_from = M2
+measured_to = M3
+min_width = 0.081
+min_spacing = 0.081
+resistance = 2
+enclosure_up = 0 
+enclosure_down = 0 
+
+
+
+}
+
+
+dielectric = IMD2b2 {
+diel_type = planar
+eps = 3
+thickness = 0.189
+}
+
+
+dielectric = IMD3a {
+diel_type = planar
+eps = 5
+thickness = 0.055
+}
+
+
+dielectric = IMD3b1 {
+diel_type = planar
+eps = 3
+thickness = 0.119
+}
+
+
+conductor = M3 {
+thickness = 0.189
+min_width = 0.09
+min_spacing = 0.09
+resistivity = 0.0222075
+tc1 = 0.003126
+tc2 = 2.349e-06
+
+CAPACITIVE_ONLY_ETCH = 0.009
+}
+
+
+via = V3 {
+measured_from = M3
+measured_to = M4
+min_width = 0.081
+min_spacing = 0.081
+resistance = 2
+enclosure_up = 0 
+enclosure_down = 0 
+
+
+
+}
+
+
+dielectric = IMD3b2 {
+diel_type = planar
+eps = 3
+thickness = 0.189
+}
+
+
+dielectric = IMD4a {
+diel_type = planar
+eps = 5
+thickness = 0.055
+}
+
+
+dielectric = IMD4b1 {
+diel_type = planar
+eps = 3
+thickness = 0.119
+}
+
+
+conductor = M4 {
+thickness = 0.189
+min_width = 0.09
+min_spacing = 0.09
+resistivity = 0.0222075
+tc1 = 0.003126
+tc2 = 2.349e-06
+
+CAPACITIVE_ONLY_ETCH = 0.009
+}
+
+
+via = V4 {
+measured_from = M4
+measured_to = M5
+min_width = 0.081
+min_spacing = 0.081
+resistance = 2
+enclosure_up = 0 
+enclosure_down = 0 
+
+
+
+}
+
+
+dielectric = IMD4b2 {
+diel_type = planar
+eps = 3
+thickness = 0.189
+}
+
+
+dielectric = IMD5a {
+diel_type = planar
+eps = 5
+thickness = 0.055
+}
+
+
+dielectric = IMD5b1 {
+diel_type = planar
+eps = 3
+thickness = 0.119
+}
+
+
+conductor = M5 {
+thickness = 0.189
+min_width = 0.09
+min_spacing = 0.09
+resistivity = 0.0222075
+tc1 = 0.003126
+tc2 = 2.349e-06
+
+CAPACITIVE_ONLY_ETCH = 0.009
+}
+
+
+via = TV {
+measured_from = M5
+measured_to = TM
+min_width = 0.324
+min_spacing = 0.324
+resistance = 0.25
+enclosure_up = 0 
+enclosure_down = 0 
+
+
+
+}
+
+
+dielectric = IMD5b2 {
+diel_type = planar
+eps = 3
+thickness = 0.189
+}
+
+
+dielectric = IMD7a {
+diel_type = planar
+eps = 7
+thickness = 0.0825
+}
+
+
+dielectric = IMD7b2 {
+diel_type = planar
+eps = 4
+thickness = 0.95
+}
+
+
+conductor = TM {
+thickness = 0.81
+min_width = 0.36
+min_spacing = 0.36
+resistivity = 0.0250452
+tc1 = 0.00373
+tc2 = 3.96e-06
+
+CAPACITIVE_ONLY_ETCH = 0.036
+}
+
+
+via = RV {
+measured_from = TM
+measured_to = RDL
+min_width = 2.7
+min_spacing = 2.7
+resistance = 0.08
+enclosure_up = 0 
+enclosure_down = 0 
+
+
+
+}
+
+
+dielectric = IMD7b1 {
+diel_type = planar
+eps = 4
+thickness = 0.81
+}
+
+
+dielectric = PASS1 {
+diel_type = planar
+eps = 7
+thickness = 0.0825
+}
+
+
+dielectric = PASS2 {
+diel_type = planar
+eps = 4
+thickness = 0.44
+}
+
+
+dielectric = PASS3 {
+diel_type = planar
+eps = 7
+thickness = 0.0825
+}
+
+
+dielectric = PASS4 {
+diel_type = planar
+eps = 4
+thickness = 0.22
+}
+
+
+conductor = RDL {
+thickness = 1.305
+min_width = 2.7
+min_spacing = 1.8
+resistivity = 0.0240903
+tc1 = 0.00393
+tc2 = 5.49e-06
+
+CAPACITIVE_ONLY_ETCH = 0.27
+}
+
+
+base_via = PSUBCONT {
+measured_from = SUBSTRATE
+measured_to = PDIFF
+resistance = 1e-06
+enclosure_up = 0 
+enclosure_down = 0 
+
+min_width = 0.072
+min_spacing = 0.09
+
+
+}
+
+
+base_via = NSUBCONT {
+measured_from = SUBSTRATE
+measured_to = NDIFF
+resistance = 1e-06
+enclosure_up = 0 
+enclosure_down = 0 
+
+min_width = 0.072
+min_spacing = 0.09
+
+
+}
+
+
+dielectric = PASS5 {
+diel_type = conformal
+eps = 4
+thickness = 0.44
+swthk = 0.44
+topthk = 0.44
+ref_layer = RDL
+}
+
+
+dielectric = PASS6 {
+diel_type = conformal
+eps = 7
+thickness = 0.66
+swthk = 0.66
+topthk = 0.66
+ref_layer = PASS5
+}
+
+

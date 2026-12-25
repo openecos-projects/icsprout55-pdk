@@ -10,7 +10,8 @@ make docs PROXY_USE=true TOOL=wget
 ```
 
 The manuals are restored to their original `IP/.../doc/` directories. Downloaded
-PDFs are ignored by Git; the README files in those directories are retained.
+PDFs are ignored by Git. The [four IP guides and release notes](analog.md#ip-documentation)
+included in the checkout are independent of this download.
 
 | Library | Manuals | Installation directory |
 | --- | ---: | --- |
@@ -25,9 +26,9 @@ from the [v2 Release](https://github.com/openecos-projects/icsprout55-pdk/releas
 The archive contains paths relative to the repository root:
 
 ```sh
-sha256sum --check release-docs.sha256
+sha256sum --check sha256/release-docs.sha256
 tar -xjf v2-docs.tar.bz2
-sha256sum --check release-doc-files.sha256
+sha256sum --check sha256/release-doc-files.sha256
 ```
 
 `make download-docs` downloads the archive without extracting it. `make docs`
