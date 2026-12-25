@@ -1,166 +1,184 @@
-<div align="justify">
-
 # ICsprout55 Open Source PDK
 
-## Todo
+**ICS55 v2** is a process design kit for ICsprout's 55 nm CMOS process. It
+includes 9-track standard cells, GPIO and pad libraries, device models,
+parameterized cells, and data for physical verification and RC extraction.
 
-- RAMs, SPICE models, PDN, RC extraction, etc.
-- More user guides, tutorials, and datasheets.
+> [!WARNING]
+> **Preview release.** ICS55 is intended for education, academic research and
+> small-batch test tapeouts. **Commercial mass-production tapeouts are prohibited.**
+> See [Verification status](#verification-status) before starting a design.
 
-## Usage
+[Getting started](#getting-started) · [PDK contents](#pdk-contents) · [IP libraries](#ip-libraries) · [Documentation](#documentation)
 
-Download the repository and obtain large files by executing make script (please install `bzip2` tool first).
+## Technology specifications
 
-```bash
-git clone https://github.com/openecos-projects/icsprout55-pdk
+| Feature | ICS55 v2 |
+| --- | --- |
+| Process and interconnect | 55 nm CMOS, 1P6M (one polysilicon layer and six metal layers), RDL1 |
+| Standard cells | 9T HVT, LVT and SVT, with 16 process, voltage and temperature (PVT) corners per family |
+| Timing libraries | NLDM and optional CCS for standard cells, NLDM for GPIO |
+| Device models | MOSFETs, bipolar transistors, diodes, resistors, capacitors and varactors |
+| Schematic and layout | Device symbols and parameterized cells (PCells) |
+| Physical verification | Design rule checks (DRC), layout versus schematic (LVS) and antenna checks |
+| RC extraction | Rules and grids for five corners (`TYP`, `Cbest`, `Cworst`, `RCbest`, `RCworst`) |
+
+## Getting started
+
+On Linux, install Git, GNU Make, tar, bzip2, coreutils, findutils, diffutils
+and either curl or wget. Allow about **7 GiB of free space** for the first
+default installation. The archives and extracted files coexist during verification.
+
+```sh
+git clone https://github.com/openecos-projects/icsprout55-pdk.git
 cd icsprout55-pdk
-make unzip # downloads the pinned v2 asset set
+make unzip
 ```
 
-If you cannot download large files, try the following command (make script use `curl` as the default tool).
+The [Makefile](Makefile) in this revision downloads ten archives from the
+[pinned v2 release](https://github.com/openecos-projects/icsprout55-pdk/releases/tag/v2-2026.10.28).
+It checks the archives and extracted files against the [SHA-256 manifests](sha256/),
+checks the four relative links in the analog library, then installs the files
+and removes the archives.
 
-```bash
-make unzip TOOL=wget
-```
+### Download and disk usage
 
-If your download process is very slow, try the following command to speed up.
+Sizes are approximate. Each optional command adds the amount shown to the
+default installation.
 
-```bash
-make unzip PROXY_USE=true
-```
+| Command | What it installs | Download | Extracted |
+| --- | --- | ---: | ---: |
+| `make unzip` | Standard-cell NLDM, standard-cell and IO GDS, analog library, RC extraction rules and grids | 719 MiB | 5.46 GiB |
+| `make ccs-libs` | Optional CCS timing libraries for all three standard-cell families | 5.37 GiB | 32.24 GiB |
+| `make docs` | [65 optional IP manuals](docs/ip-manuals.md) | 707 MiB | 1.02 GiB |
 
-```bash
-make unzip PROXY_USE=true TOOL=wget
-```
+### Download options and cleanup
 
-The default `main` branch contains ICS55 v2 (9T). For ICS55 v1 (7T),
-clone the `ics55-v1` branch or check out a v1 release tag. The root `VERSION` file contains `ics55-v2`. Software can read this line to identify the PDK data version.
+- `make download` saves the default archives in the repository root. Run
+  `make unzip` later to verify and install them.
+- `make unzip TOOL=wget` uses wget instead of curl.
+- `make unzip PROXY_USE=true` routes downloads through the third-party proxy
+  configured by `PROXY_URL`. You can combine this option with `TOOL=wget`.
+- Rerun `make unzip` to restore missing files. It preserves installed CCS
+  libraries and local additions. If a managed file differs, the installer
+  reports its path and stops. Move the file aside before retrying.
+- `make clean-dir` checks for local changes and removes the installed default
+  and CCS views. It leaves the PDF manuals and files tracked by Git in place.
+
+## PDK contents
+
+### Digital design
+
+The v2 libraries use the `STD_0818` standard-cell release and the `IO_0901`
+GPIO and pad release.
+
+| Data | Available after cloning | Added by `make unzip` |
+| --- | --- | --- |
+| [Standard cells](IP/STD_cell/) | LEF, CDL, Verilog and cell lists for HVT, LVT and SVT | 48 NLDM timing files and three GDS files |
+| [GPIO and pads](IP/IO/) | LEF, CDL, Verilog, cell list and 16 GPIO timing files | GPIO and pad GDS files |
+| [Technology LEF](prtech/techLEF/) and [routing data](techfile/) | Layer maps, technology files and capacitance tables | RC extraction grids for five corners |
+
+The standard-cell Verilog files come in two variants. Use `*_pg.v` for netlists
+with explicit power and ground ports, or the matching `.v` file for implicit
+supplies. Loading both variants defines the same modules twice.
+
+### Analog design and device models
+
+The [device models](model/) are included in the checkout. Run `make unzip`
+to install the analog library, then follow the [analog design guide](docs/analog.md)
+to load the library and check symbol availability. If you move the library,
+preserve its relative links to `model/` and `techfile/`.
+
+### Physical verification and RC extraction
+
+The checkout includes [DRC and antenna rules](pv/DRC/), [LVS rules](pv/LVS/),
+[extraction templates](pv/CCI/), [ITF](techfile/itf/), [ICT](techfile/ict/)
+and [MIPT](techfile/mipt/) files. Run `make unzip` to install the extraction
+rules and grids. Select the same corner for all inputs.
+
+Check the [IO and well-check settings](docs/analog.md#verification-settings)
+before running DRC or LVS. The 1233 OS decks and the 1225 kit have different
+defaults. The [RC extraction guide](docs/analog.md#rc-extraction) explains how
+to adapt the examples to this kit's 1P6M stack.
 
 ## IP libraries
 
-IP for ICS55 includes [IO libraries](IP/IO/), [standard cell libraries](IP/STD_cell/), [PLL](https://github.com/openecos-projects/ics55_ecos_pll), [DDR3/DDR2 PHY](https://github.com/openecos-projects/55nm-ddr3-ddr2-phy), SRAM, and ROM. Use the **[SRAM Compiler](https://factory.openecos.com/ip/sram)** and **[ROM Compiler](https://factory.openecos.com/ip/rom)** to generate memory macros for your design. See the [ECOS IP Library](https://factory.openecos.com/ip) for documentation and project status.
+The standard cells and IO libraries are part of the PDK. Additional IP is
+available through submodules and the [ECOS IP Library](https://factory.openecos.com/ip).
 
-## Introduction
+| IP | How to obtain it | What is available |
+| --- | --- | --- |
+| [PLL](https://github.com/openecos-projects/ics55_ecos_pll) | Git submodule | Behavioral and black-box Verilog, LEF and three `.lib` files with pin data but no timing arcs. |
+| [DDR3/DDR2 PHY](https://github.com/openecos-projects/55nm-ddr3-ddr2-phy) | Git submodule | The pinned revision contains metadata and documentation only. |
+| [SRAM](https://factory.openecos.com/ip/sram) and [ROM](https://factory.openecos.com/ip/rom) | Online compilers | Generate memory macros for your design. |
 
-The **ICsprout 55nm Open Source PDK** (hereinafter referred to as ICS55) is an open source [Process Design Kit](https://en.wikipedia.org/wiki/Process_design_kit) independently developed by ICsprout Integrated Circuit Co., Ltd. (hereinafter referred to as ICsprout) and College of Integrated Circuits Zhejiang University (hereinafter referred to as IC, ZJU), maintained and released (first released in October 2025) by **ECOS Team, Institute of Computing Technology, Chinese Academy of Sciences (hereinafter referred to as ECOS Team).** A significant breakthrough in the global open source chip ecosystem, **ICS55 represents the industry's most advanced open source process node at the time of its release**. Built on mature 55nm CMOS process technology, it provides a complete and production-proven design rule files, device models, standard cell libraries, and parameterized cells. It fully supports the backend physical design flow of digital integrated circuits, including key steps such as logic synthesis, place and route, and physical verification, etc. Ultimately, it can be taped out on ICsprout's own production lines.
+To populate both [submodules](.gitmodules) after cloning, run the following
+command from the repository root.
 
-The open-source release of ICS55 revolutionizes the traditional challenges of **high barriers and high costs** in chip design. By providing universities, research institutions, and the open-source community with a complete path from chip design to tapeout, it empowers researchers and developers to transform their wildest ideas into physical silicon. Furthermore, thanks to the advanced nature of the 55nm process node within the open-source chip field, the complexity and flexibility of future open-source chip designs will be significantly enhanced, providing a powerful boost to the development of an open-source chip ecosystem and the cultivation of chip talent.
-
-<p align="center">
-    <a href="http://www.icsprout.com" target="_blank">
-        <img alt="" src="https://raw.githubusercontent.com/openecos-projects/website-res/main/img/pdk/icsprout.webp" width="45%" align="middle">
-    </a>&nbsp;&nbsp;&nbsp;&nbsp;
-    <a href="https://ic.zju.edu.cn" target="_blank">
-        <img alt="" src="https://raw.githubusercontent.com/openecos-projects/website-res/main/img/pdk/zjuic.webp" width="50%" align="middle">
-    </a>
-</p>
-
-## Status
-
-</div>
-
-> [!WARNING]
-> ICsprout currently offers the PDK contents as a preview release only!
-
-<div align="justify">
-
-ICS55 is currently still in the development verification and iterative optimization phase and has not yet passed full silicon testing and reliability certification. **Therefore, it is strictly prohibited for use in any form of commercial mass production tapeout projects!** According to internal decisions by ICsprout and ECOS Team, the first engineering batch tapeout shuttle of ICS55 is tentatively scheduled for December 2025. The data obtained from this tapeout will provide critical data for evaluating the PDK's process performance and reliability. Furthermore, it is important to note that **​​even after multiple successful tapeouts in the future, there is still no guarantee that the PDK has reached commercial mass production.** For the foreseeable future, ICS55 will only support small-batch test tapeouts for talent development and academic research. Currently, the ECOS Team is closely collaborating with ICsprout to continuously fix and optimize potential issues in ICS55, and is committed to improving its compatibility and stability with mainstream open source EDA tool chains. We sincerely thanks global open source communities for their continued attention and support, and will promptly share the latest progress of ICS55 with communities after the first round of tapeout.
-
-## Contents
-
-The ICsprout55 Open Source PDK contents:
-
+```sh
+git submodule update --init --recursive
 ```
-├── docs
-│   ├── quick-start_on_ICsprout_calibrelvs.pdf # Calibre LVS quick start
-│   └── ZJCX 55nm Design Rule Manual_V1.1.9.pdf
-├── IP
-│   ├── DDR_PHY
-│   │   └── 55nm-ddr3-ddr2-phy               # DDR3/DDR2 PHY submodule
-│   ├── IO
-│   │   └── ICsprout_55LLULP1233_IO_251013   # Specific IO library
-│   │       ├── cdl
-│   │       ├── cell_list
-|   |       |── doc
-|   |       |── gds
-│   │       ├── lef
-│   │       ├── liberty
-│   │       └── verilog
-│   ├── PLL
-│   │   └── ics55_ecos_pll                   # PLL submodule
-│   └── STD_cell                             # Standard cell library
-│       └── ics55_LLSC_H7C_V1p10C100         # 55nm LLSC H7C standard cell library version 1.10
-│           ├── ics55_LLSC_H7CH              # HVT standard cells
-│           │   ├── cdl
-│           │   ├── cell_list
-│           │   ├── doc
-│           │   ├── gds
-│           │   ├── lef
-│           │   ├── liberty
-│           │   └── verilog
-│           ├── ics55_LLSC_H7CL              # LVT standard cells
-│           │   ├── cdl
-│           │   ├── cell_list
-│           │   ├── doc
-│           │   ├── gds
-│           │   ├── lef
-│           │   ├── liberty
-│           │   └── verilog
-│           └── ics55_LLSC_H7CR              # RVT standard cells
-│               ├── cdl
-│               ├── cell_list
-│               ├── doc
-│               ├── gds
-│               ├── lef
-│               ├── liberty
-│               └── verilog
-├── prtech                                   # Place & Route technology files
-│   └── techLEF
-└── pv                                       # Physical-verification collateral
-    ├── DRC
-    │   ├── ICsprout_CalDRC_55LLULP1233_REV1_0_OS.ant
-    │   └── ICsprout_CalDRC_55LLULP1233_REV1_0_OS.drc
-    └── LVS
-        ├── ICsprout_CalLVS_55LLULP1233_REV1_0_OS.lvs
-        └── subckt.sp
-```
+
+## Documentation
+
+- [Design rule manual](docs/ZJCX%2055nm%20Design%20Rule%20Manual_V1.1.9.pdf) and [verification settings](docs/analog.md#verification-settings)
+- [Device model usage guide](model/ICsprout_v1p1_model_usage_guide.pptx) and [analog design guide](docs/analog.md)
+- [LVS and extraction quick-start PDFs](docs/) and [RC extraction instructions](docs/analog.md#rc-extraction)
+- [Four IP guides and release notes included in Git](docs/analog.md#ip-documentation) and [optional IP manuals](docs/ip-manuals.md)
+
+## Verification status
+
+| Scope | Status |
+| --- | --- |
+| Download and installation | The default installation was tested in a clean checkout. All 2,008 regular files and four relative links were verified. |
+| EDA flows | The installation tests do not establish signoff. Check tool versions, rule options and corner selections for your design. |
+| Silicon and reliability | ICS55 remains a preview. This release makes no claim of full silicon validation or production qualification. |
+
+## Roadmap
+
+Contributions are welcome for memory macro integration examples, power
+distribution network (PDN) examples, device model tutorials and reproducible
+design-flow tests.
+
+## Version history
+
+- **ICS55 v2 (9T)** is the default on `main`. The [VERSION](VERSION) file
+  identifies this generation as `ics55-v2`. The [55LLULP1225 v1.11 release notes](docs/ICsprout55_1225_v1p11_Release_Notes.txt)
+  describe the process kit revision used for the analog design files.
+- **ICS55 v1 (7T)** is available on the legacy [ics55-v1 branch](https://github.com/openecos-projects/icsprout55-pdk/tree/ics55-v1).
+
+## Contributing
+
+Read the [contribution guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md).
+Sign off your commits with `git commit -s` and open a pull request. Include
+the affected PDK version, the steps you ran and the results.
+
+## License
+
+Copyright 2025 ICsprout Integrated Circuit Co., Ltd.
+
+This project uses the [Apache License, Version 2.0](LICENSE). Refer to the
+notices in individual files and the license information in each IP submodule
+for component-specific terms.
 
 ## About
 
-### ICsprout
+[ICsprout Integrated Circuit Co., Ltd.](https://www.icsprout.com/) and the
+[College of Integrated Circuits at Zhejiang University](https://ic.zju.edu.cn/)
+developed ICS55. The ECOS Team at the Institute of Computing Technology,
+Chinese Academy of Sciences, maintains the PDK and published the first
+release in October 2025.
 
-ICsprout is a semiconductor foundry co-founded in 2021 by the Zhejiang Provincial Government and Zhejiang University. Leveraging an advanced 12-inch wafer pilot line, the company has built a process portfolio covering multiple nodes and categories. **​It not only offers mature 180nm and 55nm CMOS processes but also possesses specialized process capabilities such as 55nm embedded Flash (eFlash) and 180nm BCD (Bipolar-CMOS-DMOS)​**, these can extensively meet diverse manufacturing needs for analog, mixed-signal, power devices, IoT chips, etc. As a rising star and key player in China's domestic semiconductor ecosystem, ICsprout is actively promoting in-depth communication and collaboration among universities, research institutions, and open source communities in the fields of open source PDK and chip foundry services. Guided by the principles of ​​**open-source sharing**​​ and **​​independent innovation​**​, the company is committed to building a comprehensive technology platform centered on talent development and scientific research , contributing significantly to addressing the shortage of semiconductor talent and leading the development of the open source chip ecosystem.
+<p align="center">
+  <a href="https://www.icsprout.com/"><img alt="ICsprout" src="https://raw.githubusercontent.com/openecos-projects/website-res/main/img/pdk/icsprout.webp" width="45%"></a>
+  <a href="https://ic.zju.edu.cn/"><img alt="College of Integrated Circuits, Zhejiang University" src="https://raw.githubusercontent.com/openecos-projects/website-res/main/img/pdk/zjuic.webp" width="50%"></a>
+</p>
 
-### ECOS Team
+The ECOS Team brings together the One Student One Chip and iEDA teams, with
+contributors from the [Frontier System Laboratory at ICT, CAS](https://acs.ict.ac.cn/english)
+and the [Beijing Institute of Open Source Chip](https://www.bosc.ac.cn/).
 
-ECOS Team's name, derived from the initials of EDA, Chip, OneStudentOneChip, and System, also represents the first four letters of Ecosystem, signifying "ecosystem". The ECOS Team was formed by the merger of the original "One Student One Chip" Team and the original "iEDA" Team. Its members primarily come from the [Frontier System Laboratory, Center for Advanced Computer Systems, Institute of Computing Technology, Chinese Academy of Sciences](https://acs.ict.ac.cn/english) and [Beijing Institute of Open Source Chip](https://www.bosc.ac.cn), etc. ECOS Team is committed to building open-source chip design solutions and its supporting technology ecosystem, using the concept of **"open source"** to innovate chip design methods, and realizing the ultimate vision of **"lowering the threshold of chip design with open source and empowering thousands of industries".**
+## Contact
 
-## Contribution
-
-The ICsprout and ECOS Team sincerely invite open source teams, experts, scholars, and enthusiasts from fields such as open source PDKs, open source EDA tools, digital IP and SoC design, backend design flows, and chip design cloud platforms to participate in the subsequent iterations and optimizations of ICS55. **We firmly believe that the successful experience of cross-domain, multi-party collaboration worldwide is applicable not only to open-source software but also to hardcore projects like open-source PDKs.​** ​Therefore, if you are passionate about this or have any questions or valuable ideas, please do not hesitate to contact us at any time. Thank you! Finally, **the ​ICsprout and ECOS Team express their highest respect to the pioneers of open-source PDKs (such as SkyWater/Google, GlobalFoundries/Google, IHP, etc.) for their outstanding contributions to the development of open-source chips!** We will do our best to apply the valuable experiences we have learned from them to the maintenance of ICS55, so that more people can freely and cost-effectively complete chip design using the 55nm process.
-
-ICS55 is licensed under the Apache 2.0 Open Source License, which primarily **allows users to modify the code and use it as either closed-source or open-source products (i.e., commercially friendly). However, it requires that copyright, patent, trademark, and attribution notices in the original code be retained when distributing the software, and that the modifications be noted in the header comments of the modified files.** The release, use, and distribution of ICS55 are governed by the terms of the [Apache 2.0 Open Source License](https://github.com/openecos-projects/icsprout55-pdk/blob/main/LICENSE). To strictly comply with the license requirements and ensure legal enforceability extends to every component file, each source file in ICS55 contains an Apache 2.0 license header information. **This measure is intended to provide clear licensing guidance to all users, ensuring that they can freely use, modify, and distribute the relevant design files in compliance with the terms of the license.**
-
-```
-Copyright 2025 ICsprout Integrated Circuit Co., Ltd.
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-```
-
-## Contact Us
-
-| Name | Company | E-mail | Roles |
-| - | - | - | - |
-| ECOS Team | Institute of Computing Technology, Chinese Academy of Sciences | [ecos-all@ict.ac.cn](mailto:ecos-all@ict.ac.cn) | Project management, Document maintenance |
-
-</div>
+For project and documentation questions, contact the ECOS Team at
+[ecos-all@ict.ac.cn](mailto:ecos-all@ict.ac.cn).

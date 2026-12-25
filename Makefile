@@ -1,4 +1,4 @@
-# Large IP views are distributed as Release archives.
+# Large IP views and analog design data are distributed as Release archives.
 ORGS_NAME := openecos-projects
 REPO_NAME := icsprout55-pdk
 
@@ -20,12 +20,11 @@ STD_LIBRARIES := $(addprefix ICsprout55_SC9T_BASIC_,$(STD_VARIANTS))
 RELEASE_FILE_LIB := $(foreach lib,$(STD_LIBRARIES),$(lib)_liberty_nldm.tar.bz2)
 RELEASE_FILE_GDS_STD := $(addsuffix _gds.tar.bz2,$(STD_LIBRARIES))
 RELEASE_FILE_GDS_IO := ICsprout_55LLULP1225_IO_0901_gds.tar.bz2
-RELEASE_FILE := $(RELEASE_FILE_LIB) $(RELEASE_FILE_GDS_STD) $(RELEASE_FILE_GDS_IO)
+ANALOG_ARCHIVES := v2-virtuoso.tar.bz2 v2-xrc.tar.bz2 v2-nxtgrd.tar.bz2
+RELEASE_FILE := $(RELEASE_FILE_LIB) $(RELEASE_FILE_GDS_STD) $(RELEASE_FILE_GDS_IO) $(ANALOG_ARCHIVES)
 CCS_LIB_PARTS := ccs_ff ccs_ss ccs_tt
 CCS_LIB_ARCHIVE := $(foreach lib,$(STD_LIBRARIES),$(foreach part,$(CCS_LIB_PARTS),$(lib)_liberty_$(part).tar.bz2))
 DOC_ARCHIVE := v2-docs.tar.bz2
-MANAGED_DIRS := $(foreach lib,$(STD_LIBRARIES),IP/STD_cell/$(lib)/liberty IP/STD_cell/$(lib)/gds) IP/IO/gds
-
 SHA256_DIR := sha256
 
 .DEFAULT_GOAL := unzip
@@ -48,7 +47,7 @@ download: $(RELEASE_FILE)
 verify: download
 	@sha256sum --check $(SHA256_DIR)/release-assets.sha256
 
-# Extract and verify every archive before replacing the installed views.
+# Stage every default view before touching the working tree.
 unzip: verify
 	@set -eu; \
 	stage=$$(mktemp -d .release-unzip.XXXXXX); \
@@ -65,12 +64,14 @@ unzip: verify
 	done; \
 	mkdir -p "$$stage/IP/IO"; \
 	tar --use-compress-program="$(BZIP2_TOOL)" -xf "$(RELEASE_FILE_GDS_IO)" -C "$$stage/IP/IO"; \
-	(cd "$$stage" && sha256sum --check "$(CURDIR)/$(SHA256_DIR)/release-files.sha256"); \
-	for target in $(MANAGED_DIRS); do \
-		mkdir -p "$$(dirname "$$target")"; \
-		rm -rf "$$target"; \
-		mv "$$stage/$$target" "$$target"; \
-	done
+	for archive in $(ANALOG_ARCHIVES); do \
+		echo "[unzip] $$archive"; \
+		tar --use-compress-program="$(BZIP2_TOOL)" -xf "$$archive" -C "$$stage"; \
+	done; \
+	(cd "$$stage" && sha256sum --check --quiet \
+		"$(CURDIR)/$(SHA256_DIR)/release-files.sha256" \
+		"$(CURDIR)/$(SHA256_DIR)/release-analog-files.sha256"); \
+	sh scripts/release-views.sh install "$$stage"
 	@$(MAKE) --no-print-directory clean-bz2
 	@echo "[unzip] complete: $(RELEASE_TAG)"
 
@@ -127,4 +128,4 @@ clean-bz2:
 	@rm -f -- $(RELEASE_FILE) $(addsuffix .part,$(RELEASE_FILE))
 
 clean-dir:
-	@rm -rf -- $(MANAGED_DIRS)
+	@sh scripts/release-views.sh clean "$(SHA256_DIR)"

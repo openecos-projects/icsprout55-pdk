@@ -1,0 +1,1892 @@
+((p cap c)
+  (analogLib cap symbol)
+    (
+      (PLUS)
+      (MINUS)
+    )
+)
+
+((p res r)
+  (analogLib res symbol)
+    (
+      (PLUS)
+      (MINUS)
+    )
+)
+
+
+(nm1p2_svt_lp
+  (icsprout55 nm1p2_svt_lp symbol)
+  (
+      (d D)
+      (g G)
+      (s S)
+      (b B)
+  )
+  (
+      (nil m 1)
+      (nil fingers 1)
+      (nf fingers)
+      (mr m)
+      (w w)
+      (l l)
+      (nil sd 0)
+      (sa sa)
+      (sb sb)
+      (nrs nrs)
+      (nrd nrd)
+      (ad  ad)
+      (as  as)
+      (ps ps)
+      (pd pd)
+      (scc scc)
+      (scb scb)
+      (sca sca)
+      (nil editAreaPerim t)
+      (nil wpe "Customer Input")
+      (mismod mismod)
+      (prelayout prelayout)
+  )
+)
+
+(pm1p2_svt_lp
+  (icsprout55 pm1p2_svt_lp symbol)
+  (
+      (d D)
+      (g G)
+      (s S)
+      (b B)
+  )
+  (
+      (nil m 1)
+      (nil fingers 1)
+      (mr m)
+      (nf fingers)
+      (nil sd 0)
+      (w w)
+      (l l)
+      (sa sa)
+      (sb sb)
+      (nrs nrs)
+      (nrd nrd)
+      (ad  ad)
+      (as  as)
+      (ps ps)
+      (pd pd)
+      (scc scc)
+      (scb scb)
+      (sca sca)
+      (nil editAreaPerim t)
+      (nil wpe "Customer Input")
+      (mismod mismod)
+      (prelayout prelayout)
+
+  )
+)
+
+(nm1p2_hvt_lp
+  (icsprout55 nm1p2_hvt_lp symbol)
+  (
+      (d D)
+      (g G)
+      (s S)
+      (b B)
+  )
+  (
+      (nil m 1)
+      (nil fingers 1)
+      (mr m)
+      (nf fingers)
+      (nil sd 0)
+      (w w)
+      (l l)
+      (sa sa)
+      (sb sb)
+      (nrs nrs)
+      (nrd nrd)
+      (ad  ad)
+      (as  as)
+      (ps ps)
+      (pd pd)
+      (scc scc)
+      (scb scb)
+      (sca sca)
+      (nil editAreaPerim t)
+      (nil wpe "Customer Input")
+      (mismod mismod)
+      (prelayout prelayout)
+
+  )
+)
+
+(pm1p2_hvt_lp
+  (icsprout55 pm1p2_hvt_lp symbol)
+  (
+      (d D)
+      (g G)
+      (s S)
+      (b B)
+  )
+  (
+      (nil m 1)
+      (nil fingers 1)
+      (mr m)
+      (nf fingers)
+      (nil sd 0)
+      (w w)
+      (l l)
+      (sa sa)
+      (sb sb)
+      (nrs nrs)
+      (nrd nrd)
+      (ad  ad)
+      (as  as)
+      (ps ps)
+      (pd pd)
+      (scc scc)
+      (scb scb)
+      (sca sca)
+      (nil editAreaPerim t)
+      (nil wpe "Customer Input")
+      (mismod mismod)
+      (prelayout prelayout)
+
+  )
+)
+
+(nm1p2_lvt_lp
+  (icsprout55 nm1p2_lvt_lp symbol)
+  (
+      (d D)
+      (g G)
+      (s S)
+      (b B)
+  )
+  (
+      (nil m 1)
+      (nil fingers 1)
+      (mr m)
+      (nf fingers)
+      (nil sd 0)
+      (w w)
+      (l l)
+      (sa sa)
+      (sb sb)
+      (nrs nrs)
+      (nrd nrd)
+      (ad  ad)
+      (as  as)
+      (ps ps)
+      (pd pd)
+      (scc scc)
+      (scb scb)
+      (sca sca)
+      (nil editAreaPerim t)
+      (nil wpe "Customer Input")
+      (mismod mismod)
+      (prelayout prelayout)
+
+  )
+)
+
+
+(pm1p2_lvt_lp
+  (icsprout55 pm1p2_lvt_lp symbol)
+  (
+      (d D)
+      (g G)
+      (s S)
+      (b B)
+  )
+  (
+      (nil m 1)
+      (nil fingers 1)
+      (mr m)
+      (nf fingers)
+      (nil sd 0)
+      (w w)
+      (l l)
+      (sa sa)
+      (sb sb)
+      (nrs nrs)
+      (nrd nrd)
+      (ad  ad)
+      (as  as)
+      (ps ps)
+      (pd pd)
+      (scc scc)
+      (scb scb)
+      (sca sca)
+      (nil editAreaPerim t)
+      (nil wpe "Customer Input")
+      (mismod mismod)
+      (prelayout prelayout)
+
+  )
+)
+
+(nnat1p2_lp
+  (icsprout55 nnat1p2_lp symbol)
+  (
+      (d D)
+      (g G)
+      (s S)
+      (b B)
+  )
+  (
+      (nil m 1)
+      (nil fingers 1)
+      (mr m)
+      (nf fingers)
+      (nil sd 0)
+      (w w)
+      (l l)
+      (sa sa)
+      (sb sb)
+      (nrs nrs)
+      (nrd nrd)
+      (ad  ad)
+      (as  as)
+      (ps ps)
+      (pd pd)
+      (scc scc)
+      (scb scb)
+      (sca sca)
+      (nil editAreaPerim t)
+      (nil wpe "Customer Input")
+      (mismod mismod)
+      (prelayout prelayout)
+
+  )
+)
+
+(nm2p5_lp
+  (icsprout55 nm2p5_lp symbol)
+  (
+      (d D)
+      (g G)
+      (s S)
+      (b B)
+  )
+  (
+      (nil m 1)
+      (nil fingers 1)
+      (mr m)
+      (nf fingers)
+      (nil sd 0)
+      (w w)
+      (l l)
+      (sa sa)
+      (sb sb)
+      (nrs nrs)
+      (nrd nrd)
+      (ad  ad)
+      (as  as)
+      (ps ps)
+      (pd pd)
+      (scc scc)
+      (scb scb)
+      (sca sca)
+      (nil editAreaPerim t)
+      (nil wpe "Customer Input")
+      (mismod mismod)
+      (prelayout prelayout)
+
+  )
+)
+
+(nm3p3_lp
+  (icsprout55 nm3p3_lp symbol)
+  (
+      (d D)
+      (g G)
+      (s S)
+      (b B)
+  )
+  (
+      (nil m 1)
+      (nil fingers 1)
+      (mr m)
+      (nf fingers)
+      (nil sd 0)
+      (w w)
+      (l l)
+      (sa sa)
+      (sb sb)
+      (nrs nrs)
+      (nrd nrd)
+      (ad  ad)
+      (as  as)
+      (ps ps)
+      (pd pd)
+      (scc scc)
+      (scb scb)
+      (sca sca)
+      (nil editAreaPerim t)
+      (nil wpe "Customer Input")
+      (mismod mismod)
+      (prelayout prelayout)
+
+  )
+)
+
+(nmod3p3_lp
+  (icsprout55 nmod3p3_lp symbol)
+  (
+      (d D)
+      (g G)
+      (s S)
+      (b B)
+  )
+  (
+      (nil m 1)
+      (nil fingers 1)
+      (mr m)
+      (nf fingers)
+      (nil sd 0)
+      (w w)
+      (l l)
+      (sa sa)
+      (sb sb)
+      (nrs nrs)
+      (nrd nrd)
+      (ad  ad)
+      (as  as)
+      (ps ps)
+      (pd pd)
+      (scc scc)
+      (scb scb)
+      (sca sca)
+      (nil editAreaPerim t)
+      (nil wpe "Customer Input")
+      (mismod mismod)
+      (prelayout prelayout)
+
+  )
+)
+
+(pm2p5_lp
+  (icsprout55 pm2p5_lp symbol)
+  (
+      (d D)
+      (g G)
+      (s S)
+      (b B)
+  )
+  (
+      (nil m 1)
+      (nil fingers 1)
+      (mr m)
+      (nf fingers)
+      (nil sd 0)
+      (w w)
+      (l l)
+      (sa sa)
+      (sb sb)
+      (nrs nrs)
+      (nrd nrd)
+      (ad  ad)
+      (as  as)
+      (ps ps)
+      (pd pd)
+      (scc scc)
+      (scb scb)
+      (sca sca)
+      (nil editAreaPerim t)
+      (nil wpe "Customer Input")
+      (mismod mismod)
+      (prelayout prelayout)
+
+  )
+)
+
+(pm3p3_lp
+  (icsprout55 pm3p3_lp symbol)
+  (
+      (d D)
+      (g G)
+      (s S)
+      (b B)
+  )
+  (
+      (nil m 1)
+      (nil fingers 1)
+      (mr m)
+      (nf fingers)
+      (nil sd 0)
+      (w w)
+      (l l)
+      (sa sa)
+      (sb sb)
+      (nrs nrs)
+      (nrd nrd)
+      (ad  ad)
+      (as  as)
+      (ps ps)
+      (pd pd)
+      (scc scc)
+      (scb scb)
+      (sca sca)
+      (nil editAreaPerim t)
+      (nil wpe "Customer Input")
+      (mismod mismod)
+      (prelayout prelayout)
+
+  )
+)
+
+(pmod3p3_lp
+  (icsprout55 pmod3p3_lp symbol)
+  (
+      (d D)
+      (g G)
+      (s S)
+      (b B)
+  )
+  (
+      (nil m 1)
+      (nil fingers 1)
+      (mr m)
+      (nf fingers)
+      (nil sd 0)
+      (w w)
+      (l l)
+      (sa sa)
+      (sb sb)
+      (nrs nrs)
+      (nrd nrd)
+      (ad  ad)
+      (as  as)
+      (ps ps)
+      (pd pd)
+      (scc scc)
+      (scb scb)
+      (sca sca)
+      (nil editAreaPerim t)
+      (nil wpe "Customer Input")
+      (mismod mismod)
+      (prelayout prelayout)
+
+  )
+)
+
+(nnat2p5_lp
+  (icsprout55 nnat2p5_lp symbol)
+  (
+      (d D)
+      (g G)
+      (s S)
+      (b B)
+  )
+  (
+      (nil m 1)
+      (nil fingers 1)
+      (mr m)
+      (nf fingers)
+      (nil sd 0)
+      (w w)
+      (l l)
+      (sa sa)
+      (sb sb)
+      (nrs nrs)
+      (nrd nrd)
+      (ad  ad)
+      (as  as)
+      (ps ps)
+      (pd pd)
+      (scc scc)
+      (scb scb)
+      (sca sca)
+      (nil editAreaPerim t)
+      (nil wpe "Customer Input")
+      (mismod mismod)
+      (prelayout prelayout)
+
+  )
+)
+
+(nnat3p3_lp
+  (icsprout55 nnat3p3_lp symbol)
+  (
+      (d D)
+      (g G)
+      (s S)
+      (b B)
+  )
+  (
+      (nil m 1)
+      (nil fingers 1)
+      (mr m)
+      (nf fingers)
+      (nil sd 0)
+      (w w)
+      (l l)
+      (sa sa)
+      (sb sb)
+      (nrs nrs)
+      (nrd nrd)
+      (ad  ad)
+      (as  as)
+      (ps ps)
+      (pd pd)
+      (scc scc)
+      (scb scb)
+      (sca sca)
+      (nil editAreaPerim t)
+      (nil wpe "Customer Input")
+      (mismod mismod)
+      (prelayout prelayout)
+
+  )
+)
+
+(nnatod3p3_lp
+  (icsprout55 nnatod3p3_lp symbol)
+  (
+      (d D)
+      (g G)
+      (s S)
+      (b B)
+  )
+  (
+      (nil m 1)
+      (nil fingers 1)
+      (mr m)
+      (nf fingers)
+      (nil sd 0)
+      (w w)
+      (l l)
+      (sa sa)
+      (sb sb)
+      (nrs nrs)
+      (nrd nrd)
+      (ad  ad)
+      (as  as)
+      (ps ps)
+      (pd pd)
+      (scc scc)
+      (scb scb)
+      (sca sca)
+      (nil editAreaPerim t)
+      (nil wpe "Customer Input")
+      (mismod mismod)
+      (prelayout prelayout)
+
+  )
+)
+
+(dio_1p2_np_pw_lp 
+  (icsprout55  dio_1p2_np_pw_lp symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(dio_1p2_pp_nw_lp 
+  (icsprout55  dio_1p2_pp_nw_lp symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(dio_1p2_np_pw_hvt_lp 
+  (icsprout55  dio_1p2_np_pw_hvt_lp symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(dio_1p2_pp_nw_hvt_lp 
+  (icsprout55  dio_1p2_pp_nw_hvt_lp symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(dio_1p2_np_pw_lvt_lp 
+  (icsprout55  dio_1p2_np_pw_lvt_lp symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(dio_1p2_pp_nw_lvt_lp 
+  (icsprout55  dio_1p2_pp_nw_lvt_lp symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(dio_1p2_np_psub_nt_lp 
+  (icsprout55  dio_1p2_np_psub_nt_lp symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(dio_1p2_nw_psub_lp 
+  (icsprout55  dio_1p2_nw_psub_lp symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(dio_1p2_dnw_psub_lp 
+  (icsprout55  dio_1p2_dnw_psub_lp symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(dio_1p2_pw_dnw_lp 
+  (icsprout55  dio_1p2_pw_dnw_lp symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(dio_1p2_np_pw_dnw_lp 
+  (icsprout55  dio_1p2_np_pw_dnw_lp symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(parasitic_dnwd 
+  (icsprout55  parasitic_dnwd symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(parasitic_nwd 
+  (icsprout55  parasitic_nwd symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(parasitic_rwd 
+  (icsprout55  parasitic_rwd symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(dio_2p5_np_pw_lp 
+  (icsprout55  dio_2p5_np_pw_lp symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(dio_2p5_pp_nw_lp 
+  (icsprout55  dio_2p5_pp_nw_lp symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(dio_2p5_np_psub_nt_lp 
+  (icsprout55  dio_2p5_np_psub_nt_lp symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(dio_2p5_nw_psub_lp 
+  (icsprout55  dio_2p5_nw_psub_lp symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(dio_3p3_np_pw_lp 
+  (icsprout55  dio_3p3_np_pw_lp symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(dio_3p3_pp_nw_lp 
+  (icsprout55  dio_3p3_pp_nw_lp symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(dio_3p3_np_psub_nt_lp 
+  (icsprout55  dio_3p3_np_psub_nt_lp symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(dio_3p3_nw_psub_lp 
+  (icsprout55  dio_3p3_nw_psub_lp symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (area area)
+      (pj pj)
+  )
+)
+
+(mom_2t
+  (icsprout55 mom_2t symbol)
+  (
+      (plus PLUS)
+      (minus MINUS)
+  )
+  (
+      (mr m)
+      (LF lr)
+      (NF nf)
+      (TM tm)
+      (BM bm)
+      (mismod_mom mismod_mom)
+  )
+)
+
+(mom_3t
+  (icsprout55 mom_3t symbol)
+  (
+      (plus PLUS)
+      (minus MINUS)
+      (b B)
+  )
+  (
+      (mr m)
+      (LF lr)
+      (NF nf)
+      (TM tm)
+      (BM bm)
+      (mismod_mom mismod_mom)
+  )
+)
+
+(vnpn1p2_2x_lp
+  (icsprout55  vnpn1p2  symbol)
+  (
+      (c C)
+      (b B)
+      (e E)
+  )
+  (
+      (nil m 1)
+      (mismod mismod)
+  )
+)
+
+(vnpn1p2_5x_lp
+  (icsprout55  vnpn1p2  symbol)
+  (
+      (c C)
+      (b B)
+      (e E)
+  )
+  (
+      (nil m 1)
+      (mismod mismod)
+  )
+)
+
+(vnpn1p2_10x_lp
+  (icsprout55  vnpn1p2  symbol)
+  (
+      (c C)
+      (b B)
+      (e E)
+  )
+  (
+      (nil m 1)
+      (mismod mismod)
+  )
+)
+
+(vpnp1p2_2x_lp
+  (icsprout55  vpnp1p2  symbol)
+  (
+      (c C)
+      (b B)
+      (e E)
+  )
+  (
+      (nil m 1)
+      (mismod mismod)
+  )
+)
+
+(vpnp1p2_5x_lp
+  (icsprout55  vpnp1p2  symbol)
+  (
+      (c C)
+      (b B)
+      (e E)
+  )
+  (
+      (nil m 1)
+      (mismod mismod)
+  )
+)
+
+(vpnp1p2_10x_lp
+  (icsprout55  vpnp1p2  symbol)
+  (
+      (c C)
+      (b B)
+      (e E)
+  )
+  (
+      (nil m 1)
+      (mismod mismod)
+  )
+)
+
+(vnpn2p5_2x_lp
+  (icsprout55  vnpn2p5  symbol)
+  (
+      (c C)
+      (b B)
+      (e E)
+  )
+  (
+      (nil m 1)
+      (mismod mismod)
+  )
+)
+
+(vnpn2p5_5x_lp
+  (icsprout55  vnpn2p5  symbol)
+  (
+      (c C)
+      (b B)
+      (e E)
+  )
+  (
+      (nil m 1)
+      (mismod mismod)
+  )
+)
+
+(vnpn2p5_10x_lp
+  (icsprout55  vnpn2p5  symbol)
+  (
+      (c C)
+      (b B)
+      (e E)
+  )
+  (
+      (nil m 1)
+      (mismod mismod)
+  )
+)
+
+(vpnp2p5_2x_lp
+  (icsprout55  vpnp2p5  symbol)
+  (
+      (c C)
+      (b B)
+      (e E)
+  )
+  (
+      (nil m 1)
+      (mismod mismod)
+  )
+)
+
+(vpnp2p5_5x_lp
+  (icsprout55  vpnp2p5  symbol)
+  (
+      (c C)
+      (b B)
+      (e E)
+  )
+  (
+      (nil m 1)
+      (mismod mismod)
+  )
+)
+
+(vpnp2p5_10x_lp
+  (icsprout55  vpnp2p5  symbol)
+  (
+      (c C)
+      (b B)
+      (e E)
+  )
+  (
+      (nil m 1)
+      (mismod mismod)
+  )
+)
+
+(vnpn3p3_2x_lp
+  (icsprout55  vnpn3p3  symbol)
+  (
+      (c C)
+      (b B)
+      (e E)
+  )
+  (
+      (nil m 1)
+      (mismod mismod)
+  )
+)
+
+(vnpn3p3_5x_lp
+  (icsprout55  vnpn3p3  symbol)
+  (
+      (c C)
+      (b B)
+      (e E)
+  )
+  (
+      (nil m 1)
+      (mismod mismod)
+  )
+)
+
+(vnpn3p3_10x_lp
+  (icsprout55  vnpn3p3  symbol)
+  (
+      (c C)
+      (b B)
+      (e E)
+  )
+  (
+      (nil m 1)
+      (mismod mismod)
+  )
+)
+
+(vpnp3p3_2x_lp
+  (icsprout55  vpnp3p3  symbol)
+  (
+      (c C)
+      (b B)
+      (e E)
+  )
+  (
+      (nil m 1)
+      (mismod mismod)
+  )
+)
+
+(vpnp3p3_5x_lp
+  (icsprout55  vpnp3p3  symbol)
+  (
+      (c C)
+      (b B)
+      (e E)
+  )
+  (
+      (nil m 1)
+      (mismod mismod)
+  )
+)
+
+(vpnp3p3_10x_lp
+  (icsprout55  vpnp3p3  symbol)
+  (
+      (c C)
+      (b B)
+      (e E)
+  )
+  (
+      (nil m 1)
+      (mismod mismod)
+  )
+)
+
+(var1p2_npd_nw_lp
+  (icsprout55  var1p2_npd_nw_lp symbol)
+  (
+   (pos PLUS)
+   (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (nil mr 1)
+      (mr m)
+      (nf nf)
+      (wr wr)
+      (lr lr)
+      (mismod mismod)
+  )
+)
+
+(var2p5_npd_nw_lp
+  (icsprout55  var2p5_npd_nw_lp symbol)
+  (
+   (pos PLUS)
+   (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (nil mr 1)
+      (mr m)
+      (nf nf)
+      (wr wr)
+      (lr lr)
+      (mismod mismod)
+  )
+)
+
+(var3p3_npd_nw_lp
+  (icsprout55  var3p3_npd_nw_lp symbol)
+  (
+   (pos PLUS)
+   (neg MINUS)
+  )
+  (
+      (nil m 1)
+      (nil mr 1)
+      (mr m)
+      (nf nf)
+      (wr wr)
+      (lr lr)
+      (mismod mismod)
+  )
+)
+
+(re_alpa_utm_2t
+  (icsprout55 re_alpa_utm_2t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_alpa_utm_3t
+  (icsprout55 re_alpa_utm_3t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+      (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+(re_alpa_2t
+  (icsprout55 re_alpa_2t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_alpa_3t
+  (icsprout55 re_alpa_3t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+      (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_m1_2t
+  (icsprout55 re_m1_2t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_m1_3t
+  (icsprout55 re_m1_3t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+      (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_m2_2t
+  (icsprout55 re_m2_2t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_m2_3t
+  (icsprout55 re_m2_3t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+      (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_m3_2t
+  (icsprout55 re_m3_2t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+) 
+
+(re_m3_3t
+  (icsprout55 re_m3_3t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+      (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+) 
+
+(re_m4_2t
+  (icsprout55 re_m4_2t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+) 
+
+(re_m4_3t
+  (icsprout55 re_m4_3t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+      (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+) 
+
+(re_m5_2t
+  (icsprout55 re_m5_2t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+) 
+
+(re_m5_3t
+  (icsprout55 re_m5_3t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+      (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+) 
+
+(re_m6_2t
+  (icsprout55 re_m6_2t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_m6_3t
+  (icsprout55 re_m6_3t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+      (SUB B) 
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+) 
+
+(re_m7_2t
+  (icsprout55 re_m7_2t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+) 
+
+(re_m7_3t
+  (icsprout55 re_m7_3t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+      (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+) 
+
+(re_m8_2t
+  (icsprout55 re_m8_2t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_m8_3t
+  (icsprout55 re_m8_3t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+      (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_tm1_2t
+  (icsprout55 re_tm1_2t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_tm1_3t
+  (icsprout55 re_tm1_3t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+      (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_tm2_2t
+  (icsprout55 re_tm2_2t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_tm2_3t
+  (icsprout55 re_tm2_3t symbol)
+  (
+      (pos PLUS)
+      (neg MINUS)
+      (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_ndif_2t
+  (icsprout55 re_ndif_2t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_pdif_2t
+  (icsprout55 re_pdif_2t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_ndif_3t
+  (icsprout55 re_ndif_3t symbol)
+  (
+     (pos PLUS)
+     (neg MINUS)
+     (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_pdif_3t
+  (icsprout55 re_pdif_3t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+      (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_ndif_sab_2t
+  (icsprout55 re_ndif_sab_2t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_pdif_sab_2t
+  (icsprout55 re_pdif_sab_2t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_ndif_sab_3t
+  (icsprout55 re_ndif_sab_3t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+      (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_pdif_sab_3t
+  (icsprout55 re_pdif_sab_3t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+      (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_nwaa_2t
+  (icsprout55 re_nwaa_2t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_nwsti_2t
+  (icsprout55 re_nwsti_2t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_nwaa_3t
+  (icsprout55 re_nwaa_3t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+      (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_nwsti_3t
+  (icsprout55 re_nwsti_3t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+      (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_npo_2t
+  (icsprout55 re_npo_2t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_ppo_2t
+  (icsprout55 re_ppo_2t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_npo_sab_2t
+  (icsprout55 re_npo_sab_2t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_ppo_sab_2t
+  (icsprout55 re_ppo_sab_2t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_hrpo_2t
+  (icsprout55 re_hrpo_2t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_npo_3t
+  (icsprout55 re_npo_3t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+      (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_ppo_3t
+  (icsprout55 re_ppo_3t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+      (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_npo_sab_3t
+  (icsprout55 re_npo_sab_3t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+      (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_ppo_sab_3t
+  (icsprout55 re_ppo_sab_3t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+      (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
+
+(re_hrpo_3t
+  (icsprout55 re_hrpo_3t symbol)
+  (
+     (pos PLUS)
+      (neg MINUS)
+      (SUB B)
+  )
+  (
+      (nil segments 1)
+      (nil mr 1)
+      (w segW)
+      (l segL)
+      (sr r)
+  )
+)
