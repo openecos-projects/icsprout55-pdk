@@ -11,22 +11,43 @@ conflict() {
 # themselves instead of dereferencing them during installation or removal.
 links() {
     for file in display.drf icsprout55.layermap techfile.tf; do
-        echo "virtuoso/icsprout55/$file ../../techfile/$file"
+        echo "virtuoso/$file ../techfile/$file"
     done
-    echo 'virtuoso/model ../model'
 }
 
 case "$1" in
+layout)
+    # Keep the pinned archive intact. Its nested library now lives beside
+    # model/ and techfile/, so libInitCustomExit.il can use ../model directly.
+    stage=$2
+    mv -T -- "$stage/virtuoso" "$stage/nested"
+    cp -a -- "$stage/nested/icsprout55" "$stage/virtuoso"
+    sed 's|^DEFINE icsprout55 \./icsprout55$|DEFINE icsprout55 .|' \
+        "$stage/nested/cds.lib" > "$stage/virtuoso/cds.lib"
+    links | while read -r path target; do
+        ln -sfnT -- "$target" "$stage/$path"
+    done
+    ;;
 install)
     stage=$2
     links | while read -r path target; do
         [ "$(readlink "$stage/$path")" = "$target" ] || conflict "$path"
     done
 
+    # An older installation has a different cds.lib. Check it with the
+    # complete nested tree just before replacing that directory.
+    upgrade=false
+    if [ ! -L virtuoso ] && [ -d virtuoso/icsprout55 ]; then
+        upgrade=true
+    fi
+
     # Check parents before children so a local symlink cannot redirect a write.
     # An existing directory can contain optional CCS libraries and user files.
     (cd "$stage" && find IP pv techfile virtuoso -print) > "$stage/paths"
     while IFS= read -r path; do
+        if [ "$upgrade" = true ] && [ "$path" = virtuoso/cds.lib ]; then
+            continue
+        fi
         if [ -L "$path" ]; then
             [ -L "$stage/$path" ] &&
                 [ "$(readlink "$path")" = "$(readlink "$stage/$path")" ] || conflict "$path"
@@ -39,6 +60,15 @@ install)
                 cmp -s "$stage/$path" "$path" || conflict "$path"
         fi
     done < "$stage/paths"
+
+    if [ "$upgrade" = true ]; then
+        diff -qr --no-dereference "$stage/nested" virtuoso || conflict virtuoso
+        mv -T -- virtuoso "$stage/previous"
+        mv -T -- "$stage/virtuoso" virtuoso || {
+            mv -T -- "$stage/previous" virtuoso
+            exit 1
+        }
+    fi
 
     # Move whole missing subtrees. Entries below them now exist and are skipped.
     while IFS= read -r path; do
