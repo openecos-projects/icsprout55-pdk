@@ -9,25 +9,31 @@ The paths below are relative to that root.
 
 | Release archive | Installation directory | Contents |
 | --- | --- | --- |
-| `v2-virtuoso.tar.bz2` | `virtuoso/` | OpenAccess library, startup files and four relative links |
+| `v2-virtuoso.tar.bz2` | `virtuoso/` | Device library, startup files and three links to technology files |
 | `v2-xrc.tar.bz2` | `pv/XRC/` | Extraction rules and cell lists for five corners |
 | `v2-nxtgrd.tar.bz2` | `techfile/nxtgrd/` | StarRC grids for the same corners |
 
 The [archive checksums](../sha256/release-assets.sha256) cover all ten
 default downloads. The [analog file list](../sha256/release-analog-files.sha256)
-covers 1,955 regular files. The installer also checks the four link targets.
+covers 1,955 installed files. The installer also checks the three link targets.
 
-## Virtuoso
+## Analog library
 
-With `CDSHOME` set, start Virtuoso from `virtuoso/` to load
-`cds.lib`. The OpenAccess library is
-`virtuoso/icsprout55/`. The 1.2 V SVT devices are
-`nm1p2_svt_lp` and `pm1p2_svt_lp`.
+With `CDSHOME` set, start the design environment from `virtuoso/` to load
+`cds.lib`. Its `DEFINE icsprout55 .` entry maps the existing logical library
+name to this directory. The device directories sit next to `libInit.il`.
+For example, look for the 1.2 V SVT symbols under `nm1p2_svt_lp/symbol/`
+and `pm1p2_svt_lp/symbol/`.
 
-Preserve relative links when moving the installation. The library startup
-script reads the existing Spectre and HSPICE models through `virtuoso/model`.
-The library also links to `display.drf`, `techfile.tf` and
-`icsprout55.layermap` in [techfile](../techfile/).
+The startup script reads the [device models](../model/README.md#bsim4)
+from `../model/`. The three relative links point to `display.drf`,
+`techfile.tf` and `icsprout55.layermap` in [techfile](../techfile/).
+Keep these sibling directories together when moving the installation.
+
+If you have the older nested layout, run `make unzip` to upgrade. The
+installer checks the old directory against the release archive before
+replacing it. If you added cells or edited any files, move the old
+directory aside, rerun the installation and bring back your changes.
 
 The [Calibre view map](../pv/LVS/calview.cellmap) covers more devices than
 this library contains. Of 95 distinct `icsprout55` symbol targets, 74 exist,

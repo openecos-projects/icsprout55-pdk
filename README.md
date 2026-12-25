@@ -18,14 +18,14 @@ parameterized cells, and data for physical verification and RC extraction.
 | Process and interconnect | 55 nm CMOS, 1P6M (one polysilicon layer and six metal layers), RDL1 |
 | Standard cells | 9T HVT, LVT and SVT, with 16 process, voltage and temperature (PVT) corners per family |
 | Timing libraries | NLDM and optional CCS for standard cells, NLDM for GPIO |
-| Device models | MOSFETs, bipolar transistors, diodes, resistors, capacitors and varactors |
+| Device models | MOSFETs (including 1.2 V HVT [BSIM4 models](model/README.md#bsim4)), bipolar transistors, diodes, resistors, capacitors and varactors |
 | Schematic and layout | Device symbols and parameterized cells (PCells) |
 | Physical verification | Design rule checks (DRC), layout versus schematic (LVS) and antenna checks |
 | RC extraction | Rules and grids for five corners (`TYP`, `Cbest`, `Cworst`, `RCbest`, `RCworst`) |
 
 ## Getting started
 
-On Linux, install Git, GNU Make, tar, bzip2, coreutils, findutils, diffutils
+On Linux, install Git, GNU Make, tar, bzip2, coreutils, findutils, diffutils, sed, awk
 and either curl or wget. Allow about **7 GiB of free space** for the first
 default installation. The archives and extracted files coexist during verification.
 
@@ -38,7 +38,7 @@ make unzip
 The [Makefile](Makefile) in this revision downloads ten archives from the
 [pinned v2 release](https://github.com/openecos-projects/icsprout55-pdk/releases/tag/v2-2026.10.28).
 It checks the archives and extracted files against the [SHA-256 manifests](sha256/),
-checks the four relative links in the analog library, then installs the files
+checks the three relative links in the analog library, then installs the files
 and removes the archives.
 
 ### Download and disk usage
@@ -84,10 +84,14 @@ supplies. Loading both variants defines the same modules twice.
 
 ### Analog design and device models
 
-The [device models](model/) are included in the checkout. Run `make unzip`
-to install the analog library, then follow the [analog design guide](docs/analog.md)
-to load the library and check symbol availability. If you move the library,
-preserve its relative links to `model/` and `techfile/`.
+Cloning the repository gives you the [device models](model/), including
+the protected BSIM4 cores for the 1.2 V high-threshold NMOS and PMOS.
+See the [model loading examples](model/README.md#bsim4) for the library
+files, process corners and terminal order.
+
+Run `make unzip` to install the analog library. Keep the library directory
+alongside `model/` and `techfile/` so its relative paths resolve. Follow the
+[analog design guide](docs/analog.md) to load the library and check symbols.
 
 ### Physical verification and RC extraction
 
@@ -130,7 +134,7 @@ git submodule update --init --recursive
 
 | Scope | Status |
 | --- | --- |
-| Download and installation | The default installation was tested in a clean checkout. All 2,008 regular files and four relative links were verified. |
+| Download and installation | The default installation was tested in a clean checkout. All 2,008 regular files and three relative links were verified. |
 | EDA flows | The installation tests do not establish signoff. Check tool versions, rule options and corner selections for your design. |
 | Silicon and reliability | ICS55 remains a preview. This release makes no claim of full silicon validation or production qualification. |
 

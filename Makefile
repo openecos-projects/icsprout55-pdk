@@ -68,6 +68,7 @@ unzip: verify
 		echo "[unzip] $$archive"; \
 		tar --use-compress-program="$(BZIP2_TOOL)" -xf "$$archive" -C "$$stage"; \
 	done; \
+	sh scripts/release-views.sh layout "$$stage"; \
 	(cd "$$stage" && sha256sum --check --quiet \
 		"$(CURDIR)/$(SHA256_DIR)/release-files.sha256" \
 		"$(CURDIR)/$(SHA256_DIR)/release-analog-files.sha256"); \
