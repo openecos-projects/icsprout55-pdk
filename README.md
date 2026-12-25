@@ -1,8 +1,8 @@
 # ICsprout55 Open Source PDK
 
 **ICS55 v2** is a process design kit for ICsprout's 55 nm CMOS process. It
-includes 9-track standard cells, GPIO and pad libraries, device models, a
-Virtuoso library, and data for physical verification and RC extraction.
+includes 9-track standard cells, GPIO and pad libraries, device models,
+parameterized cells, and data for physical verification and RC extraction.
 
 > [!WARNING]
 > **Preview release.** ICS55 is intended for education, academic research and
@@ -18,10 +18,10 @@ Virtuoso library, and data for physical verification and RC extraction.
 | Process and interconnect | 55 nm CMOS, 1P6M (one polysilicon layer and six metal layers), RDL1 |
 | Standard cells | 9T HVT, LVT and SVT, with 16 process, voltage and temperature (PVT) corners per family |
 | Timing libraries | NLDM and optional CCS for standard cells, NLDM for GPIO |
-| Device models | HSPICE and Spectre |
-| Schematic and layout | Virtuoso OpenAccess library with parameterized cells (PCells) |
-| Physical verification | Calibre design rule checks (DRC), layout versus schematic (LVS) and antenna checks |
-| RC extraction | Calibre xRC and StarRC, with `TYP`, `Cbest`, `Cworst`, `RCbest` and `RCworst` corners |
+| Device models | MOSFETs, bipolar transistors, diodes, resistors, capacitors and varactors |
+| Schematic and layout | Device symbols and parameterized cells (PCells) |
+| Physical verification | Design rule checks (DRC), layout versus schematic (LVS) and antenna checks |
+| RC extraction | Rules and grids for five corners (`TYP`, `Cbest`, `Cworst`, `RCbest`, `RCworst`) |
 
 ## Getting started
 
@@ -38,7 +38,8 @@ make unzip
 The [Makefile](Makefile) in this revision downloads ten archives from the
 [pinned v2 release](https://github.com/openecos-projects/icsprout55-pdk/releases/tag/v2-2026.10.28).
 It checks the archives and extracted files against the [SHA-256 manifests](sha256/),
-checks the four Virtuoso links, then installs the files and removes the archives.
+checks the four relative links in the analog library, then installs the files
+and removes the archives.
 
 ### Download and disk usage
 
@@ -47,7 +48,7 @@ default installation.
 
 | Command | What it installs | Download | Extracted |
 | --- | --- | ---: | ---: |
-| `make unzip` | Standard-cell NLDM, standard-cell and IO GDS, Virtuoso, xRC rules and StarRC grids | 719 MiB | 5.46 GiB |
+| `make unzip` | Standard-cell NLDM, standard-cell and IO GDS, analog library, RC extraction rules and grids | 719 MiB | 5.46 GiB |
 | `make ccs-libs` | Optional CCS timing libraries for all three standard-cell families | 5.37 GiB | 32.24 GiB |
 | `make docs` | [65 optional IP manuals](docs/ip-manuals.md) | 707 MiB | 1.02 GiB |
 
@@ -73,9 +74,9 @@ GPIO and pad release.
 
 | Data | Available after cloning | Added by `make unzip` |
 | --- | --- | --- |
-| [Standard cells](IP/STD_cell/) | LEF, CDL, Verilog and cell lists for HVT, LVT and SVT | 48 NLDM Liberty files and three GDS files |
-| [GPIO and pads](IP/IO/) | LEF, CDL, Verilog, cell list and 16 GPIO Liberty files | GPIO and pad GDS files |
-| [Technology LEF](prtech/techLEF/) and [routing data](techfile/) | Layer maps, technology files and capacitance tables | StarRC grids in `techfile/nxtgrd/` |
+| [Standard cells](IP/STD_cell/) | LEF, CDL, Verilog and cell lists for HVT, LVT and SVT | 48 NLDM timing files and three GDS files |
+| [GPIO and pads](IP/IO/) | LEF, CDL, Verilog, cell list and 16 GPIO timing files | GPIO and pad GDS files |
+| [Technology LEF](prtech/techLEF/) and [routing data](techfile/) | Layer maps, technology files and capacitance tables | RC extraction grids for five corners |
 
 The standard-cell Verilog files come in two variants. Use `*_pg.v` for netlists
 with explicit power and ground ports, or the matching `.v` file for implicit
@@ -83,20 +84,17 @@ supplies. Loading both variants defines the same modules twice.
 
 ### Analog design and device models
 
-The checkout includes [HSPICE](model/hspice/) and [Spectre](model/spectre/)
-device models. After `make unzip`, set `CDSHOME` for your Cadence installation
-and start Virtuoso from `virtuoso/` to load `cds.lib`. Keep the relative links
-to `model/` and `techfile/` intact when moving the library.
-
-See the [Virtuoso setup guide](docs/analog.md#virtuoso) for device names and
-the available symbol views.
+The [device models](model/) are included in the checkout. Run `make unzip`
+to install the analog library, then follow the [analog design guide](docs/analog.md)
+to load the library and check symbol availability. If you move the library,
+preserve its relative links to `model/` and `techfile/`.
 
 ### Physical verification and RC extraction
 
 The checkout includes [DRC and antenna rules](pv/DRC/), [LVS rules](pv/LVS/),
-[CCI templates](pv/CCI/), [ITF](techfile/itf/), [ICT](techfile/ict/) and
-[MIPT](techfile/mipt/) files. Use the installed `pv/XRC/` rules for Calibre xRC
-or the `techfile/nxtgrd/` grids for StarRC. Select the same corner for all inputs.
+[extraction templates](pv/CCI/), [ITF](techfile/itf/), [ICT](techfile/ict/)
+and [MIPT](techfile/mipt/) files. Run `make unzip` to install the extraction
+rules and grids. Select the same corner for all inputs.
 
 Check the [IO and well-check settings](docs/analog.md#verification-settings)
 before running DRC or LVS. The 1233 OS decks and the 1225 kit have different
@@ -110,7 +108,7 @@ available through submodules and the [ECOS IP Library](https://factory.openecos.
 
 | IP | How to obtain it | What is available |
 | --- | --- | --- |
-| [PLL](https://github.com/openecos-projects/ics55_ecos_pll) | Git submodule | Behavioral and black-box Verilog, LEF and three Liberty views. The Liberty files contain pin data but no timing arcs. |
+| [PLL](https://github.com/openecos-projects/ics55_ecos_pll) | Git submodule | Behavioral and black-box Verilog, LEF and three `.lib` files with pin data but no timing arcs. |
 | [DDR3/DDR2 PHY](https://github.com/openecos-projects/55nm-ddr3-ddr2-phy) | Git submodule | The pinned revision contains metadata and documentation only. |
 | [SRAM](https://factory.openecos.com/ip/sram) and [ROM](https://factory.openecos.com/ip/rom) | Online compilers | Generate memory macros for your design. |
 
@@ -123,9 +121,9 @@ git submodule update --init --recursive
 
 ## Documentation
 
-- [Design rule manual](docs/ZJCX%2055nm%20Design%20Rule%20Manual_V1.1.9.pdf) and [Calibre LVS quick start](docs/quick-start_on_ICsprout_calibrelvs.pdf)
+- [Design rule manual](docs/ZJCX%2055nm%20Design%20Rule%20Manual_V1.1.9.pdf) and [verification settings](docs/analog.md#verification-settings)
 - [Device model usage guide](model/ICsprout_v1p1_model_usage_guide.pptx) and [analog design guide](docs/analog.md)
-- [Calibre xRC quick start](docs/quick-start_on_ICsprout_calibrexrc.pdf) and [CCI/StarRC quick start](docs/quick-start_on_ICsprout_CCIStarRC.pdf)
+- [LVS and extraction quick-start PDFs](docs/) and [RC extraction instructions](docs/analog.md#rc-extraction)
 - [Four IP guides and release notes included in Git](docs/analog.md#ip-documentation) and [optional IP manuals](docs/ip-manuals.md)
 
 ## Verification status
