@@ -4,26 +4,46 @@
 
 ## Todo
 
-- RAMs, SPICE models, PDN, RC extraction, etc.
+- RAMs, SPICE models and PDN examples.
 - More user guides, tutorials, and datasheets.
 
 ## Usage
 
-Download the repository and obtain large files by executing make script (please install `bzip2` tool first).
+Clone the repository and run `make unzip` from its root. The Linux setup uses
+GNU Make, tar, bzip2, coreutils, findutils, diffutils and either curl or wget.
 
 ```bash
 git clone https://github.com/openecos-projects/icsprout55-pdk
 cd icsprout55-pdk
-make unzip # downloads the pinned v2 asset set
+make unzip
 ```
 
-If you cannot download large files, try the following command (make script use `curl` as the default tool).
+The default installation includes the 9T NLDM libraries, standard-cell and IO
+GDS, the [Virtuoso library and RC extraction data](docs/analog.md). The ten
+archives come from the [pinned v2 Release](https://github.com/openecos-projects/icsprout55-pdk/releases/tag/v2-2026.10.28).
+Make checks both the downloads and the extracted files against the manifests
+in [sha256/](sha256/). It removes the downloaded archives after installation.
+
+| Command | Result |
+| --- | --- |
+| `make unzip` | Download, verify and install the default views |
+| `make download` | Keep the default archives in the repository root for later installation |
+| `make ccs-libs` | Add optional CCS timing libraries |
+| `make docs` | Add the [65 optional IP manuals](docs/ip-manuals.md) |
+| `make clean-dir` | Remove installed default and CCS views after checking for local changes |
+
+Rerunning `make unzip` restores missing files and preserves CCS libraries and
+local additions. If a managed file differs, move it aside and retry. The
+[four IP guides and release notes](docs/analog.md#ip-documentation) come with
+the checkout and remain available after cleanup.
+
+To use wget instead of curl, run
 
 ```bash
 make unzip TOOL=wget
 ```
 
-If your download process is very slow, try the following command to speed up.
+To use the optional download proxy, run either command.
 
 ```bash
 make unzip PROXY_USE=true
@@ -68,62 +88,18 @@ ICS55 is currently still in the development verification and iterative optimizat
 
 ## Contents
 
-The ICsprout55 Open Source PDK contents:
+The following paths are relative to the root of the v2 checkout.
 
-```
-├── docs
-│   ├── quick-start_on_ICsprout_calibrelvs.pdf # Calibre LVS quick start
-│   └── ZJCX 55nm Design Rule Manual_V1.1.9.pdf
-├── IP
-│   ├── DDR_PHY
-│   │   └── 55nm-ddr3-ddr2-phy               # DDR3/DDR2 PHY submodule
-│   ├── IO
-│   │   └── ICsprout_55LLULP1233_IO_251013   # Specific IO library
-│   │       ├── cdl
-│   │       ├── cell_list
-|   |       |── doc
-|   |       |── gds
-│   │       ├── lef
-│   │       ├── liberty
-│   │       └── verilog
-│   ├── PLL
-│   │   └── ics55_ecos_pll                   # PLL submodule
-│   └── STD_cell                             # Standard cell library
-│       └── ics55_LLSC_H7C_V1p10C100         # 55nm LLSC H7C standard cell library version 1.10
-│           ├── ics55_LLSC_H7CH              # HVT standard cells
-│           │   ├── cdl
-│           │   ├── cell_list
-│           │   ├── doc
-│           │   ├── gds
-│           │   ├── lef
-│           │   ├── liberty
-│           │   └── verilog
-│           ├── ics55_LLSC_H7CL              # LVT standard cells
-│           │   ├── cdl
-│           │   ├── cell_list
-│           │   ├── doc
-│           │   ├── gds
-│           │   ├── lef
-│           │   ├── liberty
-│           │   └── verilog
-│           └── ics55_LLSC_H7CR              # RVT standard cells
-│               ├── cdl
-│               ├── cell_list
-│               ├── doc
-│               ├── gds
-│               ├── lef
-│               ├── liberty
-│               └── verilog
-├── prtech                                   # Place & Route technology files
-│   └── techLEF
-└── pv                                       # Physical-verification collateral
-    ├── DRC
-    │   ├── ICsprout_CalDRC_55LLULP1233_REV1_0_OS.ant
-    │   └── ICsprout_CalDRC_55LLULP1233_REV1_0_OS.drc
-    └── LVS
-        ├── ICsprout_CalLVS_55LLULP1233_REV1_0_OS.lvs
-        └── subckt.sp
-```
+| Path | Contents |
+| --- | --- |
+| [docs/](docs/) | Design rules and [analog design and extraction instructions](docs/analog.md) |
+| [IP/](IP/) | 9T HVT, LVT and SVT standard cells, GPIO and pads, PLL and DDR PHY submodules |
+| [model/](model/) | HSPICE and Spectre models |
+| [prtech/](prtech/) | Technology LEF files |
+| [pv/](pv/) | DRC, LVS and CCI inputs, plus five xRC corners installed by `make unzip` |
+| [techfile/](techfile/) | Layout and extraction inputs, including five StarRC grids installed by `make unzip` |
+| `virtuoso/` | OpenAccess library and startup files installed by `make unzip` |
+| [sha256/](sha256/) | Checksums of Release archives and installed files |
 
 ## About
 

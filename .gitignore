@@ -1,5 +1,14 @@
 /**/STD_cell/**/liberty/
 /**/gds/
 /IP/**/doc/*.pdf
+!/IP/IO/doc/ICsprout_CMOS055_GPIO_Libray_ReleaseNote_v1.1a.pdf
+!/IP/IO/doc/ICsprout_CMOS055_PAD_Libray_ReleaseNote_v1.1a.pdf
+!/IP/STD_cell/doc/ICsprout55_release_note.pdf
+!/IP/STD_cell/doc/ICsprout55_userguide.pdf
+/virtuoso/
+/pv/XRC/
+/techfile/nxtgrd/
+/.release-unzip.*/
 *.tar.bz2
+*.tar.bz2.part
 *.mk

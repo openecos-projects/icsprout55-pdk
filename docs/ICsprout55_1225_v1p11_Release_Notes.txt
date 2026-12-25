@@ -1,0 +1,109 @@
+*****ICsprout Low Leakage and Ultra Low Power PDK Release Notes****
+
+///////////////////////////////////////////////////////////////////
+**************************Revision History*************************
+///////////////////////////////////////////////////////////////////
+
+Ref  Doc      : ZJCX_55nm_Design_Rule_Manual_V1.19	
+Tech Rev      : V1.1	
+
+PDK  Rev      : V1.11    
+Release Date  : 2026-8-07
+Description   : Update               
+             (1) Pcell   
+		Upadted to version 1.11
+	     (2)DRC
+		DRC Upadted to version 1.11
+
+PDK Structure :
+	|--ICsprout_55LLULP1225_1P6M_5Ic_1T4Mc_RDL1_v1p11  
+		|-------------------------------------------
+		|-- icsprout55 --> Cadence virtuoso pcell lib IC6.1.7-64b.500.21
+		|-- Calibre --> v2020.2_14.12
+		|   |-- DRC
+		|   |   |-- ICsprout_CalDRC_55LLULP1225_REV1_11.drc --> Main rule check
+		|   |   `-- ICsprout_CalDRC_55LLULP1225_REV1_1.ant --> Antenna rule check
+		|   `-- LVS
+		|       |-- ICsprout_CalLVS_55LLULP1233_REV1_1.lvs
+		|       |-- calview.cellmap --> calibre netlist to Cadence view
+		|       `-- subckt.sp       --> Subckt define 
+		|-- StarRC --> K-2015.06
+		|   |-- CCI_flow_for_CUI --> Command file
+		|   |-- ITF              --> Itf file
+		|   `-- NXTGRD           --> Tech file  
+		|-- XRC --> v2022.2_38.20
+		|   |-- MIPT             --> Mipt file
+		|   `-- rulefile         --> Tech file
+		|-- models
+		|   |-- Hspice  --> K-2015.06 
+		|   `-- Spectre --> 17.1.0.160.isr2
+		|-- docs --->>> User Guide
+		|   |-- quick-start_on_ICsprout_CCIStarRC
+		|   |-- quick-start_on_ICsprout_calibrelvs
+		|   |-- quick-start_on_ICsprout_calibrexrc
+		|   `-- ZJCX 55nm Design Rule Manual_V1.19
+		`-- techfile --> Cadence virtuoso layout techfile
+		    |-- techfile 
+		    |-- icsprout55.layermap 
+		    `-- display.drf 
+
+*************************End*********************************************
+Ref  Doc      : ZJCX_55nm_Design_Rule_Manual_V1.1	
+Tech Rev      : V1.1	
+
+PDK  Rev      : V1.1    
+Release Date  : 2026-3-30
+Description   : Update               
+             (1) Pcell   
+		Upadted to version 1.1
+	     (2)DRC
+		DRC/ANT Upadted to version 1.1
+	     (3)LVS
+		Upadted to version 1.1
+	     (4)Model   
+		Upadted to version 1.1 
+*************************End*********************************************
+Ref  Doc      : ZJCX_55nm_Design_Rule_Manual_V1.1	
+Tech Rev      : V1.1	
+
+PDK  Rev      : V1.02    
+Release Date  : 2024-12-09
+Description   : Update              PDK rename ->ICsprout_55LLULP1225_1PxM_xIc_1T4Mc_RDL1 
+                      (1) Pcell   
+ 		modify dio_1p2_pw_dnw_lp pj defValue
+		fix MOM_2T Parameter "PolySL"
+ 		modify RES callback to limit segL/segW Min/Max when "Calculated Parameter" is "Length"    
+                      (2) DRC   : Upadted to version 1.02,the information is in DRC update history
+                      (3) Model   : Upadted to version 1.02, update RES' MC parameter
+*************************End*********************************************
+Ref  Doc      : ZJCX_55nm_Design_Rule_Manual_V1.1	
+Tech Rev      : V1.1	
+
+PDK  Rev      : V1.01    
+Release Date  : 2024-11-08
+Description   : Update              PDK rename ->ICsprout_55LLULP1225_1PxM_xIc_1T4Mc_RDL1 
+                      (1) Pcell     : Upadted to version 1.01
+                                      modify RES Resistance value calculation formula
+ 		      modify RES callback rsh/dw/dl to match model value
+                	      fix BJT layout Col CT density 
+                 `                    MOM_2t/MOM_3t ADD Terminal information for SDL
+                                      fix PNP BJT layout label exceeds the pcell boundry
+                                      modify Native MOS & IO MOS layout 
+                                      modify RES callback to fix "length" calculation function
+                                      modify dio_1p2_pw_dnw_lp pj defValue
+                      (2) DRC/ANT   : Upadted to version 1.01,the information is in DRC update history 
+                      (3) LVS       : Upadted to version 1.01,the information is in LVS update history 
+                      (4) XRC/StarRC: Upadted to version 1.01
+                                      Update rsh/crt1/crt2 for conductor layers
+                      (5) Model     : Upadted to version 1.01
+                                      re_tm1_2t/3t -->  re_tm2_2t/3t
+*************************End*********************************************
+
+PDK  Rev      : V1.0      
+Release Date  : 2024-09-27
+Description   : Initial
+
+Ref  Doc      : ZJCX 55nm Design Rule Manual_V1.1	
+Tech Rev      : V1.1	
+*************************End*********************************************
+
