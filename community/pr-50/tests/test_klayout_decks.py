@@ -531,3 +531,51 @@ def test_offgrid_flag_follows_its_switch(tmp_path: Path):
         report = tmp_path / f"grid_{switch}.lyrdb"
         _run_klayout(DRC_DECK, {"input": str(gds), "report": str(report), "rules": "OFFGRID", "offgrid": switch})
         assert len(_parse_lyrdb_items(report)) == expected, f"offgrid={switch}"
+
+
+# A block with a pin on its die edge: CHIPBLK (351;12) abuts the MET1, so CHIPEDGE_EN_1 fires.
+_EDGE_PIN = [(81, 1, (0, 0, 2000, 2000)), (351, 12, (-10000, -10000, 2000, 2000))]
+
+
+@pytest.mark.parametrize(
+    ("chip_level", "marker", "expected"),
+    [
+        ("on", None, True),
+        ("off", (354, 13), False),
+        ("auto", None, False),
+        ("auto", (354, 13), True),  # SRINGBLK as the deck reads it
+        ("auto", (354, 12), True),  # SRINGBLK datatype of the DRM layer table
+        (None, None, False),  # default: auto
+    ],
+)
+def test_chip_level_rules_follow_their_switch(tmp_path: Path, chip_level, marker, expected):
+    shapes = _EDGE_PIN + ([(*marker, (5000, 5000, 6000, 6000))] if marker else [])
+    rd_vars = {"rules": "CHIPEDGE_EN_1", **({"chip_level": chip_level} if chip_level else {})}
+    name = f"chip_level_{chip_level}_{marker[1] if marker else 'none'}"
+    assert ("CHIPEDGE_EN_1" in _drc_categories(tmp_path, name, shapes, rd_vars)) == expected
+
+
+def test_chip_level_logs_its_mode_and_rejects_unknown_values(tmp_path: Path):
+    db = pytest.importorskip("klayout.db")
+    ly = db.Layout()
+    ly.dbu = 0.001
+    top = ly.create_cell("BLOCK")
+    for layer, datatype, box in _EDGE_PIN:
+        top.shapes(ly.layer(layer, datatype)).insert(db.Box(*box))
+    gds = tmp_path / "block.gds"
+    ly.write(str(gds))
+    rd_vars = {"input": str(gds), "report": str(tmp_path / "block.lyrdb"), "rules": "CHIPEDGE_EN_1"}
+    res = _run_klayout(DRC_DECK, rd_vars)
+    log = res.stdout + res.stderr
+    assert "chip_level=auto: seal ring marker SRINGBLK not found" in log
+    assert "chip_level=auto: 1 chip-level rules skipped" in log
+    # the count follows rules= and the groups: CHIPEDGE_EN_1 is feol, the SRCK_* rules are beol
+    res = _run_klayout(DRC_DECK, {**rd_vars, "rules": "CHIPEDGE_EN_1,SRCK_3_M1,SRCK_4_M1", "feol": "false",
+                                  "chip_level": "off"})
+    assert "chip_level=off: 2 chip-level rules skipped" in res.stdout + res.stderr
+    cmd = [_klayout_bin(), "-b", "-r", str(DRC_DECK)]
+    for key, val in {**rd_vars, "chip_level": "maybe"}.items():
+        cmd.extend(["-rd", f"{key}={val}"])
+    res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    assert res.returncode != 0
+    assert "chip_level must be on, off or auto (got 'maybe')" in res.stdout + res.stderr

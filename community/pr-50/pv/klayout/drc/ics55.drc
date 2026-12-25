@@ -5,6 +5,10 @@
 # -rd input=<gds> [topcell=<cell>] [report=<lyrdb>] [thr=<n>]
 # -rd rules=<name,name,...>   run only these rules
 # -rd feol=false / beol=false / offgrid=false  skip a rule group
+# -rd chip_level=on|off|auto  chip border / seal ring rules (CHIPEDGE_EN_*, SRCK_*):
+#   on = run them (Calibre), off = skip them (blocks / macros, which have no chip edge),
+#   auto (default) = run them only if the seal ring marker SRINGBLK (354;12 or 354;13) has shapes.
+#   With auto a full chip without its SRINGBLK marker passes without these checks: use on.
 if $input
   cell = $topcell || $top_cell
   cell ? source($input, cell) : source($input)
@@ -20,10 +24,30 @@ SVRF_GROUPS = { feol: svrf_group_on($feol), beol: svrf_group_on($beol), offgrid:
 SVRF_ONLY = $rules ? $rules.split(',').map(&:strip) : nil
 $stdout.sync = true if $svrf_debug
 
+SVRF_CHIP_RULES = { "CHIPEDGE_EN_1" => :feol, "CHIPEDGE_EN_2" => :feol, "CHIPEDGE_EN_3" => :feol, "SRCK_3_M1" => :beol, "SRCK_3_M2" => :beol, "SRCK_3_M3" => :beol, "SRCK_3_M4" => :beol, "SRCK_3_M5" => :beol, "SRCK_3_T4M2" => :beol, "SRCK_4_M1" => :beol, "SRCK_4_M2" => :beol, "SRCK_4_M3" => :beol, "SRCK_4_M4" => :beol, "SRCK_4_M5" => :beol, "SRCK_4_T4M2" => :beol, "SRCK_5_M1" => :beol, "SRCK_5_M2" => :beol, "SRCK_5_M3" => :beol, "SRCK_5_M4" => :beol, "SRCK_5_M5" => :beol, "SRCK_5_T4M2" => :beol, "SRCK_6_M1" => :beol, "SRCK_6_M2" => :beol, "SRCK_6_M3" => :beol, "SRCK_6_M4" => :beol, "SRCK_6_M5" => :beol, "SRCK_6_T4M2" => :beol, "SRCK_7_RDL" => :beol, "SRCK_8_RDL" => :beol, "SRCK_9_RV" => :beol, "SRCK_10_RV" => :beol, "SRCK_11a" => :beol, "SRCK_11b" => :beol, "SRCK_11d_12e" => :beol, "SRCK_13a" => :beol, "SRCK_13b_13c" => :beol, "SRCK_13e_13f" => :beol, "SRCK_14a_CT" => :beol, "SRCK_14b_14c" => :beol, "SRCK_14d_14e_14f" => :beol, "SRCK_15a_CT" => :beol, "SRCK_15b_v1" => :beol, "SRCK_15b_15c" => :beol, "SRCK_15d_15e_15f" => :beol, "SRCK_16a" => :beol, "SRCK_16b_16c" => :beol, "SRCK_16d_16e_16f" => :beol }
+def svrf_chip_skip
+  mode = ($chip_level || 'auto').to_s.strip.downcase
+  raise "chip_level must be on, off or auto (got '#{$chip_level}')" unless %w[on off auto].include?(mode)
+  run = mode == 'on'
+  if mode == 'auto'
+    run = [[354, 12], [354, 13]].any? do |l, d|
+      li = source.layout.find_layer(l, d)
+      li && !source.cell_obj.bbox_per_layer(li).empty?
+    end
+    log("chip_level=auto: seal ring marker SRINGBLK #{run ? 'found' : 'not found'}")
+  end
+  n = SVRF_CHIP_RULES.count { |name, group|
+    (!SVRF_ONLY || SVRF_ONLY.include?(name)) && SVRF_GROUPS.fetch(group) }
+  log("chip_level=#{mode}: #{n} chip-level rules #{run ? 'run' : 'skipped'}")
+  !run
+end
+SVRF_CHIP_SKIP = svrf_chip_skip
+
 # -rd svrf_debug=1 reports failing and slow rules and goes on (for deck tests).
 def rule(name, group)
   return if SVRF_ONLY && !SVRF_ONLY.include?(name)
   return unless SVRF_GROUPS.fetch(group)
+  return if SVRF_CHIP_SKIP && SVRF_CHIP_RULES.include?(name)
   return yield unless $svrf_debug
   t0 = Time.now
   begin
