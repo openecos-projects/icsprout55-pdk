@@ -11,8 +11,10 @@ from pathlib import Path
 
 import pytest
 
-PDK_ROOT = Path(__file__).resolve().parent.parent
-KLAYOUT_DIR = PDK_ROOT / "pv" / "klayout"
+KIT_ROOT = Path(__file__).resolve().parent.parent
+# The nearest enclosing tree with the cell libraries: this kit may sit below the PDK root.
+PDK_ROOT = next((p for p in (KIT_ROOT, *KIT_ROOT.parents) if (p / "IP" / "STD_cell").is_dir()), KIT_ROOT)
+KLAYOUT_DIR = KIT_ROOT / "pv" / "klayout"
 DRC_DECK = KLAYOUT_DIR / "drc" / "ics55.drc"
 DENSITY_DECK = KLAYOUT_DIR / "drc" / "ics55_density.drc"
 ANTENNA_DECK = KLAYOUT_DIR / "drc" / "ics55_ant.drc"
@@ -20,7 +22,7 @@ LVS_DECK = KLAYOUT_DIR / "lvs" / "ics55.lvs"
 RULES_JSON = KLAYOUT_DIR / "drc" / "ics55_rules.json"
 FILLER_SCRIPT = KLAYOUT_DIR / "scripts" / "filler.rb"
 SEALRING_SCRIPT = KLAYOUT_DIR / "scripts" / "sealring.py"
-BONDPAD_LEF = PDK_ROOT / "IP" / "IO" / "lef" / "ics55_bondpad.lef"
+BONDPAD_LEF = KIT_ROOT / "IP" / "IO" / "lef" / "ics55_bondpad.lef"
 
 STD_SVT_GDS = PDK_ROOT / "IP" / "STD_cell" / "ICsprout55_SC9T_BASIC_SVT" / "gds" / "ICsprout55_9TSVT_basic.gds"
 STD_SVT_CDL = PDK_ROOT / "IP" / "STD_cell" / "ICsprout55_SC9T_BASIC_SVT" / "cdl" / "ICsprout55_9TSVT_basic.cdl"
@@ -257,6 +259,120 @@ def test_split_gate_cells_match_and_blackbox_cells_compares_by_pins(
     devices = list(lvs.netlist().circuit_by_name(cell_name).each_device())
     assert (len(devices) == 0) == blackbox
 
+
+@pytest.mark.parametrize("swapped", [False, True])
+def test_swapped_ports_do_not_match(tmp_path: Path, swapped: bool):
+    """A0 and A1 of an AOI21 are alike but for their place in the stack: only the port names tell a swap."""
+    db = pytest.importorskip("klayout.db")
+    if not STD_SVT_GDS.is_file():
+        pytest.skip(f"Release GDS not unpacked: {STD_SVT_GDS}")
+
+    ly = db.Layout()
+    ly.read(str(STD_SVT_GDS))
+    cell = ly.cell("AOI21X1_9TSVT")
+    tap = ly.cell("TAPX1_9TSVT")
+    top = ly.create_cell("TOP")
+    outline = ly.layer(351, 12)
+    top.insert(db.CellInstArray(cell.cell_index(), db.Trans(0, 0)))
+    top.insert(db.CellInstArray(tap.cell_index(), db.Trans(cell.bbox(outline).width(), 0)))
+    ports = {"A0": "in[0]", "A1": "in[1]", "B0": "b", "Y": "Y", "VDD": "VDD", "VSS": "VSS"}
+    m1_text = ly.layer(81, 6)
+    for shape in list(cell.shapes(m1_text).each()):
+        if shape.is_text() and shape.text.string in ports:
+            name = ports.pop(shape.text.string)
+            top.shapes(m1_text).insert(db.Text(name, shape.text.x, shape.text.y))
+    assert not ports, f"no M1 text for {ports}"
+    gds_path = tmp_path / "top.gds"
+    options = db.SaveLayoutOptions()
+    options.select_cell(top.cell_index())
+    ly.write(str(gds_path), options)
+
+    a0, a1 = ("in[1]", "in[0]") if swapped else ("in[0]", "in[1]")
+    spice_path = tmp_path / "top.spice"
+    spice_path.write_text(
+        f'.INCLUDE "{STD_SVT_CDL}"\n'
+        ".SUBCKT TOP in[0] in[1] b Y VDD VSS\n"
+        f"X0 {a0} {a1} b VDD VSS Y VDD VSS AOI21X1_9TSVT\n"
+        ".ENDS\n",
+        encoding="utf-8",
+    )
+    report = tmp_path / "top.lvsdb"
+    _run_klayout(
+        LVS_DECK,
+        {"input": str(gds_path), "topcell": "TOP", "schematic": str(spice_path), "report": str(report)},
+    )
+    lvs = db.LayoutVsSchematic()
+    lvs.read(str(report))
+    status = [p.status() for p in lvs.xref().each_circuit_pair()]
+    assert all(s == db.NetlistCrossReference.Match for s in status) != swapped
+
+
+@pytest.mark.parametrize("marker_ext", [0, 200])
+def test_diffusion_resistor_is_measured_under_sab(tmp_path: Path, marker_ext: int):
+    """The resistor marker extends 0.2 um past SAB (AAres_EX_1); the body is the part under SAB."""
+    db = pytest.importorskip("klayout.db")
+    ly = db.Layout()
+    ly.dbu = 0.001
+    top = ly.create_cell("TOP")
+    boxes = {
+        (2, 1): [(-360, 0, 2360, 500)],
+        (2, 4): [(-marker_ext, -220, 2000 + marker_ext, 720)],
+        (71, 1): [(0, -220, 2000, 720)],
+        (52, 1): [(-540, -200, 2540, 700)],
+        (72, 1): [(-300, 200, -210, 290), (2210, 200, 2300, 290)],
+        (81, 1): [(-355, 45, -155, 455), (2155, 45, 2355, 455)],
+    }
+    for (layer, datatype), shapes in boxes.items():
+        for box in shapes:
+            top.shapes(ly.layer(layer, datatype)).insert(db.Box(*box))
+    gds_path = tmp_path / "res.gds"
+    ly.write(str(gds_path))
+
+    netlist = tmp_path / "res.cir"
+    _run_klayout(
+        LVS_DECK,
+        {
+            "input": str(gds_path),
+            "topcell": "TOP",
+            "report": str(tmp_path / "res.lvsdb"),
+            "target_netlist": str(netlist),
+        },
+    )
+    devices = [ln.split() for ln in netlist.read_text(encoding="utf-8").splitlines() if ln.startswith("R")]
+    assert len(devices) == 1, devices
+    assert devices[0][4] == "re_ndif_sab_2t"
+    assert float(devices[0][3]) == pytest.approx(118.0 * 2.0 / 0.5)
+
+
+@pytest.mark.parametrize("strapped", [False, True])
+def test_rail_joined_only_by_the_substrate_is_reported(tmp_path: Path, strapped: bool):
+    """Two tapped rows share the substrate; without a metal strap their VSS rails are open."""
+    db = pytest.importorskip("klayout.db")
+    if not STD_SVT_GDS.is_file():
+        pytest.skip(f"Release GDS not unpacked: {STD_SVT_GDS}")
+
+    ly = db.Layout()
+    ly.read(str(STD_SVT_GDS))
+    tap = ly.cell("TAPX1_9TSVT")
+    top = ly.create_cell("TOP")
+    for y in (0, 6000):
+        top.insert(db.CellInstArray(tap.cell_index(), db.Trans(0, y)))
+        if strapped:
+            top.shapes(ly.layer(81, 1)).insert(db.Box(-300, y - 60, 20, y + 60))
+    if strapped:
+        top.shapes(ly.layer(81, 1)).insert(db.Box(-300, -60, -200, 6060))
+    gds_path = tmp_path / "top.gds"
+    options = db.SaveLayoutOptions()
+    options.select_cell(top.cell_index())
+    ly.write(str(gds_path), options)
+
+    result = _run_klayout(
+        LVS_DECK,
+        {"input": str(gds_path), "topcell": "TOP", "report": str(tmp_path / "top.lvsdb")},
+    )
+    assert ("WARNING: soft connection in cell TOP" in result.stdout) != strapped
+
+
 def test_filler_and_density_on_250um_frame(tmp_path: Path):
     db = pytest.importorskip("klayout.db")
 
@@ -415,3 +531,51 @@ def test_offgrid_flag_follows_its_switch(tmp_path: Path):
         report = tmp_path / f"grid_{switch}.lyrdb"
         _run_klayout(DRC_DECK, {"input": str(gds), "report": str(report), "rules": "OFFGRID", "offgrid": switch})
         assert len(_parse_lyrdb_items(report)) == expected, f"offgrid={switch}"
+
+
+# A block with a pin on its die edge: CHIPBLK (351;12) abuts the MET1, so CHIPEDGE_EN_1 fires.
+_EDGE_PIN = [(81, 1, (0, 0, 2000, 2000)), (351, 12, (-10000, -10000, 2000, 2000))]
+
+
+@pytest.mark.parametrize(
+    ("chip_level", "marker", "expected"),
+    [
+        ("on", None, True),
+        ("off", (354, 13), False),
+        ("auto", None, False),
+        ("auto", (354, 13), True),  # SRINGBLK as the deck reads it
+        ("auto", (354, 12), True),  # SRINGBLK datatype of the DRM layer table
+        (None, None, True),  # default: on
+    ],
+)
+def test_chip_level_rules_follow_their_switch(tmp_path: Path, chip_level, marker, expected):
+    shapes = _EDGE_PIN + ([(*marker, (5000, 5000, 6000, 6000))] if marker else [])
+    rd_vars = {"rules": "CHIPEDGE_EN_1", **({"chip_level": chip_level} if chip_level else {})}
+    name = f"chip_level_{chip_level}_{marker[1] if marker else 'none'}"
+    assert ("CHIPEDGE_EN_1" in _drc_categories(tmp_path, name, shapes, rd_vars)) == expected
+
+
+def test_chip_level_logs_its_mode_and_rejects_unknown_values(tmp_path: Path):
+    db = pytest.importorskip("klayout.db")
+    ly = db.Layout()
+    ly.dbu = 0.001
+    top = ly.create_cell("BLOCK")
+    for layer, datatype, box in _EDGE_PIN:
+        top.shapes(ly.layer(layer, datatype)).insert(db.Box(*box))
+    gds = tmp_path / "block.gds"
+    ly.write(str(gds))
+    rd_vars = {"input": str(gds), "report": str(tmp_path / "block.lyrdb"), "rules": "CHIPEDGE_EN_1"}
+    res = _run_klayout(DRC_DECK, {**rd_vars, "chip_level": "auto"})
+    log = res.stdout + res.stderr
+    assert "chip_level=auto: seal ring marker SRINGBLK not found" in log
+    assert "chip_level=auto: 1 chip-level rules skipped" in log
+    # the count follows rules= and the groups: CHIPEDGE_EN_1 is feol, the SRCK_* rules are beol
+    res = _run_klayout(DRC_DECK, {**rd_vars, "rules": "CHIPEDGE_EN_1,SRCK_3_M1,SRCK_4_M1", "feol": "false",
+                                  "chip_level": "off"})
+    assert "chip_level=off: 2 chip-level rules skipped" in res.stdout + res.stderr
+    cmd = [_klayout_bin(), "-b", "-r", str(DRC_DECK)]
+    for key, val in {**rd_vars, "chip_level": "maybe"}.items():
+        cmd.extend(["-rd", f"{key}={val}"])
+    res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    assert res.returncode != 0
+    assert "chip_level must be on, off or auto (got 'maybe')" in res.stdout + res.stderr

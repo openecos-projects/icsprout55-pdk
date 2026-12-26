@@ -104,6 +104,22 @@ SHAPES: dict[int, list] = {
     96: [[(-0.3, -0.3), (0.3, -0.3), (0.3, -0.05), (-0.05, 0.3), (-0.3, 0.3)]],
     97: [(0, 0, 1, 1), (1.5, 0, 2, 1)],
     98: [(1, 1, 1.5, 2)],  # meets both shapes of 97 at a corner
+    99: [(0, 0, 12, 7), (0, 7, 7, 12)],  # 100 but its upper right corner
+    100: [(0, 0, 12, 12)],
+    101: [(0, 0, 1, 1), (1, 1, 2, 2)],  # meet at a corner
+    102: [[(0, 0), (3, 0), (3, 2), (2, 3), (1, 3), (0, 2)]],
+    103: [[(1, 0), (2, 0), (2, 1)]],  # meets the right edge of 15 at 45 degrees
+    104: [[(0, 0), (2, 0), (2, 2), (1.4, 2), (1, 1), (0.6, 2), (0, 2)]],  # V notch
+    # nets: 105 joined by 106 and 107, 108 on its own, all meeting at corners
+    105: [(0, 0, 1, 1), (1, 1, 2, 2)],
+    106: [(0.4, 0.4, 0.5, 0.5), (1.5, 1.5, 1.6, 1.6)],
+    107: [(0.3, 0.3, 1.7, 1.7)],
+    108: [(2, 2, 3, 3)],
+    109: [(0.15, -0.1, 0.3, 1.1)],  # to the right of 13 and taller
+    # 45 degree edge of 110 0.056 from the corner of 111; its lower end 0.1 from 112
+    110: [[(0.24, 0.48), (0.48, 0.72), (0.9, 0.72), (0.9, 0.48)]],
+    111: [(0.1, 0.64, 0.32, 0.9)],
+    112: [(0, 0, 0.14, 0.6)],
 }
 TEXTS = {61: [("VDD_core", 0.5, 0.5)]}
 # layer -> boxes drawn in a subcell placed at (10, 0)
@@ -134,14 +150,40 @@ CASES: dict[str, tuple[str, float, float]] = {
     "ext_a_on_edge_of_b": ("hit(s_check(:ext, l(73), l(72), nil, 0.5, {region: true}))", 1, 0),
     "ext_a_is_shape_of_b_far": ("hit(s_check(:ext, l(71), l(72), nil, 0.3, {region: true}))", 0, 0),
     "ext_b_inside_a": ("hit(s_check(:ext, l(71), l(74), nil, 0.5, {singular: true, region: true}))", 0, 0),
-    "ext_abutting": ("hit(s_check(:ext, l(71), l(76), nil, 0.5, {singular: true, region: true}))", 1, 0),
+    "ext_abutting": ("hit(s_check(:ext, l(71), l(76), nil, 0.5, {singular: true, region: true, abut_0: true}))", 1, 0),
+    "ext_abutting_not_singular": ("hit(s_check(:ext, l(71), l(76), nil, 0.5, {region: true, abut_0: true}))", 1, 0),
+    "ext_abutting_edges": ("s_check(:ext, l(71), l(76), nil, 0.5, {bracket: :first, abut_0: true}).length", 0.5, 1e-6),
+    "ext_abut_above_0": ("hit(s_check(:ext, l(71), l(76), nil, 0.5, {region: true}))", 0, 0),
+    "ext_singular_abut_above_0": ("hit(s_check(:ext, l(71), l(76), nil, 0.5, {singular: true, region: true}))", 0, 0),
+    "corner_touch_stays_two_shapes": ("s_area(l(101), nil, 1.5, false).count", 2, 0),
+    "int_singular_corner_touch": ("hit(s_check(:int, l(101), nil, nil, 0.1, {singular: true, region: true, abut_0: true}))", 1, 0),
+    "int_singular_ignores_notch": ("hit(s_check(:int, l(104), nil, nil, 0.1, {singular: true, region: true, abut_0: true}))", 0, 0),
+    "ext_meet_at_45": ("hit(s_check(:ext, l(15), l(103), nil, 0.1, {region: true, abut: true}))", 1, 0),
+    "ext_meet_at_45_no_abut": ("hit(s_check(:ext, l(15), l(103), nil, 0.1, {region: true}))", 0, 0),
+    # ABUT > 0 < 90 reports edges that meet at 45 degrees also with a bound of > 0
+    "ext_above_0_meet_at_45": ("hit(s_check(:ext, l(15), l(103), 0.001, 0.1, {region: true, singular: true, abut: true}))", 1, 0),
+    "ext_above_0_abutting": ("hit(s_check(:ext, l(71), l(76), 0.001, 0.1, {region: true, singular: true, abut: true}))", 0, 0),
+    # 109 lies outside 13, 0.15 from its far side
+    "enc_a_outside_b": ("hit(s_check(:enc, l(109), l(13), nil, 0.2, {region: true, singular: true, abut: true, abut_0: true}))", 0, 0),
+    # CORNER TO EDGE: a corner of the first layer to an edge of the second one
+    "ext_corner_to_edge": ("hit(s_check(:ext, l(111), s_angle(l(110), 45.0, 45.000001, false), nil, 0.1, {region: true, corner_to_edge: true}))", 1, 0),
+    "ext_edge_to_corner": ("hit(s_check(:ext, l(112), s_angle(l(110), 45.0, 45.000001, false), nil, 0.12, {region: true, corner_to_edge: true}))", 0, 0),
+    "int_corner_touch": ("hit(s_check(:int, l(101), nil, nil, 0.1, {region: true, abut_0: true}))", 0, 0),
+    # 33 lies in 34 with three sides on its boundary: enclosure 0 over 20 um
+    "enc_flush": ("s_check(:enc, l(33), l(34), nil, 0.1, {bracket: :first, abut_0: true}).length", 20.0, 1e-6),
+    "enc_flush_of_edges": ("s_check(:enc, l(33).edges, l(34), nil, 0.1, {bracket: :first, abut_0: true}).length", 20.0, 1e-6),
+    "enc_flush_opposite": ("s_check(:enc, l(33), l(34), nil, 0.1, {metric: :projection, bracket: :first, abut_0: true})"
+                           ".length", 20.0, 1e-6),
+    "enc_flush_region": ("s_check(:enc, l(33), l(34), nil, 0.1, {region: true, abut_0: true}).merged.area",
+                         0.004 * 20 - 2 * 0.004**2, 1e-6),
+    "enc_flush_abut_above_0": ("hit(s_check(:enc, l(33), l(34), nil, 0.1, {region: true}))", 0, 0),
     "ext_edges_inside_polygon": ("hit(s_check(:ext, l(71), s_edges(l(74)), nil, 0.5, {region: true}))", 0, 0),
     "ext_inside_also": ("s_check(:ext, l(71), l(74), nil, 0.05, {region: true, inside_also: true}).merged.area",
                         0.014336, 1e-6),
     "int_edges_on_b_do_not_count": ("hit(s_check(:int, l(75), l(71), nil, 0.4, {region: true}))", 0, 0),
     "int_overlap": ("hit(s_check(:int, l(71), l(86), nil, 0.3, {region: true}))", 1, 0),
-    "int_abutting_overlaps_by_0": ("s_check(:int, l(71), l(76), nil, 0.1, {region: true}).area", 0.002, 1e-6),
-    "int_abut_above_0": ("hit(s_check(:int, l(71), l(76), nil, 0.1, {region: true, abut_above_0: true}))", 0, 0),
+    "int_abutting_overlaps_by_0": ("s_check(:int, l(71), l(76), nil, 0.1, {region: true, abut_0: true}).area", 0.002, 1e-6),
+    "int_abut_above_0": ("hit(s_check(:int, l(71), l(76), nil, 0.1, {region: true}))", 0, 0),
     "enc_edges_outside": ("hit(s_check(:enc, l(95).edges.with_angle(0), l(71), nil, 0.2, {region: true}))", 0, 0),
     "enc_opposite_45": ("s_check(:enc, l(80), l(96), nil, 0.1, {metric: :projection, bracket: :first}).length",
                         0.06, 0.003),
@@ -228,6 +270,10 @@ CASES: dict[str, tuple[str, float, float]] = {
     "box_touches_inner_mark": ("s_touch(l(34), s_meet(l(29), 270.0), false).count", 1, 0),
     "convex_mark_inside": ("(s_meet(l(29), 90.0) - l(29)).area", 0.0, 1e-12),
     "convex_corner_marks": ("s_meet(l(29), 90.0).count", 5, 0),
+    # 102 has one 45 degree edge each way
+    "angle_45_both_ways": ("s_angle(l(102), 45.0, 45.000001, false).count", 2, 0),
+    "angle_not_45": ("s_angle(l(102), 45.0, 45.000001, true).count", 4, 0),
+    "angle_range": ("s_angle(l(102), 44.9, 45.100001, false).count", 2, 0),
     "with_edge_at_corner": ("s_with_edge(l(97), l(98).edges, false).count", 0, 0),
     "with_edge_45": ("s_with_edge(l(96), l(96).edges.with_angle(-45), false).count", 1, 0),
     "with_edge_count_4": ("s_with_edge(l(63), s_convex_count(l(63), 2, 3), false, 4, 5).count", 1, 0),
@@ -246,6 +292,10 @@ CASES: dict[str, tuple[str, float, float]] = {
     # (20% covered), without it the last one is 10..12, clipped (empty).
     "density_backup": ("s_density(l(35), nil, 0.3, 5.0, nil, l(36), true).area", 50.0, 1e-6),
     "density_clipped": ("s_density(l(35), nil, 0.3, 5.0, nil, l(36), false).area", 20.0, 1e-6),
+    # a grid of one window: a boundary smaller than the window, and the backup corner
+    "density_small_boundary": ("s_density(l(33), nil, 0.6, 20.0, nil, l(34), true).area", 100.0, 1e-6),
+    "density_small_boundary_ok": ("s_density(l(33), nil, 0.4, 20.0, nil, l(34), true).count", 0, 0),
+    "density_backup_corner": ("s_density(l(99), nil, 0.3, 5.0, nil, l(100), true).area", 25.0, 1e-6),
     "density_gradient": (f"s_density_gradient(l(33), 5.0, {0.2 + EPS}, nil, l(34)).area", 100.0, 1e-6),
     # windows at 0, 5 and 7 um with 100%, 20% and 0%: the last two overlap
     "density_gradient_backup": ("s_density_gradient(l(84), 5.0, 0.1, nil, l(85)).area", 50.0, 1e-6),
@@ -255,6 +305,10 @@ CASES: dict[str, tuple[str, float, float]] = {
                                      "{region: true, net: :ne}).count", 1, 0),
     "net_not_connected": ("hit(s_check(:ext, s_netted(l(40), 'NW', 0), nil, nil, 1.0, {net: :ne}))", 1, 0),
     "net_connected": ("hit(s_check(:ext, s_netted(l(40), 'NW', 0), nil, nil, 1.0, {net: :eq}))", 1, 0),
+    "singular_one_net": ("hit(s_check(:ext, s_netted(l(105), 'W', 2), nil, nil, 0.1, "
+                         "{singular: true, region: true, net: :ne}))", 0, 0),
+    "singular_two_nets": ("hit(s_check(:ext, s_netted(l(105), 'W', 2), s_netted(l(108), 'X', 2), nil, 0.1, "
+                          "{singular: true, region: true, net: :ne}))", 1, 0),
     "net_area_ratio": (f"s_net_ratio(s_netted(l(40), 'NW', 0), [s_netted(l(42), 'M1', 0)], {EPS}, nil).count", 2, 0),
     "antenna_ratio_gt_10": (f"a_ratio(1, 'r1', ['PO', 'GATE'], {10 + EPS}, nil, nil, nil).count", 1, 0),
     "antenna_ratio_gt_30": (f"a_ratio(1, 'r2', ['PO', 'GATE'], {30 + EPS}, nil, nil, nil).count", 0, 0),
@@ -288,6 +342,15 @@ defl("L0") { input(90, 0) }
 defl("L1") { input(91, 0) }
 defl("V") { input(92, 0) }
 defnet(1) { |n| s_connect_by(n, lay("L0"), [lay("L1")], lay("V")) }
+defl("W") { input(105, 0) }
+defl("C2") { input(106, 0) }
+defl("M2") { input(107, 0) }
+defl("X") { input(108, 0) }
+defnet(2) do |n|
+  n.connect(lay("W"), lay("C2"))
+  n.connect(lay("C2"), lay("M2"))
+  n.connect(lay("X"), lay("C2"))
+end
 defl("GATE2") { input(93, 0) }
 defl("WIRE") { input(94, 0) }
 SVRF_STEPS = [lambda { |n| n.connect(lay("PO"), lay("GATE")) }, lambda { |n| n.connect(lay("WIRE"), lay("GATE2")) }]

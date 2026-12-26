@@ -82,6 +82,9 @@ pwell    = (bulk - nw)
 bpwell   = dnw - nw
 nwell    = nw - nwres
 
+# With SAB on it, a resistor marker counts only where SAB covers it.
+polyres          = polyres.not_interacting(sab) | (polyres & sab)
+actres           = actres.not_interacting(sab) | (actres & sab)
 res_poly_body    = poly & (polyres | hrpblk)
 poly_conn        = poly - res_poly_body
 r_hrpo_all       = poly & (hrpblk | (hrp & sab & polyres))
@@ -267,8 +270,10 @@ connect(t4v2, t4m2_net)
 connect(t4m2_net, rv)
 connect(rv, rdl)
 connect(ntap, nwell)
-connect(ptap, pwell)
-connect(ptap, bpwell)
+# SCONNECT in the foundry deck. The n-well taps have it too, but KLayout takes
+# minutes for them even on a small block.
+soft_connect(ptap, pwell)
+soft_connect(ptap, bpwell)
 connect(dnw, nwell)
 connect(ntap, dnw)
 connect_global(pwell, "SUB")
@@ -376,6 +381,12 @@ extract_devices(capacitor("var2p5_npd_nw_lp", 2.8e-15), { "P1" => var_2p5,  "tA"
 extract_devices(capacitor("var3p3_npd_nw_lp", 2.2e-15), { "P1" => var_3p3,  "tA" => poly_conn, "P2" => nwell })
 
 netlist
+# KLayout joins ground rails that meet only in the substrate. Calibre keeps them
+# apart (LVS SOFTCHK), so such a rail may be open although the LVS matches.
+l2n_data.each_log_entry do |e|
+  next unless e.category_name == "soft-connection-check" && e.severity == RBA::LogEntryData::Warning
+  puts "WARNING: soft connection in cell #{e.cell_name}: nets joined only through the substrate"
+end
 out_netlist = $target_netlist || $output_netlist
 if out_netlist
   target_netlist(out_netlist, write_spice, "ics55")
@@ -414,5 +425,18 @@ if $schematic
   netlist.simplify
   schematic.simplify
   align
+  # The comparer pairs pins by the circuit around them and takes names as a
+  # hint only: ports named alike must be the same net, or a swap goes unseen.
+  port_nets = lambda do |c|
+    nets = c.each_pin.map { |p| c.net_for_pin(p.id) }.compact.reject { |n| n.name.empty? }
+    nets.map { |n| [n.name.upcase, n] }.to_h
+  end
+  schematic_circuits = {}
+  schematic.each_circuit { |c| schematic_circuits[c.name.upcase] = c }
+  netlist.each_circuit do |c|
+    s = schematic_circuits[c.name.upcase] || next
+    drawn = port_nets.call(s)
+    port_nets.call(c).each { |name, net| same_nets!(c, net, s, drawn[name]) if drawn[name] }
+  end
   compare
 end

@@ -10,9 +10,12 @@ from .deck import Deck, read_deck
 from .ifdef import apply_ifdefs
 
 TOOLS = Path(__file__).resolve().parent.parent
-PDK_ROOT = TOOLS.parent.parent.parent
-CALIBRE_DRC = PDK_ROOT / "pv/DRC/ICsprout_CalDRC_55LLULP1233_REV1_0_OS.drc"
-CALIBRE_ANT = PDK_ROOT / "pv/DRC/ICsprout_CalDRC_55LLULP1233_REV1_0_OS.ant"
+DRC_DECK = "pv/DRC/ICsprout_CalDRC_55LLULP1233_REV1_0_OS.drc"
+ANT_DECK = "pv/DRC/ICsprout_CalDRC_55LLULP1233_REV1_0_OS.ant"
+# The nearest enclosing tree with the foundry decks: this kit may sit below the PDK root.
+PDK_ROOT = next((p for p in TOOLS.parents if (p / DRC_DECK).is_file()), TOOLS.parents[2])
+CALIBRE_DRC = PDK_ROOT / DRC_DECK
+CALIBRE_ANT = PDK_ROOT / ANT_DECK
 
 
 def expand_tvf(path: Path) -> str:
