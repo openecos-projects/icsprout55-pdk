@@ -6,9 +6,10 @@
 # -rd rules=<name,name,...>   run only these rules
 # -rd feol=false / beol=false / offgrid=false  skip a rule group
 # -rd chip_level=on|off|auto  chip border / seal ring rules (CHIPEDGE_EN_*, SRCK_*):
-#   on = run them (Calibre), off = skip them (blocks / macros, which have no chip edge),
-#   auto (default) = run them only if the seal ring marker SRINGBLK (354;12 or 354;13) has shapes.
-#   With auto a full chip without its SRINGBLK marker passes without these checks: use on.
+#   on (default) = run them, as Calibre does (CHIPEDGE_CHECK YES),
+#   off = skip them (blocks / macros, which have no chip edge),
+#   auto = run them only if the seal ring marker SRINGBLK (354;12 or 354;13) has shapes. CHIPEDGE_EN_1 and
+#   CHIPEDGE_EN_2 are for chips without a seal ring of their own: auto skips them there.
 if $input
   cell = $topcell || $top_cell
   cell ? source($input, cell) : source($input)
@@ -26,7 +27,7 @@ $stdout.sync = true if $svrf_debug
 
 SVRF_CHIP_RULES = { "CHIPEDGE_EN_1" => :feol, "CHIPEDGE_EN_2" => :feol, "CHIPEDGE_EN_3" => :feol, "SRCK_3_M1" => :beol, "SRCK_3_M2" => :beol, "SRCK_3_M3" => :beol, "SRCK_3_M4" => :beol, "SRCK_3_M5" => :beol, "SRCK_3_T4M2" => :beol, "SRCK_4_M1" => :beol, "SRCK_4_M2" => :beol, "SRCK_4_M3" => :beol, "SRCK_4_M4" => :beol, "SRCK_4_M5" => :beol, "SRCK_4_T4M2" => :beol, "SRCK_5_M1" => :beol, "SRCK_5_M2" => :beol, "SRCK_5_M3" => :beol, "SRCK_5_M4" => :beol, "SRCK_5_M5" => :beol, "SRCK_5_T4M2" => :beol, "SRCK_6_M1" => :beol, "SRCK_6_M2" => :beol, "SRCK_6_M3" => :beol, "SRCK_6_M4" => :beol, "SRCK_6_M5" => :beol, "SRCK_6_T4M2" => :beol, "SRCK_7_RDL" => :beol, "SRCK_8_RDL" => :beol, "SRCK_9_RV" => :beol, "SRCK_10_RV" => :beol, "SRCK_11a" => :beol, "SRCK_11b" => :beol, "SRCK_11d_12e" => :beol, "SRCK_13a" => :beol, "SRCK_13b_13c" => :beol, "SRCK_13e_13f" => :beol, "SRCK_14a_CT" => :beol, "SRCK_14b_14c" => :beol, "SRCK_14d_14e_14f" => :beol, "SRCK_15a_CT" => :beol, "SRCK_15b_v1" => :beol, "SRCK_15b_15c" => :beol, "SRCK_15d_15e_15f" => :beol, "SRCK_16a" => :beol, "SRCK_16b_16c" => :beol, "SRCK_16d_16e_16f" => :beol }
 def svrf_chip_skip
-  mode = ($chip_level || 'auto').to_s.strip.downcase
+  mode = ($chip_level || 'on').to_s.strip.downcase
   raise "chip_level must be on, off or auto (got '#{$chip_level}')" unless %w[on off auto].include?(mode)
   run = mode == 'on'
   if mode == 'auto'
@@ -698,6 +699,14 @@ def s_check(kind, a, b, lo, hi, o)
     inner = s_in_part(pa.edges, pb).overlap(s_in_part(pb.edges, pa), *(args - [transparent]))
     ep = inner.interacting(ep.polygons)
   end
+  # KLayout also measures ENC from the edges of a outside b, past the near side of b.
+  if pb && kind == :enc && !edges_in && !o[:net] && !s_none?(ep)
+    out = pa.interacting(ep.polygons(SVRF_DBU)).not_inside(pb)
+    unless s_none?(out)
+      ep = run.call(pa - out, pb, [])
+      ep += ((out & pb).edges & out.edges).enclosed(pb.edges, *(args - [transparent]))
+    end
+  end
   ep = s_clear_pairs(ep, [mixed && b.edges? ? a : b]) if mixed && kind == :ext && o[:region] && o[:metric].nil?
   # SINGULAR: shapes that touch at a corner only. KLayout reports that zero
   # distance as degenerate pairs; 1 dbu smaller copies give a real pair there.
@@ -723,14 +732,14 @@ def s_check(kind, a, b, lo, hi, o)
     flush = nil if flush && s_none?(flush)
   end
   # Calibre reports corner-only (zero length) contacts only with SINGULAR,
-  # but with ABUT edges that meet at an acute angle.
-  unless o[:singular]
+  # but with ABUT edges that meet at an acute angle, whatever the lower bound.
+  if lo || !o[:singular]
     acute = ep.with_distance(nil, SVRF_DBU / 2.0).with_internal_angle(0.001, 90.0) if o[:abut]
-    ep = ep.with_distance(SVRF_DBU / 2.0, nil)
+    ep = ep.with_distance(lo || SVRF_DBU / 2.0, nil)
     ep += acute if acute && !s_none?(acute)
   end
-  ep = ep.with_distance(lo, nil) if lo
   ep = ep.with_internal_angle(0) if o[:para]
+  ep = s_corner_to_edge(ep) if o[:corner_to_edge]
   ep = ep.with_angle(ortho, both) if o[:ortho_only]
   ep += s_flush_pairs(flush) if flush && !o[:region]
   return s_edges(a) - ep.first_edges if o[:negative]
@@ -745,10 +754,6 @@ def s_check(kind, a, b, lo, hi, o)
     sing ? ep.polygons + sing.polygons(SVRF_DBU) : ep.polygons
   else
     sing ? ep + sing : ep
-  end
-  if o[:corner_to_edge]
-    face = run.call(pa, pb, [projection]).polygons.sized(SVRF_DBU)
-    out = s_poly(out) - face
   end
   if flush && o[:region]
     w = 2 * SVRF_DBU
@@ -834,6 +839,21 @@ def s_clear_pairs(ep, solids)
   end
   keep = RBA::EdgePairs.new
   ep.data.each { |p| keep.insert(p) unless blocked[links[p]] }
+  s_layer(keep)
+end
+
+# CORNER TO EDGE: the pairs whose shortest connection runs from an end of the
+# first edge to a point between the ends of the second one.
+def s_corner_to_edge(ep)
+  keep = RBA::EdgePairs.new
+  ep.data.each do |p|
+    a, b = p.first, p.second
+    d = b.d
+    near = [a.p1, a.p2].min_by { |q| b.euclidian_distance(q) }
+    t = d.sprod(near - b.p1)
+    next unless t > 0 && t < d.sq_length
+    keep.insert(p) if b.euclidian_distance(near) <= [b.p1, b.p2].map { |q| a.euclidian_distance(q) }.min
+  end
   s_layer(keep)
 end
 

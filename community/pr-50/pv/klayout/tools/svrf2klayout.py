@@ -91,9 +91,10 @@ def chip_doc(markers: list[tuple[int, int]]) -> list[str]:
     marks = " or ".join(f"{lyr};{typ}" for lyr, typ in markers)
     return [
         "# -rd chip_level=on|off|auto  chip border / seal ring rules (CHIPEDGE_EN_*, SRCK_*):",
-        "#   on = run them (Calibre), off = skip them (blocks / macros, which have no chip edge),",
-        f"#   auto (default) = run them only if the seal ring marker SRINGBLK ({marks}) has shapes.",
-        "#   With auto a full chip without its SRINGBLK marker passes without these checks: use on.",
+        "#   on (default) = run them, as Calibre does (CHIPEDGE_CHECK YES),",
+        "#   off = skip them (blocks / macros, which have no chip edge),",
+        f"#   auto = run them only if the seal ring marker SRINGBLK ({marks}) has shapes. CHIPEDGE_EN_1 and",
+        "#   CHIPEDGE_EN_2 are for chips without a seal ring of their own: auto skips them there.",
     ]
 
 
@@ -103,7 +104,7 @@ def chip_code(chip: list[str], markers: list[tuple[int, int]]) -> list[str]:
     return [
         f"SVRF_CHIP_RULES = {{ {groups} }}",
         "def svrf_chip_skip",
-        "  mode = ($chip_level || 'auto').to_s.strip.downcase",
+        "  mode = ($chip_level || 'on').to_s.strip.downcase",
         "  raise \"chip_level must be on, off or auto (got '#{$chip_level}')\" unless %w[on off auto].include?(mode)",
         "  run = mode == 'on'",
         "  if mode == 'auto'",

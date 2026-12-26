@@ -628,6 +628,14 @@ def s_check(kind, a, b, lo, hi, o)
     inner = s_in_part(pa.edges, pb).overlap(s_in_part(pb.edges, pa), *(args - [transparent]))
     ep = inner.interacting(ep.polygons)
   end
+  # KLayout also measures ENC from the edges of a outside b, past the near side of b.
+  if pb && kind == :enc && !edges_in && !o[:net] && !s_none?(ep)
+    out = pa.interacting(ep.polygons(SVRF_DBU)).not_inside(pb)
+    unless s_none?(out)
+      ep = run.call(pa - out, pb, [])
+      ep += ((out & pb).edges & out.edges).enclosed(pb.edges, *(args - [transparent]))
+    end
+  end
   ep = s_clear_pairs(ep, [mixed && b.edges? ? a : b]) if mixed && kind == :ext && o[:region] && o[:metric].nil?
   # SINGULAR: shapes that touch at a corner only. KLayout reports that zero
   # distance as degenerate pairs; 1 dbu smaller copies give a real pair there.
@@ -653,14 +661,14 @@ def s_check(kind, a, b, lo, hi, o)
     flush = nil if flush && s_none?(flush)
   end
   # Calibre reports corner-only (zero length) contacts only with SINGULAR,
-  # but with ABUT edges that meet at an acute angle.
-  unless o[:singular]
+  # but with ABUT edges that meet at an acute angle, whatever the lower bound.
+  if lo || !o[:singular]
     acute = ep.with_distance(nil, SVRF_DBU / 2.0).with_internal_angle(0.001, 90.0) if o[:abut]
-    ep = ep.with_distance(SVRF_DBU / 2.0, nil)
+    ep = ep.with_distance(lo || SVRF_DBU / 2.0, nil)
     ep += acute if acute && !s_none?(acute)
   end
-  ep = ep.with_distance(lo, nil) if lo
   ep = ep.with_internal_angle(0) if o[:para]
+  ep = s_corner_to_edge(ep) if o[:corner_to_edge]
   ep = ep.with_angle(ortho, both) if o[:ortho_only]
   ep += s_flush_pairs(flush) if flush && !o[:region]
   return s_edges(a) - ep.first_edges if o[:negative]
@@ -675,10 +683,6 @@ def s_check(kind, a, b, lo, hi, o)
     sing ? ep.polygons + sing.polygons(SVRF_DBU) : ep.polygons
   else
     sing ? ep + sing : ep
-  end
-  if o[:corner_to_edge]
-    face = run.call(pa, pb, [projection]).polygons.sized(SVRF_DBU)
-    out = s_poly(out) - face
   end
   if flush && o[:region]
     w = 2 * SVRF_DBU
@@ -764,6 +768,21 @@ def s_clear_pairs(ep, solids)
   end
   keep = RBA::EdgePairs.new
   ep.data.each { |p| keep.insert(p) unless blocked[links[p]] }
+  s_layer(keep)
+end
+
+# CORNER TO EDGE: the pairs whose shortest connection runs from an end of the
+# first edge to a point between the ends of the second one.
+def s_corner_to_edge(ep)
+  keep = RBA::EdgePairs.new
+  ep.data.each do |p|
+    a, b = p.first, p.second
+    d = b.d
+    near = [a.p1, a.p2].min_by { |q| b.euclidian_distance(q) }
+    t = d.sprod(near - b.p1)
+    next unless t > 0 && t < d.sq_length
+    keep.insert(p) if b.euclidian_distance(near) <= [b.p1, b.p2].map { |q| a.euclidian_distance(q) }.min
+  end
   s_layer(keep)
 end
 

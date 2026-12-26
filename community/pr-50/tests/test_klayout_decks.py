@@ -545,7 +545,7 @@ _EDGE_PIN = [(81, 1, (0, 0, 2000, 2000)), (351, 12, (-10000, -10000, 2000, 2000)
         ("auto", None, False),
         ("auto", (354, 13), True),  # SRINGBLK as the deck reads it
         ("auto", (354, 12), True),  # SRINGBLK datatype of the DRM layer table
-        (None, None, False),  # default: auto
+        (None, None, True),  # default: on
     ],
 )
 def test_chip_level_rules_follow_their_switch(tmp_path: Path, chip_level, marker, expected):
@@ -565,7 +565,7 @@ def test_chip_level_logs_its_mode_and_rejects_unknown_values(tmp_path: Path):
     gds = tmp_path / "block.gds"
     ly.write(str(gds))
     rd_vars = {"input": str(gds), "report": str(tmp_path / "block.lyrdb"), "rules": "CHIPEDGE_EN_1"}
-    res = _run_klayout(DRC_DECK, rd_vars)
+    res = _run_klayout(DRC_DECK, {**rd_vars, "chip_level": "auto"})
     log = res.stdout + res.stderr
     assert "chip_level=auto: seal ring marker SRINGBLK not found" in log
     assert "chip_level=auto: 1 chip-level rules skipped" in log

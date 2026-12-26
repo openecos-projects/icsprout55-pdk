@@ -115,6 +115,11 @@ SHAPES: dict[int, list] = {
     106: [(0.4, 0.4, 0.5, 0.5), (1.5, 1.5, 1.6, 1.6)],
     107: [(0.3, 0.3, 1.7, 1.7)],
     108: [(2, 2, 3, 3)],
+    109: [(0.15, -0.1, 0.3, 1.1)],  # to the right of 13 and taller
+    # 45 degree edge of 110 0.056 from the corner of 111; its lower end 0.1 from 112
+    110: [[(0.24, 0.48), (0.48, 0.72), (0.9, 0.72), (0.9, 0.48)]],
+    111: [(0.1, 0.64, 0.32, 0.9)],
+    112: [(0, 0, 0.14, 0.6)],
 }
 TEXTS = {61: [("VDD_core", 0.5, 0.5)]}
 # layer -> boxes drawn in a subcell placed at (10, 0)
@@ -155,6 +160,14 @@ CASES: dict[str, tuple[str, float, float]] = {
     "int_singular_ignores_notch": ("hit(s_check(:int, l(104), nil, nil, 0.1, {singular: true, region: true, abut_0: true}))", 0, 0),
     "ext_meet_at_45": ("hit(s_check(:ext, l(15), l(103), nil, 0.1, {region: true, abut: true}))", 1, 0),
     "ext_meet_at_45_no_abut": ("hit(s_check(:ext, l(15), l(103), nil, 0.1, {region: true}))", 0, 0),
+    # ABUT > 0 < 90 reports edges that meet at 45 degrees also with a bound of > 0
+    "ext_above_0_meet_at_45": ("hit(s_check(:ext, l(15), l(103), 0.001, 0.1, {region: true, singular: true, abut: true}))", 1, 0),
+    "ext_above_0_abutting": ("hit(s_check(:ext, l(71), l(76), 0.001, 0.1, {region: true, singular: true, abut: true}))", 0, 0),
+    # 109 lies outside 13, 0.15 from its far side
+    "enc_a_outside_b": ("hit(s_check(:enc, l(109), l(13), nil, 0.2, {region: true, singular: true, abut: true, abut_0: true}))", 0, 0),
+    # CORNER TO EDGE: a corner of the first layer to an edge of the second one
+    "ext_corner_to_edge": ("hit(s_check(:ext, l(111), s_angle(l(110), 45.0, 45.000001, false), nil, 0.1, {region: true, corner_to_edge: true}))", 1, 0),
+    "ext_edge_to_corner": ("hit(s_check(:ext, l(112), s_angle(l(110), 45.0, 45.000001, false), nil, 0.12, {region: true, corner_to_edge: true}))", 0, 0),
     "int_corner_touch": ("hit(s_check(:int, l(101), nil, nil, 0.1, {region: true, abut_0: true}))", 0, 0),
     # 33 lies in 34 with three sides on its boundary: enclosure 0 over 20 um
     "enc_flush": ("s_check(:enc, l(33), l(34), nil, 0.1, {bracket: :first, abut_0: true}).length", 20.0, 1e-6),
