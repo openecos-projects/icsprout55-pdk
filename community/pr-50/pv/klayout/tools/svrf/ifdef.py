@@ -7,8 +7,13 @@ import re
 _DEFINE_RE = re.compile(r"#DEFINE\s+(\S+)\s*([^\s/]*)")
 
 
-def apply_ifdefs(text: str) -> tuple[str, dict[str, str]]:
-    """Kept lines and the defines in force, as the deck sets them."""
+def switch_values(text: str, name: str) -> list[str]:
+    """The values ``#IFDEF <name> <value>`` tests for, sorted."""
+    return sorted(set(re.findall(rf"^\s*#IFN?DEF\s+{re.escape(name)}\s+([^\s/]+)", text, re.M)))
+
+
+def apply_ifdefs(text: str, overrides: dict[str, str] | None = None) -> tuple[str, dict[str, str]]:
+    """Kept lines and the defines in force, as the deck or ``overrides`` set them."""
     defines: dict[str, str] = {}
     out: list[str] = []
     stack: list[bool] = []
@@ -27,7 +32,7 @@ def apply_ifdefs(text: str) -> tuple[str, dict[str, str]]:
         elif not all(stack):
             continue
         elif m := _DEFINE_RE.match(s):
-            defines[m.group(1)] = m.group(2)
+            defines[m.group(1)] = (overrides or {}).get(m.group(1), m.group(2))
         else:
             out.append(line)
     if stack:

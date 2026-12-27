@@ -2064,9 +2064,33 @@
    "deck": "ics55.drc",
    "status": "generated"
   },
+  "PO_W_2c": {
+   "deck": "ics55.drc",
+   "status": "generated",
+   "IO": [
+    "1825"
+   ]
+  },
   "PO_W_2d": {
    "deck": "ics55.drc",
-   "status": "generated"
+   "status": "generated",
+   "IO": [
+    "1833"
+   ]
+  },
+  "PO_W_2e": {
+   "deck": "ics55.drc",
+   "status": "generated",
+   "IO": [
+    "1825"
+   ]
+  },
+  "PO_W_2f": {
+   "deck": "ics55.drc",
+   "status": "generated",
+   "IO": [
+    "1825"
+   ]
   },
   "PO_W_3": {
    "deck": "ics55.drc",
@@ -2196,9 +2220,19 @@
    "deck": "ics55.drc",
    "status": "generated"
   },
+  "PSUB_W_3c": {
+   "deck": "ics55.drc",
+   "status": "generated",
+   "IO": [
+    "1825"
+   ]
+  },
   "PSUB_W_3d": {
    "deck": "ics55.drc",
-   "status": "generated"
+   "status": "generated",
+   "IO": [
+    "1833"
+   ]
   },
   "PVT1_A_1": {
    "deck": "ics55.drc",

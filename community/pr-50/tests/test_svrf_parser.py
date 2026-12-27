@@ -10,9 +10,9 @@ PDK_ROOT = Path(__file__).resolve().parent.parent
 TOOLS = PDK_ROOT / "pv" / "klayout" / "tools"
 sys.path.insert(0, str(TOOLS))
 
-from svrf.deck import read_deck  # noqa: E402
+from svrf.deck import merge_variants, read_deck  # noqa: E402
 from svrf.emit import Emitter  # noqa: E402
-from svrf.ifdef import apply_ifdefs  # noqa: E402
+from svrf.ifdef import apply_ifdefs, switch_values  # noqa: E402
 from svrf.parser import SvrfSyntaxError, parse_expr, parse_statement  # noqa: E402
 from svrf.source import CALIBRE_ANT, CALIBRE_DRC, load  # noqa: E402
 from svrf.values import Untranslatable  # noqa: E402
@@ -82,6 +82,27 @@ def test_ifdefs_keep_the_selected_branch():
     kept, defines = apply_ifdefs(text)
     assert kept.split() == ["B", "C"]
     assert defines == {"IO": "1833"}
+    assert switch_values(text, "IO") == ["1825"]
+    kept, defines = apply_ifdefs(text, {"IO": "1825"})
+    assert kept.split() == ["A", "C"]
+    assert defines == {"IO": "1825"}
+
+
+def _variants(**texts: str):
+    return {name: read_deck(text) for name, text in texts.items()}
+
+
+def test_variants_merge_into_one_deck():
+    decks = _variants(v33="A {\n X\n}\nB33 {\n X\n}\nC {\n X\n}\n", v25="A {\n X\n}\nB25 {\n X\n}\nC {\n X\n}\n")
+    deck, only = merge_variants(decks, "v33")
+    assert [r.name for r in deck.rules] == ["A", "B25", "B33", "C"]
+    assert only == {"B25": ["v25"], "B33": ["v33"]}
+
+
+@pytest.mark.parametrize("other", ["A {\n EXT X < 0.2\n}\n", "L = X NOT Y\nA {\n EXT X < 0.1\n}\n"])
+def test_variants_that_change_a_shared_rule_or_layer_are_an_error(other):
+    with pytest.raises(ValueError, match="variant b changes"):
+        merge_variants(_variants(a="A {\n EXT X < 0.1\n}\n", b=other), "a")
 
 
 def test_macro_calls_expand_with_their_arguments():

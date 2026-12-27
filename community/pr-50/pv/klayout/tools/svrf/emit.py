@@ -413,12 +413,13 @@ class Emitter:
                 o["metric"] = ":square"
             elif w == "ABUT":
                 cons, i = opt_cons(opts, i + 1)
+                o["abut"] = "true"
+                if all(op == "<" for op, _ in cons):
+                    o["abut_0"] = "true"  # coincident edges count, at distance 0
                 for op, v in cons:
                     if op == "<" and v != 90.0:
                         o["angle"] = rb(v)
-                    elif op == ">" and v == 0.0:
-                        o["abut_above_0"] = "true"  # edges on top of each other are no pair
-                    elif op == "<" and v == 90.0:
+                    elif (op, v) in ((">", 0.0), ("<", 90.0)):
                         pass
                     elif op == "==" and v == 90.0:
                         abut_exact = True

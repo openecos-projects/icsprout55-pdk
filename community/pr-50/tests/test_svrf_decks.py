@@ -22,7 +22,7 @@ DRC_DIR = PDK_ROOT / "pv" / "klayout" / "drc"
 SCOREBOARD = DRC_DIR / "ics55_rules.json"
 sys.path.insert(0, str(TOOLS))
 
-from svrf.source import CALIBRE_ANT, CALIBRE_DRC, load  # noqa: E402
+from svrf.source import CALIBRE_ANT, CALIBRE_DRC, load, load_variants  # noqa: E402
 
 needs_tclsh = pytest.mark.skipif(shutil.which("tclsh") is None, reason="tclsh expands the TVF deck")
 
@@ -40,14 +40,16 @@ def test_generated_decks_match_the_calibre_decks():
 
 @needs_tclsh
 def test_scoreboard_lists_every_calibre_rule():
-    drc, _ = load(CALIBRE_DRC)
+    drc, _, _ = load_variants(CALIBRE_DRC, "IO")
     ant, _ = load(CALIBRE_ANT)
     assert set(_scoreboard()) == {r.name for r in drc.rules} | {r.name for r in ant.rules}
 
 
 def test_every_calibre_rule_is_in_its_klayout_deck():
     rules = _scoreboard()
-    assert len(rules) == 739  # 711 DRC + 28 antenna rules at the default switches
+    # 711 DRC rules at the default switches, 4 more for IO 1825, 28 antenna rules
+    assert len(rules) == 743
+    assert sum("IO" in v and "1833" not in v["IO"] for v in rules.values()) == 4
     assert {n: v["status"] for n, v in rules.items() if v["status"] != "generated"} == {}
     for deck in sorted({v["deck"] for v in rules.values()}):
         emitted = re.findall(r'^rule\("([^"]+)", :(?:feol|beol)\) do$', (DRC_DIR / deck).read_text(), re.M)
