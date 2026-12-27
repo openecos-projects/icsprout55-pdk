@@ -101,6 +101,27 @@ repository after `make openpdk`, e.g. `cd demo/demo_counter && bash run.sh` (`de
 `demo_counter` as a macro, run the counter first). The KLayout DRC / LVS decks and their regression are generated and
 tested in [icsprout55-openpdk](https://github.com/ckdur/icsprout55-openpdk).
 
+### KLayout DRC on macros: chip-level rules
+
+The chip border and seal ring rules (`CHIPEDGE_EN_*`, `SRCK_*` and the others the deck lists in
+`$sv_chip_level_rules`) only make sense on a full chip. A macro or block without a seal ring can violate them by
+construction, and flows built on OpenPDKs treat any DRC marker as an error, so a macro has to be able to run DRC clean.
+These rules are therefore skipped on purpose for non-chip layouts, instead of always being reported as Calibre does.
+The option `chip_level` of `ics55.drc` selects the behaviour:
+
+| `-rd chip_level=` | Chip-level rules |
+|---|---|
+| `on` (default of the deck) | always run, as in Calibre |
+| `off` | skipped |
+| `auto` | run only if the layout has shapes on a seal ring marker layer (`354;12` or `354;13`) |
+
+- The LibreLane PDK config (`tech/librelane/config.tcl`) and the ECC wrappers in `pv/klayout/drc/` set `auto`.
+- A design can override it in `KLAYOUT_DRC_DEFINES` (`demo/demo_counter`, a macro, sets `off`). The variable replaces
+  the PDK value as a whole, so repeat the PDK entries (see `demo/demo_counter/config.json`).
+
+A skipped rule is not a checked rule: with `auto`, a chip whose seal ring marker is missing passes without these
+checks. Run the full chip with its seal ring before tape-out.
+
 ## IP libraries
 
 IP for ICS55 includes [IO libraries](IP/IO/), [standard cell libraries](IP/STD_cell/), [PLL](https://github.com/openecos-projects/ics55_ecos_pll), [DDR3/DDR2 PHY](https://github.com/openecos-projects/55nm-ddr3-ddr2-phy), SRAM, and ROM. Use the **[SRAM Compiler](https://factory.openecos.com/ip/sram)** and **[ROM Compiler](https://factory.openecos.com/ip/rom)** to generate memory macros for your design. See the [ECOS IP Library](https://factory.openecos.com/ip) for documentation and project status.

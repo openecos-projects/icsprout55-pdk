@@ -99,7 +99,9 @@ set ::env(KLAYOUT_DRC_RUNSET) "$::env(PDK_ROOT)/$::env(PDK)/libs.tech/klayout/te
 # jobs: the rules in 2 KLayout processes, reports merged (IHP sg13g2 style, sv_run_jobs); each
 # process reads the layout and keeps its derived layers, so memory grows with the number of jobs
 # (4 jobs on the filled 1.6 mm ics55io chip took about 54 GB; override with KLAYOUT_DRC_DEFINES)
-set ::env(KLAYOUT_DRC_DEFINES) [dict create densityRules False flat 1 jobs 2 ]
+# chip_level auto: the chip border / seal ring rules run only if a seal ring marker is drawn, so a macro can be
+# DRC clean. A chip that lacks the marker skips them without failing.
+set ::env(KLAYOUT_DRC_DEFINES) [dict create densityRules False flat 1 jobs 2 chip_level auto ]
 # Dummy fill (KLayout.Filler, Chip flow): AA / PO / MET1-5 / T4M2 dummies per the
 # AADUM / PODUM / MnDUM / T4M2DUM rules, see the script header. Rows get their AA / PO
 # density from the FILLDENS filler cells instead (FILL_CELLS).
@@ -143,7 +145,7 @@ set ::env(KLAYOUT_LVS_OPTIONS) [dict create run_mode deep ]
 # (the dicts are made again: "dict set" on a dict made by "dict create" with values fails in
 # LibreLane's Tcl bridge, TypeError in py_dict, and the key is lost)
 if { $::env(PAD_CELL_LIBRARY) eq "ics55io" } {
-    set ::env(KLAYOUT_DRC_DEFINES) [dict create densityRules False flat 1 jobs 2 IO 1825 ]
+    set ::env(KLAYOUT_DRC_DEFINES) [dict create densityRules False flat 1 jobs 2 chip_level auto IO 1825 ]
     set ::env(KLAYOUT_LVS_OPTIONS) [dict create run_mode deep IO TGOX_25 ]
     # dummy fill (ics55_fill.py): the IO cells, corner, fillers and bond pads only get T4M2 fill
     # (the script's default exclude pattern is the former vendor IO; with AA .. M5 fill inside the
@@ -155,7 +157,7 @@ if { $::env(PAD_CELL_LIBRARY) eq "IC055L_GPIO3P3V_CDG" } {
     # black-box signoff: the deck removes the IO cells from every DRC / antenna rule input (density windows over
     # them are skipped) and compares the chip level netlist with the IO cells as black boxes (instances, pins and
     # their connections). A wrong pad connection at chip level is still an LVS error.
-    set ::env(KLAYOUT_DRC_DEFINES) [dict create densityRules False flat 1 jobs 2 blackbox_cells $io_blackbox ]
+    set ::env(KLAYOUT_DRC_DEFINES) [dict create densityRules False flat 1 jobs 2 chip_level auto blackbox_cells $io_blackbox ]
     set ::env(KLAYOUT_DENSITY_DEFINES) [dict create flat 1 density_edge skip select _D_. blackbox_cells $io_blackbox ]
     set ::env(KLAYOUT_ANTENNA_DEFINES) [dict create flat 1 blackbox_cells $io_blackbox ]
     set ::env(KLAYOUT_LVS_OPTIONS) [dict create run_mode deep blackbox_cells $io_blackbox blackbox_ignore_cells $io_lvs_ignore ]
