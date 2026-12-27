@@ -121,3 +121,30 @@ def read_deck(text: str) -> Deck:
     for rule in deck.rules:
         rule.position = sum(1 for idx in starts if idx < rule.position)
     return deck
+
+
+def merge_variants(decks: dict[str, Deck], default: str) -> tuple[Deck, dict[str, list[str]]]:
+    """One deck with the rules of every variant, and the variants of each rule that not all have.
+
+    Variants may add or drop rules. A rule or layer that differs between them is an error:
+    a merged deck could only hold one version of it.
+    """
+    base = decks[default]
+    rules = list(base.rules)
+    for value, deck in decks.items():
+        if deck.statements != base.statements:
+            raise ValueError(f"variant {value} changes the layers, not only the rules")
+        at = 0
+        for rule in deck.rules:
+            same = next((i for i, r in enumerate(rules) if r.name == rule.name), None)
+            if same is None:
+                rules.insert(at, rule)
+                at += 1
+            elif rules[same] != rule:
+                raise ValueError(f"variant {value} changes rule {rule.name}")
+            else:
+                at = same + 1
+    has = {value: {r.name for r in deck.rules} for value, deck in decks.items()}
+    only = {r.name: [v for v in decks if r.name in has[v]] for r in rules}
+    return (Deck(base.statements, rules, base.macros),
+            {name: values for name, values in only.items() if len(values) < len(decks)})

@@ -5,6 +5,9 @@
 # -rd input=<gds> [topcell=<cell>] [report=<lyrdb>] [thr=<n>]
 # -rd rules=<name,name,...>   run only these rules
 # -rd feol=false / beol=false / offgrid=false  skip a rule group
+# -rd IO=1833|1825  thick-gate (TGOX) transistors, as in the Calibre deck:
+#   1833 (default) = 3.3 V: PSUB_W_3d, PO_W_2d
+#   1825 = 2.5 V: PSUB_W_3c, PO_W_2c, PO_W_2f, PO_W_2e
 # -rd chip_level=on|off|auto  chip border / seal ring rules (CHIPEDGE_EN_*, SRCK_*):
 #   on (default) = run them, as Calibre does (CHIPEDGE_CHECK YES),
 #   off = skip them (blocks / macros, which have no chip edge),
@@ -24,6 +27,11 @@ end
 SVRF_GROUPS = { feol: svrf_group_on($feol), beol: svrf_group_on($beol), offgrid: svrf_group_on($offgrid) }
 SVRF_ONLY = $rules ? $rules.split(',').map(&:strip) : nil
 $stdout.sync = true if $svrf_debug
+
+SVRF_IO_RULES = { "PSUB_W_3c" => %w[1825], "PSUB_W_3d" => %w[1833], "PO_W_2c" => %w[1825], "PO_W_2f" => %w[1825], "PO_W_2e" => %w[1825], "PO_W_2d" => %w[1833] }
+SVRF_IO = ($IO || '1833').to_s.strip
+raise "IO must be 1833 or 1825 (got '#{$IO}')" unless %w[1833 1825].include?(SVRF_IO)
+log("IO=#{SVRF_IO}")
 
 SVRF_CHIP_RULES = { "CHIPEDGE_EN_1" => :feol, "CHIPEDGE_EN_2" => :feol, "CHIPEDGE_EN_3" => :feol, "SRCK_3_M1" => :beol, "SRCK_3_M2" => :beol, "SRCK_3_M3" => :beol, "SRCK_3_M4" => :beol, "SRCK_3_M5" => :beol, "SRCK_3_T4M2" => :beol, "SRCK_4_M1" => :beol, "SRCK_4_M2" => :beol, "SRCK_4_M3" => :beol, "SRCK_4_M4" => :beol, "SRCK_4_M5" => :beol, "SRCK_4_T4M2" => :beol, "SRCK_5_M1" => :beol, "SRCK_5_M2" => :beol, "SRCK_5_M3" => :beol, "SRCK_5_M4" => :beol, "SRCK_5_M5" => :beol, "SRCK_5_T4M2" => :beol, "SRCK_6_M1" => :beol, "SRCK_6_M2" => :beol, "SRCK_6_M3" => :beol, "SRCK_6_M4" => :beol, "SRCK_6_M5" => :beol, "SRCK_6_T4M2" => :beol, "SRCK_7_RDL" => :beol, "SRCK_8_RDL" => :beol, "SRCK_9_RV" => :beol, "SRCK_10_RV" => :beol, "SRCK_11a" => :beol, "SRCK_11b" => :beol, "SRCK_11d_12e" => :beol, "SRCK_13a" => :beol, "SRCK_13b_13c" => :beol, "SRCK_13e_13f" => :beol, "SRCK_14a_CT" => :beol, "SRCK_14b_14c" => :beol, "SRCK_14d_14e_14f" => :beol, "SRCK_15a_CT" => :beol, "SRCK_15b_v1" => :beol, "SRCK_15b_15c" => :beol, "SRCK_15d_15e_15f" => :beol, "SRCK_16a" => :beol, "SRCK_16b_16c" => :beol, "SRCK_16d_16e_16f" => :beol }
 def svrf_chip_skip
@@ -48,6 +56,7 @@ SVRF_CHIP_SKIP = svrf_chip_skip
 def rule(name, group)
   return if SVRF_ONLY && !SVRF_ONLY.include?(name)
   return unless SVRF_GROUPS.fetch(group)
+  return unless SVRF_IO_RULES.fetch(name, [SVRF_IO]).include?(SVRF_IO)
   return if SVRF_CHIP_SKIP && SVRF_CHIP_RULES.include?(name)
   return yield unless $svrf_debug
   t0 = Time.now
@@ -1239,6 +1248,7 @@ defl("GATE_io1") { s_not(s_and(lay("GATE"), lay("DG")), lay("TG")) }
 defl("GATE_io1_L") { s_edge_op(:coin, s_edge_op(:coin, lay("GATE_io1"), lay("AA"), false), lay("PO"), true) }
 defl("GATE_io1_W") { s_edge_op(:coin, lay("GATE_io1"), lay("PO"), false) }
 defl("GATE_io2") { s_not(s_and(lay("GATE"), lay("TG")), lay("DG")) }
+defl("GATE_io2_L") { s_edge_op(:coin, s_edge_op(:coin, lay("GATE_io2"), lay("AA"), false), lay("PO"), true) }
 defl("GATE_io2_W") { s_edge_op(:coin, lay("GATE_io2"), lay("PO"), false) }
 defl("GCT") { s_interact(lay("CT"), lay("GM1"), false, nil, nil) }
 defl("GM1") { s_and(s_touch(lay("M1"), lay("HM1"), false), lay("GRID")) }
@@ -2123,6 +2133,11 @@ rule("PSUB_W_3b", :feol) do
   out("PSUB_W_3b", "1.8V native NMOS channel length >= 0.8um 1.8V native NMOS channel length <= 20um", s_inside(s_check(:int, l_X, nil, nil, 0.8, {abut: true, abut_0: true, metric: :projection, region: true}), lay("NODRC"), true))
   out("PSUB_W_3b", "1.8V native NMOS channel length >= 0.8um 1.8V native NMOS channel length <= 20um", s_inside(s_and(s_expand_edge(l_Y, 0.005, 0.0, 0.0, false), lay("PSUB")), lay("NODRC"), true))
 end
+rule("PSUB_W_3c", :feol) do
+  l_X = s_edge_op(:inside, lay("PBPO"), s_and(lay("PBAA"), lay("TG")), false)
+  l_Y = s_length(lay("GATE_io2_L"), 20.001, nil, false)
+  out("PSUB_W_3c", "2.5V (or overdrive to 3.3V and underdrive to 1.8V) native NMOS channel length >= 1.0um 2.5V (or overdrive to 3.3V and underdrive to 1.8V) native NMOS channel length <= 20.0um", s_inside(s_check(:int, l_X, nil, nil, 1.0, {abut: true, abut_0: true, metric: :projection, region: true}), lay("NODRC"), true))
+end
 rule("PSUB_W_3d", :feol) do
   l_X = s_edge_op(:inside, lay("PBPO"), s_and(lay("PBAA"), lay("TG")), false)
   out("PSUB_W_3d", "3.3V native NMOS channel length >= 1.0um", s_inside(s_check(:int, l_X, nil, nil, 1.0, {abut: true, abut_0: true, metric: :projection, region: true}), lay("NODRC"), true))
@@ -2498,6 +2513,24 @@ rule("PO_W_2b", :feol) do
   l_X = s_edge_op(:inside, lay("PO"), s_and(lay("AA"), lay("DG")), false)
   l_Y = s_check(:int, l_X, nil, nil, 0.2, {abut: true, abut_0: true, metric: :projection, region: true})
   out("PO_W_2b", "Channel length for 1.8V NMOS/PMOS transistors >= 0.20um", s_inside(s_inside(l_Y, lay("SRAMALL"), true), lay("NODRC"), true))
+end
+rule("PO_W_2c", :feol) do
+  l_X = s_edge_op(:inside, lay("PO"), s_interact(s_and(lay("AA"), lay("TG")), lay("UD"), true, nil, nil), false)
+  l_Y = s_check(:int, l_X, nil, nil, 0.28, {abut: true, abut_0: true, metric: :projection, region: true})
+  out("PO_W_2c", "Channel length for 2.5V NMOS/PMOS transistors >= 0.28um", s_inside(s_inside(l_Y, lay("SRAMALL"), true), lay("NODRC"), true))
+end
+rule("PO_W_2f", :feol) do
+  l_X = s_edge_op(:inside, lay("PO"), s_and(s_and(lay("NACT"), lay("TG")), lay("OD")), false)
+  l_Y = s_edge_op(:inside, lay("PO"), s_and(s_and(lay("PACT"), lay("TG")), lay("OD")), false)
+  l_Z1 = s_check(:int, l_X, nil, nil, 0.5, {abut: true, abut_0: true, metric: :projection, region: true})
+  l_Z2 = s_check(:int, l_Y, nil, nil, 0.4, {abut: true, abut_0: true, metric: :projection, region: true})
+  out("PO_W_2f", "Channel length for 2.5V NMOS/PMOS transistors (over drive to 3.3V and 4.1V) >= 0.50(NMOS)um >= 0.40(PMOS)um", s_inside(s_inside(l_Z1, lay("SRAMALL"), true), lay("NODRC"), true))
+  out("PO_W_2f", "Channel length for 2.5V NMOS/PMOS transistors (over drive to 3.3V and 4.1V) >= 0.50(NMOS)um >= 0.40(PMOS)um", s_inside(s_inside(l_Z2, lay("SRAMALL"), true), lay("NODRC"), true))
+end
+rule("PO_W_2e", :feol) do
+  l_X = s_edge_op(:inside, lay("PO"), s_and(s_and(lay("AA"), lay("TG")), lay("UD")), false)
+  l_Y = s_check(:int, l_X, nil, nil, 0.22, {abut: true, abut_0: true, metric: :projection, region: true})
+  out("PO_W_2e", "Channel length for 2.5V NMOS/PMOS transistors (under drive to 1.8V) >= 0.22um", s_inside(s_inside(l_Y, lay("SRAMALL"), true), lay("NODRC"), true))
 end
 rule("PO_W_2d", :feol) do
   l_X = s_edge_op(:inside, s_and(lay("PO"), lay("SDN")), s_and(lay("AA"), lay("TG")), false)

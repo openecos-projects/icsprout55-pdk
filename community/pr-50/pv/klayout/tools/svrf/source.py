@@ -6,8 +6,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from .deck import Deck, read_deck
-from .ifdef import apply_ifdefs
+from .deck import Deck, merge_variants, read_deck
+from .ifdef import apply_ifdefs, switch_values
 
 TOOLS = Path(__file__).resolve().parent.parent
 DRC_DECK = "pv/DRC/ICsprout_CalDRC_55LLULP1233_REV1_0_OS.drc"
@@ -34,3 +34,16 @@ def expand_tvf(path: Path) -> str:
 def load(path: Path) -> tuple[Deck, dict[str, str]]:
     svrf, defines = apply_ifdefs(expand_tvf(path))
     return read_deck(svrf), defines
+
+
+def load_variants(path: Path, switch: str) -> tuple[Deck, dict[str, str], dict[str, list[str]]]:
+    """The deck with the rules of every value of ``switch``, the default options, and the
+    values of each rule that depends on the switch."""
+    text = expand_tvf(path)
+    svrf, defines = apply_ifdefs(text)
+    decks = {defines[switch]: read_deck(svrf)}
+    for value in switch_values(text, switch):
+        if value not in decks:
+            decks[value] = read_deck(apply_ifdefs(text, {switch: value})[0])
+    deck, only = merge_variants(decks, defines[switch])
+    return deck, defines, only
