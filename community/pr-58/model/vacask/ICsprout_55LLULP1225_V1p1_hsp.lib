@@ -1,0 +1,250 @@
+// ICsprout55 (ics55) models for VACASK. GENERATED, do not edit.
+// Source: libs.tech/ngspice/ICsprout_55LLULP1225_V1p1_hsp.lib (the ngspice copy of the vendor HSPICE models)
+// Generator: hacking/vacask/ngspice2vacask.py (see hacking/vacask/README.md)
+
+section pre_layout
+// .option scale=0.9: applied in the MOS subcircuits
+ics55_error (0 0) ics55_error_vacask_has_no_pre_layout_use_section_corner_mos_pre
+endsection
+
+section tt_mos
+load "osdi/bsim4v5.va"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper1_hsp.lib" section=tt
+include "model_wrapper1_hsp.lib" section=mos_total
+parameters corner_ratio=1.0
+endsection
+
+section ff_mos
+load "osdi/bsim4v5.va"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper1_hsp.lib" section=ff
+include "model_wrapper1_hsp.lib" section=mos_total
+parameters corner_ratio=1.0
+endsection
+
+section ss_mos
+load "osdi/bsim4v5.va"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper1_hsp.lib" section=ss
+include "model_wrapper1_hsp.lib" section=mos_total
+parameters corner_ratio=1.0
+endsection
+
+section fnsp_mos
+load "osdi/bsim4v5.va"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper1_hsp.lib" section=fnsp
+include "model_wrapper1_hsp.lib" section=mos_total
+parameters corner_ratio=1.0
+endsection
+
+section snfp_mos
+load "osdi/bsim4v5.va"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper1_hsp.lib" section=snfp
+include "model_wrapper1_hsp.lib" section=mos_total
+parameters corner_ratio=1.0
+endsection
+
+section mc_mos
+load "osdi/bsim4v5.va"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper1_hsp.lib" section=mos_mc
+include "model_wrapper1_hsp.lib" section=mos_total
+parameters corner_ratio=1.0
+parameters mismod=0.0
+endsection
+
+section tt_mos_pre
+load "osdi/bsim4v5.va"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper1_hsp.lib" section=tt
+include "model_wrapper1_hsp.lib" section=mos_total_pre
+parameters corner_ratio=1.0
+endsection
+
+section ff_mos_pre
+load "osdi/bsim4v5.va"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper1_hsp.lib" section=ff
+include "model_wrapper1_hsp.lib" section=mos_total_pre
+parameters corner_ratio=1.0
+endsection
+
+section ss_mos_pre
+load "osdi/bsim4v5.va"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper1_hsp.lib" section=ss
+include "model_wrapper1_hsp.lib" section=mos_total_pre
+parameters corner_ratio=1.0
+endsection
+
+section fnsp_mos_pre
+load "osdi/bsim4v5.va"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper1_hsp.lib" section=fnsp
+include "model_wrapper1_hsp.lib" section=mos_total_pre
+parameters corner_ratio=1.0
+endsection
+
+section snfp_mos_pre
+load "osdi/bsim4v5.va"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper1_hsp.lib" section=snfp
+include "model_wrapper1_hsp.lib" section=mos_total_pre
+parameters corner_ratio=1.0
+endsection
+
+section mc_mos_pre
+load "osdi/bsim4v5.va"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper1_hsp.lib" section=mos_mc
+include "model_wrapper1_hsp.lib" section=mos_total_pre
+parameters corner_ratio=1.0
+parameters mismod=0.0
+endsection
+
+section tt_bjt
+load "spice/bjt.osdi"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper2_hsp.lib" section=bjt_core12_tt
+include "model_wrapper2_hsp.lib" section=bjt_io25_tt
+endsection
+
+section ff_bjt
+load "spice/bjt.osdi"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper2_hsp.lib" section=bjt_core12_ff
+include "model_wrapper2_hsp.lib" section=bjt_io25_ff
+endsection
+
+section ss_bjt
+load "spice/bjt.osdi"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper2_hsp.lib" section=bjt_core12_ss
+include "model_wrapper2_hsp.lib" section=bjt_io25_ss
+endsection
+
+section mc_bjt
+load "spice/bjt.osdi"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper2_hsp.lib" section=bjt_core12_mc
+include "model_wrapper2_hsp.lib" section=bjt_io25_mc
+parameters mismod_bjt=0.0
+endsection
+
+section tt_dio
+load "spice/diode.osdi"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper2_hsp.lib" section=dio_tt
+endsection
+
+section ff_dio
+load "spice/diode.osdi"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper2_hsp.lib" section=dio_ff
+endsection
+
+section ss_dio
+load "spice/diode.osdi"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper2_hsp.lib" section=dio_ss
+endsection
+
+section mc_dio
+load "spice/diode.osdi"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper2_hsp.lib" section=dio_tt
+endsection
+
+section tt_res
+load "spice/capacitor.osdi"
+load "spice/resistor.osdi"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper2_hsp.lib" section=res_tt
+endsection
+
+section ff_res
+load "spice/capacitor.osdi"
+load "spice/resistor.osdi"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper2_hsp.lib" section=res_ff
+endsection
+
+section ss_res
+load "spice/capacitor.osdi"
+load "spice/resistor.osdi"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper2_hsp.lib" section=res_ss
+endsection
+
+section mc_res
+load "spice/capacitor.osdi"
+load "spice/resistor.osdi"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper2_hsp.lib" section=res_mc
+parameters resmis_mod=0.0
+endsection
+
+section tt_var
+load "spice/diode.osdi"
+load "spice/capacitor.osdi"
+load "spice/resistor.osdi"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper2_hsp.lib" section=var_tt
+endsection
+
+section ff_var
+load "spice/diode.osdi"
+load "spice/capacitor.osdi"
+load "spice/resistor.osdi"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper2_hsp.lib" section=var_ff
+endsection
+
+section ss_var
+load "spice/diode.osdi"
+load "spice/capacitor.osdi"
+load "spice/resistor.osdi"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper2_hsp.lib" section=var_ss
+endsection
+
+section mc_var
+load "spice/diode.osdi"
+load "spice/capacitor.osdi"
+load "spice/resistor.osdi"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper2_hsp.lib" section=var_mc
+parameters mismod_var=0.0
+endsection
+
+section tt_mom
+load "spice/capacitor.osdi"
+load "spice/resistor.osdi"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper2_hsp.lib" section=mom_tt
+endsection
+
+section ff_mom
+load "spice/capacitor.osdi"
+load "spice/resistor.osdi"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper2_hsp.lib" section=mom_ff
+endsection
+
+section ss_mom
+load "spice/capacitor.osdi"
+load "spice/resistor.osdi"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper2_hsp.lib" section=mom_ss
+endsection
+
+section mc_mom
+load "spice/capacitor.osdi"
+load "spice/resistor.osdi"
+// .option scale=0.9: applied in the MOS subcircuits
+include "model_wrapper2_hsp.lib" section=mom_mc
+parameters mismod_mom=0.0
+endsection

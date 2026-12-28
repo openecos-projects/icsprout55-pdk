@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<technology>
+ <name>ics55</name>
+ <description>ICsprout 55nm CMOS Open PDK (ics55-v2)</description>
+ <group/>
+ <dbu>0.001</dbu>
+ <base-path/>
+ <original-base-path/>
+ <layer-properties_file>ics55.lyp</layer-properties_file>
+ <add-other-layers>true</add-other-layers>
+ <default-grids>0.005,0.01,0.05!</default-grids>
+ <reader-options>
+  <gds2>
+   <box-mode>1</box-mode>
+   <allow-big-records>true</allow-big-records>
+   <allow-multi-xy-records>true</allow-multi-xy-records>
+  </gds2>
+  <common>
+   <create-other-layers>true</create-other-layers>
+   <enable-properties>true</enable-properties>
+   <enable-text-objects>true</enable-text-objects>
+  </common>
+  <lefdef>
+   <read-all-layers>true</read-all-layers>
+   <dbu>0.001</dbu>
+   <produce-net-names>true</produce-net-names>
+   <map-file>ics55.map</map-file>
+  </lefdef>
+ </reader-options>
+ <connectivity>
+  <connection>ACT,CT,MET1</connection>
+  <connection>POLY,CT,MET1</connection>
+  <connection>MET1,VIA1,MET2</connection>
+  <connection>MET2,VIA2,MET3</connection>
+  <connection>MET3,VIA3,MET4</connection>
+  <connection>MET4,VIA4,MET5</connection>
+  <connection>MET5,T4V2,T4M2</connection>
+  <connection>T4M2,RV,RDL</connection>
+  <symbols>ACT='2/1'</symbols>
+  <symbols>POLY='41/1'</symbols>
+  <symbols>CT='72/1'</symbols>
+  <symbols>MET1='81/1'</symbols>
+  <symbols>VIA1='91/1'</symbols>
+  <symbols>MET2='82/1'</symbols>
+  <symbols>VIA2='92/1'</symbols>
+  <symbols>MET3='83/1'</symbols>
+  <symbols>VIA3='93/1'</symbols>
+  <symbols>MET4='84/1'</symbols>
+  <symbols>VIA4='94/1'</symbols>
+  <symbols>MET5='85/1'</symbols>
+  <symbols>T4V2='113/1'</symbols>
+  <symbols>T4M2='103/1'</symbols>
+  <symbols>RV='120/1'</symbols>
+  <symbols>RDL='123/1'</symbols>
+ </connectivity>
+</technology>

@@ -1,0 +1,51 @@
+ANTENNA
+BHD
+CKLHQD1
+CKLHQD2
+CKLHQD3
+CKLHQD6
+CKLHQD8
+CKLNQD1
+CKLNQD2
+CKLNQD3
+CKLNQD12
+DCAP
+DCAP4
+DCAP8
+DCAP16
+DCAP64
+FILL1
+FILL2
+FILL4
+FILL8
+FILL16
+FILL32
+FILL64
+TAPCELL
+# Signal pins the OpenROAD detailed router has no access point for (DRT-0073): test/pin_access.sh
+# on the 2026-11-28 deliverable LEF (8 pins in 8 cells)
+AO221D4
+AO222D4
+DFCSNQD1
+IIND4D2
+IND4D4
+LNSND4
+LNSNQD4
+MAOI222D4
+# Reachable in the pin access scan, but the detailed router of a real design leaves a violation at
+# them (mix test design, 2026-11-27): XOR3D2, OA31D1, AOI21D2
+XOR3D2
+OA31D1
+AOI21D2
+# The detailed router of the mix test design (2026-11-28) shorts OA222D0/b2 (MET1 pin 0.14 above
+# the VSS rail) to the rail: a MET1 short, the only routing DRC and the 3 LVS errors of the run
+OA222D0
+# The detailed router of the latch test design (2026-11-28) shorts routes to the internal MET2 of
+# LNCNQD1 (0.165 .. 1.925 strap over the d / cdn pins): 9 shorts on 8 instances, it never converged
+LNCNQD1
+# density filler cells (physical only, FILL_CELLS; not in the liberty)
+FILLDENS4
+FILLDENS8
+FILLDENS16
+FILLDENS32
+FILLDENS64

@@ -1,0 +1,61 @@
+// ICsprout55 (ics55) models for VACASK. GENERATED, do not edit.
+// Source: libs.tech/ngspice/mom/mom.ckt (the ngspice copy of the vendor HSPICE models)
+// Generator: hacking/vacask/ngspice2vacask.py (see hacking/vacask/README.md)
+
+subckt mom_2t(a b)
+  parameters lf=1e-06
+  parameters nf=6.0
+  parameters bm=1.0
+  parameters tm=3.0
+  parameters mr=1.0
+  parameters mismod_mom=0.0
+  parameters $mfactor=1
+  parameters nm=tm-bm+1.0
+  parameters geo_fac=1.0/sqrt(lf*nf*mr*nm)
+  parameters a11=3.45e-07*geo_fac*geo_fac
+  parameters a12=3.105e-06*geo_fac
+  parameters a13=0.00022425
+  parameters sigma_mis_mom=agauss(0.0,1.0,1.0)
+  parameters dc0_mis=1.025*(a11+a12+a13)*sigma_mis_mom*mismod_mom
+  parameters ctc1=2.89e-06
+  parameters cvc1=1.43665e-09
+  parameters cvc2=1.90679e-09
+  parameters tcoef=1.0+ctc1*($temp-25.0)
+  parameters cf=max(((((0.207291*nm-0.0485047)*lf*1000000.0+(0.0105962*nm-0.0004827941))*nf-((0.009935717*nm+0.0769893)*lf*1000000.0+(0.00165152*nm-0.0803382)))*(bm==1.0)+(((0.199407*nm-0.003597274)*lf*1000000.0+(0.0134357*nm-0.018116))*nf-((0.001965032*nm+0.169599)*lf*1000000.0+(0.0251922*nm-0.306621)))*(bm>1.0))*1.04*1e-15,1e-18)
+  parameters ics55_mf=$mfactor
+  model ics55_res sp_resistor
+  cab (a b) i=ics55_mf*(mr*cf*(1.0+dc0_mis)*(1.0+dmom_mnx)*tcoef*(1.0+v(a,b)*(cvc1+cvc2*v(a,b)))/2.0)*ddt(v(a,b))
+  rcabpar (b a) ics55_res r=1e15 $mfactor=$mfactor
+ends
+
+subckt mom_3t(a b p)
+  parameters lf=1e-06
+  parameters nf=6.0
+  parameters bm=1.0
+  parameters tm=3.0
+  parameters mr=1.0
+  parameters mismod_mom=0.0
+  parameters shielding=0.0
+  parameters $mfactor=1
+  parameters nm=tm-bm+1.0
+  parameters geo_fac=1.0/sqrt(lf*nf*mr*nm)
+  parameters a11=3.45e-07*geo_fac*geo_fac
+  parameters a12=3.105e-06*geo_fac
+  parameters a13=0.00022425
+  parameters sigma_mis_mom=agauss(0.0,1.0,1.0)
+  parameters dc0_mis=1.025*(a11+a12+a13)*sigma_mis_mom*mismod_mom
+  parameters ctc1=2.89e-06
+  parameters cvc1=1.43665e-09
+  parameters cvc2=1.90679e-09
+  parameters tcoef=1.0+ctc1*($temp-25.0)
+  parameters cf=max(((((0.207291*nm-0.0485047)*lf*1000000.0+(0.0105962*nm-0.0004827941))*nf-((0.009935717*nm+0.0769893)*lf*1000000.0+(0.00165152*nm-0.0803382)))*(bm==1.0)+(((0.199407*nm-0.003597274)*lf*1000000.0+(0.0134357*nm-0.018116))*nf-((0.001965032*nm+0.169599)*lf*1000000.0+(0.0251922*nm-0.306621)))*(bm>1.0))*1.04*1e-15,1e-18)
+  parameters cpara=max((0.00598*(bm<0.0?-pow(-(bm),-0.7316):pow(bm,-0.7316))*lf*1000000.0*nf*((shielding==0.0)+4.1*(bm<0.0?-pow(-(bm),-0.85):pow(bm,-0.85))*(shielding==1.0))+(-0.0037594*bm+0.0273)*lf*1000000.0*nf*(shielding==2.0)+0.2)*1e-15,1e-18)
+  parameters ics55_mf=$mfactor
+  model ics55_res sp_resistor
+  cab (a b) i=ics55_mf*(mr*cf*(1.0+dc0_mis)*(1.0+dmom_mnx)*tcoef*(1.0+v(a,b)*(cvc1+cvc2*v(a,b)))/2.0)*ddt(v(a,b))
+  rcabpar (b a) ics55_res r=1e15 $mfactor=$mfactor
+  cap (a p) i=ics55_mf*(cpara*mr*tcoef*(1.0+v(a,p)*(cvc1+cvc2*v(a,p)))/2.0)*ddt(v(a,p))
+  rcappar (p a) ics55_res r=1e15 $mfactor=$mfactor
+  cbp (b p) i=ics55_mf*(cpara*mr*tcoef*(1.0+v(b,p)*(cvc1+cvc2*v(b,p)))/2.0)*ddt(v(b,p))
+  rcbppar (p b) ics55_res r=1e15 $mfactor=$mfactor
+ends

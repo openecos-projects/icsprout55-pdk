@@ -1,0 +1,14 @@
+# ECC entry point for the density check (see ../README.md): the density rules of tech/klayout/tech/ics55.drc.
+#   klayout -b -r ics55_density.drc -rd input=<gds> [-rd topcell=<cell>] -rd report=<lyrdb> [-rd window_step=50] [-rd thr=4]
+load File.join(File.dirname(File.expand_path(__FILE__)), "_wrap.rb")
+dir = Ics55Wrap.deck_dir(File.expand_path(__FILE__))
+if $window_step && ($window_step.to_f - 50.0).abs > 1e-9
+  raise "window_step=#{$window_step}: the ICS55 density rules use the Calibre windows (100 um, step 50 um) only"
+end
+$top_cell ||= $topcell
+$threads ||= $thr
+$flat ||= "1"
+$chip_level ||= "auto"
+$density_edge ||= "check"      # Calibre: windows over the seal ring are checked (the deck default skips them)
+$select = "_D_[0-9]"
+eval(File.read(File.join(dir, "ics55.drc")), binding, File.join(dir, "ics55.drc"))

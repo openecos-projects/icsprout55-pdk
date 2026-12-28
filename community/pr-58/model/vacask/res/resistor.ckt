@@ -1,0 +1,1355 @@
+// ICsprout55 (ics55) models for VACASK. GENERATED, do not edit.
+// Source: libs.tech/ngspice/res/resistor.ckt (the ngspice copy of the vendor HSPICE models)
+// Generator: hacking/vacask/ngspice2vacask.py (see hacking/vacask/README.md)
+
+subckt re_ndif_2t(n2 n1)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters $mfactor=1
+  parameters rsh=11.5+drsh_re_ndif_2t
+  parameters rtc1=0.00208
+  parameters rtc2=1.77e-06
+  parameters dw=-1.31e-08+ddw_re_ndif_2t
+  parameters dl=-2e-07
+  parameters ra=0.981
+  parameters scale_r=0.9
+  parameters weff=w*ra*scale_r-2.0*dw
+  parameters leff=l*ra*scale_r-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters rvc0=1e-12
+  parameters rvc1=3e-11
+  parameters rvc2=1.99e-14
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_ndif_2t_needs_l_w
+  @end
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+ends
+
+subckt re_ndif_3t(n2 n1 sub)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters $mfactor=1
+  parameters rsh=11.5+drsh_re_ndif_2t
+  parameters rtc1=0.00208
+  parameters rtc2=1.77e-06
+  parameters dw=-1.31e-08+ddw_re_ndif_2t
+  parameters dl=-2e-07
+  parameters ra=0.981
+  parameters scale_r=0.9
+  parameters weff=w*ra*scale_r-2.0*dw
+  parameters leff=l*ra*scale_r-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters rvc0=1e-12
+  parameters rvc1=3e-11
+  parameters rvc2=1.99e-14
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_ndif_3t_needs_l_w
+  @end
+  d1 (sub n2) dio_1p2_np_pw_lp area=(w-2.0/0.9*dw)*l/5.0*mr pj=(w-2.0/0.9*dw+2.0*l/5.0)*mr $mfactor=$mfactor
+  r1 (n2 na) i=ics55_mf*v(n2,na)/(r0/4.0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0/4.0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  d2 (sub na) dio_1p2_np_pw_lp area=(w-2.0/0.9*dw)*l/5.0*mr pj=2.0*l/5.0*mr $mfactor=$mfactor
+  r2 (na nb) i=ics55_mf*v(na,nb)/(r0/4.0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0/4.0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  d3 (sub nb) dio_1p2_np_pw_lp area=(w-2.0/0.9*dw)*l/5.0*mr pj=2.0*l/5.0*mr $mfactor=$mfactor
+  r3 (nb nc) i=ics55_mf*v(nb,nc)/(r0/4.0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0/4.0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  d4 (sub nc) dio_1p2_np_pw_lp area=(w-2.0/0.9*dw)*l/5.0*mr pj=2.0*l/5.0*mr $mfactor=$mfactor
+  r4 (nc n1) i=ics55_mf*v(nc,n1)/(r0/4.0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0/4.0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  d5 (sub n1) dio_1p2_np_pw_lp area=(w-2.0/0.9*dw)*l/5.0*mr pj=(w-2.0/0.9*dw+2.0*l/5.0)*mr $mfactor=$mfactor
+ends
+
+subckt re_pdif_2t(n2 n1)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters $mfactor=1
+  parameters rsh=10.22+drsh_re_pdif_2t
+  parameters rtc1=0.002543
+  parameters rtc2=-9.401e-07
+  parameters dw=-1.6e-08+ddw_re_pdif_2t
+  parameters dl=-6.06e-08
+  parameters scale_r=0.9
+  parameters weff=w*scale_r-2.0*dw
+  parameters leff=l*scale_r-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters rvc0=9.99e-13
+  parameters rvc1=5.261e-12
+  parameters rvc2=3.82e-14
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_pdif_2t_needs_l_w
+  @end
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+ends
+
+subckt re_pdif_3t(n2 n1 sub)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters $mfactor=1
+  parameters rsh=10.22+drsh_re_pdif_2t
+  parameters rtc1=0.002543
+  parameters rtc2=-9.401e-07
+  parameters dw=-1.6e-08+ddw_re_pdif_2t
+  parameters dl=-6.06e-08
+  parameters scale_r=0.9
+  parameters weff=w*scale_r-2.0*dw
+  parameters leff=l*scale_r-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters rvc0=9.99e-13
+  parameters rvc1=5.261e-12
+  parameters rvc2=3.82e-14
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_pdif_3t_needs_l_w
+  @end
+  d1 (n2 sub) dio_1p2_pp_nw_lp area=(w-2.0/0.9*dw)*l/5.0*mr pj=(w-2.0/0.9*dw+2.0*l/5.0)*mr $mfactor=$mfactor
+  r1 (n2 na) i=ics55_mf*v(n2,na)/(r0/4.0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0/4.0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  d2 (na sub) dio_1p2_pp_nw_lp area=(w-2.0/0.9*dw)*l/5.0*mr pj=2.0*l/5.0*mr $mfactor=$mfactor
+  r2 (na nb) i=ics55_mf*v(na,nb)/(r0/4.0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0/4.0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  d3 (nb sub) dio_1p2_pp_nw_lp area=(w-2.0/0.9*dw)*l/5.0*mr pj=2.0*l/5.0*mr $mfactor=$mfactor
+  r3 (nb nc) i=ics55_mf*v(nb,nc)/(r0/4.0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0/4.0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  d4 (nc sub) dio_1p2_pp_nw_lp area=(w-2.0/0.9*dw)*l/5.0*mr pj=2.0*l/5.0*mr $mfactor=$mfactor
+  r4 (nc n1) i=ics55_mf*v(nc,n1)/(r0/4.0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0/4.0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  d5 (n1 sub) dio_1p2_pp_nw_lp area=(w-2.0/0.9*dw)*l/5.0*mr pj=(w-2.0/0.9*dw+2.0*l/5.0)*mr $mfactor=$mfactor
+ends
+
+subckt re_npo_2t(n2 n1)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters $mfactor=1
+  parameters rsh=11.1+drsh_re_npo_2t
+  parameters rtc1=0.00219
+  parameters rtc2=-1.29e-07
+  parameters dw=-9.88e-09+ddw_re_npo_2t
+  parameters dl=0.0
+  parameters scale_r=0.9
+  parameters weff=w*scale_r-2.0*dw
+  parameters leff=l*scale_r-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters rvc0=1e-12
+  parameters rvc1=2e-12
+  parameters rvc2=2.3e-13
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_npo_2t_needs_l_w
+  @end
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+ends
+
+subckt re_npo_3t(n2 n1 sub)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters flag_cc=1.0
+  parameters $mfactor=1
+  parameters rsh=11.1+drsh_re_npo_2t
+  parameters rtc1=0.00219
+  parameters rtc2=-1.29e-07
+  parameters dw=-9.88e-09+ddw_re_npo_2t
+  parameters dl=0.0
+  parameters scale_r=0.9
+  parameters weff=w*scale_r-2.0*dw
+  parameters leff=l*scale_r-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters rvc0=1e-12
+  parameters rvc1=2e-12
+  parameters rvc2=2.3e-13
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters cox=0.000118+dcox_re_npo_3t
+  parameters capsw=(7.708e-11+dcapsw_re_npo_3t)*flag_cc
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_npo_3t_needs_l_w
+  @end
+  model ics55_cap sp_capacitor
+  c1 (n2 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  c2 (n1 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+ends
+
+subckt re_ppo_2t(n2 n1)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters $mfactor=1
+  parameters rsh=10.252+drsh_re_ppo_2t
+  parameters rtc1=0.002496
+  parameters rtc2=-1.366e-06
+  parameters dw=-6.6e-09+ddw_re_ppo_2t
+  parameters dl=0.0
+  parameters scale_r=0.9
+  parameters rvc0=9.9997e-13
+  parameters rvc1=4.281e-11
+  parameters rvc2=3.051e-13
+  parameters weff=w*scale_r-2.0*dw
+  parameters leff=l*scale_r-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_ppo_2t_needs_l_w
+  @end
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+ends
+
+subckt re_ppo_3t(n2 n1 sub)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters flag_cc=1.0
+  parameters $mfactor=1
+  parameters rsh=10.252+drsh_re_ppo_2t
+  parameters rtc1=0.002496
+  parameters rtc2=-1.366e-06
+  parameters dw=-6.6e-09+ddw_re_ppo_2t
+  parameters dl=0.0
+  parameters scale_r=0.9
+  parameters rvc0=9.9997e-13
+  parameters rvc1=4.281e-11
+  parameters rvc2=3.051e-13
+  parameters weff=w*scale_r-2.0*dw
+  parameters leff=l*scale_r-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters cox=0.000118+dcox_re_ppo_3t
+  parameters capsw=(7.708e-11+dcapsw_re_ppo_3t)*flag_cc
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_ppo_3t_needs_l_w
+  @end
+  model ics55_cap sp_capacitor
+  c1 (n2 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  c2 (n1 sub) ics55_cap c=(cox*weff*l/2.0+capsw*weff+capsw*l)*mr $mfactor=$mfactor
+ends
+
+subckt re_hrpo_2t(n2 n1)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters resmis_mod=0.0
+  parameters $mfactor=1
+  parameters dw=2.586e-08+ddw_re_hrpo_2t
+  parameters scale_r=0.9
+  parameters weff=w*scale_r-2.0*dw
+  parameters dl=8.865e-08
+  parameters leff=l*scale_r-2.0*dl
+  parameters geo_fac=1.0/sqrt(weff*leff*mr)
+  parameters arsh=8.15e-09
+  parameters sigma_mis_r=agauss(0.0,1.0,1.0)
+  parameters rshmis=arsh*geo_fac*sigma_mis_r*resmis_mod
+  parameters rsh=(962.13+drsh_re_hrpo_2t)*(1.0+rshmis)
+  parameters rtc1=-0.0004315
+  parameters rtc2=5.56e-07
+  parameters rvc0=8e-14
+  parameters rvc1=2.74e-09
+  parameters rvc2=4.95e-14
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_hrpo_2t_needs_l_w
+  @end
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(0.5+1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(0.5+1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+ends
+
+subckt re_hrpo_3t(n2 n1 sub)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters resmis_mod=0.0
+  parameters flag_cc=1.0
+  parameters $mfactor=1
+  parameters dw=2.586e-08+ddw_re_hrpo_2t
+  parameters scale_r=0.9
+  parameters weff=w*scale_r-2.0*dw
+  parameters dl=8.865e-08
+  parameters leff=l*scale_r-2.0*dl
+  parameters geo_fac=1.0/sqrt(weff*leff*mr)
+  parameters arsh=8.15e-09
+  parameters sigma_mis_r=agauss(0.0,1.0,1.0)
+  parameters rshmis=arsh*geo_fac*sigma_mis_r*resmis_mod
+  parameters rsh=(962.13+drsh_re_hrpo_2t)*(1.0+rshmis)
+  parameters rtc1=-0.0004315
+  parameters rtc2=5.56e-07
+  parameters rvc0=8e-14
+  parameters rvc1=2.74e-09
+  parameters rvc2=4.95e-14
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters cox=0.000118+dcox_re_hrpo_3t
+  parameters capsw=(7.708e-11+dcapsw_re_hrpo_3t)*flag_cc
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_hrpo_3t_needs_l_w
+  @end
+  model ics55_cap sp_capacitor
+  c1 (n2 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(0.5+1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(0.5+1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  c2 (n1 sub) ics55_cap c=(cox*weff*l/2.0+capsw*weff+capsw*l)*mr $mfactor=$mfactor
+ends
+
+subckt re_nwsti_2t(n2 n1)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters resmis_mod=0.0
+  parameters $mfactor=1
+  parameters dw=1.32e-07+ddw_re_nwsti_2t
+  parameters scale_r=0.9
+  parameters ra=1.0078
+  parameters weff=w*ra*scale_r-2.0*dw
+  parameters dl=-6.65e-07
+  parameters leff=l*ra*scale_r-2.0*dl
+  parameters geo_fac=1.0/sqrt(weff*leff*mr)
+  parameters arsh=1.31e-06
+  parameters sigma_mis_r=agauss(0.0,1.0,1.0)
+  parameters rshmis=arsh*geo_fac*sigma_mis_r*resmis_mod
+  parameters rsh=542.0+drsh_re_nwsti_2t+rshmis
+  parameters rtc1=0.0010796
+  parameters rtc2=7.94e-06
+  parameters rvc0=1.2e-13
+  parameters rvc1=5e-09
+  parameters rvc2=1e-15
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_nwsti_2t_needs_l_w
+  @end
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(rsh*leff/weff*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(rsh*leff/weff*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+ends
+
+subckt re_nwsti_3t(n2 n1 sub)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters resmis_mod=0.0
+  parameters $mfactor=1
+  parameters dw=1.32e-07+ddw_re_nwsti_2t
+  parameters scale_r=0.9
+  parameters ra=1.0078
+  parameters weff=w*ra*scale_r-2.0*dw
+  parameters dl=-6.65e-07
+  parameters leff=l*ra*scale_r-2.0*dl
+  parameters geo_fac=1.0/sqrt(weff*leff*mr)
+  parameters arsh=1.31e-06
+  parameters sigma_mis_r=agauss(0.0,1.0,1.0)
+  parameters rshmis=arsh*geo_fac*sigma_mis_r*resmis_mod
+  parameters rsh=542.0+drsh_re_nwsti_2t+rshmis
+  parameters rtc1=0.0010796
+  parameters rtc2=7.94e-06
+  parameters rvc0=1.2e-13
+  parameters rvc1=5e-09
+  parameters rvc2=1e-15
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_nwsti_3t_needs_l_w
+  @end
+  d1 (sub n2) dio_1p2_nw_psub_lp area=(w-2.0/0.9*dw)*l/5.0*mr pj=(w-2.0/0.9*dw+2.0*l/5.0)*mr $mfactor=$mfactor
+  r1 (n2 na) i=ics55_mf*v(n2,na)/(rsh*leff/4.0/weff*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(rsh*leff/4.0/weff*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  d2 (sub na) dio_1p2_nw_psub_lp area=(w-2.0/0.9*dw)*l/5.0*mr pj=2.0*l/5.0*mr $mfactor=$mfactor
+  r2 (na nb) i=ics55_mf*v(na,nb)/(rsh*leff/4.0/weff*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(rsh*leff/4.0/weff*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  d3 (sub nb) dio_1p2_nw_psub_lp area=(w-2.0/0.9*dw)*l/5.0*mr pj=2.0*l/5.0*mr $mfactor=$mfactor
+  r3 (nb nc) i=ics55_mf*v(nb,nc)/(rsh*leff/4.0/weff*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(rsh*leff/4.0/weff*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  d4 (sub nc) dio_1p2_nw_psub_lp area=(w-2.0/0.9*dw)*l/5.0*mr pj=2.0*l/5.0*mr $mfactor=$mfactor
+  r4 (nc n1) i=ics55_mf*v(nc,n1)/(rsh*leff/4.0/weff*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(rsh*leff/4.0/weff*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  d5 (sub n1) dio_1p2_nw_psub_lp area=(w-2.0/0.9*dw)*l/5.0*mr pj=(w-2.0/0.9*dw+2.0*l/5.0)*mr $mfactor=$mfactor
+ends
+
+subckt re_nwaa_2t(n2 n1)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters resmis_mod=0.0
+  parameters $mfactor=1
+  parameters dw=1e-07+ddw_re_nwaa_2t
+  parameters ra=0.827
+  parameters scale_r=0.9
+  parameters weff=w*ra*scale_r-2.0*dw
+  parameters dl=-3.4e-07
+  parameters leff=l*ra*scale_r-2.0*dl
+  parameters geo_fac=1.0/sqrt(weff*leff*mr)
+  parameters arsh=6.79e-07
+  parameters sigma_mis_r=agauss(0.0,1.0,1.0)
+  parameters rshmis=arsh*geo_fac*sigma_mis_r*resmis_mod
+  parameters rsh=363.0+drsh_re_nwaa_2t+rshmis
+  parameters rtc1=0.001454
+  parameters rtc2=1.52e-06
+  parameters rvc0=1e-13
+  parameters rvc1=4e-08
+  parameters rvc2=1.6e-16
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_nwaa_2t_needs_l_w
+  @end
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*min(max(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)),0.85),1.15))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*min(max(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)),0.85),1.15)),"thermal")
+ends
+
+subckt re_nwaa_3t(n2 n1 sub)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters resmis_mod=0.0
+  parameters $mfactor=1
+  parameters dw=1e-07+ddw_re_nwaa_2t
+  parameters ra=0.827
+  parameters scale_r=0.9
+  parameters weff=w*ra*scale_r-2.0*dw
+  parameters dl=-3.4e-07
+  parameters leff=l*ra*scale_r-2.0*dl
+  parameters geo_fac=1.0/sqrt(weff*leff*mr)
+  parameters arsh=6.79e-07
+  parameters sigma_mis_r=agauss(0.0,1.0,1.0)
+  parameters rshmis=arsh*geo_fac*sigma_mis_r*resmis_mod
+  parameters rsh=363.0+drsh_re_nwaa_2t+rshmis
+  parameters rtc1=0.001454
+  parameters rtc2=1.52e-06
+  parameters rvc0=1e-13
+  parameters rvc1=4e-08
+  parameters rvc2=1.6e-16
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_nwaa_3t_needs_l_w
+  @end
+  d1 (sub n2) dio_1p2_nw_psub_lp area=(w-2.0/0.9*dw)*l/5.0*mr pj=(w-2.0/0.9*dw+2.0*l/5.0)*mr $mfactor=$mfactor
+  r1 (n2 na) i=ics55_mf*v(n2,na)/(r0/4.0*tcoef*min(max(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)),0.85),1.15))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0/4.0*tcoef*min(max(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)),0.85),1.15)),"thermal")
+  d2 (sub na) dio_1p2_nw_psub_lp area=(w-2.0/0.9*dw)*l/5.0*mr pj=2.0*l/5.0*mr $mfactor=$mfactor
+  r2 (na nb) i=ics55_mf*v(na,nb)/(r0/4.0*tcoef*min(max(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)),0.85),1.15))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0/4.0*tcoef*min(max(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)),0.85),1.15)),"thermal")
+  d3 (sub nb) dio_1p2_nw_psub_lp area=(w-2.0/0.9*dw)*l/5.0*mr pj=2.0*l/5.0*mr $mfactor=$mfactor
+  r3 (nb nc) i=ics55_mf*v(nb,nc)/(r0/4.0*tcoef*min(max(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)),0.85),1.15))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0/4.0*tcoef*min(max(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)),0.85),1.15)),"thermal")
+  d4 (sub nc) dio_1p2_nw_psub_lp area=(w-2.0/0.9*dw)*l/5.0*mr pj=2.0*l/5.0*mr $mfactor=$mfactor
+  r4 (nc n1) i=ics55_mf*v(nc,n1)/(r0/4.0*tcoef*min(max(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)),0.85),1.15))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0/4.0*tcoef*min(max(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)),0.85),1.15)),"thermal")
+  d5 (sub n1) dio_1p2_nw_psub_lp area=(w-2.0/0.9*dw)*l/5.0*mr pj=(w-2.0/0.9*dw+2.0*l/5.0)*mr $mfactor=$mfactor
+ends
+
+subckt re_ndif_sab_2t(n2 n1)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters resmis_mod=0.0
+  parameters $mfactor=1
+  parameters dw=-3.32e-10+ddw_re_ndif_sab_2t
+  parameters ra=0.254
+  parameters scale_r=0.9
+  parameters weff=w*ra*scale_r-2.0*dw
+  parameters dl=-4.5252958e-08
+  parameters leff=l*ra*scale_r-2.0*dl
+  parameters geo_fac=1.0/sqrt(weff*leff*mr)
+  parameters arsh=6.62e-08
+  parameters sigma_mis_r=agauss(0.0,1.0,1.0)
+  parameters rshmis=arsh*geo_fac*sigma_mis_r*resmis_mod
+  parameters rsh=118.0+drsh_re_ndif_sab_2t+rshmis
+  parameters rtc1=0.00127
+  parameters rtc2=3.03e-06
+  parameters rvc0=5e-15
+  parameters rvc1=2e-09
+  parameters rvc2=1e-16
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*(leff+-5e-28/l/l/l)/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_ndif_sab_2t_needs_l_w
+  @end
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+ends
+
+subckt re_ndif_sab_3t(n2 n1 sub)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters resmis_mod=0.0
+  parameters $mfactor=1
+  parameters dw=-3.32e-10+ddw_re_ndif_sab_2t
+  parameters ra=0.254
+  parameters scale_r=0.9
+  parameters weff=w*ra*scale_r-2.0*dw
+  parameters dl=-4.5252958e-08
+  parameters leff=l*ra*scale_r-2.0*dl
+  parameters geo_fac=1.0/sqrt(weff*leff*mr)
+  parameters arsh=6.62e-08
+  parameters sigma_mis_r=agauss(0.0,1.0,1.0)
+  parameters rshmis=arsh*geo_fac*sigma_mis_r*resmis_mod
+  parameters rsh=118.0+drsh_re_ndif_sab_2t+rshmis
+  parameters rtc1=0.00127
+  parameters rtc2=3.03e-06
+  parameters rvc0=5e-15
+  parameters rvc1=2e-09
+  parameters rvc2=1e-16
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*(leff+-5e-28/l/l/l)/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_ndif_sab_3t_needs_l_w
+  @end
+  d1 (sub n2) dio_1p2_np_pw_lp area=(w-2.0/0.9*dw)*(l-2.0/0.9*dl)/5.0*mr pj=(w-2.0/0.9*dw+2.0*(l-2.0/0.9*dl)/5.0)*mr $mfactor=$mfactor
+  r1 (n2 nb) i=ics55_mf*v(n2,nb)/(r0/4.0*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0/4.0*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  d2 (sub nb) dio_1p2_np_pw_lp area=(w-2.0/0.9*dw)*(l-2.0/0.9*dl)/5.0*mr pj=2.0*(l-2.0/0.9*dl)/5.0*mr $mfactor=$mfactor
+  r2 (nb nc) i=ics55_mf*v(nb,nc)/(r0/4.0*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0/4.0*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  d3 (sub nc) dio_1p2_np_pw_lp area=(w-2.0/0.9*dw)*(l-2.0/0.9*dl)/5.0*mr pj=2.0*(l-2.0/0.9*dl)/5.0*mr $mfactor=$mfactor
+  r3 (nc nd) i=ics55_mf*v(nc,nd)/(r0/4.0*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0/4.0*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  d4 (sub nd) dio_1p2_np_pw_lp area=(w-2.0/0.9*dw)*(l-2.0/0.9*dl)/5.0*mr pj=2.0*(l-2.0/0.9*dl)/5.0*mr $mfactor=$mfactor
+  r4 (nd n1) i=ics55_mf*v(nd,n1)/(r0/4.0*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0/4.0*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  d5 (sub n1) dio_1p2_np_pw_lp area=(w-2.0/0.9*dw)*(l-2.0/0.9*dl)/5.0*mr pj=(w-2.0/0.9*dw+2.0*(l-2.0/0.9*dl)/5.0)*mr $mfactor=$mfactor
+ends
+
+subckt re_pdif_sab_2t(n2 n1)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters resmis_mod=0.0
+  parameters $mfactor=1
+  parameters dw=-1.24e-09+ddw_re_pdif_sab_2t
+  parameters ra=0.847
+  parameters scale_r=0.9
+  parameters weff=w*ra*scale_r-2.0*dw
+  parameters dl=-4.81e-08
+  parameters leff=l*ra*scale_r-2.0*dl
+  parameters geo_fac=1.0/sqrt(weff*leff*mr)
+  parameters arsh=1.56e-06
+  parameters sigma_mis_r=agauss(0.0,1.0,1.0)
+  parameters rshmis=arsh*geo_fac*sigma_mis_r*resmis_mod
+  parameters rsh=249.1+drsh_re_pdif_sab_2t+rshmis
+  parameters rtc1=0.001368
+  parameters rtc2=7.485e-06
+  parameters rvc0=1.2e-14
+  parameters rvc1=2e-08
+  parameters rvc2=2e-15
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_pdif_sab_2t_needs_l_w
+  @end
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+ends
+
+subckt re_pdif_sab_3t(n2 n1 sub)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters resmis_mod=0.0
+  parameters $mfactor=1
+  parameters dw=-1.24e-09+ddw_re_pdif_sab_2t
+  parameters ra=0.847
+  parameters scale_r=0.9
+  parameters weff=w*ra*scale_r-2.0*dw
+  parameters dl=-4.81e-08
+  parameters leff=l*ra*scale_r-2.0*dl
+  parameters geo_fac=1.0/sqrt(weff*leff*mr)
+  parameters arsh=1.56e-06
+  parameters sigma_mis_r=agauss(0.0,1.0,1.0)
+  parameters rshmis=arsh*geo_fac*sigma_mis_r*resmis_mod
+  parameters rsh=249.1+drsh_re_pdif_sab_2t+rshmis
+  parameters rtc1=0.001368
+  parameters rtc2=7.485e-06
+  parameters rvc0=1.2e-14
+  parameters rvc1=2e-08
+  parameters rvc2=2e-15
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_pdif_sab_3t_needs_l_w
+  @end
+  d1 (n2 sub) dio_1p2_pp_nw_lp area=(w-2.0/0.9*dw)*(l-2.0/0.9*dl)/5.0*mr pj=(w-2.0/0.9*dw+2.0*(l-2.0/0.9*dl)/5.0)*mr $mfactor=$mfactor
+  r1 (n2 na) i=ics55_mf*v(n2,na)/(r0/4.0*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0/4.0*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  d2 (na sub) dio_1p2_pp_nw_lp area=(w-2.0/0.9*dw)*(l-2.0/0.9*dl)/5.0*mr pj=2.0*(l-2.0/0.9*dl)/5.0*mr $mfactor=$mfactor
+  r2 (na nb) i=ics55_mf*v(na,nb)/(r0/4.0*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0/4.0*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  d3 (nb sub) dio_1p2_pp_nw_lp area=(w-2.0/0.9*dw)*(l-2.0/0.9*dl)/5.0*mr pj=2.0*(l-2.0/0.9*dl)/5.0*mr $mfactor=$mfactor
+  r3 (nb nc) i=ics55_mf*v(nb,nc)/(r0/4.0*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0/4.0*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  d4 (nc sub) dio_1p2_pp_nw_lp area=(w-2.0/0.9*dw)*(l-2.0/0.9*dl)/5.0*mr pj=2.0*(l-2.0/0.9*dl)/5.0*mr $mfactor=$mfactor
+  r4 (nc n1) i=ics55_mf*v(nc,n1)/(r0/4.0*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0/4.0*tcoef*(2.0-1.0/(1.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  d5 (n1 sub) dio_1p2_pp_nw_lp area=(w-2.0/0.9*dw)*(l-2.0/0.9*dl)/5.0*mr pj=(w-2.0/0.9*dw+2.0*(l-2.0/0.9*dl)/5.0)*mr $mfactor=$mfactor
+ends
+
+subckt re_npo_sab_2t(n2 n1)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters resmis_mod=0.0
+  parameters $mfactor=1
+  parameters dw=2e-08+ddw_re_npo_sab_2t
+  parameters ra=0.771
+  parameters scale_r=0.9
+  parameters weff=w*ra*scale_r-2.0*dw
+  parameters dl=-7.65e-09
+  parameters leff=l*ra*scale_r-2.0*dl
+  parameters geo_fac=1.0/sqrt(weff*leff*mr)
+  parameters arsh=4.9e-06
+  parameters sigma_mis_r=agauss(0.0,1.0,1.0)
+  parameters rshmis=arsh*geo_fac*sigma_mis_r*resmis_mod
+  parameters rsh=272.0+drsh_re_npo_sab_2t+rshmis
+  parameters rtc1=-0.000257
+  parameters rtc2=1.46e-06
+  parameters rvc0=2e-13
+  parameters rvc1=8e-09
+  parameters rvc2=1e-16
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_npo_sab_2t_needs_l_w
+  @end
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(0.5+1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(0.5+1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+ends
+
+subckt re_npo_sab_3t(n2 n1 sub)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters resmis_mod=0.0
+  parameters flag_cc=1.0
+  parameters $mfactor=1
+  parameters dw=2e-08+ddw_re_npo_sab_2t
+  parameters ra=0.771
+  parameters scale_r=0.9
+  parameters weff=w*ra*scale_r-2.0*dw
+  parameters dl=-7.65e-09
+  parameters leff=l*ra*scale_r-2.0*dl
+  parameters geo_fac=1.0/sqrt(weff*leff*mr)
+  parameters arsh=4.9e-06
+  parameters sigma_mis_r=agauss(0.0,1.0,1.0)
+  parameters rshmis=arsh*geo_fac*sigma_mis_r*resmis_mod
+  parameters rsh=272.0+drsh_re_npo_sab_2t+rshmis
+  parameters rtc1=-0.000257
+  parameters rtc2=1.46e-06
+  parameters rvc0=2e-13
+  parameters rvc1=8e-09
+  parameters rvc2=1e-16
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters cox=0.000118+dcox_re_npo_sab_3t
+  parameters capsw=(7.708e-11+dcapsw_re_npo_sab_3t)*flag_cc
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_npo_sab_3t_needs_l_w
+  @end
+  model ics55_cap sp_capacitor
+  c1 (n2 sub) ics55_cap c=(cox*weff*leff/2.0+capsw*weff+capsw*leff)*mr $mfactor=$mfactor
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(0.5+1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(0.5+1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  c2 (n1 sub) ics55_cap c=(cox*weff*leff/2.0+capsw*weff+capsw*leff)*mr $mfactor=$mfactor
+ends
+
+subckt re_ppo_sab_2t(n2 n1)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters resmis_mod=0.0
+  parameters $mfactor=1
+  parameters dw=1.51e-08+ddw_re_ppo_sab_2t
+  parameters ra=0.779
+  parameters scale_r=0.9
+  parameters weff=w*ra*scale_r-2.0*dw
+  parameters dl=-1.83e-08
+  parameters leff=l*ra*scale_r-2.0*dl
+  parameters geo_fac=1.0/sqrt(weff*leff*mr)
+  parameters arsh=4.2e-06
+  parameters sigma_mis_r=agauss(0.0,1.0,1.0)
+  parameters rshmis=arsh*geo_fac*sigma_mis_r*resmis_mod
+  parameters rsh=725.7+drsh_re_ppo_sab_2t+rshmis
+  parameters rtc1=-0.00036
+  parameters rtc2=1.623e-06
+  parameters rvc0=8e-14
+  parameters rvc1=1.743e-08
+  parameters rvc2=1e-18
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_ppo_sab_2t_needs_l_w
+  @end
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(0.5+1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(0.5+1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+ends
+
+subckt re_ppo_sab_3t(n2 n1 sub)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters resmis_mod=0.0
+  parameters flag_cc=1.0
+  parameters $mfactor=1
+  parameters ra=0.779
+  parameters scale_r=0.9
+  parameters dw=1.51e-08+ddw_re_ppo_sab_2t
+  parameters weff=w*ra*scale_r-2.0*dw
+  parameters dl=-1.83e-08
+  parameters leff=l*ra*scale_r-2.0*dl
+  parameters geo_fac=1.0/sqrt(weff*leff*mr)
+  parameters arsh=4.2e-06
+  parameters sigma_mis_r=agauss(0.0,1.0,1.0)
+  parameters rshmis=arsh*geo_fac*sigma_mis_r*resmis_mod
+  parameters rsh=725.7+drsh_re_ppo_sab_2t+rshmis
+  parameters rtc1=-0.00036
+  parameters rtc2=1.623e-06
+  parameters rvc0=8e-14
+  parameters rvc1=1.743e-08
+  parameters rvc2=1e-18
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters cox=0.000118+dcox_re_ppo_sab_3t
+  parameters capsw=(7.708e-11+dcapsw_re_ppo_sab_3t)*flag_cc
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_ppo_sab_3t_needs_l_w
+  @end
+  model ics55_cap sp_capacitor
+  c1 (n2 sub) ics55_cap c=(cox*weff*leff/2.0+capsw*weff+capsw*leff)*mr $mfactor=$mfactor
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(0.5+1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(0.5+1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  c2 (n1 sub) ics55_cap c=(cox*weff*leff/2.0+capsw*weff+capsw*leff)*mr $mfactor=$mfactor
+ends
+
+subckt re_m1_2t(n2 n1)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters $mfactor=1
+  parameters rsh=0.1122+drsh_re_m1_2t
+  parameters rtc1=0.003242
+  parameters rtc2=6.79e-06
+  parameters dw=1.2485e-08+ddw_re_m1_2t
+  parameters dl=0.0
+  parameters scale_r=0.9
+  parameters weff=w*scale_r-2.0*dw
+  parameters leff=l*scale_r-2.0*dl
+  parameters rvc0=1.08524e-09
+  parameters rvc1=3.30805e-10
+  parameters rvc2=1.48241e-12
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_m1_2t_needs_l_w
+  @end
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+ends
+
+subckt re_m1_3t(n2 n1 sub)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters flag_cc=1.0
+  parameters $mfactor=1
+  parameters rsh=0.1122+drsh_re_m1_2t
+  parameters rtc1=0.003242
+  parameters rtc2=6.79e-06
+  parameters dw=1.2485e-08+ddw_re_m1_2t
+  parameters dl=0.0
+  parameters scale_r=0.9
+  parameters weff=w*scale_r-2.0*dw
+  parameters leff=l*scale_r-2.0*dl
+  parameters rvc0=1.08524e-09
+  parameters rvc1=3.30805e-10
+  parameters rvc2=1.48241e-12
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters cox=5.713e-05+dcox_re_m1_2t
+  parameters capsw=(9.441e-11+dcapsw_re_m1_2t)*flag_cc
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_m1_3t_needs_l_w
+  @end
+  model ics55_cap sp_capacitor
+  c1 (n2 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  c2 (n1 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+ends
+
+subckt re_m2_2t(n2 n1)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters $mfactor=1
+  parameters rsh=0.0914+drsh_re_m2_2t
+  parameters rtc1=0.003126
+  parameters rtc2=2.349e-06
+  parameters dw=1.246e-08+ddw_re_m2_2t
+  parameters dl=0.0
+  parameters scale_r=0.9
+  parameters rvc0=1.17568e-09
+  parameters rvc1=3.17021e-10
+  parameters rvc2=1.60594e-12
+  parameters weff=w*scale_r-2.0*dw
+  parameters leff=l*scale_r-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_m2_2t_needs_l_w
+  @end
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+ends
+
+subckt re_m2_3t(n2 n1 sub)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters flag_cc=1.0
+  parameters $mfactor=1
+  parameters rsh=0.0914+drsh_re_m2_2t
+  parameters rtc1=0.003126
+  parameters rtc2=2.349e-06
+  parameters dw=1.246e-08+ddw_re_m2_2t
+  parameters dl=0.0
+  parameters scale_r=0.9
+  parameters rvc0=1.17568e-09
+  parameters rvc1=3.17021e-10
+  parameters rvc2=1.60594e-12
+  parameters weff=w*scale_r-2.0*dw
+  parameters leff=l*scale_r-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters cox=3.5e-05+dcox_re_m2_2t
+  parameters capsw=(9.741e-11+dcapsw_re_m2_2t)*flag_cc
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_m2_3t_needs_l_w
+  @end
+  model ics55_cap sp_capacitor
+  c1 (n2 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  c2 (n1 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+ends
+
+subckt re_m3_2t(n2 n1)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters $mfactor=1
+  parameters rsh=0.0914+drsh_re_m2_2t
+  parameters rtc1=0.003126
+  parameters rtc2=2.349e-06
+  parameters dw=1.246e-08+ddw_re_m2_2t
+  parameters dl=0.0
+  parameters scale_r=0.9
+  parameters rvc0=1.17568e-09
+  parameters rvc1=3.17021e-10
+  parameters rvc2=1.60594e-12
+  parameters weff=w*scale_r-2.0*dw
+  parameters leff=l*scale_r-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_m3_2t_needs_l_w
+  @end
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+ends
+
+subckt re_m3_3t(n2 n1 sub)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters flag_cc=1.0
+  parameters $mfactor=1
+  parameters rsh=0.0914+drsh_re_m2_2t
+  parameters rtc1=0.003126
+  parameters rtc2=2.349e-06
+  parameters dw=1.246e-08+ddw_re_m2_2t
+  parameters dl=0.0
+  parameters scale_r=0.9
+  parameters rvc0=1.17568e-09
+  parameters rvc1=3.17021e-10
+  parameters rvc2=1.60594e-12
+  parameters weff=w*scale_r-2.0*dw
+  parameters leff=l*scale_r-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters cox=2.433e-05+dcox_re_m3_2t
+  parameters capsw=(9.719e-11+dcapsw_re_m3_2t)*flag_cc
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_m3_3t_needs_l_w
+  @end
+  model ics55_cap sp_capacitor
+  c1 (n2 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  c2 (n1 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+ends
+
+subckt re_m4_2t(n2 n1)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters $mfactor=1
+  parameters rsh=0.0914+drsh_re_m2_2t
+  parameters rtc1=0.003126
+  parameters rtc2=2.349e-06
+  parameters dw=1.246e-08+ddw_re_m2_2t
+  parameters dl=0.0
+  parameters scale_r=0.9
+  parameters rvc0=1.17568e-09
+  parameters rvc1=3.17021e-10
+  parameters rvc2=1.60594e-12
+  parameters weff=w*0.9-2.0*dw
+  parameters leff=l*0.9-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_m4_2t_needs_l_w
+  @end
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+ends
+
+subckt re_m4_3t(n2 n1 sub)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters flag_cc=1.0
+  parameters $mfactor=1
+  parameters rsh=0.0914+drsh_re_m2_2t
+  parameters rtc1=0.003126
+  parameters rtc2=2.349e-06
+  parameters dw=1.246e-08+ddw_re_m2_2t
+  parameters dl=0.0
+  parameters scale_r=0.9
+  parameters rvc0=1.17568e-09
+  parameters rvc1=3.17021e-10
+  parameters rvc2=1.60594e-12
+  parameters weff=w*0.9-2.0*dw
+  parameters leff=l*0.9-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters cox=1.856e-05+dcox_re_m4_2t
+  parameters capsw=(9.702e-11+dcapsw_re_m4_2t)*flag_cc
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_m4_3t_needs_l_w
+  @end
+  model ics55_cap sp_capacitor
+  c1 (n2 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  c2 (n1 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+ends
+
+subckt re_m5_2t(n2 n1)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters $mfactor=1
+  parameters rsh=0.0914+drsh_re_m2_2t
+  parameters rtc1=0.003126
+  parameters rtc2=2.349e-06
+  parameters dw=1.246e-08+ddw_re_m2_2t
+  parameters dl=0.0
+  parameters scale_r=0.9
+  parameters rvc0=1.17568e-09
+  parameters rvc1=3.17021e-10
+  parameters rvc2=1.60594e-12
+  parameters weff=w*0.9-2.0*dw
+  parameters leff=l*0.9-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_m5_2t_needs_l_w
+  @end
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+ends
+
+subckt re_m5_3t(n2 n1 sub)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters flag_cc=1.0
+  parameters $mfactor=1
+  parameters rsh=0.0914+drsh_re_m2_2t
+  parameters rtc1=0.003126
+  parameters rtc2=2.349e-06
+  parameters dw=1.246e-08+ddw_re_m2_2t
+  parameters dl=0.0
+  parameters scale_r=0.9
+  parameters rvc0=1.17568e-09
+  parameters rvc1=3.17021e-10
+  parameters rvc2=1.60594e-12
+  parameters weff=w*0.9-2.0*dw
+  parameters leff=l*0.9-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters cox=1.511e-05+dcox_re_m5_2t
+  parameters capsw=(9.708e-11+dcapsw_re_m5_2t)*flag_cc
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_m5_3t_needs_l_w
+  @end
+  model ics55_cap sp_capacitor
+  c1 (n2 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  c2 (n1 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+ends
+
+subckt re_m6_2t(n2 n1)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters $mfactor=1
+  parameters rsh=0.0914+drsh_re_m2_2t
+  parameters rtc1=0.003126
+  parameters rtc2=2.349e-06
+  parameters dw=1.246e-08+ddw_re_m2_2t
+  parameters dl=0.0
+  parameters scale_r=0.9
+  parameters rvc0=1.17568e-09
+  parameters rvc1=3.17021e-10
+  parameters rvc2=1.60594e-12
+  parameters weff=w*0.9-2.0*dw
+  parameters leff=l*0.9-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_m6_2t_needs_l_w
+  @end
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+ends
+
+subckt re_m6_3t(n2 n1 sub)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters flag_cc=1.0
+  parameters $mfactor=1
+  parameters rsh=0.0914+drsh_re_m2_2t
+  parameters rtc1=0.003126
+  parameters rtc2=2.349e-06
+  parameters dw=1.246e-08+ddw_re_m2_2t
+  parameters dl=0.0
+  parameters scale_r=0.9
+  parameters rvc0=1.17568e-09
+  parameters rvc1=3.17021e-10
+  parameters rvc2=1.60594e-12
+  parameters weff=w*0.9-2.0*dw
+  parameters leff=l*0.9-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters cox=1.267e-05+dcox_re_m6_2t
+  parameters capsw=(9.698e-11+dcapsw_re_m6_2t)*flag_cc
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_m6_3t_needs_l_w
+  @end
+  model ics55_cap sp_capacitor
+  c1 (n2 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  c2 (n1 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+ends
+
+subckt re_m7_2t(n2 n1)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters $mfactor=1
+  parameters rsh=0.0914+drsh_re_m2_2t
+  parameters rtc1=0.003126
+  parameters rtc2=2.349e-06
+  parameters dw=1.246e-08+ddw_re_m2_2t
+  parameters dl=0.0
+  parameters scale_r=0.9
+  parameters rvc0=1.17568e-09
+  parameters rvc1=3.17021e-10
+  parameters rvc2=1.60594e-12
+  parameters weff=w*0.9-2.0*dw
+  parameters leff=l*0.9-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_m7_2t_needs_l_w
+  @end
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+ends
+
+subckt re_m7_3t(n2 n1 sub)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters flag_cc=1.0
+  parameters $mfactor=1
+  parameters rsh=0.0914+drsh_re_m2_2t
+  parameters rtc1=0.003126
+  parameters rtc2=2.349e-06
+  parameters dw=1.246e-08+ddw_re_m2_2t
+  parameters dl=0.0
+  parameters scale_r=0.9
+  parameters rvc0=1.17568e-09
+  parameters rvc1=3.17021e-10
+  parameters rvc2=1.60594e-12
+  parameters weff=w*0.9-2.0*dw
+  parameters leff=l*0.9-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters cox=1.092e-05+dcox_re_m7_2t
+  parameters capsw=(9.686e-11+dcapsw_re_m7_2t)*flag_cc
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_m7_3t_needs_l_w
+  @end
+  model ics55_cap sp_capacitor
+  c1 (n2 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  c2 (n1 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+ends
+
+subckt re_m8_2t(n2 n1)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters $mfactor=1
+  parameters rsh=0.0914+drsh_re_m2_2t
+  parameters rtc1=0.003126
+  parameters rtc2=2.349e-06
+  parameters dw=1.246e-08+ddw_re_m2_2t
+  parameters dl=0.0
+  parameters scale_r=0.9
+  parameters rvc0=1.17568e-09
+  parameters rvc1=3.17021e-10
+  parameters rvc2=1.60594e-12
+  parameters weff=w*0.9-2.0*dw
+  parameters leff=l*0.9-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_m8_2t_needs_l_w
+  @end
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+ends
+
+subckt re_m8_3t(n2 n1 sub)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters flag_cc=1.0
+  parameters $mfactor=1
+  parameters rsh=0.0914+drsh_re_m2_2t
+  parameters rtc1=0.003126
+  parameters rtc2=2.349e-06
+  parameters dw=1.246e-08+ddw_re_m2_2t
+  parameters dl=0.0
+  parameters scale_r=0.9
+  parameters rvc0=1.17568e-09
+  parameters rvc1=3.17021e-10
+  parameters rvc2=1.60594e-12
+  parameters weff=w*0.9-2.0*dw
+  parameters leff=l*0.9-2.0*dl
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters r0=rsh*leff/weff/mr
+  parameters rvc=max(0.0,(rvc0+rvc1*weff+rvc2*l/w)/leff/leff)
+  parameters cox=9.6e-06+dcox_re_m8_2t
+  parameters capsw=(1.2e-10+dcapsw_re_m8_2t)*flag_cc
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_m8_3t_needs_l_w
+  @end
+  model ics55_cap sp_capacitor
+  c1 (n2 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1))))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(r0*tcoef*(1.5-1.0/(2.0+rvc*v(n2,n1)*v(n2,n1)))),"thermal")
+  c2 (n1 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+ends
+
+subckt re_tm2_2t(n2 n1)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters $mfactor=1
+  parameters rsh=0.0239+drsh_re_tm2_2t
+  parameters rtc1=0.003635
+  parameters rtc2=-3.27e-07
+  parameters dw=-2.21e-09+ddw_re_tm2_2t
+  parameters scale_r=0.9
+  parameters jc1a=0.0
+  parameters jc1b=0.0
+  parameters jc2a=6.83e-05
+  parameters jc2b=2.25e-10
+  parameters rvc1=jc1a+jc1b/(l*0.9)
+  parameters rvc2=(jc2a+jc2b/(l*0.9))/(l*0.9)
+  parameters weff=w*0.9-2.0*dw
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_tm2_2t_needs_l_w
+  @end
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(rsh/mr*l*0.9/weff*tcoef*min(1.0+rvc1*abs(v(n2,n1))+rvc2*v(n2,n1)*v(n2,n1),1.1))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(rsh/mr*l*0.9/weff*tcoef*min(1.0+rvc1*abs(v(n2,n1))+rvc2*v(n2,n1)*v(n2,n1),1.1)),"thermal")
+ends
+
+subckt re_tm2_3t(n2 n1 sub)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters flag_cc=1.0
+  parameters $mfactor=1
+  parameters rsh=0.0239+drsh_re_tm2_2t
+  parameters rtc1=0.003635
+  parameters rtc2=-3.27e-07
+  parameters dw=-2.21e-09+ddw_re_tm2_2t
+  parameters scale_r=0.9
+  parameters jc1a=0.0
+  parameters jc1b=0.0
+  parameters jc2a=6.83e-05
+  parameters jc2b=2.25e-10
+  parameters rvc1=jc1a+jc1b/(l*0.9)
+  parameters rvc2=(jc2a+jc2b/(l*0.9))/(l*0.9)
+  parameters weff=w*0.9-2.0*dw
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters cox=7.667e-06+dcox_re_tm2_2t
+  parameters capsw=(1.31e-10+dcapsw_re_tm2_2t)*flag_cc
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_tm2_3t_needs_l_w
+  @end
+  model ics55_cap sp_capacitor
+  c1 (n2 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(rsh/mr*l*0.9/weff*tcoef*min(1.0+rvc1*abs(v(n2,n1))+rvc2*v(n2,n1)*v(n2,n1),1.1))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(rsh/mr*l*0.9/weff*tcoef*min(1.0+rvc1*abs(v(n2,n1))+rvc2*v(n2,n1)*v(n2,n1),1.1)),"thermal")
+  c2 (n1 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+ends
+
+subckt re_alpa_2t(n2 n1)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters $mfactor=1
+  parameters rsh=0.01929+drsh_re_alpa_2t
+  parameters rtc1=0.00393
+  parameters rtc2=5.49e-06
+  parameters dw=8.184e-08+ddw_re_alpa_2t
+  parameters scale_r=0.9
+  parameters jc1a=0.0
+  parameters jc1b=0.0
+  parameters jc2a=2.83e-05
+  parameters jc2b=2.25e-10
+  parameters rvc1=jc1a+jc1b/(l*0.9)
+  parameters rvc2=(jc2a+jc2b/(l*0.9))/(l*0.9)
+  parameters weff=w*0.9-2.0*dw
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_alpa_2t_needs_l_w
+  @end
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(rsh/mr*l*0.9/weff*tcoef*min(1.0+rvc1*abs(v(n2,n1))+rvc2*v(n2,n1)*v(n2,n1),1.1))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(rsh/mr*l*0.9/weff*tcoef*min(1.0+rvc1*abs(v(n2,n1))+rvc2*v(n2,n1)*v(n2,n1),1.1)),"thermal")
+ends
+
+subckt re_alpa_3t(n2 n1 sub)
+  parameters l=nan
+  parameters w=nan
+  parameters mr=1.0
+  parameters flag_cc=1.0
+  parameters $mfactor=1
+  parameters rsh=0.01929+drsh_re_alpa_2t
+  parameters rtc1=0.00393
+  parameters rtc2=5.49e-06
+  parameters dw=8.184e-08+ddw_re_alpa_2t
+  parameters scale_r=0.9
+  parameters jc1a=0.0
+  parameters jc1b=0.0
+  parameters jc2a=2.83e-05
+  parameters jc2b=2.25e-10
+  parameters rvc1=jc1a+jc1b/(l*0.9)
+  parameters rvc2=(jc2a+jc2b/(l*0.9))/(l*0.9)
+  parameters weff=w*0.9-2.0*dw
+  parameters tcoef=1.0+($temp-25.0)*(rtc1+rtc2*($temp-25.0))
+  parameters cox=4.519e-06+dcox_re_alpa_2t
+  parameters capsw=(6.993e-11+dcapsw_re_alpa_2t)*flag_cc
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(l)||isnan(w)
+    error (n2 n1) ics55_error_re_alpa_3t_needs_l_w
+  @end
+  model ics55_cap sp_capacitor
+  c1 (n2 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+  r1 (n2 n1) i=ics55_mf*v(n2,n1)/(rsh/mr*l*0.9/weff*tcoef*min(1.0+rvc1*abs(v(n2,n1))+rvc2*v(n2,n1)*v(n2,n1),1.1))+white_noise(4.0*1.38064852e-23*(ics55_temp+273.15)*ics55_mf/(rsh/mr*l*0.9/weff*tcoef*min(1.0+rvc1*abs(v(n2,n1))+rvc2*v(n2,n1)*v(n2,n1),1.1)),"thermal")
+  c2 (n1 sub) ics55_cap c=(cox*weff*l*0.9/2.0+capsw*weff+capsw*l*0.9)*mr $mfactor=$mfactor
+ends

@@ -1,0 +1,553 @@
+{
+  "description": "ICS55 process stack, ITF TYP",
+  "id": "typ",
+  "process_stack": {
+    "layers": [
+      {
+        "layer_type": "LAYER_TYPE_SUBSTRATE",
+        "name": "subs",
+        "substrate_layer": {
+          "height": 0.2536,
+          "reference": "fox",
+          "thickness": 0.33
+        }
+      },
+      {
+        "layer_type": "LAYER_TYPE_NWELL",
+        "name": "nwell",
+        "nwell_layer": {
+          "reference": "fox",
+          "z": 0.0
+        }
+      },
+      {
+        "diffusion_layer": {
+          "contact_above": {
+            "layer_below": "NSD",
+            "metal_above": "met1",
+            "name": "NDFCT",
+            "spacing": 0.11,
+            "thickness": 0.4464,
+            "width": 0.09
+          },
+          "reference": "fox",
+          "z": 0.0
+        },
+        "layer_type": "LAYER_TYPE_DIFFUSION",
+        "name": "NSD"
+      },
+      {
+        "diffusion_layer": {
+          "contact_above": {
+            "layer_below": "PSD",
+            "metal_above": "met1",
+            "name": "PDFCT",
+            "spacing": 0.11,
+            "thickness": 0.4464,
+            "width": 0.09
+          },
+          "reference": "fox",
+          "z": 0.0
+        },
+        "layer_type": "LAYER_TYPE_DIFFUSION",
+        "name": "PSD"
+      },
+      {
+        "diffusion_layer": {
+          "reference": "fox",
+          "z": 0.0
+        },
+        "layer_type": "LAYER_TYPE_DIFFUSION",
+        "name": "NTAP"
+      },
+      {
+        "diffusion_layer": {
+          "reference": "fox",
+          "z": 0.0
+        },
+        "layer_type": "LAYER_TYPE_DIFFUSION",
+        "name": "PTAP"
+      },
+      {
+        "field_oxide_layer": {
+          "dielectric_k": 3.6
+        },
+        "layer_type": "LAYER_TYPE_FIELD_OXIDE",
+        "name": "fox"
+      },
+      {
+        "layer_type": "LAYER_TYPE_METAL",
+        "metal_layer": {
+          "contact_above": {
+            "layer_below": "poly",
+            "metal_above": "met1",
+            "name": "NPOCT",
+            "spacing": 0.11,
+            "thickness": 0.2333,
+            "width": 0.09
+          },
+          "thickness": 0.1111,
+          "z": 0.102
+        },
+        "name": "poly"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 3.6,
+          "reference": "poly",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.0044,
+          "thickness_where_no_metal": 0.0
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "po_sp1"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 6.3,
+          "reference": "po_sp1",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.01,
+          "thickness_where_no_metal": 0.0
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "po_sp2"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 6.3,
+          "reference": "po_sp2",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.03,
+          "thickness_where_no_metal": 0.0
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "po_sp3"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 6.3,
+          "reference": "po_sp3",
+          "thickness_over_metal": 0.03,
+          "thickness_sidewall": 0.0233,
+          "thickness_where_no_metal": 0.0389
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "ild1a"
+      },
+      {
+        "layer_type": "LAYER_TYPE_SIMPLE_DIELECTRIC",
+        "name": "ild1b1",
+        "simple_dielectric_layer": {
+          "dielectric_k": 3.6,
+          "reference": "ild1a"
+        }
+      },
+      {
+        "layer_type": "LAYER_TYPE_METAL",
+        "metal_layer": {
+          "contact_above": {
+            "layer_below": "met1",
+            "metal_above": "met2",
+            "name": "VA1",
+            "spacing": 0.11,
+            "thickness": 0.1333,
+            "width": 0.09
+          },
+          "thickness": 0.2,
+          "z": 0.4464
+        },
+        "name": "met1"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 3.6,
+          "reference": "met1",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.0111
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "ild1b2"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 4.5,
+          "reference": "ild1b2",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.0444
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd1a"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 2.7,
+          "reference": "imd1a",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.2
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd1b"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 4.5,
+          "reference": "imd1b",
+          "thickness_over_metal": 0.0556,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.2556
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd2a"
+      },
+      {
+        "layer_type": "LAYER_TYPE_SIMPLE_DIELECTRIC",
+        "name": "imd2b1",
+        "simple_dielectric_layer": {
+          "dielectric_k": 2.7,
+          "reference": "imd2a"
+        }
+      },
+      {
+        "layer_type": "LAYER_TYPE_METAL",
+        "metal_layer": {
+          "contact_above": {
+            "layer_below": "met2",
+            "metal_above": "met3",
+            "name": "VA2",
+            "spacing": 0.11,
+            "thickness": 0.1333,
+            "width": 0.09
+          },
+          "thickness": 0.2333,
+          "z": 0.7798
+        },
+        "name": "met2"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 2.7,
+          "reference": "met2",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.2333
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd2b2"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 4.5,
+          "reference": "imd2b2",
+          "thickness_over_metal": 0.0556,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.2889
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd3a"
+      },
+      {
+        "layer_type": "LAYER_TYPE_SIMPLE_DIELECTRIC",
+        "name": "imd3b1",
+        "simple_dielectric_layer": {
+          "dielectric_k": 2.7,
+          "reference": "imd3a"
+        }
+      },
+      {
+        "layer_type": "LAYER_TYPE_METAL",
+        "metal_layer": {
+          "contact_above": {
+            "layer_below": "met3",
+            "metal_above": "met4",
+            "name": "VA3",
+            "spacing": 0.11,
+            "thickness": 0.1333,
+            "width": 0.09
+          },
+          "thickness": 0.2333,
+          "z": 1.1464
+        },
+        "name": "met3"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 2.7,
+          "reference": "met3",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.2333
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd3b2"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 4.5,
+          "reference": "imd3b2",
+          "thickness_over_metal": 0.0556,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.2889
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd4a"
+      },
+      {
+        "layer_type": "LAYER_TYPE_SIMPLE_DIELECTRIC",
+        "name": "imd4b1",
+        "simple_dielectric_layer": {
+          "dielectric_k": 2.7,
+          "reference": "imd4a"
+        }
+      },
+      {
+        "layer_type": "LAYER_TYPE_METAL",
+        "metal_layer": {
+          "contact_above": {
+            "layer_below": "met4",
+            "metal_above": "met5",
+            "name": "VA4",
+            "spacing": 0.11,
+            "thickness": 0.1333,
+            "width": 0.09
+          },
+          "thickness": 0.2333,
+          "z": 1.5131
+        },
+        "name": "met4"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 2.7,
+          "reference": "met4",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.2333
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd4b2"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 4.5,
+          "reference": "imd4b2",
+          "thickness_over_metal": 0.0556,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.2889
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd5a"
+      },
+      {
+        "layer_type": "LAYER_TYPE_SIMPLE_DIELECTRIC",
+        "name": "imd5b1",
+        "simple_dielectric_layer": {
+          "dielectric_k": 2.7,
+          "reference": "imd5a"
+        }
+      },
+      {
+        "layer_type": "LAYER_TYPE_METAL",
+        "metal_layer": {
+          "contact_above": {
+            "layer_below": "met5",
+            "metal_above": "t4m2",
+            "name": "VA5",
+            "spacing": 0.34,
+            "thickness": 0.8611,
+            "width": 0.36
+          },
+          "thickness": 0.2333,
+          "z": 1.8798
+        },
+        "name": "met5"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 2.7,
+          "reference": "met5",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.2333
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd5b2"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 6.3,
+          "reference": "imd5b2",
+          "thickness_over_metal": 0.0833,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 0.3167
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd7a"
+      },
+      {
+        "layer_type": "LAYER_TYPE_SIMPLE_DIELECTRIC",
+        "name": "imd7b2",
+        "simple_dielectric_layer": {
+          "dielectric_k": 3.6,
+          "reference": "imd7a"
+        }
+      },
+      {
+        "layer_type": "LAYER_TYPE_METAL",
+        "metal_layer": {
+          "contact_above": {
+            "layer_below": "t4m2",
+            "metal_above": "rdl",
+            "name": "PAS",
+            "spacing": 3.0,
+            "thickness": 0.8333,
+            "width": 3.0
+          },
+          "thickness": 1.0,
+          "z": 2.9742
+        },
+        "name": "t4m2"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 3.6,
+          "reference": "t4m2",
+          "thickness_over_metal": 0.0,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 1.0
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "imd7b1"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 6.3,
+          "reference": "imd7b1",
+          "thickness_over_metal": 0.0833,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 1.0833
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "pass1"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 3.6,
+          "reference": "pass1",
+          "thickness_over_metal": 0.4444,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 1.5278
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "pass2"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 6.3,
+          "reference": "pass2",
+          "thickness_over_metal": 0.0833,
+          "thickness_sidewall": 0.0,
+          "thickness_where_no_metal": 1.6111
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "pass3"
+      },
+      {
+        "layer_type": "LAYER_TYPE_SIMPLE_DIELECTRIC",
+        "name": "pass4",
+        "simple_dielectric_layer": {
+          "dielectric_k": 3.6,
+          "reference": "pass3"
+        }
+      },
+      {
+        "layer_type": "LAYER_TYPE_METAL",
+        "metal_layer": {
+          "thickness": 1.6111,
+          "z": 4.8076
+        },
+        "name": "rdl"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 3.6,
+          "reference": "rdl",
+          "thickness_over_metal": 0.4444,
+          "thickness_sidewall": 0.4444,
+          "thickness_where_no_metal": 0.4444
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "pass5"
+      },
+      {
+        "conformal_dielectric_layer": {
+          "dielectric_k": 6.3,
+          "reference": "pass5",
+          "thickness_over_metal": 0.6667,
+          "thickness_sidewall": 0.6667,
+          "thickness_where_no_metal": 1.1111
+        },
+        "layer_type": "LAYER_TYPE_CONFORMAL_DIELECTRIC",
+        "name": "pass6"
+      },
+      {
+        "layer_type": "LAYER_TYPE_SIMPLE_DIELECTRIC",
+        "name": "air",
+        "simple_dielectric_layer": {
+          "dielectric_k": 1.0,
+          "reference": "pass6"
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "assumptions": [
+      {
+        "description": "Drawn layout shrunk by 0.9 (ITF HALF_NODE_SCALE_FACTOR, xRC PEX MAGNIFY): stack z / thicknesses / films x 1/0.9 and permittivities x 0.9; 2.5D coefficients per drawn um",
+        "id": "half-node",
+        "reason": "kpex has no magnification option",
+        "source_ids": [
+          "itf"
+        ]
+      },
+      {
+        "description": "2.5D coefficients fitted to FasterCap 2D solutions of the planar ITF cross-section (poly coatings not in the fit)",
+        "id": "planar-coefficients",
+        "reason": "no vendor coefficient tables for the analytical model",
+        "source_ids": [
+          "itf"
+        ]
+      }
+    ],
+    "data_revision": "ics55-kpex-1",
+    "history": [
+      {
+        "date": "2026-12-05",
+        "reason": "first ICS55 kpex technology",
+        "revision": "ics55-kpex-1",
+        "source_ids": [
+          "itf",
+          "xrc-map"
+        ],
+        "summary": "TYP corner, R at 25 C"
+      }
+    ],
+    "sources": [
+      {
+        "description": "StarRC ITF TYP (vendor StarRC/ITF/ICsprout_55LLULP_StarRC_1P6M_5Ic_V1p1_TYP.itf)",
+        "id": "itf",
+        "sha256": "e7341465738533f4bfc365383c8ace3b3cc895c390f88b6efe2c0bd86de6d772",
+        "uri": "file:///home/ckdur/Documents/SymbioticEDA/ics55/icsprout55-openpdk/hacking/decrypted_output/kItfTyp.txt"
+      },
+      {
+        "description": "Calibre xRC PEX MAP (XRC/rulefile/TYP/rules.S)",
+        "id": "xrc-map",
+        "sha256": "23bbcc627345dedf4afb0092ed86ffb938eff445649fbf3a054acfdc550e5768",
+        "uri": "file:///home/ckdur/Documents/SymbioticEDA/ics55/pdk/ICsprout_55LLULP1225_1P6M_5Ic_1T4Mc_RDL1_v1p11/XRC/rulefile/TYP/rules.S"
+      }
+    ]
+  }
+}

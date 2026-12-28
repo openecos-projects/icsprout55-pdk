@@ -1,0 +1,42 @@
+{
+  "DESIGN_NAME": "counter",
+  "VERILOG_FILES": ["dir::counter.v"],
+  "CLOCK_PERIOD": 25,
+  "CLOCK_PORT": "clk",
+  "FP_PIN_ORDER_CFG": "dir::pin_order_scan.cfg",
+  "FP_SIZING": "absolute",
+  "DIE_AREA": [0, 0, 100, 100],
+  "CORE_AREA": [10, 10, 90, 90],
+
+  "//pins": "Explicit IO pin lengths: with LibreLane 3.0.16 the default (from the layer min area) makes Odb.CustomIOPlacement draw pins ~10^6 too long, which shorts them to the PDN (IRDropReport PSM-0069) and breaks KLayout.Render",
+  "IO_PIN_H_LENGTH": 1.0,
+  "IO_PIN_V_LENGTH": 1.0,
+
+  "//": "KLayout DRC still reports the density minima and latch-up of a small unfilled die, see icsprout55/libs.tech/klayout/tech/testing/README.md",
+  "//endcaps": "ICS55.TapEndcapInsertion closes the rows: FILLER1 at the row ends (ENDCAP_CELL) and the top / bottom row filled with fillers (ENDCAP_HORIZONTAL_CELLS)",
+  "//decaps": "ICS55.FillInsertion places the library's decaps (ICS55_DECAP_CELLS) only where they do not conflict with the routing, then the fillers",
+  "ERROR_ON_KLAYOUT_DRC": false,
+  "//magic": "Magic DRC runs the translated subset of the Calibre deck and reports the same library-intrinsic findings (PO_A_1, NW1_W_1), see hacking/magic/README.md",
+  "ERROR_ON_MAGIC_DRC": false,
+
+  "//antenna": "KLayout.Antenna (not in the Classic flow) runs the translated Calibre antenna runset, libs.tech/klayout/tech/ics55_antenna.drc",
+  "//lvs": "Magic extraction + Netgen LVS, then KLayout LVS of the stream-out (ICS55.KLayoutLVS); Checker.LVS fails if either fails",
+
+  "//scan": "ICS55.ScanInsertion turns the flip-flops into scan flip-flops and stitches the chain; the new ports are scan_en and scan_in_0 (the chain ends on count[0], so there is no scan_out port)",
+
+  "meta": {
+    "flow": "Classic",
+    "substituting_steps": {
+      "+OpenROAD.Floorplan": "ICS55.ScanInsertion",
+      "OpenROAD.TapEndcapInsertion": "ICS55.TapEndcapInsertion",
+      "OpenROAD.FillInsertion": "ICS55.FillInsertion",
+      "Checker.IllegalOverlap": null,
+      "KLayout.XOR": null,
+      "Checker.XOR": null,
+      "-Netgen.LVS": "OpenROAD.WriteCDL",
+      "+Netgen.LVS": "ICS55.KLayoutLVS",
+      "+Checker.KLayoutDRC": "KLayout.Antenna",
+      "+KLayout.Antenna": "Checker.KLayoutAntenna"
+    }
+  }
+}

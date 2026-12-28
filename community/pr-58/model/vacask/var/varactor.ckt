@@ -1,0 +1,186 @@
+// ICsprout55 (ics55) models for VACASK. GENERATED, do not edit.
+// Source: libs.tech/ngspice/var/varactor.ckt (the ngspice copy of the vendor HSPICE models)
+// Generator: hacking/vacask/ngspice2vacask.py (see hacking/vacask/README.md)
+
+subckt var1p2_npd_nw_lp(n_1 n_2)
+  parameters lr=nan
+  parameters wr=nan
+  parameters nf=nan
+  parameters mismod_var=0.0
+  parameters mr=1.0
+  parameters $mfactor=1
+  parameters scalevar=0.9
+  parameters llr=lr*scalevar
+  parameters wwr=wr*scalevar
+  parameters coeff1=max(-0.58111*(llr*1000000.0)+1.2615,1.0)
+  parameters coeff2=min(0.1249*(llr*1000000.0)-0.0562,0.0)
+  parameters coeff_a1=min((coeff1*(nf<0.0?-pow(-(nf),coeff2):pow(nf,coeff2))<0.0?-pow(-(coeff1*(nf<0.0?-pow(-(nf),coeff2):pow(nf,coeff2))),-1.0):pow(coeff1*(nf<0.0?-pow(-(nf),coeff2):pow(nf,coeff2)),-1.0)),1.0)
+  parameters coeff3=max(-0.46*(llr*1000000.0)+1.207,1.0)
+  parameters coeff4=min(0.1237*(llr*1000000.0)-0.05565,0.0)
+  parameters coeff_a2=min((coeff3*(nf<0.0?-pow(-(nf),coeff4):pow(nf,coeff4))<0.0?-pow(-(coeff3*(nf<0.0?-pow(-(nf),coeff4):pow(nf,coeff4))),-1.0):pow(coeff3*(nf<0.0?-pow(-(nf),coeff4):pow(nf,coeff4)),-1.0)),1.0)
+  parameters coeff5=max(-1.2344*(llr*1000000.0)+1.5555,1.0)
+  parameters coeff6=min(1.3667*(llr*1000000.0)-0.615,0.0)
+  parameters coeff_cox1=min((coeff5*(nf<0.0?-pow(-(nf),coeff6):pow(nf,coeff6))<0.0?-pow(-(coeff5*(nf<0.0?-pow(-(nf),coeff6):pow(nf,coeff6))),-1.0):pow(coeff5*(nf<0.0?-pow(-(nf),coeff6):pow(nf,coeff6)),-1.0)),1.0)
+  parameters djnw_area_rf=(wwr+2.0*1.2e-07)*(llr*nf+(nf-1.0)*2e-07+2.0*2.95e-07)
+  parameters djnw_pj_rf=(wwr+2.0*1.2e-07+llr*nf+(nf-1.0)*2e-07+2.0*2.95e-07)*2.0
+  parameters cgg_a2o=(1.7689*(llr*1000000.0)+0.83457)*(nf*(wwr*1000000.0)<0.0?-pow(-(nf*(wwr*1000000.0)),-0.060938*(llr*1000000.0)*(llr*1000000.0)+0.13216*(llr*1000000.0)+0.9187):pow(nf*(wwr*1000000.0),-0.060938*(llr*1000000.0)*(llr*1000000.0)+0.13216*(llr*1000000.0)+0.9187))*coeff_a2
+  parameters cgg_a2l=3.1419*(wwr*1000000.0*(llr*1000000.0)*nf<0.0?-pow(-(wwr*1000000.0*(llr*1000000.0)*nf),0.9552):pow(wwr*1000000.0*(llr*1000000.0)*nf,0.9552))
+  parameters cgg_a2_rf=min(max(cgg_a2o,cgg_a2l*0.1),cgg_a2l*1.9)
+  parameters cgg_a1o=(12.478*(llr*1000000.0)+0.74314)*(nf*(wwr*1000000.0)<0.0?-pow(-(nf*(wwr*1000000.0)),-0.0072862*(llr*1000000.0)*(llr*1000000.0)+0.02485*(llr*1000000.0)+0.98343):pow(nf*(wwr*1000000.0),-0.0072862*(llr*1000000.0)*(llr*1000000.0)+0.02485*(llr*1000000.0)+0.98343))*coeff_a1
+  parameters cgg_a1l=13.7*(wwr*1000000.0*(llr*1000000.0)*nf<0.0?-pow(-(wwr*1000000.0*(llr*1000000.0)*nf),0.9937):pow(wwr*1000000.0*(llr*1000000.0)*nf,0.9937))
+  parameters cgg_a1_rf=min(max(cgg_a1o,cgg_a1l*0.9),cgg_a1l*1.1)
+  parameters cgg_x0l=-(-0.0214*(llr*1000000.0)*(llr*1000000.0)+0.0636*(llr*1000000.0)+0.0613)+(0.017641*ln(llr*1000000.0)-0.010754)
+  parameters cgg_x0_rf=min(max(cgg_x0l,-0.13),-0.06)
+  parameters cgg_dxl=-((0.0023421*(llr*1000000.0)*(llr*1000000.0)-0.0037869*(llr*1000000.0)-0.00099855)*ln(wwr*1000000.0*nf)+(8.7619e-05*(llr*1000000.0)+0.19174))
+  parameters cgg_dx_rf=min(max(cgg_dxl,-0.22),-0.15)
+  parameters cgg_a2_sp=(1.6782*(llr*1000000.0)+0.79398)*(nf*(wwr*1000000.0)<0.0?-pow(-(nf*(wwr*1000000.0)),-3.7202e-05*(llr*1000000.0)*(llr*1000000.0)+0.0020378*(llr*1000000.0)+0.9748):pow(nf*(wwr*1000000.0),-3.7202e-05*(llr*1000000.0)*(llr*1000000.0)+0.0020378*(llr*1000000.0)+0.9748))
+  parameters cgg_a1_sp=(13.021*(llr*1000000.0)+0.15931)*(nf*(wwr*1000000.0)<0.0?-pow(-(nf*(wwr*1000000.0)),-9.953e-06*(llr*1000000.0)*(llr*1000000.0)+0.0005767*(llr*1000000.0)+0.99354):pow(nf*(wwr*1000000.0),-9.953e-06*(llr*1000000.0)*(llr*1000000.0)+0.0005767*(llr*1000000.0)+0.99354))
+  parameters cgg_x0_sp=-(-6e-05*(llr*1000000.0)*(llr*1000000.0)+0.0028*(llr*1000000.0)+0.1052)-0.01
+  parameters cgg_dx_sp=-((7.1456e-06*(llr*1000000.0)*(llr*1000000.0)-0.00030298*(llr*1000000.0)-0.0020931)*(ln(wwr*1000000.0*nf)/ln(2.71828))+(1.6102e-06*(llr*1000000.0)+0.19184))
+  parameters a2_rf_l=0.0
+  parameters a2_rf_w=2.02e-07
+  parameters a2_rf_p=0.0
+  parameters a2_rf=0.745
+  parameters a2_sp_l=1.4e-08
+  parameters a2_sp_w=5.1e-08
+  parameters a2_sp_p=0.0
+  parameters a2_sp=0.8386
+  parameters a1_rf_l=0.0
+  parameters a1_rf_w=5.25e-08
+  parameters a1_rf_p=0.0
+  parameters a1_rf=0.978
+  parameters a1_sp_l=2.7e-08
+  parameters a1_sp_w=-1e-09
+  parameters a1_sp_p=0.0
+  parameters a1_sp=1.0174
+  parameters x0_rf_l=0.0
+  parameters x0_rf_w=-1e-08
+  parameters x0_rf_p=0.0
+  parameters x0_rf=1.248
+  parameters x0_sp_l=4e-07
+  parameters x0_sp_w=3e-08
+  parameters x0_sp_p=0.0
+  parameters x0_sp=0.91
+  parameters dx_rf_l=0.0
+  parameters dx_rf_w=0.0
+  parameters dx_rf_p=0.0
+  parameters dx_rf=1.0
+  parameters dx_sp_l=0.0
+  parameters dx_sp_w=0.0
+  parameters dx_sp_p=0.0
+  parameters dx_sp=1.0
+  parameters cgg_a2=(a2_rf_l/llr+a2_rf_w/wwr+a2_rf_p/wwr/llr+a2_rf)*cgg_a2_rf*(llr<=1.35e-06)+(a2_sp_l/llr+a2_sp_w/wwr+a2_sp_p/wwr/llr+a2_sp)*cgg_a2_sp*(llr>1.35e-06)
+  parameters cgg_a1=(a1_rf_l/llr+a1_rf_w/wwr+a1_rf_p/wwr/llr+a1_rf)*cgg_a1_rf*(llr<=1.35e-06)+(a1_sp_l/llr+a1_sp_w/wwr+a1_sp_p/wwr/llr+a1_sp)*cgg_a1_sp*(llr>1.35e-06)
+  parameters cgg_x0=(x0_rf_l/llr+x0_rf_w/wwr+x0_rf_p/wwr/llr+x0_rf)*cgg_x0_rf*(llr<=1.35e-06)+(x0_sp_l/llr+x0_sp_w/wwr+x0_sp_p/wwr/llr+x0_sp)*cgg_x0_sp*(llr>1.35e-06)
+  parameters cgg_dx=(dx_rf_l/llr+dx_rf_w/wwr+dx_rf_p/wwr/llr+dx_rf)*cgg_dx_rf*(llr<=1.35e-06)+(dx_sp_l/llr+dx_sp_w/wwr+dx_sp_p/wwr/llr+dx_sp)*cgg_dx_sp*(llr>1.35e-06)
+  parameters geo_var=ac0_var1p2_npd_nw_lp/(wr*lr*mr*nf)+bc0_var1p2_npd_nw_lp/sqrt(wr*lr*mr*nf)+cc0_var1p2_npd_nw_lp
+  parameters sigma_mis_var=agauss(0.0,1.0,1.0)
+  parameters dcgg_var1p2_npd_nw_lpmis=mismod_var*sigma_mis_var*geo_var
+  parameters tox=2.6e-09+dtox_var1p2_npd_nw_lp
+  parameters lln=0.78143
+  parameters lwn=1.0
+  parameters wln=1.015
+  parameters wwn=1.0
+  parameters lint=-1.7e-08
+  parameters ll=1.2e-14
+  parameters lw=0.0
+  parameters lwl=0.0
+  parameters wint=-3.9e-08
+  parameters wl=1e-15
+  parameters ww=8.85e-16
+  parameters wwl=-6.4478e-23
+  parameters xl=-1.2e-08
+  parameters xw=-1.3e-08
+  parameters gcarc=33.0*(1.0+($temp-25.0)*0.0015)
+  parameters gcevgc=1.6
+  parameters gcetc=1000.0
+  parameters gcete=0.4
+  parameters gcie=1.5
+  parameters weff=(wwr+xw-2.0*(wint+wl/(llr<0.0?-pow(-(llr),wln):pow(llr,wln))+ww/(wwr<0.0?-pow(-(wwr),wwn):pow(wwr,wwn))+wwl/((llr<0.0?-pow(-(llr),wln):pow(llr,wln))*(wwr<0.0?-pow(-(wwr),wwn):pow(wwr,wwn)))))*nf
+  parameters leff=llr+xl-2.0*(lint+ll/(llr<0.0?-pow(-(llr),lln):pow(llr,lln))+lw/(wwr<0.0?-pow(-(wwr),lwn):pow(wwr,lwn))+lwl/((llr<0.0?-pow(-(llr),lln):pow(llr,lln))*(wwr<0.0?-pow(-(wwr),lwn):pow(wwr,lwn))))
+  parameters ics55_mf=$mfactor
+  parameters ics55_temp=$temp
+  @if isnan(lr)||isnan(wr)||isnan(nf)
+    error (n_1 n_2) ics55_error_var1p2_npd_nw_lp_needs_lr_wr_nf
+  @end
+  model ics55_res sp_resistor
+  model nwdio_rf sp_diode (
+    level=3.0
+    js=3.4e-06
+    jsw=2.8e-12
+    n=1.005
+    rs=2.04e-08
+    ik=18100.0
+    ikr=167000.0
+    bv=11.05
+    ibv=166.7
+    trs=0.000744
+    eg=1.16
+    tref=25.0
+    xti=3.0
+    tlev=1.0
+    tlevc=1.0
+    cj=0.0
+    cjsw=0.0
+    mj=0.38073
+    pb=0.58343
+    mjsw=0.33957
+    php=0.71012
+    cta=0.00267
+    ctp=0.000923
+    tpb=0.00316
+    tphp=0.00158
+    fc=0.0
+    fcs=0.0
+    model_area=6e-09
+    model_pj=0.00032
+  )
+  gg (n_1 n_2) i=ics55_mf*mr*(v(n_1,n_2)*pow(abs(v(n_1,n_2)),gcie)*(gcarc*weff*leff*exp(gcevgc*v(n_1,n_2)-gcetc*(tox<0.0?-pow(-(tox),gcete):pow(tox,gcete))))*2.0)
+  djnw (0 n_2) nwdio_rf area=djnw_area_rf pj=djnw_pj_rf $mfactor=mr*$mfactor
+  cgg (n_1 n_2) i=ics55_mf*(max((cgg_a2+(cgg_a1-cgg_a2)/(1.0+exp((v(n_1,n_2)-cgg_x0)/(cgg_dx*(0.00143*(ics55_temp-25.0)+1.0)))))*(1.0+dcgg_var1p2_npd_nw_lp+dcgg_var1p2_npd_nw_lpmis)*1e-15,1e-15)*mr)*ddt(v(n_1,n_2))
+  rcggpar (n_2 n_1) ics55_res r=1e15 $mfactor=$mfactor
+ends
+
+subckt var2p5_npd_nw_lp(n1 n2)
+  parameters lr=1e-06
+  parameters wr=1e-06
+  parameters nf=1.0
+  parameters mr=1.0
+  parameters mismod_var=0.0
+  parameters $mfactor=1
+  parameters _scale=0.9
+  parameters geo_fac=1.0/sqrt(wr*lr*nf*mr)
+  parameters acgmin_area_var2p5_npd_nw_lp=7.3e-11
+  parameters sigma_mis_cgmin_area=agauss(0.0,3.0,3.0)
+  parameters dcgmin_area_var2p5_npd_nw_lp_mis=0.0+acgmin_area_var2p5_npd_nw_lp*sigma_mis_cgmin_area*geo_fac*mismod_var
+  parameters adcg_area_var2p5_npd_nw_lp=0.0
+  parameters sigma_mis_dcg_area=agauss(0.0,3.0,3.0)
+  parameters ddcg_area_var2p5_npd_nw_lp_mis=0.0+adcg_area_var2p5_npd_nw_lp*sigma_mis_dcg_area*geo_fac*mismod_var
+  parameters axl_var2p5_npd_nw_lp=0.0
+  parameters sigma_mis_xl=agauss(0.0,3.0,3.0)
+  parameters dxl_var2p5_npd_nw_lp_mis=0.0+axl_var2p5_npd_nw_lp*sigma_mis_xl*geo_fac*mismod_var
+  parameters axw_var2p5_npd_nw_lp=0.0
+  parameters sigma_mis_xw=agauss(0.0,3.0,3.0)
+  parameters dxw_var2p5_npd_nw_lp_mis=0.0+axw_var2p5_npd_nw_lp*sigma_mis_xw*geo_fac*mismod_var
+  parameters xl=-5.2139212e-08+dxl_var2p5_npd_nw_lp_mis
+  parameters xw=-5e-08+dxw_var2p5_npd_nw_lp_mis
+  parameters cgmin_w=2.14e-10
+  parameters cgmin_l=8.6577678e-11
+  parameters cgmin_area=0.00134+dcgmin_area_var2p5_npd_nw_lp_mis
+  parameters dcg_w=-3.7869672e-11
+  parameters dcg_l=-4.728627e-12
+  parameters dcg_area=0.00228244+ddcg_area_var2p5_npd_nw_lp_mis
+  parameters dvgs0=-0.25198903
+  parameters dvgs_temp=-0.00022
+  parameters vgnorm0=0.58508
+  parameters vgnorm_temp=0.00115856
+  parameters area=(lr*_scale-xl+dxl_var2p5_npd_nw_lp)*(wr*_scale-xw+dxw_var2p5_npd_nw_lp)
+  parameters cgmin=cgmin_w*dcgmin_var2p5_npd_nw_lp*2.0*(wr*_scale-xw+dxw_var2p5_npd_nw_lp)+cgmin_l*dcgmin_var2p5_npd_nw_lp*2.0*(lr*_scale-xl+dxl_var2p5_npd_nw_lp)+cgmin_area*dcgmin_var2p5_npd_nw_lp*area
+  parameters dcg=dcg_w*dcg_var2p5_npd_nw_lp*2.0*(wr*_scale-xw+dxw_var2p5_npd_nw_lp)+dcg_l*dcg_var2p5_npd_nw_lp*2.0*(lr*_scale-xl+dxl_var2p5_npd_nw_lp)+dcg_area*dcg_var2p5_npd_nw_lp*area
+  parameters dvgs=dvgs0+dvgs_temp*($temp-25.0)
+  parameters vgnorm=vgnorm0+vgnorm_temp*($temp-25.0)
+  parameters ics55_mf=$mfactor
+  model ics55_res sp_resistor
+  cg (n1 n2) i=ics55_mf*(nf*mr*(cgmin+dcg*(1.0+tanh((v(n1,n2)-dvgs)/vgnorm))))*ddt(v(n1,n2))
+  rcgpar (n2 n1) ics55_res r=1e15 $mfactor=$mfactor
+ends
