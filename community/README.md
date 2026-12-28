@@ -4,6 +4,14 @@
 
 **Correctness is not guaranteed at this time.** Use these community checks for design review. They cannot replace formal signoff.
 
+## 临时目录安排 / Temporary layout
+
+感谢 [@trabdelbasset](https://github.com/trabdelbasset) 和 [@ckdur](https://github.com/ckdur) 的贡献。
+这次整理只为让两份贡献共用一个目录并避免同名文件互相覆盖。当前路径、文件名和默认入口都是临时安排。两位贡献者可随时调整目录、重命名文件、合并重复功能或更换默认入口。
+
+Thanks to [@trabdelbasset](https://github.com/trabdelbasset) and [@ckdur](https://github.com/ckdur) for both contributions.
+The current paths, filenames and default entry points are temporary. They let both contributions share one tree without overwriting each other. Both contributors are welcome to reorganize files, combine overlapping functionality or change the defaults at any time.
+
 ## 规则选择 / Choosing a rule deck
 
 | 用途 / Task | 入口 / Entry point | 来源 / Source |
