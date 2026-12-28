@@ -28,6 +28,19 @@ $sv_jobs = ($jobs || "1").to_i
 $sv_parent = $sv_jobs > 1 && !$rules_file
 $sv_deck = File.expand_path(__FILE__)
 
+# -rd calibre_snap=1: off-grid intersection points rounded like Calibre. Where two edges cross
+# between grid points (two 45 degree edges meeting at a half dbu, common when 45 degree shapes
+# overlap), KLayout's boolean and merge operations round a tie to the lower grid point, Calibre to
+# the upper one ((1317.5, 1112.5) -> KLayout (1317, 1112), Calibre (1318, 1113)); a notch of 90
+# degrees then becomes 89.75 in Calibre and 90.25 in KLayout and only Calibre reports it. The
+# rules see the layout rotated by 180 degrees, so KLayout's ties go the way Calibre's do; the
+# report is written in layout coordinates (DRC global_transform). Rules are invariant under
+# the rotation; the density windows are anchored at the layout's lower left corner as before.
+# The outputs are rotated back (sv_run_rules); the transformation is set after sv_blackbox_setup
+# (DRCSource#select does not keep it). Flat mode only (-rd flat=1, the mode verified
+# against Calibre): in deep mode the shapes of the child cells are merged in cell coordinates.
+$sv_snap = ($calibre_snap.to_s == "1") && ($flat.to_s == "1" || $flat.to_s.downcase == "true")
+
 if $input && !$sv_parent
   if $topcell
     source($input, $topcell)
@@ -80,7 +93,7 @@ $sv_overrides = {}
 $sv_switches = {}
 
 # options handed to the child processes of -rd jobs=N
-$sv_fwd_vars = %w[input topcell flat densityRules chip_level density_edge blackbox_cells sv_verbose_flag strict break_points release release_check mem_log trim]
+$sv_fwd_vars = %w[input topcell flat densityRules chip_level density_edge blackbox_cells calibre_snap sv_verbose_flag strict break_points release release_check mem_log trim]
 if $densityRules && $densityRules.to_s.downcase == "false"
   $sv_overrides["DENSITY_RULES"] = "NO"
 end
@@ -152,7 +165,9 @@ class SvScope
         begin
           dl = v
           if $sv_flat && dl.data.respond_to?(:flatten)
-            d = dl.data.dup; d.flatten; dl = DRC::DRCLayer::new(@e, d)
+            d = dl.data.dup; d.flatten
+            d = d.transformed(RBA::Trans::R180) if $sv_snap
+            dl = DRC::DRCLayer::new(@e, d)
           end
           dl.output("DUMP_#{@name}:#{k}", "debug dump")
         rescue => ex
@@ -376,6 +391,13 @@ end
 def sv_w(obj)
   obj.min_coherence = true if obj.is_a?(RBA::Region)
   DRC::DRCLayer::new(self, obj)
+end
+
+# -rd calibre_snap=1 (prelude): the rules see the layout rotated by 180 degrees. Geometry read
+# directly from the layout (marker layers, black-box instance boxes) is brought into that frame
+# with sv_frame (a Region or Box); the report is written in layout coordinates by KLayout.
+def sv_frame(x)
+  $sv_snap ? x.transformed(RBA::Trans::R180) : x
 end
 
 # Calibre keeps polygons touching at a single point separate
@@ -643,6 +665,7 @@ def sv_blackbox_setup
   z = RBA::Region::new
   boxes.each { |b| z.insert(b) }
   z.merge
+  z = sv_frame(z)
   $sv_bb_zone = z.is_empty? ? nil : z
   nested = bb.values.reject { |n| cnt[n] > 0 }
   log("SVRF: blackbox_cells: #{cnt.values.sum} instance(s) black-boxed (geometry removed from every rule input, " +
@@ -1640,6 +1663,22 @@ def sv_check(kind, a, b, cons, opts = {})
         ep = b.enclosing(sv_ein(a, bpoly) + (a & b), *args)
         # (NP_EN_2 fuzz window 416: an AA edge ending in a concave corner of SDN AND PW)
         ep = sv_drop_colli_touch(ep)
+      elsif edge_mode && apoly && conn.nil?
+        # polygons in edges (PO_EX_1: ENC PO (AA NOT COIN EDGE LDMOSSTI)): the layer1 edge parts
+        # on a layer2 edge only give the zero enclosure there, as for two polygon layers above
+        # (fuzz window fz101 1175: a poly edge on the AA edge was measured across the AA to
+        # the AA edge behind it; Calibre: nothing)
+        coin = a & b
+        if coin.is_empty?
+          ep = b.enclosing(a, *args)
+        else
+          ep = b.enclosing(a - coin, *args)
+          ez = b.enclosing(coin, *args)
+          ep = ep + sv_w(ez.data.with_distance(0, 1, false)) unless ez.is_empty?
+          # the rest of a split edge touching the layer2 edge it ran along, end to end
+          # (NWresAA_EN_2 fuzz window fz 3383)
+          ep = sv_drop_colli_touch(ep)
+        end
       else
         ep = b.enclosing(a, *args)
       end
@@ -1647,13 +1686,59 @@ def sv_check(kind, a, b, cons, opts = {})
     end
     [ep, swap]
   end
+  # OPPOSITE between an axis parallel edge E and a 45 degree edge S (sv_opp_axis): Calibre
+  # measures along the normal of E, KLayout's projection metric along the normal of S, so a pair
+  # whose E normal meets S within the distance but whose S normal misses E is not found at all
+  # (the end of a 45 degree via bar chamfer 0.105 from a via edge: V3_S_3 fuzz window fz101
+  # 2665, V1 .. V4_S_3; the chamfer next to a wide M1 edge, MET1_S_3 fz 4339;
+  # tests/micro/fuzz_windows_test.py). The euclidean distance is never larger than the distance along
+  # E's normal: the mixed pairs of the same check with the euclidean metric, near the
+  # non-orthogonal edges only, are added as candidates; sv_opp_axis clips them (and drops
+  # those without a part closer than d along E's normal).
+  opp = (kind == "ext" || kind == "int") && opts[:metric].to_s == "opposite"
+  pmetric = args[1]
+  opp_cands = lambda do |aa, bb, ar|
+    return nil unless opp
+    sk = RBA::Edges::new
+    [aa, bb].compact.each do |l|
+      x = l.data
+      x = x.edges if x.is_a?(RBA::Region)
+      x = x.dup.tap { |y| y.flatten } if x.is_deep?
+      sk += x.with_angle(RBA::Edges::OrthoEdges, true)
+    end
+    return nil if sk.is_empty?
+    di = sv_dbu_i(hi) + 1
+    roi = RBA::Region::new
+    sk.each { |e| roi.insert(e.bbox.enlarged(di, di)) }
+    roi = sv_w(roi)
+    ra = aa.interacting(roi)
+    rb = bb ? bb.interacting(roi) : nil
+    ar2 = ar.collect { |x| x.equal?(pmetric) ? euclidian : x }
+    sv_eargs = eargs
+    eargs = eargs.collect { |x| x.equal?(pmetric) ? euclidian : x }
+    begin
+      ec, _ = run.call(ra, rb, ar2)
+    ensure
+      eargs = sv_eargs
+    end
+    ed = ec.data
+    ed = ed.dup.tap { |y| y.flatten } if ed.is_deep?
+    ax = lambda { |e| e.dx == 0 || e.dy == 0 }
+    mixed = RBA::EdgePairs::new
+    ed.each { |p| mixed.insert(p) if ax.call(p.first) != ax.call(p.second) }
+    mixed.is_empty? ? nil : sv_w(mixed)
+  end
   if conn.nil?
     ep, swap = run.call(a, b, args)
+    x = opp_cands.call(a, b, args)
+    ep = ep + x if x
   else
     # CONNECTED / NOT CONNECTED: the pairs are a subset of the same check without the net
     # condition; when that is empty no net extraction is needed (WP5: DNW_S_2a and the other
     # net aware rules built the connectivity of the whole filled chip for nothing)
     ep, swap = run.call(a, b, nargs)
+    x = opp_cands.call(a, b, nargs)
+    ep = ep + x if x
     unless ep.is_empty?
       # the pairs without the net condition are only this test: freed before the net aware
       # check (PO_S_14: every AA / poly pair at every gate, ~1.6 GB on a 5000 cell block)
@@ -1663,6 +1748,8 @@ def sv_check(kind, a, b, cons, opts = {})
       a = sv_nets(a, opts[:netbase_a])
       b = sv_nets(b, opts[:netbase_b]) if b
       ep, swap = run.call(a, b, args)
+      x = opp_cands.call(a, b, args)
+      ep = ep + x if x
     end
   end
   if abut.nil?
@@ -1686,6 +1773,10 @@ def sv_check(kind, a, b, cons, opts = {})
   end
   if kind == "ext" && abut && !ep.is_empty?
     ep = sv_ext_singular(ep, opts[:singular])
+  end
+  if kind == "ext" && abut && opts[:singular] && !edge_mode && conn.nil? && lo.nil? &&
+     !abut.any? { |op, v| (op == "<" && v > 90) || (op == "<=" && v >= 90) || (op == "==" && v == 90) }
+    ep = sv_ext_singular90(ep, a, b, hi)
   end
   if kind == "int" && opts[:singular] && b.nil? && !edge_mode
     ep = sv_int_singular(ep, a, sv_dbu_i(hi))
@@ -1799,10 +1890,39 @@ def sv_check(kind, a, b, cons, opts = {})
           sh.each_touching(q.bbox) { |x| loc.insert(x.polygon) }
           owners = loc.overlapping(q)
           unless owners.is_empty?
+            # both edges on the polygon(s) the pair region overlaps (before, all such pairs were
+            # dropped). Calibre measures the edges of holes across the holes, the region
+            # cutting the polygon at a notch of a hole or between two holes (NW1_S_1 =
+            # (EXT LVNW0 ...) NOT NWRES, LVNW0 = NW with NW1res holes: the parts outside the
+            # holes are the markers; fuzz windows fz 1580, fz101 308, tests/micro/
+            # fuzz_windows_test.py):
+            # - one contour (the hull or one hole): dropped if the shortest connection runs
+            #   through the interior
+            # - two contours (two holes, a hole and the hull): dropped only if the connection
+            #   leaves one of the edges into the material, i.e. a corner to corner pair whose
+            #   direction is outside the exterior sector of the vertex (fz101 3402: hole corner
+            #   to hole corner through the material between them; Calibre: nothing). Facing
+            #   edges of two holes are measured across the material between them (fz 1580).
             pe = owners.edges
-            e1 = RBA::Edges::new(p.first)
-            e2 = RBA::Edges::new(p.second)
-            drop = (e1 - pe).is_empty? && (e2 - pe).is_empty?
+            if (RBA::Edges::new(p.first) - pe).is_empty? && (RBA::Edges::new(p.second) - pe).is_empty?
+              q1, q2 = sv_closest(p.first, p.second)
+              if q1.sq_distance(q2) >= 4
+                if sv_same_contour(owners, p.first, p.second)
+                  # kept if the connection along the normal of one edge (from the middle of
+                  # its part facing the other one) stays outside: Calibre measures a 45 degree
+                  # edge along its normal past a concave corner of the same polygon, where the
+                  # shortest connection cuts the corner (SAB_S_1 fuzz window fz202 703)
+                  seg = RBA::Edges::new(RBA::Edge::new(q1, q2))
+                  drop = (seg.inside_part(owners) - pe).length > 2 && !sv_perp_free(owners, pe, p.first, p.second)
+                else
+                  drop = [[q1, q2], [q2, q1]].any? do |u, v|
+                    t = [10.0 / u.distance(v), 0.5].min
+                    w = RBA::Point::new((u.x + (v.x - u.x) * t).round, (u.y + (v.y - u.y) * t).round)
+                    (RBA::Edges::new(RBA::Edge::new(u, w)).inside_part(owners) - pe).length > 1
+                  end
+                end
+              end
+            end
             # the space between the edges is covered by the layer: measured through the interior
             drop ||= (q - owners).is_empty?
           end
@@ -2143,21 +2263,29 @@ def sv_ext_singular(ep, singular)
   return ep if z.is_empty?
   z = z.dup.tap { |x| x.flatten } if z.is_deep?
   colli = []
+  degen = []
   z.each do |p|
     e1, e2 = p.first, p.second
+    # a pair with a zero length edge: KLayout's touch of a polygon with itself in a point (a
+    # hole touching the hull, two pieces joined across the point) measures that point to the
+    # edges ending there; Calibre has no such result (NW1_S_1 fuzz window fz101 3348: a strip
+    # along the edge; the 90 degree pairs of such a touch come from sv_ext_singular90)
+    if e1.p1 == e1.p2 || e2.p1 == e2.p2
+      degen << p
+      next
+    end
     dd = e1.p2 - e1.p1
     next if dd.x * (e2.p2 - e2.p1).y != dd.y * (e2.p2 - e2.p1).x
     l2 = dd.sq_abs.to_f
-    next if l2 == 0
     # on one line?
     next if dd.x * (e2.p1 - e1.p1).y != dd.y * (e2.p1 - e1.p1).x
     t = [e2.p1, e2.p2].collect { |q| ((q.x - e1.p1.x) * dd.x + (q.y - e1.p1.y) * dd.y) / l2 }
     next if [1.0, t.max].min - [0.0, t.min].max > 0
     colli << p
   end
-  return ep if colli.empty?
+  return ep if colli.empty? && degen.empty?
   drop = {}
-  colli.each { |p| drop[p.to_s] = true }
+  (colli + degen).each { |p| drop[p.to_s] = true }
   all = d.is_deep? ? d.dup.tap { |x| x.flatten } : d
   kept = RBA::EdgePairs::new
   all.each { |p| kept.insert(p) unless drop[p.to_s] }
@@ -2181,6 +2309,75 @@ def sv_ext_singular(ep, singular)
     end
   end
   sv_w(kept)
+end
+
+# EXT a [b] ... ABUT<90 SINGULAR, general touch points: where two polygons touch in a single
+# vertex, Calibre also reports the two edges (one of each polygon) that meet there at 90 degrees
+# across the space between them, each up to the distance limit (a 45 degree slot vertex on a
+# metal edge, two triangles left by a slot whose chamfers meet at the slot corner; MET1_S_1,
+# M2_S_1, M3_S_1, M5_S_1 fuzz windows, tests/micro/fuzz_windows_test.py). The recombination of
+# sv_ext_singular only covers two corners touching with collinear edges (two boxes); here the
+# polygons may touch with any other angles, KLayout's 90 degree limit gives no pair there and
+# its polygons are often joined across the point. The touch points: single layer, the vertices
+# shared by two of the polygons that are joined when the layer is merged without min coherence;
+# two layers, the vertices shared by a polygon of a and a polygon of b that touch only. The
+# pairs: a check of the polygons at those points that includes 90 degrees, kept if both edges
+# end in a touch point and are perpendicular. Touch points with such a pair already (the
+# recombination) are left alone.
+def sv_ext_singular90(ep, a, b, hi)
+  flat = lambda { |r| r.is_deep? ? r.dup.tap { |x| x.flatten } : r }
+  ra = flat.call(a.data).merged(true, 0)
+  rb = b ? flat.call(b.data).merged(true, 0) : nil
+  pts = {}
+  if rb.nil?
+    jn = ra.merged(false, 0).not_in(ra)
+    unless jn.is_empty?
+      cnt = Hash.new(0)
+      ra.overlapping(jn).each do |q|
+        q.each_point_hull { |pt| cnt[[pt.x, pt.y]] += 1 }
+        q.holes.times { |h| q.each_point_hole(h) { |pt| cnt[[pt.x, pt.y]] += 1 } }
+      end
+      cnt.each { |k, v| pts[k] = true if v > 1 }
+    end
+  else
+    ta = ra.not_overlapping(rb).interacting(rb)
+    unless ta.is_empty?
+      tb = rb.interacting(ta)
+      vb = {}
+      tb.each { |q| q.each_point_hull { |pt| vb[[pt.x, pt.y]] = true } }
+      ta.each { |q| q.each_point_hull { |pt| pts[[pt.x, pt.y]] = true if vb[[pt.x, pt.y]] } }
+    end
+  end
+  return ep if pts.empty?
+  d = ep.data
+  d = d.dup.tap { |x| x.flatten } if d.is_deep?
+  perp = lambda do |e1, e2|
+    d1 = e1.p2 - e1.p1
+    d2 = e2.p2 - e2.p1
+    d1.sq_abs > 0 && d2.sq_abs > 0 && d1.x * d2.x + d1.y * d2.y == 0
+  end
+  at = lambda do |p|
+    q = [p.first.p1, p.first.p2].find { |x| (x == p.second.p1 || x == p.second.p2) && pts[[x.x, x.y]] }
+    q ? [q.x, q.y] : nil
+  end
+  have = {}
+  d.each { |p| (k = at.call(p)) && perp.call(p.first, p.second) && have[k] = true }
+  pts.reject! { |k, _| have[k] }
+  return ep if pts.empty?
+  pb = RBA::Region::new
+  pts.each_key { |x, y| pb.insert(RBA::Box::new(x - 1, y - 1, x + 1, y + 1)) }
+  di = sv_dbu_i(hi)
+  la = ra.interacting(pb)
+  if rb.nil?
+    cand = la.space_check(di, false, RBA::Region::Euclidian, 91.0, nil, nil, false)
+  else
+    lb = rb.interacting(pb)
+    cand = la.edges.outside_part(lb).separation_check(lb.edges.outside_part(la), di, false,
+                                                      RBA::Edges::Euclidian, 91.0)
+  end
+  add = RBA::EdgePairs::new
+  cand.each { |p| add.insert(p) if perp.call(p.first, p.second) && at.call(p) }
+  add.is_empty? ? ep : ep + sv_w(add)
 end
 
 # INT a ... SINGULAR: where two polygons of a touch in a single corner, Calibre also reports
@@ -2280,13 +2477,19 @@ def sv_opp_axis(ep, di, srcs)
   np = np.dup.tap { |x| x.flatten } if np.is_deep?
   ax = lambda { |e| e.dx == 0 || e.dy == 0 }
   pieces = RBA::Edges::new
+  spieces = RBA::Edges::new
   np.each do |p|
     next if ax.call(p.first) == ax.call(p.second)
     pieces.insert(ax.call(p.first) ? p.first : p.second)
+    spieces.insert(ax.call(p.first) ? p.second : p.first)
   end
   return ep if pieces.is_empty?
-  # the full source edges the axis parallel pieces lie on
+  # the full source edges the axis parallel pieces lie on, and those of the non-orthogonal
+  # pieces: KLayout clips S to the part whose perpendicular foot lies on E, not the part E
+  # sees along its normal (MET1_S_3 span_edge fuzz window fz 4358: an octagon's chamfers
+  # 0.37 of E instead of 0.435, the wide edge in three pieces each shorter than 1.5 um)
   full = []
+  sfull = []
   srcs.each do |l|
     x = l.data
     x = x.edges if x.is_a?(RBA::Region)
@@ -2294,14 +2497,24 @@ def sv_opp_axis(ep, di, srcs)
     x = x.dup
     x.merged_semantics = false
     x.with_angle(RBA::Edges::OrthoEdges, false).interacting(pieces).each { |e| full << e }
+    x.with_angle(RBA::Edges::OrthoEdges, true).interacting(spieces).each { |e| sfull << e }
+  end
+  sfind = lambda do |pc|
+    dv = pc.p2 - pc.p1
+    sfull.find do |e|
+      de = e.p2 - e.p1
+      de.x * dv.y == de.y * dv.x && de.x * dv.x + de.y * dv.y > 0 && e.contains?(pc.p1) && e.contains?(pc.p2)
+    end
   end
   find = lambda do |pc|
     full.find do |e|
-      e.dy == pc.dy && e.dx.abs > 0 == (pc.dx.abs > 0) && (e.dy == 0 ? e.y1 == pc.y1 : e.x1 == pc.x1) &&
+      # (was e.dy == pc.dy: a vertical piece was only found when it was the whole edge)
+      (e.dy == 0) == (pc.dy == 0) && e.dx.abs > 0 == (pc.dx.abs > 0) && (e.dy == 0 ? e.y1 == pc.y1 : e.x1 == pc.x1) &&
         e.contains?(pc.p1) && e.contains?(pc.p2) && (e.dx <=> 0) == (pc.dx <=> 0) && (e.dy <=> 0) == (pc.dy <=> 0)
     end
   end
   keep = RBA::EdgePairs::new
+  seen = {}
   np.each do |p|
     f, sc = p.first, p.second
     if ax.call(f) == ax.call(sc)
@@ -2310,6 +2523,8 @@ def sv_opp_axis(ep, di, srcs)
     end
     e, sl = ax.call(f) ? [f, sc] : [sc, f]
     e = find.call(e) || e
+    sl0 = sl
+    sl = sfind.call(sl) || sl
     hor = e.dy == 0
     # u: coordinate along E, v: across
     u = lambda { |pt| hor ? pt.x : pt.y }
@@ -2323,11 +2538,12 @@ def sv_opp_axis(ep, di, srcs)
     lo, hi2 = [su1, su2].minmax
     lo = [lo, elo].max
     hi2 = [hi2, ehi].min
-    # |v(u) - v0| <= di
+    # |v(u) - v0| <= di, on the side of E where KLayout found S (the full S may cross E's line)
     k = (sv2 - sv1) / (su2 - su1)
+    side = ((v.call(sl0.p1) + v.call(sl0.p2)) * 0.5 - v0) <=> 0
     if k != 0
-      ua = su1 + (v0 + di - sv1) / k
-      ub = su1 + (v0 - di - sv1) / k
+      ua = su1 + (v0 + (side < 0 ? 0 : di) - sv1) / k
+      ub = su1 + (v0 - (side > 0 ? 0 : di) - sv1) / k
       a1, b1 = [ua, ub].minmax
       lo = [lo, a1].max
       hi2 = [hi2, b1].min
@@ -2341,7 +2557,14 @@ def sv_opp_axis(ep, di, srcs)
     vl = (sv1 + k * (l - su1)).round
     vh = (sv1 + k * (h - su1)).round
     sn = (su1 <= su2) ? RBA::Edge::new(pt.call(l, vl), pt.call(h, vh)) : RBA::Edge::new(pt.call(h, vh), pt.call(l, vl))
-    keep.insert(ax.call(f) ? RBA::EdgePair::new(en, sn) : RBA::EdgePair::new(sn, en))
+    np2 = ax.call(f) ? RBA::EdgePair::new(en, sn) : RBA::EdgePair::new(sn, en)
+    # the same pair from KLayout's projection and from the euclidean candidates (sv_check)
+    # (one layer: in either order; two layers: first = layer 1 edge, both pairs are results)
+    key = ax.call(f) ? [en.to_s, sn.to_s] : [sn.to_s, en.to_s]
+    key.sort! if srcs.size < 2
+    next if seen[key]
+    seen[key] = true
+    keep.insert(np2)
   end
   sv_w(d.with_internal_angle(0, false)) + sv_w(keep)
 end
@@ -2457,7 +2680,56 @@ def sv_enc_ray(ep, a, b, d)
   [ep, [sv_w(oe), sv_w(orr)]]
 end
 
+# true when both edges lie on one contour (the hull or one hole) of one polygon of r
+def sv_same_contour(r, e1, e2)
+  r.each do |q|
+    hull = []
+    q.each_point_hull { |pt| hull << pt }
+    cs = [RBA::Polygon::new(hull)]
+    q.holes.times do |h|
+      hp = []
+      q.each_point_hole(h) { |pt| hp << pt }
+      cs << RBA::Polygon::new(hp)
+    end
+    cs.each do |c|
+      ce = RBA::Edges::new(c)
+      return true if (RBA::Edges::new(e1) - ce).is_empty? && (RBA::Edges::new(e2) - ce).is_empty?
+    end
+  end
+  false
+end
+
 # closest points of two edges
+# the connection of e1 and e2 along the normal of one of them, from the middle of the part of
+# that edge that projects onto the other, runs outside the polygons r (pe = their edges)
+def sv_perp_free(r, pe, e1, e2)
+  [[e1, e2], [e2, e1]].any? do |e, f|
+    dx = (e.p2.x - e.p1.x).to_f
+    dy = (e.p2.y - e.p1.y).to_f
+    l2 = dx * dx + dy * dy
+    next false if l2 == 0
+    t = [f.p1, f.p2].collect { |q| ((q.x - e.p1.x) * dx + (q.y - e.p1.y) * dy) / l2 }
+    t0 = [t.min, 0.0].max
+    t1 = [t.max, 1.0].min
+    next false if t1 <= t0
+    tm = (t0 + t1) / 2
+    mx = e.p1.x + tm * dx
+    my = e.p1.y + tm * dy
+    # intersection of the normal through m with the line of f
+    fx = (f.p2.x - f.p1.x).to_f
+    fy = (f.p2.y - f.p1.y).to_f
+    # m + s * (-dy, dx) = f.p1 + u * (fx, fy)
+    den = fx * dx + fy * dy
+    next false if den.abs < 1e-9
+    u = ((mx - f.p1.x) * dx + (my - f.p1.y) * dy) / den
+    next false if u < 0 || u > 1
+    a = RBA::Point::new(mx.round, my.round)
+    b = RBA::Point::new((f.p1.x + u * fx).round, (f.p1.y + u * fy).round)
+    next false if a.sq_distance(b) < 4
+    (RBA::Edges::new(RBA::Edge::new(a, b)).inside_part(r) - pe).length <= 2
+  end
+end
+
 def sv_closest(e1, e2)
   best = nil
   [[e1.p1, e2, true], [e1.p2, e2, true], [e2.p1, e1, false], [e2.p2, e1, false]].each do |pt, e, first|
@@ -2651,6 +2923,7 @@ def sv_density_edge_zone
       r += RBA::Region::new(RBA::RecursiveShapeIterator::new(ly, top, li)) if li
     end
     r.merge
+    r = sv_frame(r)
     zone = r unless r.is_empty?
     log("SVRF: density_edge=#{sv_density_edge_mode}: " +
         (zone ? "windows overlapping SRINGBLK (bbox #{zone.bbox}) are not checked (not the Calibre behaviour)" :
@@ -2685,6 +2958,10 @@ def sv_density(layers, cons, opts = {})
     wy = sv_dbu_i(opts[:window_y] || win)
     sx = sv_dbu_i(opts[:step] || win)
     sy = sv_dbu_i(opts[:step_y] || opts[:step] || win)
+    # -rd calibre_snap=1: the rules see the layout rotated by 180 degrees; the windows start at
+    # the lower left corner of the layout as in Calibre, not of the rotated one
+    ext_rot = ext
+    ext = ext.transformed(RBA::Trans::R180) if $sv_snap
     x = ext.left
     while true
       y = ext.bottom
@@ -2715,6 +2992,10 @@ def sv_density(layers, cons, opts = {})
       end
       break if x + wx >= ext.right
       x += sx
+    end
+    if $sv_snap
+      boxes = boxes.collect { |bx| bx.transformed(RBA::Trans::R180) }
+      ext = ext_rot
     end
   end
   # window densities, cached: the _min / _max rules of a layer measure the same windows
@@ -2815,6 +3096,40 @@ def sv_dfm_space(args, cons, opts = {})
     ep = sv_p(args[1]).enclosing(a, hi, projection)
   else
     ep = args.size > 1 ? a.separation(sv_p(args[1]), hi, projection) : a.space(hi, projection)
+  end
+  # measured along the normal of an axis parallel edge to a 45 degree edge, as EXT / INT OPPOSITE
+  # (MET1_S_3 / M3_S_3 span_edge_0 = DFM SPACE M1ALL < 1.5 BY INT: KLayout's projection put a
+  # piece of the right edge of a chamfered wide M1 0.5 um above the chamfer's reach, so the wide
+  # edge was cut and the 0.5 um spacing missed; fuzz windows fz 4339 / 4358, tests/micro/fuzz_windows_test.py)
+  if opts[:by] == "int" || opts[:by].nil? || opts[:by] == "ext"
+    # with the euclidean candidates of sv_check (opp_cands)
+    b = args.size > 1 ? sv_p(args[1]) : nil
+    sk = RBA::Edges::new
+    [a, b].compact.each do |l|
+      x = l.data.edges
+      x = x.dup.tap { |y| y.flatten } if x.is_deep?
+      sk += x.with_angle(RBA::Edges::OrthoEdges, true)
+    end
+    unless sk.is_empty?
+      di = sv_dbu_i(hi) + 1
+      roi = RBA::Region::new
+      sk.each { |e| roi.insert(e.bbox.enlarged(di, di)) }
+      roi = sv_w(roi)
+      ra = a.interacting(roi)
+      rb = b ? b.interacting(roi) : nil
+      if opts[:by] == "int"
+        ec = rb ? ra.overlap(rb, hi, euclidian) : ra.width(hi, euclidian)
+      else
+        ec = rb ? ra.separation(rb, hi, euclidian) : ra.space(hi, euclidian)
+      end
+      ed = ec.data
+      ed = ed.dup.tap { |y| y.flatten } if ed.is_deep?
+      ax = lambda { |e| e.dx == 0 || e.dy == 0 }
+      mixed = RBA::EdgePairs::new
+      ed.each { |p| mixed.insert(p) if ax.call(p.first) != ax.call(p.second) }
+      ep = ep + sv_w(mixed) unless mixed.is_empty?
+    end
+    ep = sv_opp_axis(ep, sv_dbu_i(hi), [a, b].compact)
   end
   ep
 end
@@ -3669,6 +3984,18 @@ end
 def sv_run_jobs(title)
   require 'tmpdir'
   names = sv_selected_rules
+  if names.empty?
+    # nothing selected: no child process, an empty report as with jobs=1
+    log("SVRF: no rule selected, no DRC process started")
+    if $report
+      rdb = RBA::ReportDatabase::new(title)
+      rdb.description = title
+      rdb.generator = "drc: script='#{$sv_deck}'"
+      rdb.top_cell_name = $topcell.to_s if $topcell
+      rdb.save($report)
+    end
+    return 0
+  end
   dens, rest = names.partition { |x| x =~ /_D_[0-9]/ }
   njobs = [$sv_jobs, names.size].min
   groups = Array.new(njobs) { [] }
@@ -3828,7 +4155,8 @@ def sv_run_rules
           # collinear touching pieces of one edge are one Calibre marker (EXT [a] OPPOSITE
           # against a 45 degree edge: tests/micro/opp_axis.*)
           d = d.merged if $sv_deep_edge_merge && d.is_a?(RBA::Edges)
-          o = sv_w(d)
+          # -rd calibre_snap=1: back to layout coordinates
+          o = sv_w(sv_frame(d))
         elsif $sv_deep_edge_merge && o.data.is_a?(RBA::Edges)
           # deep mode: an edge output is split where it crosses a cell boundary (each piece
           # in its own cell); merged, collinear pieces are joined like Calibre's markers
@@ -3998,6 +4326,7 @@ def sv_mem_probe_end
 end
 
 sv_blackbox_setup unless $sv_parent
+global_transform(rotate(180)) if $sv_snap && $input && !$sv_parent
 # chip-level rules (-rd chip_level=on|off|auto) and the seal ring marker layers for auto
 $sv_chip_level_rules = []
 $sv_chip_level_markers = []
@@ -4404,7 +4733,7 @@ if $dump
     begin
       l = $sv_G[n]
       if $sv_flat
-        d = l.data.dup; d.flatten; l = sv_w(d)
+        d = l.data.dup; d.flatten; l = sv_w(sv_frame(d))
       end
       l.output("DUMP_#{n}", "debug dump of #{n}")
     rescue => ex
