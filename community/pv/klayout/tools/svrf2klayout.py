@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Generate the ICS55 KLayout DRC decks from the foundry Calibre deck.
+"""Generate the ICS55 preview checks from the foundry rules.
 
     python3 pv/klayout/tools/svrf2klayout.py           # write the decks
     python3 pv/klayout/tools/svrf2klayout.py --check   # fail if they are stale
 
-Writes pv/klayout/drc/ics55.drc (all DRC rules but density),
-pv/klayout/drc/ics55_density.drc (DENSITY rules), pv/klayout/drc/ics55_ant.drc
-(the antenna deck) and pv/klayout/drc/ics55_rules.json (each Calibre rule and
-how it was ported).
+Write the DRC, density and antenna decks and ics55_rules.json to
+pv/klayout/preview/. The ECC entry points in pv/klayout/drc/ are maintained
+separately.
 """
 
 from __future__ import annotations
@@ -26,7 +25,7 @@ from svrf.emit import BEOL_RE, render, translate  # noqa: E402
 from svrf.layers import read_layers  # noqa: E402
 from svrf.source import CALIBRE_ANT, CALIBRE_DRC, PDK_ROOT, TOOLS, load, load_variants  # noqa: E402
 
-DRC_DIR = TOOLS.parent / "drc"
+DRC_DIR = TOOLS.parent / "preview"
 PRELUDE = TOOLS / "svrf/prelude.rb"
 
 
