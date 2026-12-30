@@ -12,15 +12,16 @@ from pathlib import Path
 import pytest
 
 KIT_ROOT = Path(__file__).resolve().parent.parent
-# The nearest enclosing tree with the cell libraries: this kit may sit below the PDK root.
-PDK_ROOT = next((p for p in (KIT_ROOT, *KIT_ROOT.parents) if (p / "IP" / "STD_cell").is_dir()), KIT_ROOT)
+# The community IP tree contains generated cells. Release GDS lives in the main PDK.
+PDK_ROOT = KIT_ROOT.parent
 KLAYOUT_DIR = KIT_ROOT / "pv" / "klayout"
-DRC_DECK = KLAYOUT_DIR / "drc" / "ics55.drc"
-DENSITY_DECK = KLAYOUT_DIR / "drc" / "ics55_density.drc"
-ANTENNA_DECK = KLAYOUT_DIR / "drc" / "ics55_ant.drc"
-RULES_JSON = KLAYOUT_DIR / "drc" / "ics55_rules.json"
-FILLER_SCRIPT = KLAYOUT_DIR / "scripts" / "filler.rb"
-SEALRING_SCRIPT = KLAYOUT_DIR / "scripts" / "sealring.py"
+PREVIEW_DIR = KLAYOUT_DIR / "preview"
+DRC_DECK = PREVIEW_DIR / "ics55.drc"
+DENSITY_DECK = PREVIEW_DIR / "ics55_density.drc"
+ANTENNA_DECK = PREVIEW_DIR / "ics55_ant.drc"
+RULES_JSON = PREVIEW_DIR / "ics55_rules.json"
+FILLER_SCRIPT = KLAYOUT_DIR / "scripts" / "filler_standalone.rb"
+SEALRING_SCRIPT = KLAYOUT_DIR / "scripts" / "sealring_standalone.py"
 BONDPAD_LEF = KIT_ROOT / "IP" / "IO" / "lef" / "ics55_bondpad.lef"
 
 STD_SVT_GDS = PDK_ROOT / "IP" / "STD_cell" / "ICsprout55_SC9T_BASIC_SVT" / "gds" / "ICsprout55_9TSVT_basic.gds"
@@ -230,7 +231,7 @@ def test_sealring_on_300um_frame_passes_drc(tmp_path: Path):
         text=True,
         check=False,
     )
-    assert res.returncode == 0, f"sealring.py failed:\nSTDOUT:\n{res.stdout}\nSTDERR:\n{res.stderr}"
+    assert res.returncode == 0, f"{SEALRING_SCRIPT.name} failed:\nSTDOUT:\n{res.stdout}\nSTDERR:\n{res.stderr}"
     assert out_gds.is_file()
 
     ly_out = db.Layout()

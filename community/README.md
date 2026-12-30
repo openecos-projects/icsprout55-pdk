@@ -4,25 +4,61 @@
 
 **Correctness is not guaranteed at this time.** Use these community checks for design review. They cannot replace formal signoff.
 
+## 临时目录安排 / Temporary layout
+
+感谢 [@trabdelbasset](https://github.com/trabdelbasset) 和 [@ckdur](https://github.com/ckdur) 的贡献。
+这次整理只为让两份贡献共用一个目录并避免同名文件互相覆盖。当前路径、文件名和默认入口都是临时安排。两位贡献者可随时调整目录、重命名文件、合并重复功能或更换默认入口。
+
+Thanks to [@trabdelbasset](https://github.com/trabdelbasset) and [@ckdur](https://github.com/ckdur) for both contributions.
+The current paths, filenames and default entry points are temporary. They let both contributions share one tree without overwriting each other. Both contributors are welcome to reorganize files, combine overlapping functionality or change the defaults at any time.
+
 ## 规则选择 / Choosing a rule deck
 
-| 用途 / Task | 入口 / Entry point | 说明 / Guidance |
+| 用途 / Task | 入口 / Entry point | 来源 / Source |
 | --- | --- | --- |
-| 模块快速预览 / Quick block preview | [pr-50 DRC](pr-50/pv/klayout/drc/ics55.drc) | 适合日常迭代，仅供预览。 / Use during block development for quick feedback only. |
-| 流片前复核 / Pre-tapeout review | [pr-58 DRC](pr-58/pv/klayout/drc/ics55.drc) | 建议用这套规则复核完整芯片。 / Use this deck to recheck the full chip before tapeout. |
-| 版图与原理图对比 / LVS | [pr-58 LVS](pr-58/pv/klayout/lvs/ics55.lvs) | 两套流程共用此入口。 / Both flows share this deck. |
+| 模块快速预览 / Quick block preview only | [Preview DRC](pv/klayout/preview/ics55.drc) | [#50](https://github.com/openecos-projects/icsprout55-pdk/pull/50), [#60](https://github.com/openecos-projects/icsprout55-pdk/pull/60) |
+| 流片前整芯片复核 / Full-chip review before tapeout | [DRC](pv/klayout/drc/ics55.drc) | [#58](https://github.com/openecos-projects/icsprout55-pdk/pull/58), [#65](https://github.com/openecos-projects/icsprout55-pdk/pull/65) |
+| 两套流程共用 / Shared LVS | [LVS](pv/klayout/lvs/ics55.lvs) | [#58](https://github.com/openecos-projects/icsprout55-pdk/pull/58), [#65](https://github.com/openecos-projects/icsprout55-pdk/pull/65) |
 
-检查整芯片时，建议显式设置 `-rd chip_level=on`。`pr-58` 的上述 DRC 入口默认使用 `auto`，未检测到密封环标记时会跳过芯片边界和密封环检查。`pr-50` 默认使用 `on`，检查没有芯片边界的模块时可能报告 `CHIPEDGE_EN_1`。
+整芯片复核时建议显式设置 `-rd chip_level=on`。默认 DRC 入口使用 `auto`，未检测到密封环标记时会跳过芯片边界和密封环检查。快速预览默认使用 `on`，检查模块时可能报告 `CHIPEDGE_EN_1`。
 
-For a full chip, explicitly set `-rd chip_level=on`. The linked `pr-58` DRC entry point defaults to `auto`, which skips chip-edge and seal-ring checks when it finds no seal-ring marker. The `pr-50` deck defaults to `on` and may report `CHIPEDGE_EN_1` on blocks without a chip boundary.
+For a full chip, explicitly set `-rd chip_level=on`. The default DRC entry point uses `auto`, which skips chip-edge and seal-ring checks when it finds no seal-ring marker. The preview deck defaults to `on` and may report `CHIPEDGE_EN_1` on blocks.
 
-## 目录与来源 / Directories and sources
+[入口与参数 / Entry points and options](pv/klayout/README.md) · [社区测试报告 / Community test report](https://github.com/openecos-projects/icsprout55-pdk/pull/60#issuecomment-8132292696)
 
-| 目录 / Directory | 贡献 / Contributions | 内容 / Contents |
-| --- | --- | --- |
-| [pr-50](pr-50/) | [#50](https://github.com/openecos-projects/icsprout55-pdk/pull/50), [#60](https://github.com/openecos-projects/icsprout55-pdk/pull/60) | DRC, density and antenna checks, generators, filler, seal ring and tests |
-| [pr-58](pr-58/) | [#58](https://github.com/openecos-projects/icsprout55-pdk/pull/58), [#65](https://github.com/openecos-projects/icsprout55-pdk/pull/65) | DRC, shared LVS, models, libraries, demos and OpenPDK build files |
+## 目录 / Directory guide
 
-子目录沿用原仓库的相对路径。部分脚本和构建步骤依赖主仓库中的其他文件，运行前请核对路径和依赖。两套规则的已知差异见[社区测试报告](https://github.com/openecos-projects/icsprout55-pdk/pull/60#issuecomment-8132292696)。
+| 目录 / Directory | 内容 / Contents |
+| --- | --- |
+| [IP](IP/) | 社区单元库及填充单元 / Community cell libraries and density fillers |
+| [model](model/) | 仿真模型 / Simulation models |
+| [tech](tech/) | 工艺配置、规则和转换脚本 / Technology files, rules and conversion scripts |
+| [pv](pv/) | 物理验证入口、预览规则及生成器 / Verification entry points, preview decks and generator |
+| [demo](demo/) | 示例设计 / Example designs |
+| [tests](tests/) | 预览规则和独立脚本的回归测试 / Regression tests for preview decks and standalone scripts |
 
-The subdirectories preserve paths relative to the original repository root. Some scripts and build steps depend on files elsewhere in the main repository. Check paths and dependencies before running them. See the [community test report](https://github.com/openecos-projects/icsprout55-pdk/pull/60#issuecomment-8132292696) for known differences.
+## 使用 / Getting started
+
+在仓库根目录运行以下命令。已解压对应版本的发布包时可跳过第一步。构建产物位于 `community/ics55/`。
+
+Run these commands at the repository root. Skip the first command if the matching release is already unpacked. The build writes to `community/ics55/`.
+
+```sh
+make unzip
+make -C community openpdk
+```
+
+[安装与示例 / Installation and demos](OPENPDK.md)
+
+检查预览规则是否与生成器一致，并运行测试。测试使用 Python 3、pytest、Python 的 `klayout` 包、KLayout 命令行程序和 `tclsh`。
+
+Check that the preview decks match the generator and run the tests. The suite uses Python 3, pytest, the Python `klayout` package, the KLayout CLI and `tclsh`.
+
+```sh
+python3 community/pv/klayout/tools/svrf2klayout.py --check
+python3 -m pytest -q community/tests
+```
+
+本次验证使用 KLayout CLI 0.30.7。0.29.7 缺少部分规则依赖的 `Polygon#properties` 接口。
+
+The regression suite passed with KLayout CLI 0.30.7. Some checks use `Polygon#properties`, which is unavailable in 0.29.7.

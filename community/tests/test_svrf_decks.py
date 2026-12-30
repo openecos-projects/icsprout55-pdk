@@ -18,7 +18,7 @@ import pytest
 
 PDK_ROOT = Path(__file__).resolve().parent.parent
 TOOLS = PDK_ROOT / "pv" / "klayout" / "tools"
-DRC_DIR = PDK_ROOT / "pv" / "klayout" / "drc"
+DRC_DIR = PDK_ROOT / "pv" / "klayout" / "preview"
 SCOREBOARD = DRC_DIR / "ics55_rules.json"
 sys.path.insert(0, str(TOOLS))
 
