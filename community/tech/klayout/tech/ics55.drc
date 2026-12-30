@@ -433,6 +433,22 @@ def sv_empty_poly
   polygons
 end
 
+# An empty layer of the kind of x (polygons / edges / edge pairs), deep when x is: what an operation
+# on x that selects nothing gives (deep mode: a result from a deep layer stays deep, a flat empty
+# would make a later OR / AND flat and move its markers into the top cell)
+# (k: the kind of the result, default the kind of x)
+def sv_empty_like(x, k = nil)
+  k ||= sv_kind(x)
+  if x.data.is_deep?
+    case k
+    when :poly then return polygons
+    when :edge then return polygons.edges
+    when :ep then return edge_pairs
+    end
+  end
+  sv_w({ :poly => RBA::Region, :edge => RBA::Edges, :ep => RBA::EdgePairs, :text => RBA::Texts }[k]::new)
+end
+
 # Parts of edges inside / outside a polygon layer; edges on its boundary are outside.
 # Deep mode: KLayout 0.30 Edges#inside_part / #outside_part lose the edges of a child cell
 # that are covered by a polygon of a parent cell only (tests/deep_edge_parts.rb; LU_S_2_*
@@ -778,6 +794,8 @@ def sv_sel(kind, a, b, cons, neg, opts = {})
     return sv_edge_layer_sel(kind, a, b, neg, opts)
   end
   a = sv_p(a)
+  # nothing to select from, or nothing selects (counts are >= 1, sv_count_range): empty
+  return sv_empty_like(a) if sv_is_empty(a) || (sv_is_empty(b) && sv_sel_cut(kind, neg))
   bk = sv_kind(b)
   b = sv_p(b) if bk == :ep || bk == :text
   mn, mx = sv_count_range(cons)
@@ -831,8 +849,15 @@ def sv_sel(kind, a, b, cons, neg, opts = {})
   end
 end
 
+# The selection gives nothing when the selecting layer is empty: INSIDE / INTERACT / ENCLOSE /
+# TOUCH / CUT, and NOT OUTSIDE. Not NOT INSIDE, NOT INTERACT ..., OUTSIDE (everything selected).
+def sv_sel_cut(kind, neg)
+  neg ? kind == "outside" : kind != "outside"
+end
+
 # selections applied to edge layers (e.g. "X NOT INSIDE NODRC" on edges)
 def sv_edge_layer_sel(kind, a, b, neg, opts)
+  return sv_empty_like(a) if sv_is_empty(a) || (sv_is_empty(b) && sv_sel_cut(kind, neg))
   b = sv_p(b) if sv_kind(b) != :edge
   case kind
   when "inside"
@@ -848,6 +873,7 @@ end
 
 # selections on edge-pair layers
 def sv_ep_sel(kind, a, b, neg)
+  return sv_empty_like(a) if sv_is_empty(a) || (sv_is_empty(b) && sv_sel_cut(kind, neg))
   b = sv_p(b)
   case kind
   when "inside" then neg ? a.not_inside(b) : a.inside(b)
@@ -880,6 +906,12 @@ end
 def sv_esel(kind, a, b, cons, neg, opts = {})
   ka = sv_kind(a)
   kb = sv_kind(b)
+  # empty: nothing to select from; or, as sv_esel_lz, nothing selects (not negated, no count,
+  # not OUTSIDE EDGE, which selects everything on an empty second layer)
+  if sv_is_empty(a) || (sv_is_empty(b) && !neg && kind != "outside_edge" && (cons.nil? || cons.empty?))
+    raise "SVRF: cannot convert text to edges" if ka == :text && kind != "with_edge"
+    return sv_empty_like(a, kind == "with_edge" ? :poly : :edge)
+  end
   if kind == "with_edge"
     # polygons of a which have edges from b
     ap = sv_p(a)
@@ -1058,6 +1090,62 @@ def sv_calibre_sized(r, s, n = nil)
   out
 end
 
+# SIZE ... INSIDE OF ... STEP st (no BEVEL), k = floor(d / st) >= 3 steps: the polygons P of the
+# constraint layer c that the stepping provably fills completely, taken at once (-rd size_fill=0:
+# off). r1 = first step (a sized by st, AND c). P is taken if
+#  - r1 overlaps P (an area, not only a touching seed),
+#  - perimeter(P) < 2 st (k - 1): the shortest path in P between any two points of P is at most
+#    half the perimeter (holes included; Crofton: a line crosses a shortest path at most once per
+#    chord of P, each chord has two boundary points), so with k - 1 steps of a full square st every
+#    point of P is reached (P with min coherence: KLayout's stepping does not pass a point where
+#    two polygons touch, tests/micro/size_fill_test.py "neck"; a path around such a point is
+#    longer by an arbitrarily small amount only),
+#  - P and the seeds and constraint polygons of its cluster are rectilinear: there mode 3 sizing
+#    is the exact Minkowski sum with the square [-st, st]^2 (no rounding, no acute corner
+#    extension); a cluster = constraint polygons closer than the farthest any sizing step reaches
+#    (2.613 st at an acute corner, SV_ACUTE_LIMIT, + rounding), so no non-rectilinear shape
+#    outside it can reach into it,
+#  - no other constraint polygon is within st (square) of P: the stepping can not leave P.
+# Everything else (long lines, non-rectilinear clusters, neighbours within st) stays stepped.
+# Returns the region of the taken polygons or nil.
+def sv_size_fill(a, c, r1, st, k)
+  return nil if c.is_empty? || r1.is_empty?
+  cd = c
+  if c.is_deep?
+    # whole polygons: a deep merged polygon may be split over the hierarchy
+    c = sv_plain(c); a = sv_plain(a); r1 = sv_plain(r1)
+  else
+    c = c.dup
+  end
+  # the stepping does not pass a point where two polygons (or parts of one) touch: such parts are
+  # separate polygons here (and neighbours of each other, so they stay stepped)
+  c.min_coherence = true
+  cand = c.with_perimeter(0, 2 * st * (k - 1), false)
+  cand = cand.overlapping(r1) unless cand.is_empty?
+  return nil if cand.is_empty?
+  cnr = c.non_rectilinear
+  anr = a.non_rectilinear
+  if !cnr.is_empty? || !anr.is_empty?
+    reach = (SV_ACUTE_LIMIT * st).ceil + 4
+    h = reach / 2 + 2
+    # boxes around the non-rectilinear polygons (their sizing may cut corners)
+    blobs = c.rectilinear.sized(h, h, SV_SIZE_MODE) + cnr.extents.sized(h, h, SV_SIZE_MODE)
+    blobs.min_coherence = false
+    blobs = blobs.merged
+    bad = blobs.interacting(cnr)
+    bad = bad + blobs.interacting(anr.extents.sized(reach, reach, SV_SIZE_MODE)) unless anr.is_empty?
+    cand = cand.not_interacting(bad)
+    return nil if cand.is_empty?
+  end
+  g = cand.sized(st, st, SV_SIZE_MODE)
+  g.min_coherence = false
+  fill = cand.interacting(g.merged.interacting(c, 1, 1))
+  log("SVRF size_fill: #{fill.count} polygon(s) at once, #{c.merged.count - fill.count} stepped") if $sv_verbose
+  return nil if fill.is_empty?
+  # deep: the pieces of the taken polygons in their cells (no piece of another polygon touches one)
+  cd.is_deep? ? cd.interacting(fill) : fill
+end
+
 def sv_size(a, d, opts = {})
   a = sv_p(a)
   mode = opts[:mode]
@@ -1086,6 +1174,15 @@ def sv_size(a, d, opts = {})
       k = di / st
       r = r.sized(st, st, SV_SIZE_MODE)
       r = inside ? (r & c) : (r - c)
+      fill = nil
+      if inside && k >= 3 && $size_fill.to_s != "0"
+        fill = sv_size_fill(a.data, c, r, st, k)
+        if fill
+          # the stepping goes on in the other polygons only (none of them is within reach)
+          r = r.not_interacting(fill)
+          c = c.not_interacting(fill)
+        end
+      end
       if k > 1
         r = inside ? r.sized_inside(c, st * (k - 1), k - 1, SV_SIZE_MODE) : r.sized_outside(c, st * (k - 1), k - 1, SV_SIZE_MODE)
       end
@@ -1093,6 +1190,7 @@ def sv_size(a, d, opts = {})
         r = r.sized(steps[-1], steps[-1], SV_SIZE_MODE)
         r = inside ? (r & c) : (r - c)
       end
+      r = r + fill if fill
     end
     return sv_w(r)
   end
@@ -1526,6 +1624,16 @@ def sv_check(kind, a, b, cons, opts = {})
     o.delete(:negout)
     src = sv_e(opts[:out] == 2 ? b : a)
     return src - sv_e(sv_check(kind, a, b, cons, o))
+  end
+  # two layers, one of them empty: no pair (as sv_check_lz; not ENC OUTSIDE ALSO, not CONNECTED).
+  # The other layer is replaced by an empty one of its kind, so the result is built as before
+  # (its type follows the options and layer kinds) without measuring anything.
+  if b && %w[ext int enc].include?(kind) && !opts[:outside_also] && opts[:connected].nil?
+    if sv_is_empty(a) && !sv_is_empty(b)
+      b = sv_empty_like(b)
+    elsif sv_is_empty(b) && !sv_is_empty(a)
+      a = sv_empty_like(a)
+    end
   end
   # distance limits
   lo = nil
