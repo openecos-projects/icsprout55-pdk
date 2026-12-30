@@ -1,5 +1,5 @@
-# OpenCapTab 1.0 | Units: um, fF/um, fF/cut, ohm/sq, ohm, C
-FORMAT   OPEN_CAPTAB 1.0
+# OpenCapTab | Units: um, fF/um, fF/cut, ohm/sq, ohm, C
+FORMAT   OPEN_CAPTAB
 PROCESS  ICsprout55_RCworst
 TEMP_C   25.0
 
